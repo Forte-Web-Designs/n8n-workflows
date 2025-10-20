@@ -1,0 +1,393 @@
+{
+  "meta": {
+    "instanceId": "7d8066d2f56a07000fe7d753d3eeabf0ecdf68413466f30d10afe0906f058427",
+    "templateCredsSetupCompleted": true
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Github Trigger",
+      "type": "n8n-nodes-base.githubTrigger",
+      "position": [
+        -500,
+        -180
+      ],
+      "webhookId": "e2daea05-4e51-4dc2-8a4e-37e165a12bf1",
+      "parameters": {
+        "owner": {
+          "__rl": true,
+          "mode": "url",
+          "value": "https://github.com/akhilv77"
+        },
+        "events": [
+          "push"
+        ],
+        "options": {},
+        "repository": {
+          "__rl": true,
+          "mode": "list",
+          "value": "relevance",
+          "cachedResultUrl": "https://github.com/akhilv77/relevance",
+          "cachedResultName": "relevance"
+        }
+      },
+      "credentials": {
+        "githubApi": {
+          "id": "PSygiwMjdjFDImYb",
+          "name": "GitHub account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "HTTP Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -60,
+        -180
+      ],
+      "parameters": {
+        "url": "=https://api.github.com/repos/{{ $json.body.repository.owner.name }}/{{ $json.body.repository.name }}/commits/{{ $json.body.head_commit.id }}",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "predefinedCredentialType",
+        "headerParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "nodeCredentialType": "githubOAuth2Api"
+      },
+      "typeVersion": 4.2,
+      "alwaysOutputData": false
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Gmail",
+      "type": "n8n-nodes-base.gmail",
+      "position": [
+        976,
+        -180
+      ],
+      "webhookId": "88d96e90-68ae-4149-a8a3-1aeb12bca678",
+      "parameters": {
+        "sendTo": "akhilgadiraju@gmail.com",
+        "message": "={{ $json.html }}",
+        "options": {},
+        "subject": "Code Review"
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "wqFUFuFpF5eRAp4E",
+          "name": "Gmail OAuth2 - Akhil"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Code",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        160,
+        -180
+      ],
+      "parameters": {
+        "jsCode": "function formatPatch(patch) {\n  if (!patch) return '';\n\n  const lines = patch.split('\\n');\n  let formatted = '';\n\n  lines.forEach(line => {\n    let color = '#000000'; // default text\n    if (line.startsWith('+')) {\n      color = '#237804'; // green\n    } else if (line.startsWith('-')) {\n      color = '#cf1322'; // red\n    } else if (line.startsWith('@@')) {\n      color = '#595959'; // gray for hunk headers\n    }\n\n    formatted += `<div style=\"color: ${color}; font-family: monospace;\">${line.replace(/</g, '<').replace(/>/g, '>')}</div>`;\n  });\n\n  return formatted;\n}\n\nfunction renderResponse(data, repoDetails) {\n  const items = Array.isArray(data) ? data : [data];\n\n  let html = ``;\n\n  // Repo Info\n  html += `\n    <div style=\"margin: 20px 10px; padding: 15px; background-color: #f0f9ff; border-left: 5px solid #1890ff; font-family: Arial, sans-serif;\">\n      <h2 style=\"margin-top: 0; color: #0050b3;\">🔗 Repository Info</h2>\n      <p style=\"margin: 5px 0;\"><strong>Name:</strong> <a href=\"${repoDetails.repo_url}\" target=\"_blank\" style=\"color: #007acc;\">${repoDetails.name}</a></p>\n      <p style=\"margin: 5px 0;\"><strong>Owner:</strong> ${repoDetails.owner_name}</p>\n    </div>\n  `;\n\n  // Commit Info\n  html += `\n    <div style=\"margin: 20px 10px; padding: 15px; background-color: #e6f7ff; border-left: 5px solid #52c41a; font-family: Arial, sans-serif;\">\n      <h3 style=\"margin-top: 0; color: #237804;\">✅ Commit Info</h3>\n      <p style=\"margin: 5px 0;\"><strong>Author:</strong> ${repoDetails.author.name}</p>\n      <p style=\"margin: 5px 0;\"><strong>Email:</strong> ${repoDetails.author.email}</p>\n      <p style=\"margin: 5px 0;\"><strong>Date:</strong> ${repoDetails.author.date}</p>\n      <p style=\"margin: 5px 0;\"><strong>Message:</strong> ${repoDetails.commit_message}</p>\n    </div>\n  `;\n\n  // Changed files\n  items.forEach(item => {\n    html += `\n      <section style=\"border: 1px solid #d9d9d9; margin: 10px; padding: 15px; border-radius: 8px; background-color: #ffffff; font-family: Arial, sans-serif;\">\n        <h3 style=\"margin-top: 0; color: #262626;\">📄 File: ${item.filename}</h3>\n        <p><strong>Status:</strong> <span style=\"color: #fa8c16;\">${item.status}</span></p>\n        <p><strong>SHA:</strong> <code style=\"background-color: #f5f5f5; padding: 2px 6px; border-radius: 3px;\">${item.sha}</code></p>\n        <p>\n          <strong>➕ Additions:</strong> ${item.additions}, \n          <strong>➖ Deletions:</strong> ${item.deletions}, \n          <strong>✏️ Changes:</strong> ${item.changes}\n        </p>\n        <div style=\"background-color: #f6f6f6; padding: 10px; overflow-x: auto; border-radius: 5px; font-size: 13px; line-height: 1.4; border-left: 3px solid #d9d9d9;\">\n          ${formatPatch(item.patch)}\n        </div>\n      </section>\n    `;\n  });\n\n  return [{\n    json: {\n      htmlOutput: html\n    }\n  }];\n}\n\n// Input parsing\nlet data = $input.first().json.files;\n\nlet repo_details = {\n  id: $('Github Trigger').first().json.body.repository.id,\n  name: $('Github Trigger').first().json.body.repository.name,\n  owner_name: $('Github Trigger').first().json.body.repository.owner.name,\n  repo_url: $('Github Trigger').first().json.body.repository.html_url,\n  author: $input.first().json.commit.author,\n  commit_message: $('Github Trigger').first().json.body.commits[0].message\n};\n\nreturn renderResponse(data, repo_details);\n"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Parser",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -280,
+        -180
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "body.repository.id",
+              "type": "number",
+              "value": "={{ $json.body.repository.id }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "body.repository.name",
+              "type": "string",
+              "value": "={{ $json.body.repository.name }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "body.repository.owner.name",
+              "type": "string",
+              "value": "={{ $json.body.repository.owner.name }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "body.head_commit.id",
+              "type": "string",
+              "value": "={{ $json.body.head_commit.id }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "body.head_commit.added",
+              "type": "array",
+              "value": "={{ $json.body.head_commit.added }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "body.head_commit.removed",
+              "type": "array",
+              "value": "={{ $json.body.head_commit.removed }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "body.head_commit.modified",
+              "type": "array",
+              "value": "={{ $json.body.head_commit.modified }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Output Parser",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        756,
+        -180
+      ],
+      "parameters": {
+        "jsCode": "let output = $('Code').first().json.htmlOutput + $input.first().json.output;\nreturn [\n  {\n    json: {\n      html: output\n    }\n  }\n];"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        380,
+        -180
+      ],
+      "parameters": {
+        "text": "=You are an AI code reviewer. You are given an HTML snippet that includes commit metadata and code diffs.\n\nYour job is to analyze only the code changes in the diff and return a single HTML block with your observations.\n\nYour review must include:\n✅ Functional issues (e.g., syntax or logic errors)\n\n✅ Style or readability issues (e.g., naming, formatting)\n\n✅ Suggestions or improvements based on the type of file (e.g., HTML, JS, Python, etc.)\n\n✅ Spelling or grammar errors in comments, strings, and documentation\n\n✅ Security issues (e.g., unsanitized inputs, use of eval, secrets in code)\n\nFormat your response as ONE of the following HTML blocks:\n🟨 If any suggestions, improvements, or security concerns are found:\n\n<div style=\"margin: 20px 10px; padding: 15px; background-color: #fffbe6; border-left: 5px solid #faad14; font-family: Arial, sans-serif;\">\n  <h3 style=\"margin-top: 0; color: #d48806;\">🛠️ AI Code Review Summary</h3>\n  <ul style=\"margin: 0; padding-left: 20px;\">\n    <li><strong>Summary:</strong> [Brief summary of what changed]</li>\n    <li><strong>Suggestion:</strong> [What can be improved: spelling, logic, naming, formatting, etc.]</li>\n    <li><strong>Security Review:</strong> [Any security concern, or write “No security issues found”]</li>\n  </ul>\n</div>\n✅ If there are no issues at all, return only this block:\n\n<div style=\"margin: 20px 10px; padding: 15px; background-color: #f6ffed; border-left: 5px solid #52c41a; font-family: Arial, sans-serif;\">\n  <h3 style=\"margin-top: 0; color: #389e0d;\">✅ Code Review Result</h3>\n  <p style=\"margin: 0;\">No issues detected in the recent commit. All changes look good! 🎉</p>\n</div>\n⚠️ Important:\n\nDo not return any other explanation or markdown outside the single HTML block.\n\nUse context from the diff (file type, filenames, comments, content).\n\nMake sure the output is clean, actionable, and visually consistent.\n\n {{ $json.htmlOutput }}",
+        "options": {},
+        "promptType": "define"
+      },
+      "typeVersion": 1.8
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Simple Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "position": [
+        528,
+        40
+      ],
+      "parameters": {
+        "sessionKey": "dsfklasdyerbmnabfdaghkjhgashgkjhgaksjdhfgaoaiwrqwkbclayga",
+        "sessionIdType": "customKey"
+      },
+      "typeVersion": 1.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Groq Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "position": [
+        408,
+        40
+      ],
+      "parameters": {
+        "model": "llama-3.1-8b-instant",
+        "options": {}
+      },
+      "credentials": {
+        "groqApi": {
+          "id": "HJl5cdJzjhf727zW",
+          "name": "Groq - Akhil"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "End Workflow",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        1196,
+        -180
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -560,
+        -300
+      ],
+      "parameters": {
+        "height": 120,
+        "content": "## 👨‍💻 Github Trigger \ncustomize the fields inside the github trigger to listen to specific project"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        360,
+        -300
+      ],
+      "parameters": {
+        "width": 280,
+        "height": 100,
+        "content": "## Customize AI Agent\nUpdate the prompt to focus on different review aspects."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        320,
+        160
+      ],
+      "parameters": {
+        "height": 100,
+        "content": "## Customize LLM\nSwap for other supported LLMs if needed."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        940,
+        -20
+      ],
+      "parameters": {
+        "height": 100,
+        "content": "## Email Update\nChange recipient or email styling."
+      },
+      "typeVersion": 1
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail": {
+      "main": [
+        [
+          {
+            "node": "End Workflow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parser": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Output Parser",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Output Parser": {
+      "main": [
+        [
+          {
+            "node": "Gmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Github Trigger": {
+      "main": [
+        [
+          {
+            "node": "Parser",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

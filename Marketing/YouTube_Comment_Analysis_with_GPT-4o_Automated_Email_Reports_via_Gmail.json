@@ -1,0 +1,361 @@
+{
+  "id": "ilZOxWFc5OLPkBYp",
+  "meta": {
+    "instanceId": "18c9b77a7db94bab09d77f4a9c44dd94853695bba1618cb7bc3c4bc412c07c1e"
+  },
+  "name": "AI YouTube Comment Analyser",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Workflow Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -400,
+        420
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Trigger Documentation",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        160,
+        160
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "YouTube API Section",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        820,
+        140
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "AI Analysis Documentation",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -20,
+        1180
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Email & Status Update",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1160,
+        1180
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Data Processing Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        580,
+        1180
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Limit",
+      "type": "n8n-nodes-base.limit",
+      "notes": "Limits processing to 1 item at a time to prevent API overload",
+      "position": [
+        540,
+        520
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "notes": "Uses OpenAI GPT-4o to analyze comments and generate insights. Customize the prompt for different analysis needs.",
+      "position": [
+        360,
+        800
+      ],
+      "parameters": {},
+      "typeVersion": 1.9
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If",
+      "type": "n8n-nodes-base.if",
+      "notes": "Filters rows to process only videos with 'Pending' status",
+      "position": [
+        320,
+        520
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Video Details",
+      "type": "n8n-nodes-base.set",
+      "notes": "Prepares video ID and sets max comments limit (100)",
+      "position": [
+        760,
+        520
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Youtube Video Details",
+      "type": "n8n-nodes-base.youTube",
+      "notes": "Fetches video metadata including title, channel name, and other details",
+      "position": [
+        980,
+        520
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Youtube Video Comments",
+      "type": "n8n-nodes-base.httpRequest",
+      "notes": "Retrieves top 100 comments ordered by relevance using YouTube API",
+      "position": [
+        1220,
+        520
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Prepare Comments Data",
+      "type": "n8n-nodes-base.code",
+      "notes": "Processes raw comments: extracts text, calculates stats, performs basic sentiment analysis, limits to 50 comments for AI",
+      "position": [
+        120,
+        800
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Prepare HTML for Email",
+      "type": "n8n-nodes-base.code",
+      "notes": "Converts AI analysis into formatted HTML email with statistics, insights, and professional styling",
+      "position": [
+        760,
+        800
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Gmail Account Configuration",
+      "type": "n8n-nodes-base.gmail",
+      "notes": "Sends formatted analysis report via Gmail. Update SENDER_EMAIL_ADDRESS with actual recipient",
+      "position": [
+        1000,
+        800
+      ],
+      "webhookId": "90b8f9ad-4226-42a0-971b-7fa9f5f190bd",
+      "parameters": {},
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Update Status on Google Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "notes": "Updates video status to 'Mail Sent' to prevent duplicate processing",
+      "position": [
+        1220,
+        800
+      ],
+      "parameters": {},
+      "typeVersion": 4.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Pick Video Ids from Google sheet",
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "notes": "Triggers on new YouTube videos added to spreadsheet. Polls every minute for changes",
+      "position": [
+        100,
+        520
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Azure OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAzureOpenAi",
+      "position": [
+        400,
+        1000
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "3c2e2e01-3984-440e-96b3-be2cf56cf2ad",
+  "connections": {
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Set Video Details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Prepare HTML for Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Video Details": {
+      "main": [
+        [
+          {
+            "node": "Get Youtube Video Details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Comments Data": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare HTML for Email": {
+      "main": [
+        [
+          {
+            "node": "Gmail Account Configuration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Azure OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Youtube Video Details": {
+      "main": [
+        [
+          {
+            "node": "Get Youtube Video Comments",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Youtube Video Comments": {
+      "main": [
+        [
+          {
+            "node": "Prepare Comments Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail Account Configuration": {
+      "main": [
+        [
+          {
+            "node": "Update Status on Google Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pick Video Ids from Google sheet": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

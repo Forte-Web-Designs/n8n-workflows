@@ -1,0 +1,1288 @@
+{
+  "meta": {
+    "instanceId": "cd478e616d2616186f4f92b70cfe0c2ed95b5b209f749f2b873b38bdc56c47c9",
+    "templateCredsSetupCompleted": true
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Execute Workflow Trigger",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "position": [
+        1340,
+        320
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Inputs",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1560,
+        320
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "base_id",
+              "type": "string",
+              "value": "={{ $json.base_id }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "table_id",
+              "type": "string",
+              "value": "={{ $json.table_id }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "record_id",
+              "type": "string",
+              "value": "={{ $json.record_id }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "level_3",
+              "type": "array",
+              "value": "={{ $json.level_3 }}"
+            }
+          ]
+        },
+        "includeOtherFields": true
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Out Fields",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        2440,
+        220
+      ],
+      "parameters": {
+        "options": {},
+        "fieldToSplitOut": "fields"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Add Inverse LinkTo Field name",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        2880,
+        220
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "inverseFieldName",
+              "type": "string",
+              "value": "={{ $('Airtable Schema').all()\n     .filter(x =>  x.json.id == $json.options.linkedTableId)[0].json.fields\n     .filter(x => x.id == $json.options.inverseLinkFieldId)[0].name  }}"
+            }
+          ]
+        },
+        "includeOtherFields": true
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Add origin LinkTo",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        4500,
+        680
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "originLinkTo",
+              "type": "string",
+              "value": "={{ $('Add Inverse LinkTo Field name').item.json.name }}"
+            }
+          ]
+        },
+        "includeOtherFields": true
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter Link To fields",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        2660,
+        220
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.type }}",
+              "rightValue": "multipleRecordLinks"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Airtable Schema",
+      "type": "n8n-nodes-base.airtable",
+      "position": [
+        2000,
+        220
+      ],
+      "parameters": {
+        "base": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Inputs').item.json.base_id }}"
+        },
+        "resource": "base",
+        "operation": "getSchema"
+      },
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "F4NNwYJA4fItpEbu",
+          "name": "Digi-Studio full access"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Airtable - Get Target Record",
+      "type": "n8n-nodes-base.airtable",
+      "position": [
+        1780,
+        220
+      ],
+      "parameters": {
+        "id": "={{ $json.record_id }}",
+        "base": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.base_id }}"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.table_id }}"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "F4NNwYJA4fItpEbu",
+          "name": "Digi-Studio full access"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Insert linked records to originRecord & Clean Field Name",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        4740,
+        680
+      ],
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\n\nlet originRecord = $('Airtable - Get Target Record').first().json\nfor (const item of $input.all()) {\n  originRecord[item.json.originLinkTo] = item.json.records.map(x => x.fields);\n  //item.json.myNewField = 1;\n}\n\nreturn originRecord;"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter Main Table",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        2220,
+        220
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.id }}",
+              "rightValue": "={{ $('Inputs').item.json.table_id }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Linked records without Link To fields Except for Level 3",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        3100,
+        220
+      ],
+      "parameters": {
+        "url": "=https://api.airtable.com/v0/{{ $('Inputs').item.json.base_id }}/{{ $json.options.linkedTableId }}/listRecords",
+        "method": "POST",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 4
+            }
+          }
+        },
+        "sendBody": true,
+        "sendQuery": true,
+        "authentication": "predefinedCredentialType",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "filterByFormula",
+              "value": "=FIND(RECORD_ID(),\"{{ $('Airtable - Get Target Record').item.json[$json.name].join() }}\")"
+            },
+            {
+              "name": "fields",
+              "value": "={{ $('Airtable Schema').all().filter(x => x.json.id == $json.options.linkedTableId)[0].json.fields.filter(x => x.type != 'multipleRecordLinks' || $('Inputs').first().json.level_3.includes(x.id)).map(x => x.id)\n}}"
+            }
+          ]
+        },
+        "queryParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "nodeCredentialType": "airtableTokenApi"
+      },
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "F4NNwYJA4fItpEbu",
+          "name": "Digi-Studio full access"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If Has Level 3",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        3540,
+        -20
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "leftValue": "={{ \n$('Inputs').item.json.level_3\n   .some(\n      x => $('Airtable Schema').all().filter(x => x.json.id == $('Add Inverse LinkTo Field name').item.json.options.linkedTableId)[0].json.fields.map(x => x.id).includes(x)\n      ) \n}}",
+              "rightValue": "={{ $('Add Inverse LinkTo Field name').item.json.options.linkedTableId }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "array",
+                "operation": "lengthGt",
+                "rightType": "number"
+              },
+              "leftValue": "={{ $json.records }}",
+              "rightValue": 0
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get L3 Linked records without reverse Link To fields",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        5140,
+        -120
+      ],
+      "parameters": {
+        "url": "=https://api.airtable.com/v0/{{ $('Inputs').item.json.base_id }}/{{ $json.level_3_table_id }}/listRecords",
+        "method": "POST",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 4
+            }
+          }
+        },
+        "sendBody": true,
+        "sendQuery": true,
+        "authentication": "predefinedCredentialType",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "filterByFormula",
+              "value": "=FIND(RECORD_ID(),\"{{ $('Loop Over L2 Records for a given L1 field').item.json.fields[$json.level_2_field_name].join() }}}\")"
+            },
+            {
+              "name": "fields",
+              "value": "={{ $('Airtable Schema').all().filter(x => x.json.id == $json.level_3_table_id)[0].json.fields.filter(x => x.type != 'multipleRecordLinks' ).map(x => x.id) }}"
+            }
+          ]
+        },
+        "queryParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "nodeCredentialType": "airtableTokenApi"
+      },
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "F4NNwYJA4fItpEbu",
+          "name": "Digi-Studio full access"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Level 2 records",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        4040,
+        60
+      ],
+      "parameters": {
+        "options": {},
+        "fieldToSplitOut": "records"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        4260,
+        -40
+      ],
+      "parameters": {
+        "mode": "combine",
+        "options": {},
+        "combineBy": "combineAll"
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge1",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        4280,
+        680
+      ],
+      "parameters": {},
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Repeat L3 links of current L2 table",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        4040,
+        -140
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "level_3_links",
+              "type": "array",
+              "value": "={{ $('Inputs').item.json.level_3.filter(x => $('Airtable Schema').all().filter(x => x.json.id == $('Add Inverse LinkTo Field name').item.json.options.linkedTableId)[0].json.fields.map(x => x.id).includes(x)) }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Aggregate1",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        5580,
+        -120
+      ],
+      "parameters": {
+        "options": {
+          "mergeLists": false
+        },
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "level_2_field_name"
+            },
+            {
+              "fieldToAggregate": "level_3_records"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Out L3 Potential Links",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        4700,
+        -120
+      ],
+      "parameters": {
+        "options": {},
+        "fieldToSplitOut": "level_3_links"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Prepare HTTP Call",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        4920,
+        -120
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "level_2_table_id",
+              "type": "string",
+              "value": "={{ $('Add Inverse LinkTo Field name').item.json.options.linkedTableId }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "level_2_field_id",
+              "type": "string",
+              "value": "={{ $json.level_3_links }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "level_3_table_id",
+              "type": "string",
+              "value": "={{ $('Airtable Schema').all().filter(x => x.json.id == $('Add Inverse LinkTo Field name').item.json.options.linkedTableId)[0].json.fields.filter(x => x.id == $json.level_3_links)[0].options.linkedTableId }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "level_3_field_id",
+              "type": "string",
+              "value": "={{ $('Airtable Schema').all().filter(x => x.json.id == $('Add Inverse LinkTo Field name').item.json.options.linkedTableId)[0].json.fields.filter(x => x.id == $json.level_3_links)[0].options.inverseLinkFieldId }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "level_2_field_name",
+              "type": "string",
+              "value": "={{ $('Airtable Schema').all().filter(x => x.json.id == $('Add Inverse LinkTo Field name').item.json.options.linkedTableId)[0].json.fields.filter(x => x.id == $json.level_3_links)[0].name }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Preparing aggregation",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        5360,
+        -120
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "level_2_record",
+              "type": "object",
+              "value": "={{ $('Level 2 records').item.json.fields }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "level_3_records",
+              "type": "array",
+              "value": "={{ $json.records.map(x => x.fields) }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "level_2_field_name",
+              "type": "string",
+              "value": "={{ $('Prepare HTTP Call').item.json.level_2_field_name }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Code to single field property",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        5800,
+        -120
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Add a new field called 'myNewField' to the JSON of the item\n\njson = {\"fields\": {}}\ni=0;\nfor (let k of $input.item.json.level_2_field_name) {\n  json.fields[k] = $input.item.json.level_3_records[i];\n  i++;\n}\n\n\n$input.item.json = json;\n\nreturn $input.item;"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge with original field property",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        6020,
+        -40
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "fields",
+              "type": "object",
+              "value": "={{ {fields: {...$('Loop Over L2 Records for a given L1 field').item.json.fields, ...$json.fields} } }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Aggregate to record list",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        4640,
+        -400
+      ],
+      "parameters": {
+        "options": {},
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "renameField": true,
+              "outputFieldName": "records",
+              "fieldToAggregate": "fields"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3480,
+        -720
+      ],
+      "parameters": {
+        "width": 2730,
+        "height": 1040,
+        "content": "## Level 3 children\n\nThis is an iteration on each L2 records array having level 3 children to be fetched"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        800,
+        180
+      ],
+      "parameters": {
+        "width": 440,
+        "height": 380,
+        "content": "## Input\n\n```\n[\n  {\n    \"base_id\": \"appN8nPMGoLNuzUbY\",\n    \"table_id\": \"tblLVOwpYIe0fGQ52\",\n    \"record_id\": \"reczMh1Pp5l94HdYf\",\n    \"level_3\": [\n      \"fldRaFra1rLta66cD\",\n      \"fld3FxCaYk8AVaEHt\"\n    ],\n    \"to_html\": true\n  }\n]\n```"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Rich Text Fields list",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        5200,
+        480
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "richTextFields",
+              "type": "array",
+              "value": "={{ $('Airtable Schema').all().map(\n\nx => x.json.fields.filter(x => x.type == \"richText\").map(x => x.name)\n\n).flat() }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Markdown to Html",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        5460,
+        480
+      ],
+      "parameters": {
+        "jsCode": "const marked = require('marked');\n\nfunction convertMarkdownToHtml(obj, propertiesToConvert) {\n  // Check if the object is an array\n  if (Array.isArray(obj)) {\n    // If it's an array, loop through each item and recursively call the function\n    return obj.map(item => convertMarkdownToHtml(item, propertiesToConvert));\n  } else if (typeof obj === 'object') {\n    // If it's an object, loop through each property\n    for (const key in obj) {\n      if (Object.prototype.hasOwnProperty.call(obj, key)) {\n        const value = obj[key];\n        // Check if the property name is in the array of properties to convert\n        if (propertiesToConvert.includes(key)) {\n          // Check if the value is a string (potential markdown)\n          if (typeof value === 'string') {\n            // Convert markdown to HTML using marked library\n            obj[key] = marked.parse(value);\n          }\n        } else {\n          // If the property name is not in the array, recursively check if it's an object or array\n          if (typeof value === 'object') {\n            obj[key] = convertMarkdownToHtml(value, propertiesToConvert);\n          }\n        }\n      }\n    }\n    return obj;\n  } else {\n    // If it's not an object or array, return as is (since we can't convert it)\n    return obj;\n  }\n}\n\nreturn convertMarkdownToHtml($('Insert linked records to originRecord & Clean Field Name').first().json,$('Rich Text Fields list').first().json.richTextFields)\n\n\n\n"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If markdown to html",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        4960,
+        680
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "leftValue": "={{ $('Execute Workflow Trigger').first().json.to_html }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge2",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        5860,
+        800
+      ],
+      "parameters": {
+        "mode": "combine",
+        "options": {
+          "includeUnpaired": true
+        },
+        "combineBy": "combineByPosition",
+        "numberInputs": 3
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Airtable Comments",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1880,
+        820
+      ],
+      "parameters": {
+        "url": "=https://api.airtable.com/v0/{{ $json.base_id }}/{{ $json.table_id }}/{{ $json.record_id }}/comments",
+        "options": {},
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "airtableTokenApi"
+      },
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "F4NNwYJA4fItpEbu",
+          "name": "Digi-Studio full access"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Rename comments",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        2100,
+        820
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "AirtableComments",
+              "type": "array",
+              "value": "={{ $json.comments }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        800,
+        -1340
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 920,
+        "height": 1500,
+        "content": "# Airtable Hierarchical Record Fetcher\n\n## Description\n\nThis n8n workflow retrieves an Airtable record along with its related child records in a hierarchical structure. It can fetch up to 3 levels of linked records and assembles them into a comprehensive JSON object, making it ideal for complex data relationships and nested record structures.\n\n## Features\n\n- **Multi-level Record Fetching**: Retrieves parent record, linked child records (level 2), and optionally grandchild records (level 3)\n- **Selective Level 3 Fetching**: Only fetches level 3 records for specified linked fields to optimize performance\n- **Rich Text Processing**: Converts Airtable's pseudo-markdown rich text fields to HTML format\n- **Hierarchical JSON Output**: Organizes all data in a structured, nested JSON format\n- **Flexible Configuration**: Customizable depth and field selection per execution\n\n## Input Parameters\n\nThe workflow accepts a JSON array with the following structure:\n\n```json\n[\n  {\n    \"base_id\": \"appN8nPMGoLNuzUbY\",\n    \"table_id\": \"tblLVOwpYIe0fGQ52\", \n    \"record_id\": \"reczMh1Pp5l94HdYf\",\n    \"level_3\": [\n      \"fldRaFra1rLta66cD\",\n      \"fld3FxCaYk8AVaEHt\"\n    ],\n    \"to_html\": true\n  }\n]\n```\n\n### Parameter Details\n\n| Parameter | Type | Required | Description |\n|-----------|------|----------|-------------|\n| `base_id` | string | Yes | Airtable base identifier |\n| `table_id` | string | Yes | Airtable table identifier for the main record |\n| `record_id` | string | Yes | Airtable record identifier to fetch |\n| `level_3` | array | No | Array of field IDs from level 2 records for which to fetch level 3 children |\n| `to_html` | boolean | No | Convert rich text fields from pseudo-markdown to HTML (default: false). This requires `marked` npm package. |\n\n## Output Structure\n\nThe workflow returns a hierarchical JSON object with the following structure:\n\n```json\n{\n   \"id\": \"recXXXXXXX\",\n   \"field_1\": ...,\n   \"field_2\": ...,\n   \"level2_child\": [\n      {\n         \"id\": \"recXXXXXXX\",\n         \"field_a\": ...,\n         \"field_b\": ...,\n         \"level3_child\": [\n            {\n               \"id\": \"recXXXXXXX\",\n               \"field_y\": ...,\n               \"field_z\": ...,\n            },\n            ...\n         ]\n      },\n      ...\n   ]\n}\n```"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        5060,
+        360
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 700,
+        "height": 280,
+        "content": "## Converts Airtable Rich Text (pseudo-markdown) to HTML\n \n**This requires `marked` npm package.** \n\nYou can delete these nodes if you don't need the feature"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2420,
+        -120
+      ],
+      "parameters": {
+        "width": 860,
+        "height": 520,
+        "content": "## Level 2 children\n\nFor each `Link to another record` fields:\n\n- We fetch the linked records array (up to 100 children) thanks to a `filterbyformula` API trick\n- In those level 2 children records, we exclude `link to another record` fields except for fields given in `level_3` workflow input\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Loop Over L2 records arrays having L3 children to fetch",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        3820,
+        -40
+      ],
+      "parameters": {
+        "options": {}
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Loop Over L2 Records for a given L1 field",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        4480,
+        -40
+      ],
+      "parameters": {
+        "options": {
+          "reset": "={{ $node[\"Loop Over L2 Records for a given L1 field\"].context[\"done\"] }}"
+        }
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        4380,
+        -540
+      ],
+      "parameters": {
+        "color": 2,
+        "width": 1820,
+        "height": 740,
+        "content": "## Level 3 children\n\nThis is an iteration on each record within a record array to fetch its level 3 children"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "pinData": {
+    "Execute Workflow Trigger": [
+      {
+        "base_id": "app85460uA3FakCkP",
+        "level_3": null,
+        "to_html": true,
+        "table_id": "tblDHY7S0aeMyWzcW",
+        "record_id": "rec2VSHTixwFVboDK"
+      }
+    ]
+  },
+  "connections": {
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Loop Over L2 Records for a given L1 field",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Inputs": {
+      "main": [
+        [
+          {
+            "node": "Airtable - Get Target Record",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get Airtable Comments",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "Add origin LinkTo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate1": {
+      "main": [
+        [
+          {
+            "node": "Code to single field property",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Has Level 3": {
+      "main": [
+        [
+          {
+            "node": "Loop Over L2 records arrays having L3 children to fetch",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Airtable Schema": {
+      "main": [
+        [
+          {
+            "node": "Filter Main Table",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Level 2 records": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Rename comments": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Markdown to Html": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out Fields": {
+      "main": [
+        [
+          {
+            "node": "Filter Link To fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add origin LinkTo": {
+      "main": [
+        [
+          {
+            "node": "Insert linked records to originRecord & Clean Field Name",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Main Table": {
+      "main": [
+        [
+          {
+            "node": "Split Out Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare HTTP Call": {
+      "main": [
+        [
+          {
+            "node": "Get L3 Linked records without reverse Link To fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If markdown to html": {
+      "main": [
+        [
+          {
+            "node": "Rich Text Fields list",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Filter Link To fields": {
+      "main": [
+        [
+          {
+            "node": "Add Inverse LinkTo Field name",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Airtable Comments": {
+      "main": [
+        [
+          {
+            "node": "Rename comments",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparing aggregation": {
+      "main": [
+        [
+          {
+            "node": "Aggregate1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rich Text Fields list": {
+      "main": [
+        [
+          {
+            "node": "Markdown to Html",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate to record list": {
+      "main": [
+        [
+          {
+            "node": "Loop Over L2 records arrays having L3 children to fetch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute Workflow Trigger": {
+      "main": [
+        [
+          {
+            "node": "Inputs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Airtable - Get Target Record": {
+      "main": [
+        [
+          {
+            "node": "Airtable Schema",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out L3 Potential Links": {
+      "main": [
+        [
+          {
+            "node": "Prepare HTTP Call",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Inverse LinkTo Field name": {
+      "main": [
+        [
+          {
+            "node": "Get Linked records without Link To fields Except for Level 3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code to single field property": {
+      "main": [
+        [
+          {
+            "node": "Merge with original field property",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge with original field property": {
+      "main": [
+        [
+          {
+            "node": "Loop Over L2 Records for a given L1 field",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Repeat L3 links of current L2 table": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over L2 Records for a given L1 field": {
+      "main": [
+        [
+          {
+            "node": "Aggregate to record list",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Split Out L3 Potential Links",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get L3 Linked records without reverse Link To fields": {
+      "main": [
+        [
+          {
+            "node": "Preparing aggregation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over L2 records arrays having L3 children to fetch": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ],
+        [
+          {
+            "node": "Repeat L3 links of current L2 table",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Level 2 records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert linked records to originRecord & Clean Field Name": {
+      "main": [
+        [
+          {
+            "node": "If markdown to html",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Linked records without Link To fields Except for Level 3": {
+      "main": [
+        [
+          {
+            "node": "If Has Level 3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,659 @@
+{
+  "id": "ko4fOc1jV3wKbt7T",
+  "meta": {
+    "instanceId": "885b4fb4a6a9c2cb5621429a7b972df0d05bb724c20ac7dac7171b62f1c7ef40",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "AI Agent Driven ProductHunt Data Extract & Search with Bright Data & Google Gemini",
+  "tags": [
+    {
+      "id": "Kujft2FOjmOVQAmJ",
+      "name": "Engineering",
+      "createdAt": "2025-04-09T01:31:00.558Z",
+      "updatedAt": "2025-04-09T01:31:00.558Z"
+    },
+    {
+      "id": "ZOwtAMLepQaGW76t",
+      "name": "Building Blocks",
+      "createdAt": "2025-04-13T15:23:40.462Z",
+      "updatedAt": "2025-04-13T15:23:40.462Z"
+    },
+    {
+      "id": "ddPkw7Hg5dZhQu2w",
+      "name": "AI",
+      "createdAt": "2025-04-13T05:38:08.053Z",
+      "updatedAt": "2025-04-13T05:38:08.053Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When clicking ‘Execute workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        -640,
+        -20
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "List all tools for Bright Data",
+      "type": "n8n-nodes-mcp.mcpClient",
+      "position": [
+        -420,
+        -20
+      ],
+      "parameters": {},
+      "credentials": {
+        "mcpClientApi": {
+          "id": "JtatFSfA2kkwctYa",
+          "name": "MCP Client (STDIO) account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set the Input Fields",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -200,
+        -20
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "base_url",
+              "type": "string",
+              "value": "https://www.producthunt.com"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "category",
+              "type": "string",
+              "value": "resumes"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "search",
+              "type": "string",
+              "value": "The best resume tools in 2025"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "engine",
+              "type": "string",
+              "value": "google"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "webhook_url",
+              "type": "string",
+              "value": "https://webhook.site/c9118da2-1c54-460f-a83a-e5131b7098db"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        280,
+        -20
+      ],
+      "parameters": {
+        "text": "={{ $json.agent_operation }}\n\nOuput the data in a clean and human readable format. Output only the tool response.",
+        "options": {},
+        "promptType": "define"
+      },
+      "retryOnFail": true,
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "position": [
+        100,
+        220
+      ],
+      "parameters": {
+        "options": {},
+        "modelName": "models/gemini-2.0-flash-exp"
+      },
+      "credentials": {
+        "googlePalmApi": {
+          "id": "YeO7dHZnuGBVQKVZ",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "MCP Client for Google Search",
+      "type": "n8n-nodes-mcp.mcpClientTool",
+      "position": [
+        280,
+        220
+      ],
+      "parameters": {
+        "toolName": "search_engine",
+        "operation": "executeTool",
+        "toolParameters": "={\n   \"query\": \"{{ $('Set the Input Fields').item.json.search }}\",\n   \"engine\": \"{{ $('Set the Input Fields').item.json.engine }}\"\n}  ",
+        "descriptionType": "manual",
+        "toolDescription": "=Perform a search as per the specified search engine :  {{ $('Set the Input Fields').item.json.engine }}"
+      },
+      "credentials": {
+        "mcpClientApi": {
+          "id": "JtatFSfA2kkwctYa",
+          "name": "MCP Client (STDIO) account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "MCP Client for Markdown Data Extract",
+      "type": "n8n-nodes-mcp.mcpClientTool",
+      "position": [
+        480,
+        220
+      ],
+      "parameters": {
+        "toolName": "scrape_as_markdown",
+        "operation": "executeTool",
+        "toolParameters": "={\n   \"url\": \"{{ $('Set the Input Fields').item.json.base_url }}/categories/{{ encodeURI($('Set the Input Fields').item.json.category) }}\"\n}  ",
+        "descriptionType": "manual",
+        "toolDescription": "Perform Product Hunt data scrapping in markdown format"
+      },
+      "credentials": {
+        "mcpClientApi": {
+          "id": "JtatFSfA2kkwctYa",
+          "name": "MCP Client (STDIO) account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set the Agent Operation",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        20,
+        -20
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "agent_operation",
+              "type": "string",
+              "value": "=Perform a Product Hunt data extract"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create a binary data for Structured Data Extract",
+      "type": "n8n-nodes-base.function",
+      "position": [
+        760,
+        -20
+      ],
+      "parameters": {
+        "functionCode": "items[0].binary = {\n  data: {\n    data: new Buffer(JSON.stringify(items[0].json, null, 2)).toString('base64')\n  }\n};\nreturn items;"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Write the structured content to disk",
+      "type": "n8n-nodes-base.readWriteFile",
+      "position": [
+        980,
+        -20
+      ],
+      "parameters": {
+        "options": {},
+        "fileName": "=d:\\ProductData.json",
+        "operation": "write"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Initiate a Webhook Notification for Structured Data",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        760,
+        180
+      ],
+      "parameters": {
+        "url": "={{ $('Set the Input Fields').item.json.webhook_url }}",
+        "options": {},
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "product_info",
+              "value": "={{ $json.output }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        340,
+        -420
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 440,
+        "height": 120,
+        "content": "## Disclaimer\nThis template is only available on n8n self-hosted as it's making use of the community node for MCP Client."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -200,
+        -300
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 440,
+        "height": 220,
+        "content": "## LLM Usages\n\nGoogle Gemini LLM is being utilized for the AI Agent handling"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -700,
+        -840
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 400,
+        "height": 400,
+        "content": "## Logo\n\n\n![logo](https://images.seeklogo.com/logo-png/43/1/brightdata-logo-png_seeklogo-439974.png)\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -700,
+        -400
+      ],
+      "parameters": {
+        "width": 400,
+        "height": 320,
+        "content": "## Note\n\nDeals with the ProductHunt data extraction by utilizing the Bright Data MCP and Google Gemini LLM.\n\n**Please make sure to set the input fields node and the agent operation node to fulfill your needs**"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -200,
+        -460
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 440,
+        "height": 120,
+        "content": "## Agent Operation\n\n1. Perform a Product Hunt data extract\n2. Google search and extract data"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Structured Data Extractor",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "position": [
+        760,
+        440
+      ],
+      "parameters": {
+        "text": "=Extract the links, keywords, description from  {{ $('AI Agent').item.json.output }}\n\nConstruct the links with the base url as {{ $('Set the Input Fields').item.json.base_url }}",
+        "batching": {},
+        "promptType": "define",
+        "hasOutputParser": true
+      },
+      "retryOnFail": true,
+      "typeVersion": 1.7
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Structured Output Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        980,
+        640
+      ],
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n\t\"type\": \"array\",\n\t\"properties\": {\n\t\t\"link\": {\n\t\t\t\"type\": \"string\"\n\t\t},\n        \"desc\": {\n\t\t\t\"type\": \"string\"\n\t\t}\n\t}\n}"
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Google Gemini Chat Model Structured Data Extract",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "position": [
+        740,
+        640
+      ],
+      "parameters": {
+        "options": {},
+        "modelName": "models/gemini-2.0-flash-exp"
+      },
+      "credentials": {
+        "googlePalmApi": {
+          "id": "YeO7dHZnuGBVQKVZ",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Update Google Sheets for Structured Data",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        1200,
+        440
+      ],
+      "parameters": {
+        "columns": {
+          "value": {
+            "structured_data": "={{ $json.output.toJsonString() }}"
+          },
+          "schema": [
+            {
+              "id": "structured_data",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "structured_data",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [
+            "structured_data"
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {},
+        "operation": "appendOrUpdate",
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": 1785677350,
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cmJkB_DuSUbHoZ-LthySa7utEZFIvzeLinGcHjMyvzI/edit#gid=1785677350",
+          "cachedResultName": "Sheet2"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1cmJkB_DuSUbHoZ-LthySa7utEZFIvzeLinGcHjMyvzI",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cmJkB_DuSUbHoZ-LthySa7utEZFIvzeLinGcHjMyvzI/edit?usp=drivesdk",
+          "cachedResultName": "ProductHunt"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Zjoxh2BUZ6VXGQhA",
+          "name": "Google Sheets account"
+        }
+      },
+      "typeVersion": 4.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Update Google Sheets for AI Agent",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        760,
+        -220
+      ],
+      "parameters": {
+        "columns": {
+          "value": {
+            "output": "={{ $json.output.toJsonString() }}"
+          },
+          "schema": [
+            {
+              "id": "output",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "output",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [
+            "output"
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {},
+        "operation": "appendOrUpdate",
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/10gAihQMT8-h8Mpehe9j-xxN4oTTpg8qwToI-I-Eauew/edit#gid=0",
+          "cachedResultName": "Sheet1"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1cmJkB_DuSUbHoZ-LthySa7utEZFIvzeLinGcHjMyvzI",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1cmJkB_DuSUbHoZ-LthySa7utEZFIvzeLinGcHjMyvzI/edit?usp=drivesdk",
+          "cachedResultName": "ProductHunt"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Zjoxh2BUZ6VXGQhA",
+          "name": "Google Sheets account"
+        }
+      },
+      "typeVersion": 4.5
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "07e2bb99-d6bf-4023-b61a-582436d22d04",
+  "connections": {
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Create a binary data for Structured Data Extract",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Initiate a Webhook Notification for Structured Data",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Update Google Sheets for AI Agent",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Structured Data Extractor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set the Input Fields": {
+      "main": [
+        [
+          {
+            "node": "Set the Agent Operation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set the Agent Operation": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Structured Data Extractor",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Data Extractor": {
+      "main": [
+        [
+          {
+            "node": "Update Google Sheets for Structured Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP Client for Google Search": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List all tools for Bright Data": {
+      "main": [
+        [
+          {
+            "node": "Set the Input Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP Client for Markdown Data Extract": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "List all tools for Bright Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a binary data for Structured Data Extract": {
+      "main": [
+        [
+          {
+            "node": "Write the structured content to disk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model Structured Data Extract": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Structured Data Extractor",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

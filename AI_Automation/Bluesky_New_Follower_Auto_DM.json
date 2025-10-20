@@ -1,0 +1,293 @@
+{
+  "id": "6ShFYIzkQLmmxYaB",
+  "meta": {
+    "instanceId": "f18024824cea792cf3a767b3da2c5a5269ca6650f8d4df0c3e22bf98d8f1b0ca",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Bluesky New Follower Auto DM",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Cron Trigger",
+      "type": "n8n-nodes-base.cron",
+      "position": [
+        100,
+        180
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Setup",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        600,
+        180
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Session",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1100,
+        180
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter New Follows",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1920,
+        180
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send DM",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        2960,
+        180
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "📝 Setup Instructions",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        500,
+        -300
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "🔑 Create Session",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1040,
+        -60
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "📬 Get Notifications",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1560,
+        20
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "🔍 Filter Follows",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1880,
+        60
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "💬 Send Welcome DM",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2920,
+        40
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        60,
+        -20
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Follow Notifications",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1600,
+        180
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Initiate Convo with Follower",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        2240,
+        180
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2220,
+        40
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2560,
+        40
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        2600,
+        180
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    }
+  ],
+  "active": true,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "59f58b54-0610-4d31-ad14-2306f34e9f32",
+  "connections": {
+    "Setup": {
+      "main": [
+        [
+          {
+            "node": "Create Session",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Send DM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send DM": {
+      "main": [
+        []
+      ]
+    },
+    "Cron Trigger": {
+      "main": [
+        [
+          {
+            "node": "Setup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Session": {
+      "main": [
+        [
+          {
+            "node": "Get Follow Notifications",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter New Follows": {
+      "main": [
+        [
+          {
+            "node": "Initiate Convo with Follower",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Follow Notifications": {
+      "main": [
+        [
+          {
+            "node": "Filter New Follows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Initiate Convo with Follower": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

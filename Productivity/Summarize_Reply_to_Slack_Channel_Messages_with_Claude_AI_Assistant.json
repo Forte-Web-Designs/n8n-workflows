@@ -1,0 +1,255 @@
+{
+  "id": "bzmD4zsvg87yluOh",
+  "meta": {
+    "instanceId": "89c4a76f3b1f861aaee41ea79552b376818fcdb9e53de73e911d444609fe7128",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "For Demo on n8n",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Slash Command Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        -540,
+        340
+      ],
+      "webhookId": "6a2a08dc-b52f-42ad-9a5c-9372d2fba37e",
+      "parameters": {
+        "path": "summarize",
+        "options": {},
+        "httpMethod": "POST"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Parse Request",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -320,
+        340
+      ],
+      "parameters": {
+        "jsCode": "const { text, user_id, channel_id, token, trigger_id } = $json.body;\nreturn { json: { channel_id, token, user_id } };"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Fetch Unread Messages",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -100,
+        340
+      ],
+      "parameters": {
+        "url": "https://slack.com/api/conversations.history",
+        "options": {},
+        "queryParametersUi": {
+          "parameter": [
+            {
+              "name": "channel",
+              "value": "={{ $json.channel_id }}"
+            },
+            {
+              "name": "limit",
+              "value": "20"
+            }
+          ]
+        },
+        "headerParametersUi": {
+          "parameter": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{$json.token}}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Prepare Prompt for Claude",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        120,
+        340
+      ],
+      "parameters": {
+        "jsCode": "const messages = $json.messages || [];\nconst formatted = messages.map(m => `[${m.ts}] <@${m.user}>: ${m.text}`).join('\\n');\nreturn { json: { prompt: formatted, channel_id: $json.channel_id, token: $json.token, user_id: $json.user_id } };"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Claude AI: Summarize",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "position": [
+        340,
+        340
+      ],
+      "parameters": {
+        "messages": {
+          "messageValues": [
+            {
+              "message": "Summarize these Slack messages into grouped threads with brief summaries and 2–3 suggested replies for each."
+            }
+          ]
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Build Slack Blocks",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        716,
+        340
+      ],
+      "parameters": {
+        "jsCode": "const summary = $json.text;\nreturn { json: {\n  channel: $json.channel_id,\n  user: $json.user_id,\n  token: $json.token,\n  blocks: [\n    { type: 'section', text: { type: 'mrkdwn', text: '*Here\\'s a summary:*\\n' + summary } }\n  ]\n} };"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Post to Slack (Ephemeral)",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        936,
+        340
+      ],
+      "parameters": {
+        "url": "https://slack.com/api/chat.postEphemeral",
+        "options": {},
+        "headerParametersUi": {
+          "parameter": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{$json.token}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Anthropic Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "position": [
+        400,
+        560
+      ],
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-4-20250514",
+          "cachedResultName": "Claude 4 Sonnet"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "anthropicApi": {
+          "id": "pDkbNpJvd8fMxGaF",
+          "name": "Anthropic account"
+        }
+      },
+      "typeVersion": 1.3
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "4f30f48a-ea02-4ae4-a096-348915971bde",
+  "connections": {
+    "Parse Request": {
+      "main": [
+        [
+          {
+            "node": "Fetch Unread Messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Slack Blocks": {
+      "main": [
+        [
+          {
+            "node": "Post to Slack (Ephemeral)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Claude AI: Summarize",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude AI: Summarize": {
+      "main": [
+        [
+          {
+            "node": "Build Slack Blocks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Unread Messages": {
+      "main": [
+        [
+          {
+            "node": "Prepare Prompt for Claude",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slash Command Webhook": {
+      "main": [
+        [
+          {
+            "node": "Parse Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Prompt for Claude": {
+      "main": [
+        [
+          {
+            "node": "Claude AI: Summarize",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

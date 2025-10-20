@@ -1,0 +1,568 @@
+{
+  "id": "iL1BabR20UrKFBSs",
+  "meta": {
+    "instanceId": "1b1e85a338c6ce950207b3b471d43405c7b292e6b980ee5b66c1a9e5af2a50f8"
+  },
+  "name": "Automatically Send a Direct Message (DM) to New Followers on Bluesky",
+  "tags": [
+    {
+      "id": "ScSW8zXj1FpGaft9",
+      "name": "n8n Template",
+      "createdAt": "2025-01-16T04:46:41.376Z",
+      "updatedAt": "2025-01-16T04:46:41.376Z"
+    },
+    {
+      "id": "f3JGorUk16BX0hZI",
+      "name": "Bluesky",
+      "createdAt": "2025-01-19T09:37:40.989Z",
+      "updatedAt": "2025-01-19T09:37:40.989Z"
+    },
+    {
+      "id": "hTHZamkzaTBmF3yo",
+      "name": "Template",
+      "createdAt": "2025-01-16T04:45:44.377Z",
+      "updatedAt": "2025-01-16T04:45:44.377Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Bluesky Session",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -2160,
+        540
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Run Daily at 9 AM",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        -2640,
+        540
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Bluesky Credentials",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -2380,
+        540
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2440,
+        380
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1960,
+        380
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1480,
+        380
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2700,
+        380
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2440,
+        740
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extract Followers Array",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -1680,
+        540
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Follower Record",
+      "type": "n8n-nodes-base.baserow",
+      "position": [
+        -760,
+        540
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Follower Record",
+      "type": "n8n-nodes-base.baserow",
+      "position": [
+        -1200,
+        540
+      ],
+      "parameters": {},
+      "typeVersion": 1,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If Follower Exists",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -980,
+        540
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Limit",
+      "type": "n8n-nodes-base.limit",
+      "position": [
+        -2380,
+        800
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get All New Followers",
+      "type": "n8n-nodes-base.baserow",
+      "position": [
+        -2200,
+        800
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send Welcome Message",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -960,
+        900
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Welcome Message",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -1180,
+        900
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Loop New Followers",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        -2000,
+        800
+      ],
+      "parameters": {},
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Loop Followers",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        -1420,
+        560
+      ],
+      "parameters": {},
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "END OF WORKFLOW",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        -1720,
+        1020
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Double Check If Welcome Has Already Been Sent",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -1420,
+        800
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait Follower Loop",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        -540,
+        540
+      ],
+      "webhookId": "417f0e38-4ee7-4de3-9588-eb96bc7eeac1",
+      "parameters": {},
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait New Follower Loop",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        -540,
+        800
+      ],
+      "webhookId": "3022fa13-7f7c-4273-80d6-ceb4fbc7fd92",
+      "parameters": {},
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Firstname",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -1800,
+        800
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Update Follower Record to SentWelcome = TRUE",
+      "type": "n8n-nodes-base.baserow",
+      "position": [
+        -760,
+        800
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Latest Followers",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -1880,
+        540
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get ConvoId",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -1620,
+        800
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "cd72b550-adfc-4286-8fbb-6497cd90be88",
+  "connections": {
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Get All New Followers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get ConvoId": {
+      "main": [
+        [
+          {
+            "node": "Double Check If Welcome Has Already Been Sent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Firstname": {
+      "main": [
+        [
+          {
+            "node": "Get ConvoId",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Followers": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get Follower Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Daily at 9 AM": {
+      "main": [
+        [
+          {
+            "node": "Set Bluesky Credentials",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Follower Exists": {
+      "main": [
+        [
+          {
+            "node": "Loop Followers",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create Follower Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop New Followers": {
+      "main": [
+        [
+          {
+            "node": "END OF WORKFLOW",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get Firstname",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait Follower Loop": {
+      "main": [
+        [
+          {
+            "node": "Loop Followers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Follower Record": {
+      "main": [
+        [
+          {
+            "node": "If Follower Exists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Latest Followers": {
+      "main": [
+        [
+          {
+            "node": "Extract Followers Array",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Welcome Message": {
+      "main": [
+        [
+          {
+            "node": "Update Follower Record to SentWelcome = TRUE",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get All New Followers": {
+      "main": [
+        [
+          {
+            "node": "Loop New Followers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Bluesky Session": {
+      "main": [
+        [
+          {
+            "node": "Get Latest Followers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Follower Record": {
+      "main": [
+        [
+          {
+            "node": "Wait Follower Loop",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Welcome Message": {
+      "main": [
+        [
+          {
+            "node": "Send Welcome Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait New Follower Loop": {
+      "main": [
+        []
+      ]
+    },
+    "Extract Followers Array": {
+      "main": [
+        [
+          {
+            "node": "Loop Followers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Bluesky Credentials": {
+      "main": [
+        [
+          {
+            "node": "Create Bluesky Session",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Follower Record to SentWelcome = TRUE": {
+      "main": [
+        [
+          {
+            "node": "Wait New Follower Loop",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Double Check If Welcome Has Already Been Sent": {
+      "main": [
+        [
+          {
+            "node": "Update Follower Record to SentWelcome = TRUE",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create Welcome Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,372 @@
+{
+  "meta": {
+    "instanceId": "90f9a6ef38ec632934192a5de51518245cd649d4287258dedc9971969910cdb7"
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "delete img",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1700,
+        420
+      ],
+      "parameters": {
+        "url": "={{ $('Change your Domain here').item.json.wpUrl }}/wp-json/wp/v2/media/{{ $json.id }}",
+        "method": "DELETE",
+        "options": {},
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "force",
+              "value": "true"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "get img",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1520,
+        420
+      ],
+      "parameters": {
+        "url": "={{ $('Change your Domain here').item.json.wpUrl }}/wp-json/wp/v2/media/{{ $('Filter').item.json.featured_media }}",
+        "options": {}
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "get post",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        600,
+        580
+      ],
+      "parameters": {
+        "url": "={{ $('Change your Domain here').item.json.wpUrl }}/wp-json/wp/v2/posts",
+        "options": {},
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "status",
+              "value": "pending"
+            },
+            {
+              "name": "order",
+              "value": "asc"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "delete post",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1880,
+        600
+      ],
+      "parameters": {
+        "url": "={{ $('Change your Domain here').item.json.wpUrl }}/wp-json/wp/v2/posts/{{ $('Filter').item.json.id }}",
+        "method": "DELETE",
+        "options": {},
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "force",
+              "value": "true"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        900,
+        580
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              },
+              "leftValue": "={{ $itemIndex }}",
+              "rightValue": 1
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Has Img",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1200,
+        580
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "notEquals"
+              },
+              "leftValue": "={{ $('Filter').item.json.featured_media }}",
+              "rightValue": 0
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        800,
+        240
+      ],
+      "parameters": {
+        "width": 297.80842911877414,
+        "height": 512.4904214559392,
+        "content": "## Approvals\nBuilt out your approval process here.\n\nEither use this workflow as a manually-driven time saver. Or split it into two workflows with your approvals in an external app like Slack or email. \"Approve\" link in the external message should fire a webhook that triggers the second half of this workflow with idintifiable post info (ie. post `id` and `featured_media`)"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1100,
+        240
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 317.5478927203068,
+        "height": 512.4904214559392,
+        "content": "## Router\nThis step detects if the post has a featured image associated."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1420,
+        240
+      ],
+      "parameters": {
+        "color": 6,
+        "width": 696.8275862068976,
+        "height": 512.4904214559392,
+        "content": "## This is the Magic\nIf the post has a featured media associated, the workflow will first deleted that media, then delete the post.\n\nIf it has no media associated, then the workflow simply deletes the post."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        200,
+        240
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 297.80842911877414,
+        "height": 512.4904214559392,
+        "content": "## Trigger\nThis workflow is set up for bulk/batch deletion of many WordPress posts.\n\nIt has been pre-loaded with the property `wpUrl` set to 'https://setyourwordpresshere.com' - which you should change to your site's domain.\n\nYou could modify this into your post approval or editorial process, in which case you'd use a different trigger, maybe when a post in WP is saved (you can also filter based on `stats`, ie. when a post with `status` **'pending review'** is created)."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        500,
+        240
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 297.80842911877414,
+        "height": 512.4904214559392,
+        "content": "## Get Your Posts\n**IMPORTANT:** Be sure to add your authentication for WordPress in the HTTP Request node.\n\nThis request will return all `pending` status posts, ordered by *date, descending*. So it returns the oldest pending posts first. You can adjust these parameters, as well as add other filters like `categories`, etc."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "delete post with img",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1880,
+        420
+      ],
+      "parameters": {
+        "url": "={{ $('Change your Domain here').item.json.wpUrl }}/wp-json/wp/v2/posts/{{ $('Filter').item.json.id }}",
+        "method": "DELETE",
+        "options": {},
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "force",
+              "value": "true"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2120,
+        240
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 286.52873563218395,
+        "height": 512.490421455939,
+        "content": "## Expansion\nYou might consider storing the results of the deleted posts to a data storage tool like Airtable, Nocodb, Sheets, or a database, for good record keeping."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Change your Domain here",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        300,
+        580
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    }
+  ],
+  "pinData": {
+    "Change your Domain here": [
+      {
+        "wpUrl": "https://setyourwordpresshere.com"
+      }
+    ]
+  },
+  "connections": {
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Has Img",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Img": {
+      "main": [
+        [
+          {
+            "node": "get img",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "delete post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get img": {
+      "main": [
+        [
+          {
+            "node": "delete img",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get post": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "delete img": {
+      "main": [
+        [
+          {
+            "node": "delete post with img",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Change your Domain here": {
+      "main": [
+        [
+          {
+            "node": "get post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,526 @@
+{
+  "meta": {
+    "instanceId": "bb6a1286a4ce98dce786d6c2748b867c1252d53458c87d87fbf6824b862d4c9c"
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        60,
+        340
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -940,
+        120
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 819.6790739248162,
+        "height": 212.7465225154412,
+        "content": "# Monitor Multiple Github Repos\nThis workflow allows you to monitor multiple Github repos simultaneously without polling due to use of Webhooks. It programmatically allows for adding and deleting of repos to your watchlist to make management convenient.\n\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Out",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        380,
+        340
+      ],
+      "parameters": {
+        "options": {},
+        "fieldToSplitOut": "repos"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Register Github Webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        540,
+        340
+      ],
+      "parameters": {
+        "url": "={{$json.repos.replace('https://github.com','https://api.github.com/repos')}}/hooks",
+        "method": "POST",
+        "options": {},
+        "jsonBody": "{\"name\":\"web\",\"active\":true,\"events\":[\"push\",\"pull_request\"],\"config\":{\"url\":\"https://webhook.site/d53d7bb9-72f5-4743-af4d-15c86f811492\",\"content_type\":\"json\",\"insecure_ssl\":\"0\"}}",
+        "sendBody": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "X-GitHub-Api-Version",
+              "value": "2022-11-28"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "A8NIXOiG7JTWqrUI",
+          "name": "Header Auth account"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Out1",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        400,
+        760
+      ],
+      "parameters": {
+        "options": {},
+        "fieldToSplitOut": "repos"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Delete Github Webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        900,
+        760
+      ],
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "method": "DELETE",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "X-GitHub-Api-Version",
+              "value": "2022-11-28"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "A8NIXOiG7JTWqrUI",
+          "name": "Header Auth account"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        160,
+        680
+      ],
+      "parameters": {
+        "width": 858.0344141951173,
+        "height": 279.85434264975174,
+        "content": "## Delete All Webhooks"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        167.0254479998971,
+        260
+      ],
+      "parameters": {
+        "width": 848.6550531504272,
+        "height": 283.2561904154995,
+        "content": "## Register Webhooks"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        160,
+        1060
+      ],
+      "parameters": {
+        "width": 858.0344141951173,
+        "height": 279.85434264975174,
+        "content": "## Handle Github Event"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Fields",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        280,
+        1180
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "repo",
+              "type": "string",
+              "value": "={{ $json.body.repository.full_name}}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "repo_avatar",
+              "type": "string",
+              "value": "={{ $json.body.repository.owner.avatar_url }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "date",
+              "type": "string",
+              "value": "={{ $json.body.commits[0].timestamp }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "author",
+              "type": "string",
+              "value": "={{ $json.body.commits[0].author.name }} ({{ $json.body.commits[0].author.username }})"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "modified_files",
+              "type": "string",
+              "value": "={{ $json.body.commits[0].modified.join(', ') }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "url",
+              "type": "string",
+              "value": "={{ $json.body.commits[0].url }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "description",
+              "type": "string",
+              "value": "={{ $json.body.commits[0].message }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Notify Slack",
+      "type": "n8n-nodes-base.slack",
+      "disabled": true,
+      "position": [
+        640,
+        1060
+      ],
+      "parameters": {
+        "text": "=[Github Event] {{ $json.date }}: {{ $json.author }} committed to {{ $json.repo }}!\n\nDescription:\n```{{ $json.description }}```\n\nModified Files:\n```{{ $json.modified_files }}```\n{{ $json.url }}",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "="
+        },
+        "otherOptions": {
+          "mrkdwn": true,
+          "sendAsUser": "Github Bot",
+          "includeLinkToWorkflow": false
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        640,
+        1260
+      ],
+      "parameters": {
+        "text": "=*[Github Event] @* `{{ $json.date }}`: \n`{{ $json.author }}` committed to `{{ $json.repo }}`!\n\nDescription:\n```{{ $json.description }}```\n\nModified Files:\n```{{ $json.modified_files }}```\n{{ $json.url }}",
+        "replyMarkup": "inlineKeyboard",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "lulhyqZvExuxci8F",
+          "name": "Telegram account"
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Repos to Monitor",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        220,
+        340
+      ],
+      "parameters": {
+        "mode": "raw",
+        "options": {},
+        "jsonOutput": "{\n  \"repos\":[\n    \"https://github.com/arose26/testrepo2\",\n    \"https://github.com/arose26/testrepo3\"\n    \n  ]\n}\n"
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note7",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -640,
+        1180
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 520.7636244130189,
+        "height": 381.80326328628485,
+        "content": "## Test\n## 1. Register Webhooks\n- In `Repos to Monitor`, add any repo you want to monitor changes for. \n- Disable `Webhook Trigger`, Click `Test Workflow` and if your Github credentials were set correctly, it will automatically register the webhooks. - You can test this by running the single node `Get Existing Webhook` and confirming it outputs the repo addresses.\n## 2. Handle Github Events\n- Now that you have registered the webhooks, reenable `Webhook Trigger` and activate the workflow.\n- Make a commit to any of the registered repos.\n- Confirm that the notification went through.\n*That's it!*\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note8",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -940,
+        440
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 821.1807025349485,
+        "height": 693.4508863847356,
+        "content": "## Setup\n## 1. Creating Credentials on Github\n#### Generate a personal access token on github by following these esteps;\n- Right hand side of page -> Settings -> scroll to bottom -> Developer Settings > Personal Access Token > Tokens (classic) > Generate New Token\n- Give scopes:\n   *admin:repo_hook*\n   *repo* (if you want to use it for your own private repo)\n\nif you need more help, see here:\nhttps://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens\n\n## 2. Setting Credentials in n8n\nIn `Register Github Webhook`\n*Authenticaion > Generic Credential Type*\n*Generic Auth Type > Header Auth*\n*Header Auth > Create New Credential* with Name set to *'Authorization'* and Value set to *'Bearer <YOUR GITHUB TOKEN HERE>'*.\n(You can reuse this for `Delete Github Webhook` and `Get Existing Webhooks`).\nNow in `Register Github Webhook`, scroll down to Send Body > JSON and inside the JSON, change the value of *\"url\"* to the webhook address given as Production URL in the node `Webhook Trigger`.\n\n\n## 3. Notification settings\nIn the third row, link up the Webhook Trigger to any API of your choice. Slack and Telegram are given as examples.\nYou can also format the notification message as you wish.\n\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        40,
+        1180
+      ],
+      "webhookId": "e90c3560-2c95-4e7e-9df3-2d084d7e8fde",
+      "parameters": {
+        "path": "e90c3560-2c95-4e7e-9df3-2d084d7e8fde",
+        "options": {},
+        "httpMethod": "POST"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Repos to Monitor1",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        240,
+        760
+      ],
+      "parameters": {
+        "mode": "raw",
+        "options": {},
+        "jsonOutput": "{\n  \"repos\":[\n     \"https://github.com/arose26/testrepo\",\n    \"https://github.com/arose26/testrepo2\",\n    \"https://github.com/arose26/testrepo3\"\n    \n  ]\n}\n"
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Existing Hook",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        740,
+        760
+      ],
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "X-GitHub-Api-Version",
+              "value": "2022-11-28"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "A8NIXOiG7JTWqrUI",
+          "name": "Header Auth account"
+        }
+      },
+      "typeVersion": 4.2,
+      "alwaysOutputData": false
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Hook URL",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        560,
+        760
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "url",
+              "type": "string",
+              "value": "=https://api.github.com/repos/{{ $json.repos.replace('https://github.com/','')}}/hooks"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Fields": {
+      "main": [
+        [
+          {
+            "node": "Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hook URL": {
+      "main": [
+        [
+          {
+            "node": "Get Existing Hook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Register Github Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out1": {
+      "main": [
+        [
+          {
+            "node": "Hook URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Repos to Monitor": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Existing Hook": {
+      "main": [
+        [
+          {
+            "node": "Delete Github Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Repos to Monitor1": {
+      "main": [
+        [
+          {
+            "node": "Split Out1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Repos to Monitor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

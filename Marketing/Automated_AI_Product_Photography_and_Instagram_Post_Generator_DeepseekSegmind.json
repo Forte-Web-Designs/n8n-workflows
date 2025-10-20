@@ -1,0 +1,677 @@
+{
+  "id": "lcRVbTA0LI7lxvsH",
+  "meta": {
+    "instanceId": "f638a47e4e563f91fde8b98ed9f5fa6a9faa41a207143e9ce05d85200c905524",
+    "templateId": "2950",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Segmind: Automatic Social Media Product Image Generator and publisher_",
+  "tags": [
+    {
+      "id": "dNuSmJmhSOBNp9lV",
+      "name": "Social Media",
+      "createdAt": "2025-01-26T15:22:52.143Z",
+      "updatedAt": "2025-01-26T15:22:52.143Z"
+    },
+    {
+      "id": "kgTngqg4Ayt55Kif",
+      "name": "ONGOING",
+      "createdAt": "2025-03-19T20:47:01.023Z",
+      "updatedAt": "2025-03-19T20:47:01.023Z"
+    },
+    {
+      "id": "pOsSeIqilB7U0GL5",
+      "name": "Star",
+      "createdAt": "2025-03-15T20:56:13.443Z",
+      "updatedAt": "2025-03-15T20:56:13.443Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        -760,
+        1320
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "InputYourImageURL",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -160,
+        1320
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Structured Output Parser1",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        1420,
+        1460
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "ImageInstruction",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -340,
+        1320
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "WithHumanModel",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        880,
+        1240
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "NoHumanModel",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        880,
+        1440
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "OpenAI Chat Model1",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        1200,
+        1460
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "AI Agent1",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        1200,
+        1240
+      ],
+      "parameters": {},
+      "typeVersion": 1.7
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "SegmindAPIKey",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -520,
+        1320
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "RetrieveGeneratedImage",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        2760,
+        1240
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "RetrieveImageURL",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        2960,
+        1240
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "DownloadImage",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        3180,
+        1240
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "SendProductPhotography",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        3440,
+        1240
+      ],
+      "webhookId": "1748ad90-641e-48dc-8464-437d57959dad",
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "SendInstagramPost",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        3660,
+        1240
+      ],
+      "webhookId": "518a7c05-0e5f-49d1-9a17-ac1fa10d18d1",
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "GenerateRandomSeedNumber",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1620,
+        1240
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -840,
+        1160
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -560,
+        1160
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        240,
+        1160
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        560,
+        1160
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -840,
+        540
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1080,
+        1080
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1560,
+        1120
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note7",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2000,
+        1080
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note8",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2420,
+        1120
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note9",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2700,
+        1120
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note10",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3120,
+        1120
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note11",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3360,
+        1120
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "SendImageURL",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        3860,
+        1240
+      ],
+      "webhookId": "f378a91b-8dc1-48d2-b170-e85ca35ed815",
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "GetImage_Segmind",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        2120,
+        1240
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait 5 minutes",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        2500,
+        1240
+      ],
+      "webhookId": "1779e4fb-8983-439c-a715-a908d55df86c",
+      "parameters": {},
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get image description",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "position": [
+        320,
+        1320
+      ],
+      "parameters": {},
+      "typeVersion": 1.8
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set seed field",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1820,
+        1240
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check if an Human Model is required",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        640,
+        1320
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Telegram ChatID",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        20,
+        1320
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {},
+  "versionId": "0c8faac3-1d9d-4f19-b695-7bb6535f958b",
+  "connections": {
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "GenerateRandomSeedNumber",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "NoHumanModel": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DownloadImage": {
+      "main": [
+        [
+          {
+            "node": "SendProductPhotography",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SegmindAPIKey": {
+      "main": [
+        [
+          {
+            "node": "ImageInstruction",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set seed field": {
+      "main": [
+        [
+          {
+            "node": "GetImage_Segmind",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 5 minutes": {
+      "main": [
+        [
+          {
+            "node": "RetrieveGeneratedImage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WithHumanModel": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram ChatID": {
+      "main": [
+        [
+          {
+            "node": "Get image description",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GetImage_Segmind": {
+      "main": [
+        [
+          {
+            "node": "Wait 5 minutes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ImageInstruction": {
+      "main": [
+        [
+          {
+            "node": "InputYourImageURL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RetrieveImageURL": {
+      "main": [
+        [
+          {
+            "node": "DownloadImage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "SegmindAPIKey",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "InputYourImageURL": {
+      "main": [
+        [
+          {
+            "node": "Telegram ChatID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SendInstagramPost": {
+      "main": [
+        [
+          {
+            "node": "SendImageURL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get image description": {
+      "main": [
+        [
+          {
+            "node": "Check if an Human Model is required",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RetrieveGeneratedImage": {
+      "main": [
+        [
+          {
+            "node": "RetrieveImageURL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SendProductPhotography": {
+      "main": [
+        [
+          {
+            "node": "SendInstagramPost",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GenerateRandomSeedNumber": {
+      "main": [
+        [
+          {
+            "node": "Set seed field",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser1": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if an Human Model is required": {
+      "main": [
+        [
+          {
+            "node": "WithHumanModel",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "NoHumanModel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

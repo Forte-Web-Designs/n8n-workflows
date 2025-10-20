@@ -1,0 +1,299 @@
+{
+  "meta": {
+    "instanceId": "82646634f490cb8ae2f5cc5a0c85aabc71a170fd92ff0cf9f1844efe09613228"
+  },
+  "name": "Automated Workflow Backup System with Google Drive and Archiving",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        -40,
+        840
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1060,
+        840
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note9",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -140,
+        680
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        580,
+        680
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create to date folder",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        340,
+        840
+      ],
+      "parameters": {},
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "GET Workflows",
+      "type": "n8n-nodes-base.n8n",
+      "position": [
+        720,
+        840
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        980,
+        420
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Convert to JSON",
+      "type": "n8n-nodes-base.convertToFile",
+      "position": [
+        1280,
+        960
+      ],
+      "parameters": {},
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Convert to JSON'",
+      "type": "n8n-nodes-base.convertToFile",
+      "position": [
+        1280,
+        720
+      ],
+      "parameters": {},
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Save 'ARCHIVE' Workflows",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        1600,
+        720
+      ],
+      "parameters": {},
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Save all other Workflows",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        1600,
+        960
+      ],
+      "parameters": {},
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Delete 'ARCHIVE' Workflows",
+      "type": "n8n-nodes-base.n8n",
+      "position": [
+        1920,
+        720
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -160,
+        400
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -120,
+        440
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1480,
+        560
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        200,
+        680
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Convert to JSON'",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Convert to JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET Workflows": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to JSON": {
+      "main": [
+        [
+          {
+            "node": "Save all other Workflows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to JSON'": {
+      "main": [
+        [
+          {
+            "node": "Save 'ARCHIVE' Workflows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Create to date folder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create to date folder": {
+      "main": [
+        [
+          {
+            "node": "GET Workflows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save 'ARCHIVE' Workflows": {
+      "main": [
+        [
+          {
+            "node": "Delete 'ARCHIVE' Workflows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

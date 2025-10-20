@@ -1,0 +1,186 @@
+{
+  "id": "MVPlLz3CiQok6rXy",
+  "meta": {
+    "instanceId": "7599ed929ea25767a019b87ecbc83b90e16a268cb51892887b450656ac4518a2",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Merge PDFs",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        740,
+        -40
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "HTTP Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        960,
+        -140
+      ],
+      "parameters": {
+        "url": "=https://www.intewa.com/fileadmin/documents/pdf-file.pdf",
+        "options": {}
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "HTTP Request2",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        960,
+        60
+      ],
+      "parameters": {
+        "url": "=https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+        "options": {}
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        1180,
+        -40
+      ],
+      "parameters": {},
+      "typeVersion": 3.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge PDF1",
+      "type": "@custom-js/n8n-nodes-pdf-toolkit.mergePdfs",
+      "position": [
+        1400,
+        -40
+      ],
+      "parameters": {},
+      "credentials": {
+        "customJsApi": {
+          "id": "h29wo2anYKdANAzm",
+          "name": "CustomJS account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Read/Write Files from Disk",
+      "type": "n8n-nodes-base.readWriteFile",
+      "position": [
+        1620,
+        -40
+      ],
+      "parameters": {
+        "options": {},
+        "fileName": "test.pdf",
+        "operation": "write"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Read/Write Files from Disk4",
+      "type": "n8n-nodes-base.readWriteFile",
+      "position": [
+        1840,
+        -40
+      ],
+      "parameters": {
+        "options": {},
+        "fileSelector": "test.pdf"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "02f73022-a678-4660-ab1d-3531e4848cba",
+  "connections": {
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Merge PDF1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge PDF1": {
+      "main": [
+        [
+          {
+            "node": "Read/Write Files from Disk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request2": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Read/Write Files from Disk": {
+      "main": [
+        [
+          {
+            "node": "Read/Write Files from Disk4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "HTTP Request2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

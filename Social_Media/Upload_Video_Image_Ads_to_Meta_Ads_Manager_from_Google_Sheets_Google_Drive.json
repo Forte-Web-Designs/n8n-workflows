@@ -1,0 +1,901 @@
+{
+  "id": "v8cndATocxXEg3OZ",
+  "meta": {
+    "instanceId": "1746813392f03a836ae1b60ce6fb98a512b5d5498aca4a9d4df49ccc7e65726f",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Upload Video & Image Ads to Meta Ads Manager from Google Sheets using Google Drive & Meta Graph API",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Video Preview Image",
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "position": [
+        2700,
+        720
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Asset",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        1040,
+        260
+      ],
+      "parameters": {},
+      "typeVersion": 4.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Ads to Process",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        540,
+        880
+      ],
+      "parameters": {},
+      "typeVersion": 4.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        -180,
+        940
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        1900,
+        720
+      ],
+      "webhookId": "79108ea9-8def-46c4-9eae-084348dbd30e",
+      "parameters": {},
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Video or Image Asset",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        1240,
+        900
+      ],
+      "parameters": {},
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get image 1",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1500,
+        1020
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get image ",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        2140,
+        1020
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Google Drive Folder Updated",
+      "type": "n8n-nodes-base.googleDriveTrigger",
+      "position": [
+        -220,
+        260
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Fetch All Files",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        300,
+        260
+      ],
+      "parameters": {},
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Files Metadata",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        560,
+        260
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extract File Specs",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        800,
+        260
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Video Ad Creative",
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "position": [
+        2940,
+        720
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Video Ad",
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "position": [
+        3180,
+        720
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Save Video Ad Details",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        3460,
+        720
+      ],
+      "parameters": {},
+      "typeVersion": 4.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check if two or one image",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1900,
+        1020
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Upload Ad Image",
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "position": [
+        1680,
+        1020
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Multiple Image Creative",
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "position": [
+        2580,
+        1020
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Image Creative",
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "position": [
+        2360,
+        1260
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Upload Second Ad Image",
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "position": [
+        2360,
+        1020
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Image Ad",
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "position": [
+        3180,
+        1020
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -220,
+        120
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Save Image Ad Details",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        3460,
+        1020
+      ],
+      "parameters": {},
+      "typeVersion": 4.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note7",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        120,
+        700
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note8",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -800,
+        -80
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note11",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -280,
+        680
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "settings",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        40,
+        260
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note12",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        60
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "settings_1",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        180,
+        880
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Upload Ad Video",
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "onError": "continueRegularOutput",
+      "position": [
+        1460,
+        720
+      ],
+      "parameters": {},
+      "typeVersion": 1,
+      "alwaysOutputData": false
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Video",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1340,
+        460
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Switch",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        1660,
+        720
+      ],
+      "parameters": {},
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Code",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1500,
+        460
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Upload Ad Video1",
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "onError": "continueRegularOutput",
+      "position": [
+        1660,
+        460
+      ],
+      "parameters": {},
+      "typeVersion": 1,
+      "alwaysOutputData": false
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check if finished processing",
+      "type": "n8n-nodes-base.facebookGraphApi",
+      "position": [
+        2140,
+        700
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If1",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        2320,
+        700
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait1",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        2500,
+        780
+      ],
+      "webhookId": "8311990f-a70c-41f8-93e3-c623687400fe",
+      "parameters": {},
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Loop Over Items",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        920,
+        900
+      ],
+      "parameters": {},
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        -180,
+        1120
+      ],
+      "webhookId": "4cb1a9ff-2beb-480e-9fee-238d1240a70a",
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -300,
+        -80
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1280,
+        300
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -300,
+        560
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "f41843fd-e61c-4084-b2a1-29f62a4db7a8",
+  "connections": {
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Get Video Preview Image",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "Upload Ad Video1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Check if finished processing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait1": {
+      "main": [
+        [
+          {
+            "node": "Check if finished processing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "settings_1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "settings": {
+      "main": [
+        [
+          {
+            "node": "Fetch All Files",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Video": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get image ": {
+      "main": [
+        [
+          {
+            "node": "Upload Second Ad Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "settings_1": {
+      "main": [
+        [
+          {
+            "node": "Get Ads to Process",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get image 1": {
+      "main": [
+        [
+          {
+            "node": "Upload Ad Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Asset": {
+      "main": [
+        []
+      ]
+    },
+    "Create Image Ad": {
+      "main": [
+        [
+          {
+            "node": "Save Image Ad Details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Video Ad": {
+      "main": [
+        [
+          {
+            "node": "Save Video Ad Details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch All Files": {
+      "main": [
+        [
+          {
+            "node": "Get Files Metadata",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Video or Image Asset",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Ad Image": {
+      "main": [
+        [
+          {
+            "node": "Check if two or one image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Ad Video": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Ad Video1": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract File Specs": {
+      "main": [
+        [
+          {
+            "node": "Create Asset",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Ads to Process": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Files Metadata": {
+      "main": [
+        [
+          {
+            "node": "Extract File Specs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Video or Image Asset": {
+      "main": [
+        [
+          {
+            "node": "Upload Ad Video",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get image 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Image Creative": {
+      "main": [
+        [
+          {
+            "node": "Create Image Ad",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Image Ad Details": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Video Ad Details": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Second Ad Image": {
+      "main": [
+        [
+          {
+            "node": "Create Multiple Image Creative",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Video Preview Image": {
+      "main": [
+        [
+          {
+            "node": "Create Video Ad Creative",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Video Ad Creative": {
+      "main": [
+        [
+          {
+            "node": "Create Video Ad",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if two or one image": {
+      "main": [
+        [
+          {
+            "node": "Get image ",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create Image Creative",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Drive Folder Updated": {
+      "main": [
+        [
+          {
+            "node": "settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if finished processing": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Multiple Image Creative": {
+      "main": [
+        [
+          {
+            "node": "Create Image Ad",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "settings_1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

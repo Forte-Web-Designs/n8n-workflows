@@ -1,0 +1,735 @@
+{
+  "id": "qWPu7LgG7Wnio8It",
+  "meta": {
+    "instanceId": "13d96e1ebd7901d1ed300d36db3a4447107e9ad60df51fe711e45683875362aa",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "AI Powered Content Creation and Publishing Engine with Mistral, Creatomate, and YouTube",
+  "tags": [
+    {
+      "id": "88Rkm7VaAFefsT34",
+      "name": "AI",
+      "createdAt": "2025-05-06T22:52:26.053Z",
+      "updatedAt": "2025-05-06T22:52:26.053Z"
+    },
+    {
+      "id": "Lh7rPgYrwjn9e48m",
+      "name": "Multimodal AI",
+      "createdAt": "2025-05-12T20:59:10.487Z",
+      "updatedAt": "2025-05-12T20:59:10.487Z"
+    },
+    {
+      "id": "W0kwHUnhvUn7kmRu",
+      "name": "Content Generation",
+      "createdAt": "2025-05-12T20:58:58.942Z",
+      "updatedAt": "2025-05-12T20:58:58.942Z"
+    },
+    {
+      "id": "XTCaZbRkBGyKDUCz",
+      "name": "Mistral",
+      "createdAt": "2025-05-12T21:40:14.277Z",
+      "updatedAt": "2025-05-12T21:40:14.277Z"
+    },
+    {
+      "id": "x56gw3VyYLaKbRU9",
+      "name": "Youtube",
+      "createdAt": "2025-05-12T20:58:53.058Z",
+      "updatedAt": "2025-05-12T20:58:53.058Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Mistral Cloud Chat Model1",
+      "type": "@n8n/n8n-nodes-langchain.lmChatMistralCloud",
+      "position": [
+        60,
+        -640
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Video File",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        780,
+        140
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Upload Video To Youtube",
+      "type": "n8n-nodes-base.youTube",
+      "onError": "continueRegularOutput",
+      "position": [
+        980,
+        140
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Mistral Cloud Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatMistralCloud",
+      "position": [
+        320,
+        420
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Structured Output Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        480,
+        420
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Upload Details",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        600,
+        140
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If Render Not Successful",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        0,
+        -40
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send Message to YTAdmin",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        260,
+        -40
+      ],
+      "webhookId": "7bfbeaa7-e756-45c0-89ad-8ee4f7f735eb",
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send Success Message to YTAdmin",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        1180,
+        140
+      ],
+      "webhookId": "7bfbeaa7-e756-45c0-89ad-8ee4f7f735eb",
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Recieve Message From YTAdmin",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "position": [
+        -240,
+        -860
+      ],
+      "webhookId": "a8847ed0-79bb-49fd-9965-72f6d5f490a2",
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Generate Content",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "maxTries": 4,
+      "position": [
+        -40,
+        -860
+      ],
+      "parameters": {},
+      "retryOnFail": true,
+      "typeVersion": 1.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Content",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        320,
+        -860
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split into Categories for Processing",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        520,
+        -860
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Generate Voice over Using OpenAI",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "position": [
+        840,
+        -540
+      ],
+      "parameters": {},
+      "typeVersion": 1.8
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Generate Background Image Using OpenAI",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "onError": "continueRegularOutput",
+      "position": [
+        840,
+        -740
+      ],
+      "parameters": {},
+      "typeVersion": 1.8
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait 1 minute to reduce request load on Open AI",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        1240,
+        -740
+      ],
+      "webhookId": "e4683f4f-0c82-43d0-8625-60f9b82a1d1a",
+      "parameters": {},
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Convert file into Base 64 string",
+      "type": "n8n-nodes-base.extractFromFile",
+      "position": [
+        1040,
+        -540
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Upload to MongoDB ",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1240,
+        -540
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge Categories into Complete Scenes",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        1660,
+        -840
+      ],
+      "parameters": {},
+      "typeVersion": 3.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Consolidate Scene Data",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        1860,
+        -840
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Video File URL",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1440,
+        -540
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Image URL",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1040,
+        -740
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send Progress Message to YTAdmin ",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        2300,
+        -840
+      ],
+      "webhookId": "95c5d588-1162-4451-aa52-c7dc6317a757",
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Generate Title and Description",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "position": [
+        260,
+        140
+      ],
+      "parameters": {},
+      "typeVersion": 1.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        760,
+        -1020
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2020,
+        -1020
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -80,
+        -1000
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -900,
+        -1000
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -900,
+        -220
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        560,
+        -220
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -300,
+        -220
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Structured Output Parser1",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        200,
+        -640
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Render Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        2080,
+        -840
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Receive Response from Creatomate",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        -240,
+        -40
+      ],
+      "webhookId": "15f1bfa4-1ba8-4861-9595-9b1bb05244c7",
+      "parameters": {},
+      "typeVersion": 2
+    }
+  ],
+  "active": false,
+  "pinData": {
+    "Recieve Message From YTAdmin": [
+      {
+        "json": {}
+      }
+    ]
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "6d9c6644-40a1-49aa-b71d-048dfdac94ee",
+  "connections": {
+    "Set Content": {
+      "main": [
+        [
+          {
+            "node": "Split into Categories for Processing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Image URL": {
+      "main": [
+        [
+          {
+            "node": "Wait 1 minute to reduce request load on Open AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Video File": {
+      "main": [
+        [
+          {
+            "node": "Upload Video To Youtube",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Render Request": {
+      "main": [
+        [
+          {
+            "node": "Send Progress Message to YTAdmin ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Content": {
+      "main": [
+        [
+          {
+            "node": "Set Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Upload Details": {
+      "main": [
+        [
+          {
+            "node": "Get Video File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Video File URL": {
+      "main": [
+        [
+          {
+            "node": "Merge Categories into Complete Scenes",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Upload to MongoDB ": {
+      "main": [
+        [
+          {
+            "node": "Set Video File URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consolidate Scene Data": {
+      "main": [
+        [
+          {
+            "node": "Render Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Video To Youtube": {
+      "main": [
+        [
+          {
+            "node": "Send Success Message to YTAdmin",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Render Not Successful": {
+      "main": [
+        [
+          {
+            "node": "Send Message to YTAdmin",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Generate Title and Description",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mistral Cloud Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Generate Title and Description",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Generate Title and Description",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mistral Cloud Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Generate Content",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser1": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Generate Content",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recieve Message From YTAdmin": {
+      "main": [
+        [
+          {
+            "node": "Generate Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Title and Description": {
+      "main": [
+        [
+          {
+            "node": "Set Upload Details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert file into Base 64 string": {
+      "main": [
+        [
+          {
+            "node": "Upload to MongoDB ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Voice over Using OpenAI": {
+      "main": [
+        [
+          {
+            "node": "Convert file into Base 64 string",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive Response from Creatomate": {
+      "main": [
+        [
+          {
+            "node": "If Render Not Successful",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split into Categories for Processing": {
+      "main": [
+        [
+          {
+            "node": "Merge Categories into Complete Scenes",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Generate Background Image Using OpenAI",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Generate Voice over Using OpenAI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Categories into Complete Scenes": {
+      "main": [
+        [
+          {
+            "node": "Consolidate Scene Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Background Image Using OpenAI": {
+      "main": [
+        [
+          {
+            "node": "Set Image URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 1 minute to reduce request load on Open AI": {
+      "main": [
+        [
+          {
+            "node": "Merge Categories into Complete Scenes",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    }
+  }
+}

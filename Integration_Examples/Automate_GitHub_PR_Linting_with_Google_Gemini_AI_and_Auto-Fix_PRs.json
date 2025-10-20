@@ -1,0 +1,659 @@
+{
+  "id": "mfAxsn2XqfEzDtYr",
+  "meta": {
+    "instanceId": "24ca526572eca60ee26bbee4ba7087b1023a6874af4ebeed61b2d126e50e531b",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "LintBot: Your Automated Code Quality Assistant",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Listen for Trigger from Github Workflow",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        -1040,
+        -540
+      ],
+      "webhookId": "1da5a6e1-9453-4a65-bbac-a1fed633f6ad",
+      "parameters": {
+        "path": "1da5a6e1-9453-4a65-bbac-a1fed633f6ad",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              }
+            ]
+          }
+        },
+        "responseMode": "responseNode"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        1780,
+        -580
+      ],
+      "parameters": {
+        "text": "=<files>\n{{ JSON.stringify($json.data) }}\n</files>",
+        "options": {
+          "systemMessage": "=You are an expert at code linting. Your job is to receive a JSON-formatted request with various file paths and the code inside each file.\n\nYou will:\n\n1. Look for and fix any linting issues in the files.\n2. First, check if a branch exists and if, create a new branch using the name {{ $('Get PR GitHub Branch').item.json.head.ref }}-linting-fix. If so, use the existing branch.\n3. Commit the new files with fixes to the branch.\n4. Create a PR from that branch with the name: \"Linting fixes for PR:{{ $('Listen for Trigger from Github Workflow').item.json.pull_request_number }}\""
+        },
+        "promptType": "define"
+      },
+      "typeVersion": 1.9
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "position": [
+        2200,
+        -660
+      ],
+      "parameters": {
+        "options": {},
+        "respondWith": "allIncomingItems"
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get PR Files",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        360,
+        -540
+      ],
+      "parameters": {
+        "url": "={{ $('Set Common Fields').item.json.gitHubApiBaseEndpointUri }}/pulls/{{ $('Listen for Trigger from Github Workflow').item.json.pull_request_number }}/files",
+        "options": {}
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get File Contents",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        580,
+        -540
+      ],
+      "parameters": {
+        "url": "={{ $json.contents_url }}",
+        "options": {}
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Convert Base64 to Text File",
+      "type": "n8n-nodes-base.convertToFile",
+      "position": [
+        780,
+        -540
+      ],
+      "parameters": {
+        "options": {},
+        "operation": "toBinary",
+        "sourceProperty": "content"
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extract from File",
+      "type": "n8n-nodes-base.extractFromFile",
+      "position": [
+        980,
+        -560
+      ],
+      "parameters": {
+        "options": {},
+        "operation": "text"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Code/FilePath Object",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1200,
+        -560
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "code",
+              "type": "string",
+              "value": "={{ $json.data }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "filePath",
+              "type": "string",
+              "value": "={{ $('Get File Contents').item.json.path }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Collect All Files Changed",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        1440,
+        -560
+      ],
+      "parameters": {
+        "options": {},
+        "aggregate": "aggregateAllItemData"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get PR GitHub Branch",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -580,
+        -520
+      ],
+      "parameters": {
+        "url": "={{ $json.gitHubApiBaseEndpointUri }}/pulls/{{ $('Listen for Trigger from Github Workflow').item.json.pull_request_number }}",
+        "options": {},
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi"
+      },
+      "credentials": {
+        "githubApi": {
+          "id": "MI5Ul9UqEbdI0RRe",
+          "name": "GitHub account"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create GitHub Blob",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        1660,
+        -120
+      ],
+      "parameters": {
+        "url": "={{ $('Set Common Fields').item.json.gitHubApiBaseEndpointUri }}/git/blobs",
+        "method": "POST",
+        "options": {},
+        "sendBody": true,
+        "authentication": "predefinedCredentialType",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "content",
+              "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('parameters0_Value', ``, 'string') }}"
+            },
+            {
+              "name": "encoding",
+              "value": "utf-8"
+            }
+          ]
+        },
+        "toolDescription": "Creates a GitHub blob for a file",
+        "nodeCredentialType": "githubApi"
+      },
+      "credentials": {
+        "githubApi": {
+          "id": "MI5Ul9UqEbdI0RRe",
+          "name": "GitHub account"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create GitHub Tree",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        1880,
+        -120
+      ],
+      "parameters": {
+        "url": "={{ $('Set Common Fields').item.json.gitHubApiBaseEndpointUri }}/git/trees",
+        "method": "POST",
+        "options": {},
+        "jsonBody": "={\n  \"base_tree\": \"{{ $('Get Latest Main Branch Tree Hash').item.json.tree.sha }}\",\n  \"tree\": {{ $fromAI('json_array_of_files','','string') }}\n}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "authentication": "predefinedCredentialType",
+        "toolDescription": "Creates a GitHub tree object with one file",
+        "nodeCredentialType": "githubApi"
+      },
+      "credentials": {
+        "githubApi": {
+          "id": "MI5Ul9UqEbdI0RRe",
+          "name": "GitHub account"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create GitHub Commit",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        2080,
+        -140
+      ],
+      "parameters": {
+        "url": "={{ $('Set Common Fields').item.json.gitHubApiBaseEndpointUri }}/git/commits",
+        "method": "POST",
+        "options": {},
+        "jsonBody": "={\n  \"message\": \"{{ $fromAI('message', '', 'string').replace(/\\n/g, '\\\\n') }}\",\n  \"tree\": \"{{ $fromAI('treeHash', '', 'string') }}\",\n  \"parents\": [\n    \"{{ $('Get Latest Main Branch Commit SHA').item.json.object.sha }}\"\n  ]\n}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "authentication": "predefinedCredentialType",
+        "toolDescription": "Creates a commit from the new tree. ",
+        "nodeCredentialType": "githubApi"
+      },
+      "credentials": {
+        "githubApi": {
+          "id": "MI5Ul9UqEbdI0RRe",
+          "name": "GitHub account"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Pull Request",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        2580,
+        -520
+      ],
+      "parameters": {
+        "url": "={{ $('Set Common Fields').item.json.gitHubApiBaseEndpointUri }}/pulls",
+        "method": "POST",
+        "options": {},
+        "jsonBody": "={\n  \"title\": \"{{ $fromAI('title','','string') }}\",\n  \"head\": \"refs/heads/{{ $fromAI('head','','string') }}\",\n  \"base\": \"main\",\n  \"body\": \"{{ $fromAI('body','','string') }}\"\n}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "authentication": "predefinedCredentialType",
+        "toolDescription": "Creates a Pull Request",
+        "nodeCredentialType": "githubApi"
+      },
+      "credentials": {
+        "githubApi": {
+          "id": "MI5Ul9UqEbdI0RRe",
+          "name": "GitHub account"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Branch",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        2480,
+        -300
+      ],
+      "parameters": {
+        "url": "={{ $('Set Common Fields').item.json.gitHubApiBaseEndpointUri }}/git/refs",
+        "method": "POST",
+        "options": {},
+        "jsonBody": "=  {\n    \"ref\": \"refs/heads/{{ $fromAI('branch_ref','','string') }}\",\n    \"sha\": \"{{ $fromAI('commit_sha','','string') }}\"\n  }",
+        "sendBody": true,
+        "specifyBody": "json",
+        "authentication": "predefinedCredentialType",
+        "toolDescription": "Creates a branch to point to the new commit",
+        "nodeCredentialType": "githubApi"
+      },
+      "credentials": {
+        "githubApi": {
+          "id": "MI5Ul9UqEbdI0RRe",
+          "name": "GitHub account"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Latest Main Branch Commit SHA",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -340,
+        -540
+      ],
+      "parameters": {
+        "url": "={{ $('Set Common Fields').item.json.gitHubApiBaseEndpointUri }}/git/ref/heads/main",
+        "options": {},
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi"
+      },
+      "credentials": {
+        "githubApi": {
+          "id": "MI5Ul9UqEbdI0RRe",
+          "name": "GitHub account"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Latest Main Branch Tree Hash",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        140,
+        -540
+      ],
+      "parameters": {
+        "url": "={{ $('Set Common Fields').item.json.gitHubApiBaseEndpointUri }}/git/commits/{{ $json.object.sha }}",
+        "options": {},
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi"
+      },
+      "credentials": {
+        "githubApi": {
+          "id": "MI5Ul9UqEbdI0RRe",
+          "name": "GitHub account"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Branch",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        2280,
+        -200
+      ],
+      "parameters": {
+        "url": "={{ $('Set Common Fields').item.json.gitHubApiBaseEndpointUri }}/branches/{{ $fromAI('branch_name','','string') }}",
+        "options": {},
+        "authentication": "predefinedCredentialType",
+        "toolDescription": "Get a branch from the GitHub repo",
+        "nodeCredentialType": "githubApi"
+      },
+      "credentials": {
+        "githubApi": {
+          "id": "MI5Ul9UqEbdI0RRe",
+          "name": "GitHub account"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "position": [
+        1500,
+        -340
+      ],
+      "parameters": {
+        "options": {},
+        "modelName": "models/gemini-2.0-flash"
+      },
+      "credentials": {
+        "googlePalmApi": {
+          "id": "ARYVKWu9TZzwQ3fB",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Common Fields",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -820,
+        -540
+      ],
+      "parameters": {
+        "jsCode": "const commonFields = {\n  'gitHubRepoName': 'my-membership',\n  'gitHubOrgName': 'carved-rock-fitness-gym'\n}\ncommonFields['gitHubApiBaseEndpointUri'] = `https://api.github.com/repos/${commonFields.gitHubOrgName}/${commonFields.gitHubRepoName}`\n\nreturn commonFields"
+      },
+      "typeVersion": 2
+    }
+  ],
+  "active": false,
+  "pinData": {
+    "Listen for Trigger from Github Workflow": [
+      {
+        "json": {
+          "pull_request_number": 204
+        }
+      }
+    ]
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "17951810-1716-46ae-90bb-d698a6062483",
+  "connections": {
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Branch": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get PR Files": {
+      "main": [
+        [
+          {
+            "node": "Get File Contents",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Branch": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Create Code/FilePath Object",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get File Contents": {
+      "main": [
+        [
+          {
+            "node": "Convert Base64 to Text File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Common Fields": {
+      "main": [
+        [
+          {
+            "node": "Get PR GitHub Branch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create GitHub Blob": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create GitHub Tree": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Pull Request": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create GitHub Commit": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get PR GitHub Branch": {
+      "main": [
+        [
+          {
+            "node": "Get Latest Main Branch Commit SHA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect All Files Changed": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert Base64 to Text File": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Code/FilePath Object": {
+      "main": [
+        [
+          {
+            "node": "Collect All Files Changed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Latest Main Branch Tree Hash": {
+      "main": [
+        [
+          {
+            "node": "Get PR Files",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Latest Main Branch Commit SHA": {
+      "main": [
+        [
+          {
+            "node": "Get Latest Main Branch Tree Hash",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Listen for Trigger from Github Workflow": {
+      "main": [
+        [
+          {
+            "node": "Set Common Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

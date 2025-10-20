@@ -1,0 +1,254 @@
+{
+  "id": "wyzRJoRGTlwmZ0JJ",
+  "meta": {
+    "instanceId": "38c7fb933498a5028d938adeb8c37dbb3117d7ec2d546d718be8f13730816a0d",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Social Media Content Generator And Publisher | X, Linkedin",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "position": [
+        200,
+        220
+      ],
+      "parameters": {
+        "options": {},
+        "modelName": "models/gemini-2.0-flash"
+      },
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Td5xMGwy3MYAYRjH",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Receive Post Title",
+      "type": "n8n-nodes-base.formTrigger",
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "4d921ee9-7668-4133-8750-4e35f9fc2353",
+      "parameters": {
+        "options": {},
+        "formTitle": "post",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "post title"
+            }
+          ]
+        },
+        "authentication": "basicAuth",
+        "formDescription": "post"
+      },
+      "credentials": {
+        "httpBasicAuth": {
+          "id": "YoS57iMdTC3pnXR6",
+          "name": "Unnamed credential 2"
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Generate AI Content",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        200,
+        0
+      ],
+      "parameters": {
+        "text": "=\nwrite min 50 word about this topic '{{ $json[\"post title\"] }}'\nfor Linkedin and X platform separately",
+        "options": {},
+        "promptType": "define",
+        "hasOutputParser": true
+      },
+      "typeVersion": 1.7
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Format AI Output",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        360,
+        260
+      ],
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"type\": \"object\",\n  \"properties\": {\n    \"event_name\": {\n      \"type\": \"string\"\n    },\n    \"event_description\": {\n      \"type\": \"string\"\n    },\n    \"platform_posts\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"LinkedIn\": {\n          \"type\": \"object\",\n          \"properties\": {\n            \"post\": {\n              \"type\": \"string\"\n            },\n            \"hashtags\": {\n              \"type\": \"array\",\n              \"items\": {\n                \"type\": \"string\"\n              }\n            },\n            \"call_to_action\": {\n              \"type\": \"string\"\n            }\n          }\n        },\n        \"Twitter\": {\n          \"type\": \"object\",\n          \"properties\": {\n            \"post\": {\n              \"type\": \"string\"\n            },\n            \"hashtags\": {\n              \"type\": \"array\",\n              \"items\": {\n                \"type\": \"string\"\n              }\n            },\n            \"character_limit\": {\n              \"type\": \"integer\"\n            }\n          }\n        }\n      }\n    },\n    \"additional_notes\": {\n      \"type\": \"string\"\n    }\n  }\n}"
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Post to X",
+      "type": "n8n-nodes-base.twitter",
+      "position": [
+        580,
+        -100
+      ],
+      "parameters": {
+        "text": "={{ $json.output.platform_posts.Twitter.post }}",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "twitterOAuth2Api": {
+          "id": "tFoAD5zVouFXHqHV",
+          "name": "X account 4"
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Post to LinkedIn",
+      "type": "n8n-nodes-base.linkedIn",
+      "position": [
+        580,
+        120
+      ],
+      "parameters": {
+        "text": "={{ $json.output.platform_posts.LinkedIn.post }}",
+        "person": "-HtNhNKSsE",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "wssjQBMipjgQPG10",
+          "name": "LinkedIn account 3"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Append Linkedin And X Publishing Responses",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        860,
+        20
+      ],
+      "parameters": {
+        "mode": "combine",
+        "options": {},
+        "combineBy": "combineAll"
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Show Confirmation",
+      "type": "n8n-nodes-base.form",
+      "position": [
+        1080,
+        20
+      ],
+      "webhookId": "9c0b2419-aff6-40dd-95f7-5dfd0a88d46c",
+      "parameters": {
+        "options": {},
+        "operation": "completion",
+        "completionTitle": "Your post has been successfully shared",
+        "completionMessage": "=🔗 View your posts:\n\nX (Twitter): \n[https://x.com/x/status/{{ $json.id }}]\n\nLinkedIn:\n[https://www.linkedin.com/feed/update/{{ $json.urn }}]"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "7b92c25a-8617-44c8-b3b6-c038f01d6bfa",
+  "connections": {
+    "Post to X": {
+      "main": [
+        [
+          {
+            "node": "Append Linkedin And X Publishing Responses",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format AI Output": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Generate AI Content",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post to LinkedIn": {
+      "main": [
+        [
+          {
+            "node": "Append Linkedin And X Publishing Responses",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Receive Post Title": {
+      "main": [
+        [
+          {
+            "node": "Generate AI Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate AI Content": {
+      "main": [
+        [
+          {
+            "node": "Post to X",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Post to LinkedIn",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Generate AI Content",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append Linkedin And X Publishing Responses": {
+      "main": [
+        [
+          {
+            "node": "Show Confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

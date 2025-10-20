@@ -1,0 +1,177 @@
+{
+  "id": "v46oveU08zvihRIO",
+  "meta": {
+    "instanceId": "6feff41aadeb8409737e26476f9d0a45f95eec6a9c16afff8ef87a662455b6df",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "🔴 RedOps Module 4 – Redirect_Proxy_Cloak",
+  "tags": [
+    {
+      "id": "uNqHAlvBtMsP4gFd",
+      "name": "Pro",
+      "createdAt": "2025-07-07T09:34:20.437Z",
+      "updatedAt": "2025-07-07T09:34:20.437Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -560,
+        -40
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "⚡ Trigger RedirectCloak",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        -1940,
+        580
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        -1720,
+        580
+      ],
+      "parameters": {},
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "🔗 Generate Redirect Link",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -1500,
+        580
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "🛰️ Simulate Redirect Hit",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -1220,
+        580
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1320,
+        740
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "📄 Append Redirect Logs",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        -900,
+        580
+      ],
+      "parameters": {},
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -560,
+        220
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -560,
+        460
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "6dd08870-9a70-41fa-97a7-2d82c60e031b",
+  "connections": {
+    "Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "🔗 Generate Redirect Link",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "⚡ Trigger RedirectCloak": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🔗 Generate Redirect Link": {
+      "main": [
+        [
+          {
+            "node": "🛰️ Simulate Redirect Hit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🛰️ Simulate Redirect Hit": {
+      "main": [
+        [
+          {
+            "node": "📄 Append Redirect Logs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

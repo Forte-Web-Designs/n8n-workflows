@@ -1,0 +1,183 @@
+{
+  "id": "veR3QmgYzOAMgekz",
+  "meta": {
+    "instanceId": "06b3271522ae4bedcb94de9dac3219d19e1a4e5fcd0a448a4abc68198b391077"
+  },
+  "name": "Conexion SAP",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When clicking ‘Execute workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Login Data",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "sap_url",
+              "type": "string",
+              "value": ""
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "sap_username",
+              "type": "string",
+              "value": ""
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "sap_password",
+              "type": "string",
+              "value": ""
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "sap_companydb",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "SAP Connection",
+      "type": "n8n-nodes-base.httpRequest",
+      "onError": "continueErrorOutput",
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "url": "={{ $json.sap_url }}Login",
+        "method": "POST",
+        "options": {
+          "allowUnauthorizedCerts": true
+        },
+        "jsonBody": "={\n       \"UserName\": \"{{ $json.sap_username }}\",\n       \"Password\": \"{{ $json.sap_password }}\",\n       \"CompanyDB\": \"{{ $json.sap_companydb }}\"\n}",
+        "sendBody": true,
+        "specifyBody": "json"
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Failed",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        660,
+        100
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "statusCode",
+              "type": "string",
+              "value": "={{ $json.error.status }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "errorMessage",
+              "type": "string",
+              "value": "={{ $json.error.message }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Success",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        660,
+        -100
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "sessionID",
+              "type": "string",
+              "value": "={{ $json.SessionId }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "99dc9b88-369d-4ad1-b42b-f0a7317424ab",
+  "connections": {
+    "SAP Connection": {
+      "main": [
+        [
+          {
+            "node": "Success",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Login Data": {
+      "main": [
+        [
+          {
+            "node": "SAP Connection",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Set Login Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

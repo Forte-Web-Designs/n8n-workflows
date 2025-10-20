@@ -1,0 +1,146 @@
+{
+  "meta": {
+    "instanceId": "e409ea34548a2afe2dffba31130cd1cf2e98ebe2afaeed2a63caf2a0582d1da0"
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extract from File",
+      "type": "n8n-nodes-base.extractFromFile",
+      "position": [
+        220,
+        -80
+      ],
+      "parameters": {
+        "options": {},
+        "operation": "binaryToPropery",
+        "binaryPropertyName": "={{ Object.keys($binary).first() }}"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "SET OUTPUT FILE NAME",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -160,
+        -80
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "binary_key",
+              "type": "string",
+              "value": "={{ Object.keys($binary).first() }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "output_file_name",
+              "type": "string",
+              "value": "SET YOUR OUTPUT FILE NAME AND EXTENSION !! (ex: .mp3 or .png)"
+            }
+          ]
+        },
+        "includeOtherFields": true
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Change Binary Data Type",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        440,
+        -80
+      ],
+      "parameters": {
+        "jsCode": "const myBuffer = Buffer.from($json.data, 'base64');\n\n$input.item.binary = {\n  [$('SET OUTPUT FILE NAME').last().json.binary_key]: await this.helpers.prepareBinaryData(myBuffer, $('SET OUTPUT FILE NAME').last().json.output_file_name)\n};\n\nreturn $input.item;\n"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -320,
+        -420
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 420,
+        "height": 500,
+        "content": "### ⚙️ CONFIGURE HERE ⚙️\n\nThis is the main node you need to edit.\n\n1.  **`output_file_name`**: Change this value to the desired file name and extension. The extension is what determines the new MIME type.\n    *   **Example:** To convert to an MP3, set the value to `audio.mp3`.\n    *   **Example:** To ensure a file is treated as a PNG, set it to `image.png`.\n\n2.  **`binary_key`**: This field is dynamic and automatically finds the name of the incoming binary property. **Do not change this.**"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        140,
+        -340
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 480,
+        "height": 420,
+        "content": "### ⚙️ Core Logic (No Edit Needed)\n\nThese nodes work together to perform the conversion:\n\n1.  **Extract from File:** Converts the binary into text (Base64).\n2.  **Code:** Rebuilds the binary file using the new file name you provided in the previous step.\n\nThis process effectively changes the file's perceived format for other n8n nodes or external services."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Change Binary MimeType/Extension",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "position": [
+        -520,
+        -80
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "typeVersion": 1.1
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Change Binary Data Type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SET OUTPUT FILE NAME": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Change Binary MimeType/Extension": {
+      "main": [
+        [
+          {
+            "node": "SET OUTPUT FILE NAME",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

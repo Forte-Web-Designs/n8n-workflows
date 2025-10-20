@@ -1,0 +1,1041 @@
+{
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Spotify Next",
+      "type": "n8n-nodes-base.spotify",
+      "position": [
+        1300,
+        -40
+      ],
+      "parameters": {
+        "operation": "nextSong"
+      },
+      "credentials": {
+        "spotifyOAuth2Api": {
+          "id": "4AquI6TQMHILfmvx",
+          "name": "Spotify App Credentials"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Spotify Resume",
+      "type": "n8n-nodes-base.spotify",
+      "position": [
+        1300,
+        660
+      ],
+      "parameters": {
+        "operation": "resume"
+      },
+      "credentials": {
+        "spotifyOAuth2Api": {
+          "id": "4AquI6TQMHILfmvx",
+          "name": "Spotify App Credentials"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Spotify Pause",
+      "type": "n8n-nodes-base.spotify",
+      "position": [
+        1300,
+        480
+      ],
+      "parameters": {
+        "operation": "pause"
+      },
+      "credentials": {
+        "spotifyOAuth2Api": {
+          "id": "4AquI6TQMHILfmvx",
+          "name": "Spotify App Credentials"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -361,
+        55
+      ],
+      "parameters": {
+        "width": 611.1911357340722,
+        "height": 291.1542012927053,
+        "content": "### Receive MQTT message from IKEA 5-button Switch, and route actions."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Spotify API - Volume up 5pct",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1300,
+        120
+      ],
+      "parameters": {
+        "url": "https://api.spotify.com/v1/me/player/volume",
+        "method": "PUT",
+        "options": {},
+        "sendQuery": true,
+        "authentication": "predefinedCredentialType",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "=device_id",
+              "value": "={{ $json.device.id }}"
+            },
+            {
+              "name": "volume_percent",
+              "value": "={{ Math.min($json.device.volume_percent + 5, 100) }}"
+            }
+          ]
+        },
+        "nodeCredentialType": "spotifyOAuth2Api"
+      },
+      "credentials": {
+        "spotifyOAuth2Api": {
+          "id": "4AquI6TQMHILfmvx",
+          "name": "Spotify App Credentials"
+        }
+      },
+      "typeVersion": 4.1,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Spotify API - Volume down 5pct",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1300,
+        300
+      ],
+      "parameters": {
+        "url": "https://api.spotify.com/v1/me/player/volume",
+        "method": "PUT",
+        "options": {},
+        "sendQuery": true,
+        "authentication": "predefinedCredentialType",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "device_id",
+              "value": "={{ $json.device.id }}"
+            },
+            {
+              "name": "volume_percent",
+              "value": "={{ Math.max($json.device.volume_percent - 5, 20) }}"
+            }
+          ]
+        },
+        "nodeCredentialType": "spotifyOAuth2Api"
+      },
+      "credentials": {
+        "spotifyOAuth2Api": {
+          "id": "4AquI6TQMHILfmvx",
+          "name": "Spotify App Credentials"
+        }
+      },
+      "typeVersion": 4.1,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note8",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -360,
+        608.2274931489221
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 906.3175117167951,
+        "height": 278.70214810442735,
+        "content": "### Find the target player device (or spotify device group) by name, and activate it."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Spotify API - Get Available Devices",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -260,
+        680
+      ],
+      "parameters": {
+        "url": "https://api.spotify.com/v1/me/player/devices",
+        "options": {},
+        "sendQuery": true,
+        "authentication": "predefinedCredentialType",
+        "queryParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "nodeCredentialType": "spotifyOAuth2Api"
+      },
+      "credentials": {
+        "spotifyOAuth2Api": {
+          "id": "4AquI6TQMHILfmvx",
+          "name": "Spotify App Credentials"
+        }
+      },
+      "typeVersion": 4.1,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extract Individual Devices",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        -60,
+        680
+      ],
+      "parameters": {
+        "options": {},
+        "fieldToSplitOut": "devices"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Select Device by Name to get device_id",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        140,
+        680
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.name }}",
+              "rightValue": "={{ $('Globals').first().json.target_spotify_playback_device_name }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Custom Function 1 - P1",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        880,
+        840
+      ],
+      "parameters": {
+        "url": "https://api.spotify.com/v1/me/player/volume",
+        "method": "PUT",
+        "options": {},
+        "sendQuery": true,
+        "authentication": "predefinedCredentialType",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "volume_percent",
+              "value": "80"
+            }
+          ]
+        },
+        "nodeCredentialType": "spotifyOAuth2Api"
+      },
+      "credentials": {
+        "spotifyOAuth2Api": {
+          "id": "4AquI6TQMHILfmvx",
+          "name": "Spotify App Credentials"
+        }
+      },
+      "typeVersion": 4.1,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Custom Function 2 - P2",
+      "type": "n8n-nodes-base.spotify",
+      "position": [
+        1080,
+        840
+      ],
+      "parameters": {
+        "id": "spotify:track:4PTG3Z6ehGkBFwjybzWkR8"
+      },
+      "credentials": {
+        "spotifyOAuth2Api": {
+          "id": "4AquI6TQMHILfmvx",
+          "name": "Spotify App Credentials"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Custom Function 1 - P3",
+      "type": "n8n-nodes-base.spotify",
+      "position": [
+        1300,
+        840
+      ],
+      "parameters": {
+        "operation": "nextSong"
+      },
+      "credentials": {
+        "spotifyOAuth2Api": {
+          "id": "4AquI6TQMHILfmvx",
+          "name": "Spotify App Credentials"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Spotify API - Activate Target Playback Device",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        360,
+        680
+      ],
+      "parameters": {
+        "url": "https://api.spotify.com/v1/me/player",
+        "method": "PUT",
+        "options": {},
+        "jsonBody": "={\n  \"device_ids\": [\n    \"{{ $('Select Device by Name to get device_id').first().json.id }}\"\n  ],\n  \"play\": true\n}",
+        "sendBody": true,
+        "sendQuery": true,
+        "specifyBody": "json",
+        "authentication": "predefinedCredentialType",
+        "queryParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "nodeCredentialType": "spotifyOAuth2Api"
+      },
+      "credentials": {
+        "spotifyOAuth2Api": {
+          "id": "4AquI6TQMHILfmvx",
+          "name": "Spotify App Credentials"
+        }
+      },
+      "typeVersion": 4.1,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Route to Requested Function",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        900,
+        420
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "outputKey": "=volume_up",
+              "conditions": {
+                "options": {
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $('MQTT Trigger - Ikea Remote Switch').first().json.message }}",
+                    "rightValue": "brightness_up_click"
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "volume_down",
+              "conditions": {
+                "options": {
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "name": "filter.operator.equals",
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $('MQTT Trigger - Ikea Remote Switch').first().json.message }}",
+                    "rightValue": "brightness_down_click"
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "play/pause",
+              "conditions": {
+                "options": {
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "name": "filter.operator.equals",
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $('MQTT Trigger - Ikea Remote Switch').first().json.message }}",
+                    "rightValue": "toggle"
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "custom_function_1",
+              "conditions": {
+                "options": {
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "name": "filter.operator.equals",
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $('MQTT Trigger - Ikea Remote Switch').first().json.message }}",
+                    "rightValue": "brightness_up_hold"
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "custom_function_2",
+              "conditions": {
+                "options": {
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "name": "filter.operator.equals",
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $('MQTT Trigger - Ikea Remote Switch').first().json.message }}",
+                    "rightValue": "brightness_down_hold"
+                  }
+                ]
+              },
+              "renameOutput": true
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Custom Function 2 - P1",
+      "type": "n8n-nodes-base.spotify",
+      "position": [
+        840,
+        1020
+      ],
+      "parameters": {
+        "resource": "playlist",
+        "operation": "getUserPlaylists",
+        "returnAll": true
+      },
+      "credentials": {
+        "spotifyOAuth2Api": {
+          "id": "4AquI6TQMHILfmvx",
+          "name": "Spotify App Credentials"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        1040,
+        1020
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.name }}",
+              "rightValue": "={{ $('Globals').first().json.favorite_playlist_name }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Globals",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -100,
+        160
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "target_spotify_playback_device_name",
+              "type": "string",
+              "value": "My Smart-Speaker Playback Device"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "favorite_playlist_name",
+              "type": "string",
+              "value": "Discover Weekly"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Custom Function 2 - P3",
+      "type": "n8n-nodes-base.spotify",
+      "position": [
+        1260,
+        1020
+      ],
+      "parameters": {
+        "id": "=spotify:playlist:{{ $json.id }}",
+        "operation": "startMusic"
+      },
+      "credentials": {
+        "spotifyOAuth2Api": {
+          "id": "4AquI6TQMHILfmvx",
+          "name": "Spotify App Credentials"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Oops. How was this reached?",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        1080,
+        680
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Spotify API - Get Device Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        440,
+        260
+      ],
+      "parameters": {
+        "url": "https://api.spotify.com/v1/me/player",
+        "options": {},
+        "sendQuery": true,
+        "authentication": "predefinedCredentialType",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "device_id",
+              "value": "={{ $('Globals').first().json.target_spotify_playback_device_id }}"
+            }
+          ]
+        },
+        "nodeCredentialType": "spotifyOAuth2Api"
+      },
+      "credentials": {
+        "spotifyOAuth2Api": {
+          "id": "4AquI6TQMHILfmvx",
+          "name": "Spotify App Credentials"
+        }
+      },
+      "typeVersion": 4.1,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Already playing on Target Device?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        640,
+        300
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $('Spotify API - Get Device Status').first().json.device.name }}",
+              "rightValue": "={{ $('Globals').first().json.target_spotify_playback_device_name }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Is Playing?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1140,
+        520
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "leftValue": "={{ $('Spotify API - Get Device Status').first().json.is_playing && !$('Spotify API - Activate Target Playback Device').isExecuted }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Spotify Prev",
+      "type": "n8n-nodes-base.spotify",
+      "position": [
+        1300,
+        -200
+      ],
+      "parameters": {
+        "operation": "previousSong"
+      },
+      "credentials": {
+        "spotifyOAuth2Api": {
+          "id": "4AquI6TQMHILfmvx",
+          "name": "Spotify App Credentials"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "MQTT Trigger - Remote Switch",
+      "type": "n8n-nodes-base.mqttTrigger",
+      "position": [
+        -280,
+        160
+      ],
+      "parameters": {
+        "topics": "zigbee2mqtt/MyIOTButton1234/action",
+        "options": {
+          "jsonParseBody": true
+        }
+      },
+      "credentials": {
+        "mqtt": {
+          "id": "65ppR4lt7hVNzfVG",
+          "name": "MQTT account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Remote Action -> Function Router",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        100,
+        140
+      ],
+      "parameters": {
+        "rules": {
+          "rules": [
+            {
+              "value2": "arrow_left_click",
+              "outputKey": "left"
+            },
+            {
+              "value2": "arrow_right_click",
+              "outputKey": "right"
+            },
+            {
+              "value2": "brightness_up_click",
+              "outputKey": "up"
+            },
+            {
+              "value2": "brightness_down_click",
+              "outputKey": "down"
+            },
+            {
+              "value2": "toggle",
+              "outputKey": "on_off"
+            },
+            {
+              "value2": "brightness_up_hold",
+              "outputKey": "custom_function_1"
+            },
+            {
+              "value2": "brightness_down_hold",
+              "outputKey": "custom_function_2"
+            }
+          ]
+        },
+        "value1": "={{ $('MQTT Trigger - Ikea Remote Switch').first().json.message }}",
+        "dataType": "string"
+      },
+      "typeVersion": 2
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Custom Function 2 - P3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Globals": {
+      "main": [
+        [
+          {
+            "node": "Remote Action -> Function Router",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Playing?": {
+      "main": [
+        [
+          {
+            "node": "Spotify Pause",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Spotify Resume",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Custom Function 1 - P1": {
+      "main": [
+        [
+          {
+            "node": "Custom Function 2 - P2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Custom Function 2 - P1": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Custom Function 2 - P2": {
+      "main": [
+        [
+          {
+            "node": "Custom Function 1 - P3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Individual Devices": {
+      "main": [
+        [
+          {
+            "node": "Select Device by Name to get device_id",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route to Requested Function": {
+      "main": [
+        [
+          {
+            "node": "Spotify API - Volume up 5pct",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Spotify API - Volume down 5pct",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Is Playing?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Custom Function 1 - P1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Custom Function 2 - P1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Oops. How was this reached?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Spotify API - Get Device Status": {
+      "main": [
+        [
+          {
+            "node": "Already playing on Target Device?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remote Action -> Function Router": {
+      "main": [
+        [
+          {
+            "node": "Spotify Prev",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Spotify Next",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Spotify API - Get Device Status",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Spotify API - Get Device Status",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Spotify API - Get Device Status",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Spotify API - Get Device Status",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Spotify API - Get Device Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Already playing on Target Device?": {
+      "main": [
+        [
+          {
+            "node": "Route to Requested Function",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Spotify API - Get Available Devices",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MQTT Trigger - Ikea Remote Switch": {
+      "main": [
+        [
+          {
+            "node": "Globals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Spotify API - Get Available Devices": {
+      "main": [
+        [
+          {
+            "node": "Extract Individual Devices",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select Device by Name to get device_id": {
+      "main": [
+        [
+          {
+            "node": "Spotify API - Activate Target Playback Device",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Spotify API - Activate Target Playback Device": {
+      "main": [
+        [
+          {
+            "node": "Route to Requested Function",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

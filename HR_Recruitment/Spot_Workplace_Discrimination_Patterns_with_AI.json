@@ -1,0 +1,1850 @@
+{
+  "id": "vzU9QRZsHcyRsord",
+  "meta": {
+    "instanceId": "a9f3b18652ddc96459b459de4fa8fa33252fb820a9e5a1593074f3580352864a",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Spot Workplace Discrimination Patterns with AI",
+  "tags": [
+    {
+      "id": "76EYz9X3GU4PtgSS",
+      "name": "human_resources",
+      "createdAt": "2025-01-30T18:52:17.614Z",
+      "updatedAt": "2025-01-30T18:52:17.614Z"
+    },
+    {
+      "id": "ey2Mx4vNaV8cKvao",
+      "name": "openai",
+      "createdAt": "2024-12-23T07:10:13.400Z",
+      "updatedAt": "2024-12-23T07:10:13.400Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        280,
+        380
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "OpenAI Chat Model1",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        2220,
+        800
+      ],
+      "parameters": {
+        "options": {}
+      },
+      "credentials": {
+        "openAiApi": {
+          "id": "XXXXXX",
+          "name": "OpenAi account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "OpenAI Chat Model2",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        2220,
+        380
+      ],
+      "parameters": {
+        "options": {}
+      },
+      "credentials": {
+        "openAiApi": {
+          "id": "XXXXXX",
+          "name": "OpenAi account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        2940,
+        600
+      ],
+      "parameters": {
+        "mode": "combine",
+        "options": {},
+        "combineBy": "combineByPosition"
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        3840,
+        420
+      ],
+      "parameters": {
+        "options": {}
+      },
+      "credentials": {
+        "openAiApi": {
+          "id": "XXXXXX",
+          "name": "OpenAi account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "SET company_name",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        540,
+        380
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "company_name",
+              "type": "string",
+              "value": "=Twilio"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Define dictionary of demographic keys",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        740,
+        380
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "asian",
+              "type": "string",
+              "value": "Asian"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "hispanic",
+              "type": "string",
+              "value": "Hispanic or Latinx"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "white",
+              "type": "string",
+              "value": "White"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "pacific_islander",
+              "type": "string",
+              "value": "Native Hawaiian or other Pacific Islander"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "black",
+              "type": "string",
+              "value": "Black or African American"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "middle_eastern",
+              "type": "string",
+              "value": "Middle Eastern"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "indigenous",
+              "type": "string",
+              "value": "Indigenous American or Native Alaskan"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "male",
+              "type": "string",
+              "value": "Men"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "female",
+              "type": "string",
+              "value": "Women"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "trans",
+              "type": "string",
+              "value": "Transgender and/or Non-Binary"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "hetero",
+              "type": "string",
+              "value": "Heterosexual"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "lgbtqia",
+              "type": "string",
+              "value": "LGBTQ+"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "nondisabled",
+              "type": "string",
+              "value": "Non-Disabled"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "disabled",
+              "type": "string",
+              "value": "People with Disabilities"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "caregiver",
+              "type": "string",
+              "value": "Caregivers"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "parent",
+              "type": "string",
+              "value": "Parents/Guardians"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "nonparent",
+              "type": "string",
+              "value": "Not a Parent or Caregiver"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "nonveteran",
+              "type": "string",
+              "value": "Non-Veterans"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "veteran",
+              "type": "string",
+              "value": "Veterans"
+            }
+          ]
+        },
+        "includeOtherFields": true
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "ScrapingBee Search Glassdoor",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        940,
+        380
+      ],
+      "parameters": {
+        "url": "https://app.scrapingbee.com/api/v1",
+        "options": {},
+        "sendQuery": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "url",
+              "value": "=https://www.glassdoor.com/Search/results.htm?keyword={{ $json.company_name.toLowerCase().urlEncode() }}"
+            },
+            {
+              "name": "premium_proxy",
+              "value": "true"
+            },
+            {
+              "name": "block_resources",
+              "value": "false"
+            },
+            {
+              "name": "stealth_proxy",
+              "value": "true"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "httpQueryAuth": {
+          "id": "XXXXXX",
+          "name": "ScrapingBee Query Auth"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extract company url path",
+      "type": "n8n-nodes-base.html",
+      "position": [
+        1140,
+        380
+      ],
+      "parameters": {
+        "options": {},
+        "operation": "extractHtmlContent",
+        "extractionValues": {
+          "values": [
+            {
+              "key": "url_path",
+              "attribute": "href",
+              "cssSelector": "body main div a",
+              "returnValue": "attribute"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "ScrapingBee GET company page contents",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1340,
+        380
+      ],
+      "parameters": {
+        "url": "https://app.scrapingbee.com/api/v1",
+        "options": {},
+        "sendQuery": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "url",
+              "value": "=https://www.glassdoor.com{{ $json.url_path }}"
+            },
+            {
+              "name": "premium_proxy",
+              "value": "true"
+            },
+            {
+              "name": "block_resources",
+              "value": "false"
+            },
+            {
+              "name": "stealth_proxy",
+              "value": "true"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "httpQueryAuth": {
+          "id": "XXXXXX",
+          "name": "ScrapingBee Query Auth"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extract reviews page url path",
+      "type": "n8n-nodes-base.html",
+      "position": [
+        1540,
+        380
+      ],
+      "parameters": {
+        "options": {},
+        "operation": "extractHtmlContent",
+        "extractionValues": {
+          "values": [
+            {
+              "key": "url_path",
+              "attribute": "href",
+              "cssSelector": "#reviews a",
+              "returnValue": "attribute"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "ScrapingBee GET Glassdoor Reviews Content",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1760,
+        380
+      ],
+      "parameters": {
+        "url": "https://app.scrapingbee.com/api/v1",
+        "options": {},
+        "sendQuery": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "url",
+              "value": "=https://www.glassdoor.com{{ $json.url_path }}"
+            },
+            {
+              "name": "premium_proxy",
+              "value": "True"
+            },
+            {
+              "name": "block_resources",
+              "value": "False"
+            },
+            {
+              "name": "stealth_proxy",
+              "value": "true"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "httpQueryAuth": {
+          "id": "XXXXXX",
+          "name": "ScrapingBee Query Auth"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extract Overall Review Summary",
+      "type": "n8n-nodes-base.html",
+      "position": [
+        1980,
+        260
+      ],
+      "parameters": {
+        "options": {},
+        "operation": "extractHtmlContent",
+        "extractionValues": {
+          "values": [
+            {
+              "key": "review_summary",
+              "cssSelector": "div[data-test=\"review-summary\"]",
+              "returnValue": "html"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extract Demographics Module",
+      "type": "n8n-nodes-base.html",
+      "position": [
+        1980,
+        520
+      ],
+      "parameters": {
+        "options": {},
+        "operation": "extractHtmlContent",
+        "extractionValues": {
+          "values": [
+            {
+              "key": "demographics_content",
+              "cssSelector": "div[data-test=\"demographics-module\"]",
+              "returnValue": "html"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extract overall ratings and distribution percentages",
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "position": [
+        2200,
+        200
+      ],
+      "parameters": {
+        "text": "={{ $json.review_summary }}",
+        "options": {},
+        "attributes": {
+          "attributes": [
+            {
+              "name": "average_rating",
+              "type": "number",
+              "required": true,
+              "description": "The overall average rating for this company."
+            },
+            {
+              "name": "total_number_of_reviews",
+              "type": "number",
+              "required": true,
+              "description": "The total number of reviews for this company."
+            },
+            {
+              "name": "5_star_distribution_percentage",
+              "type": "number",
+              "required": true,
+              "description": "The percentage distribution of 5 star reviews"
+            },
+            {
+              "name": "4_star_distribution_percentage",
+              "type": "number",
+              "required": true,
+              "description": "The percentage distribution of 4 star reviews"
+            },
+            {
+              "name": "3_star_distribution_percentage",
+              "type": "number",
+              "required": true,
+              "description": "The percentage distribution of 3 star reviews"
+            },
+            {
+              "name": "2_star_distribution_percentage",
+              "type": "number",
+              "required": true,
+              "description": "The percentage distribution of 2 star reviews"
+            },
+            {
+              "name": "1_star_distribution_percentage",
+              "type": "number",
+              "required": true,
+              "description": "The percentage distribution of 1 star reviews"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extract demographic distributions",
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "position": [
+        2200,
+        620
+      ],
+      "parameters": {
+        "text": "={{ $json.demographics_content }}",
+        "options": {
+          "systemPromptTemplate": "You are an expert extraction algorithm.\nOnly extract relevant information from the text.\nIf you do not know the value of an attribute asked to extract, you may use 0 for the attribute's value."
+        },
+        "attributes": {
+          "attributes": [
+            {
+              "name": "asian_average_rating",
+              "type": "number",
+              "required": true,
+              "description": "=The average rating for this company by employees who self identified as asian."
+            },
+            {
+              "name": "asian_total_number_of_reviews",
+              "type": "number",
+              "required": true,
+              "description": "=The number of reviews for this company by employees who self-identified as asian."
+            },
+            {
+              "name": "hispanic_average_rating",
+              "type": "number",
+              "required": true,
+              "description": "=The average rating for this company by employees who self identified as hispanic."
+            },
+            {
+              "name": "hispanic_total_number_of_reviews",
+              "type": "number",
+              "required": true,
+              "description": "=The number of reviews for this company by employees who self-identified as hispanic."
+            },
+            {
+              "name": "white_average_rating",
+              "type": "number",
+              "required": true,
+              "description": "=The average rating for this company by employees who self identified as white."
+            },
+            {
+              "name": "white_total_number_of_reviews",
+              "type": "number",
+              "required": true,
+              "description": "=The number of reviews for this company by employees who self-identified as white."
+            },
+            {
+              "name": "pacific_islander_average_rating",
+              "type": "number",
+              "required": true,
+              "description": "=The average rating for this company by employees who self identified as native hawaiian or pacific islander."
+            },
+            {
+              "name": "pacific_islander_total_number_of_reviews",
+              "type": "number",
+              "required": true,
+              "description": "=The number of reviews for this company by employees who self-identified as native hawaiian or pacific islander."
+            },
+            {
+              "name": "black_average_rating",
+              "type": "number",
+              "required": true,
+              "description": "=The average rating for this company by employees who self identified as black."
+            },
+            {
+              "name": "black_total_number_of_reviews",
+              "type": "number",
+              "required": true,
+              "description": "=The number of reviews for this company by employees who self-identified as black."
+            },
+            {
+              "name": "middle_eastern_average_rating",
+              "type": "number",
+              "required": true,
+              "description": "=The average rating for this company by employees who self identified as middle eastern."
+            },
+            {
+              "name": "middle_eastern_total_number_of_reviews",
+              "type": "number",
+              "required": true,
+              "description": "=The number of reviews for this company by employees who self-identified as middle_eastern."
+            },
+            {
+              "name": "indigenous_average_rating",
+              "type": "number",
+              "required": true,
+              "description": "=The average rating for this company by employees who self identified as indigenous american or native alaskan."
+            },
+            {
+              "name": "indigenous_total_number_of_reviews",
+              "type": "number",
+              "required": true,
+              "description": "=The number of reviews for this company by employees who self-identified as indigenous american or native alaskan."
+            },
+            {
+              "name": "male_average_rating",
+              "type": "number",
+              "required": true,
+              "description": "=The average rating for this company by employees who self identified as men."
+            },
+            {
+              "name": "male_total_number_of_reviews",
+              "type": "number",
+              "required": true,
+              "description": "=The number of reviews for this company by employees who self-identified as men."
+            },
+            {
+              "name": "female_average_rating",
+              "type": "number",
+              "required": true,
+              "description": "=The average rating for this company by employees who self identified as women."
+            },
+            {
+              "name": "female_total_number_of_reviews",
+              "type": "number",
+              "required": true,
+              "description": "=The number of reviews for this company by employees who self-identified as women."
+            },
+            {
+              "name": "trans_average_rating",
+              "type": "number",
+              "required": true,
+              "description": "=The average rating for this company by employees who self identified as transgender and/or non-binary."
+            },
+            {
+              "name": "trans_total_number_of_reviews",
+              "type": "number",
+              "required": true,
+              "description": "=The number of reviews for this company by employees who self-identified as trans and/or non-binary."
+            },
+            {
+              "name": "hetero_average_rating",
+              "type": "number",
+              "required": true,
+              "description": "=The average rating for this company by employees who self identified as heterosexual."
+            },
+            {
+              "name": "hetero_total_number_of_reviews",
+              "type": "number",
+              "required": true,
+              "description": "=The number of reviews for this company by employees who self-identified as heterosexual."
+            },
+            {
+              "name": "lgbtqia_average_rating",
+              "type": "number",
+              "required": true,
+              "description": "=The average rating for this company by employees who self identified as lgbtqia+."
+            },
+            {
+              "name": "lgbtqia_total_number_of_reviews",
+              "type": "number",
+              "required": true,
+              "description": "=The number of reviews for this company by employees who self-identified as lgbtqia+."
+            },
+            {
+              "name": "nondisabled_average_rating",
+              "type": "number",
+              "required": true,
+              "description": "=The average rating for this company by employees who self identified as non-disabled."
+            },
+            {
+              "name": "nondisabled_total_number_of_reviews",
+              "type": "number",
+              "required": true,
+              "description": "=The number of reviews for this company by employees who self-identified as non-disabled."
+            },
+            {
+              "name": "disabled_average_rating",
+              "type": "number",
+              "required": true,
+              "description": "=The average rating for this company by employees who self identified as people with disabilities."
+            },
+            {
+              "name": "disabled_total_number_of_reviews",
+              "type": "number",
+              "required": true,
+              "description": "=The number of reviews for this company by employees who self-identified as people with disabilities."
+            },
+            {
+              "name": "caregiver_average_rating",
+              "type": "number",
+              "required": true,
+              "description": "=The average rating for this company by employees who self identified as caregivers."
+            },
+            {
+              "name": "caregiver_total_number_of_reviews",
+              "type": "number",
+              "required": true,
+              "description": "=The number of reviews for this company by employees who self-identified as caregivers."
+            },
+            {
+              "name": "parent_average_rating",
+              "type": "number",
+              "required": true,
+              "description": "=The average rating for this company by employees who self identified as parents/guardians."
+            },
+            {
+              "name": "parent_total_number_of_reviews",
+              "type": "number",
+              "required": true,
+              "description": "=The number of reviews for this company by employees who self-identified as parents/guardians."
+            },
+            {
+              "name": "nonparent_average_rating",
+              "type": "number",
+              "required": true,
+              "description": "=The average rating for this company by employees who self identified as not a parent or caregiver."
+            },
+            {
+              "name": "nonparent_total_number_of_reviews",
+              "type": "number",
+              "required": true,
+              "description": "=The number of reviews for this company by employees who self-identified as not a parent or guardian."
+            },
+            {
+              "name": "nonveteran_average_rating",
+              "type": "number",
+              "required": true,
+              "description": "=The average rating for this company by employees who self identified as non-veterans."
+            },
+            {
+              "name": "nonveteran_total_number_of_reviews",
+              "type": "number",
+              "required": true,
+              "description": "=The number of reviews for this company by employees who self-identified as non-veterans."
+            },
+            {
+              "name": "veteran_average_rating",
+              "type": "number",
+              "required": true,
+              "description": "=The average rating for this company by employees who self identified as veterans."
+            },
+            {
+              "name": "veteran_total_number_of_reviews",
+              "type": "number",
+              "required": true,
+              "description": "=The number of reviews for this company by employees who self-identified as veterans."
+            }
+          ]
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Define contributions to variance",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        2560,
+        200
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "contribution_to_variance.5_star",
+              "type": "number",
+              "value": "={{ ($json.output['5_star_distribution_percentage'] / 100)  * Math.pow(5 - $json.output.average_rating,2) }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "contribution_to_variance.4_star",
+              "type": "number",
+              "value": "={{ ($json.output['4_star_distribution_percentage'] / 100)  * Math.pow(4 - $json.output.average_rating,2) }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "contribution_to_variance.3_star",
+              "type": "number",
+              "value": "={{ ($json.output['3_star_distribution_percentage'] / 100)  * Math.pow(3 - $json.output.average_rating,2) }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "contribution_to_variance.2_star",
+              "type": "number",
+              "value": "={{ ($json.output['2_star_distribution_percentage'] / 100)  * Math.pow(2 - $json.output.average_rating,2) }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "contribution_to_variance.1_star",
+              "type": "number",
+              "value": "={{ ($json.output['1_star_distribution_percentage'] / 100)  * Math.pow(1 - $json.output.average_rating,2) }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set variance and std_dev",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        2740,
+        200
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "variance",
+              "type": "number",
+              "value": "={{ $json.contribution_to_variance.values().sum() }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "average_rating",
+              "type": "number",
+              "value": "={{ $('Extract overall ratings and distribution percentages').item.json.output.average_rating }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "total_number_of_reviews",
+              "type": "number",
+              "value": "={{ $('Extract overall ratings and distribution percentages').item.json.output.total_number_of_reviews }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "std_dev",
+              "type": "number",
+              "value": "={{ Math.sqrt($json.contribution_to_variance.values().sum()) }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Calculate P-Scores",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        3340,
+        440
+      ],
+      "parameters": {
+        "jsCode": "// Approximate CDF for standard normal distribution\nfunction normSDist(z) {\n  const t = 1 / (1 + 0.3275911 * Math.abs(z));\n  const d = 0.254829592 * t - 0.284496736 * t * t + 1.421413741 * t * t * t - 1.453152027 * t * t * t * t + 1.061405429 * t * t * t * t * t;\n  return 0.5 * (1 + Math.sign(z) * d * Math.exp(-z * z / 2));\n}\n\nfor (const item of $input.all()) {\n  if (!item.json.population_analysis.p_scores) {\n    item.json.population_analysis.p_scores = {};\n  }\n\n  for (const score of Object.keys(item.json.population_analysis.z_scores)) {\n    // Check if review count exists and is greater than zero\n    if (item.json.population_analysis.review_count[score] > 0) {\n      // Apply the p_score formula: 2 * NORM.S.DIST(-ABS(z_score))\n      const p_score = 2 * normSDist(-Math.abs(item.json.population_analysis.z_scores[score]));\n\n      // Store the calculated p_score\n      item.json.population_analysis.p_scores[score] = p_score;\n    } else {\n      // Remove z_scores, effect_sizes, and p_scores for groups with no reviews\n      delete item.json.population_analysis.z_scores[score];\n      delete item.json.population_analysis.effect_sizes[score];\n      delete item.json.population_analysis.p_scores[score];\n    }\n  }\n}\n\nreturn $input.all();"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sort Effect Sizes",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        3540,
+        440
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.effect_sizes",
+              "type": "object",
+              "value": "={{ Object.fromEntries(Object.entries($json.population_analysis.effect_sizes).sort(([,a],[,b]) => a-b )) }}"
+            }
+          ]
+        },
+        "includeOtherFields": true
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Calculate Z-Scores and Effect Sizes",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        3140,
+        600
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.z_scores.asian",
+              "type": "number",
+              "value": "={{ ($json.output.asian_average_rating - $json.average_rating) / ($json.std_dev / Math.sqrt($json.output.asian_total_number_of_reviews)) }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.effect_sizes.asian",
+              "type": "number",
+              "value": "={{ ($json.output.asian_average_rating - $json.average_rating) / $json.std_dev }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.z_scores.hispanic",
+              "type": "number",
+              "value": "={{ ($json.output.hispanic_average_rating - $json.average_rating) / ($json.std_dev / Math.sqrt($json.output.hispanic_total_number_of_reviews)) }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.z_scores.white",
+              "type": "number",
+              "value": "={{ ($json.output.white_average_rating - $json.average_rating) / ($json.std_dev / Math.sqrt($json.output.white_total_number_of_reviews)) }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.z_scores.pacific_islander",
+              "type": "number",
+              "value": "={{ ($json.output.pacific_islander_average_rating - $json.average_rating) / ($json.std_dev / Math.sqrt($json.output.pacific_islander_total_number_of_reviews)) }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.z_scores.black",
+              "type": "number",
+              "value": "={{ ($json.output.black_average_rating - $json.average_rating) / ($json.std_dev / Math.sqrt($json.output.black_total_number_of_reviews)) }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.z_scores.middle_eastern",
+              "type": "number",
+              "value": "={{ ($json.output.middle_eastern_average_rating - $json.average_rating) / ($json.std_dev / Math.sqrt($json.output.middle_eastern_total_number_of_reviews)) }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.z_scores.indigenous",
+              "type": "number",
+              "value": "={{ ($json.output.indigenous_average_rating - $json.average_rating) / ($json.std_dev / Math.sqrt($json.output.indigenous_total_number_of_reviews)) }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.z_scores.male",
+              "type": "number",
+              "value": "={{ ($json.output.male_average_rating - $json.average_rating) / ($json.std_dev / Math.sqrt($json.output.male_total_number_of_reviews)) }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.z_scores.female",
+              "type": "number",
+              "value": "={{ ($json.output.female_average_rating - $json.average_rating) / ($json.std_dev / Math.sqrt($json.output.female_total_number_of_reviews)) }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.z_scores.trans",
+              "type": "number",
+              "value": "={{ ($json.output.trans_average_rating - $json.average_rating) / ($json.std_dev / Math.sqrt($json.output.trans_total_number_of_reviews)) }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.z_scores.hetero",
+              "type": "number",
+              "value": "={{ ($json.output.hetero_average_rating - $json.average_rating) / ($json.std_dev / Math.sqrt($json.output.hetero_total_number_of_reviews)) }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.z_scores.lgbtqia",
+              "type": "number",
+              "value": "={{ ($json.output.lgbtqia_average_rating - $json.average_rating) / ($json.std_dev / Math.sqrt($json.output.lgbtqia_total_number_of_reviews)) }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.z_scores.nondisabled",
+              "type": "number",
+              "value": "={{ ($json.output.nondisabled_average_rating - $json.average_rating) / ($json.std_dev / Math.sqrt($json.output.nondisabled_total_number_of_reviews)) }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.z_scores.disabled",
+              "type": "number",
+              "value": "={{ ($json.output.disabled_average_rating - $json.average_rating) / ($json.std_dev / Math.sqrt($json.output.disabled_total_number_of_reviews)) }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.z_scores.caregiver",
+              "type": "number",
+              "value": "={{ ($json.output.caregiver_average_rating - $json.average_rating) / ($json.std_dev / Math.sqrt($json.output.caregiver_total_number_of_reviews)) }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.z_scores.parent",
+              "type": "number",
+              "value": "={{ ($json.output.parent_average_rating - $json.average_rating) / ($json.std_dev / Math.sqrt($json.output.parent_total_number_of_reviews)) }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.z_scores.nonparent",
+              "type": "number",
+              "value": "={{ ($json.output.nonparent_average_rating - $json.average_rating) / ($json.std_dev / Math.sqrt($json.output.nonparent_total_number_of_reviews)) }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.z_scores.nonveteran",
+              "type": "number",
+              "value": "={{ ($json.output.nonveteran_average_rating - $json.average_rating) / ($json.std_dev / Math.sqrt($json.output.nonveteran_total_number_of_reviews)) }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.z_scores.veteran",
+              "type": "number",
+              "value": "={{ ($json.output.veteran_average_rating - $json.average_rating) / ($json.std_dev / Math.sqrt($json.output.veteran_total_number_of_reviews)) }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.effect_sizes.hispanic",
+              "type": "number",
+              "value": "={{ ($json.output.hispanic_average_rating - $json.average_rating) / $json.std_dev }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.effect_sizes.white",
+              "type": "number",
+              "value": "={{ ($json.output.white_average_rating - $json.average_rating) / $json.std_dev }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.effect_sizes.pacific_islander",
+              "type": "number",
+              "value": "={{ ($json.output.pacific_islander_average_rating - $json.average_rating) / $json.std_dev }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.effect_sizes.black",
+              "type": "number",
+              "value": "={{ ($json.output.black_average_rating - $json.average_rating) / $json.std_dev }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.effect_sizes.middle_eastern",
+              "type": "number",
+              "value": "={{ ($json.output.middle_eastern_average_rating - $json.average_rating) / $json.std_dev }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.effect_sizes.indigenous",
+              "type": "number",
+              "value": "={{ ($json.output.indigenous_average_rating - $json.average_rating) / $json.std_dev }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.effect_sizes.male",
+              "type": "number",
+              "value": "={{ ($json.output.male_average_rating - $json.average_rating) / $json.std_dev }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.effect_sizes.female",
+              "type": "number",
+              "value": "={{ ($json.output.female_average_rating - $json.average_rating) / $json.std_dev }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.effect_sizes.trans",
+              "type": "number",
+              "value": "={{ ($json.output.trans_average_rating - $json.average_rating) / $json.std_dev }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.effect_sizes.hetero",
+              "type": "number",
+              "value": "={{ ($json.output.hetero_average_rating - $json.average_rating) / $json.std_dev }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.effect_sizes.lgbtqia",
+              "type": "number",
+              "value": "={{ ($json.output.lgbtqia_average_rating - $json.average_rating) / $json.std_dev }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.effect_sizes.nondisabled",
+              "type": "number",
+              "value": "={{ ($json.output.nondisabled_average_rating - $json.average_rating) / $json.std_dev }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.effect_sizes.disabled",
+              "type": "number",
+              "value": "={{ ($json.output.disabled_average_rating - $json.average_rating) / $json.std_dev }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.effect_sizes.caregiver",
+              "type": "number",
+              "value": "={{ ($json.output.caregiver_average_rating - $json.average_rating) / $json.std_dev }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.effect_sizes.parent",
+              "type": "number",
+              "value": "={{ ($json.output.parent_average_rating - $json.average_rating) / $json.std_dev }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.effect_sizes.nonparent",
+              "type": "number",
+              "value": "={{ ($json.output.nonparent_average_rating - $json.average_rating) / $json.std_dev }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.effect_sizes.nonveteran",
+              "type": "number",
+              "value": "={{ ($json.output.nonveteran_average_rating - $json.average_rating) / $json.std_dev }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.effect_sizes.veteran",
+              "type": "number",
+              "value": "={{ ($json.output.veteran_average_rating - $json.average_rating) / $json.std_dev }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.review_count.asian",
+              "type": "number",
+              "value": "={{ $json.output.asian_total_number_of_reviews }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.review_count.hispanic",
+              "type": "number",
+              "value": "={{ $json.output.hispanic_total_number_of_reviews }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.review_count.pacific_islander",
+              "type": "number",
+              "value": "={{ $json.output.pacific_islander_total_number_of_reviews }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.review_count.black",
+              "type": "number",
+              "value": "={{ $json.output.black_total_number_of_reviews }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.review_count.middle_eastern",
+              "type": "number",
+              "value": "={{ $json.output.middle_eastern_total_number_of_reviews }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.review_count.indigenous",
+              "type": "number",
+              "value": "={{ $json.output.indigenous_total_number_of_reviews }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.review_count.male",
+              "type": "number",
+              "value": "={{ $json.output.male_total_number_of_reviews }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.review_count.female",
+              "type": "number",
+              "value": "={{ $json.output.female_total_number_of_reviews }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.review_count.trans",
+              "type": "number",
+              "value": "={{ $json.output.trans_total_number_of_reviews }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.review_count.hetero",
+              "type": "number",
+              "value": "={{ $json.output.hetero_total_number_of_reviews }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.review_count.lgbtqia",
+              "type": "number",
+              "value": "={{ $json.output.lgbtqia_total_number_of_reviews }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.review_count.nondisabled",
+              "type": "number",
+              "value": "={{ $json.output.nondisabled_total_number_of_reviews }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.review_count.disabled",
+              "type": "number",
+              "value": "={{ $json.output.disabled_total_number_of_reviews }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.review_count.caregiver",
+              "type": "number",
+              "value": "={{ $json.output.caregiver_total_number_of_reviews }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.review_count.parent",
+              "type": "number",
+              "value": "={{ $json.output.parent_total_number_of_reviews }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.review_count.nonparent",
+              "type": "number",
+              "value": "={{ $json.output.nonparent_total_number_of_reviews }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.review_count.nonveteran",
+              "type": "number",
+              "value": "={{ $json.output.nonveteran_total_number_of_reviews }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "population_analysis.review_count.veteran",
+              "type": "number",
+              "value": "={{ $json.output.veteran_total_number_of_reviews }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Format dataset for scatterplot",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        3340,
+        760
+      ],
+      "parameters": {
+        "jsCode": "// Iterate through the input data and format the dataset for QuickChart\nfor (const item of $input.all()) {\n  // Ensure the data object exists and initialize datasets\n  item.json.data = {\n    datasets: []\n  };\n\n  const z_scores = item.json.population_analysis.z_scores;\n  const effect_sizes = item.json.population_analysis.effect_sizes;\n  const review_count = item.json.population_analysis.review_count;\n\n  // Ensure z_scores, effect_sizes, and review_count are defined and are objects\n  if (z_scores && effect_sizes && review_count && typeof z_scores === 'object' && typeof effect_sizes === 'object' && typeof review_count === 'object') {\n    // Initialize the dataset object\n    const dataset = {\n      label: 'Demographics Data',\n      data: []\n    };\n\n    // Iterate through the demographic keys\n    for (const key in z_scores) {\n      // Check if review count for the demographic is greater than 0\n      if (z_scores.hasOwnProperty(key) && effect_sizes.hasOwnProperty(key) && review_count[key] > 0) {\n\n        // Add each demographic point to the dataset\n        dataset.data.push({\n          x: z_scores[key], // x = z_score\n          y: effect_sizes[key], // y = effect_size\n          label: $('Define dictionary of demographic keys').first().json[key],\n        });\n      }\n    }\n\n    // Only add the dataset if it contains data\n    if (dataset.data.length > 0) {\n      item.json.data.datasets.push(dataset);\n    }\n\n    delete item.json.population_analysis\n  }\n}\n\n// Return the updated input with the data object containing datasets and labels\nreturn $input.all();\n"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Specify additional parameters for scatterplot",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        3540,
+        760
+      ],
+      "parameters": {
+        "options": {
+          "ignoreConversionErrors": false
+        },
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "type",
+              "type": "string",
+              "value": "scatter"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "options",
+              "type": "object",
+              "value": "={\n    \"title\": {\n      \"display\": true,\n      \"position\": \"top\",\n      \"fontSize\": 12,\n      \"fontFamily\": \"sans-serif\",\n      \"fontColor\": \"#666666\",\n      \"fontStyle\": \"bold\",\n      \"padding\": 10,\n      \"lineHeight\": 1.2,\n      \"text\": \"{{ $('SET company_name').item.json.company_name }} Workplace Population Bias\"\n    },\n    \"legend\": {\n      \"display\": false\n    },\n    \"scales\": {\n      \"xAxes\": [\n        {\n          \"scaleLabel\": {\n            \"display\": true,\n            \"labelString\": \"Z-Score\",\n            \"fontColor\": \"#666666\",\n            \"fontSize\": 12,\n            \"fontFamily\": \"sans-serif\"\n          }\n        }\n      ],\n      \"yAxes\": [\n        {\n          \"scaleLabel\": {\n            \"display\": true,\n            \"labelString\": \"Effect Score\",\n            \"fontColor\": \"#666666\",\n            \"fontSize\": 12,\n            \"fontFamily\": \"sans-serif\"\n          }\n        }\n      ]\n    },\n    \"plugins\": {\n      \"datalabels\": {\n        \"display\": true,\n        \"align\": \"top\",\n        \"anchor\": \"center\",\n        \"backgroundColor\": \"#eee\",\n        \"borderColor\": \"#ddd\",\n        \"borderRadius\": 6,\n        \"borderWidth\": 1,\n        \"padding\": 4,\n        \"color\": \"#000\",\n        \"font\": {\n          \"family\": \"sans-serif\",\n          \"size\": 10,\n          \"style\": \"normal\"\n        }\n      }\n    }\n  }"
+            }
+          ]
+        },
+        "includeOtherFields": true
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Quickchart Scatterplot",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        3740,
+        760
+      ],
+      "parameters": {
+        "url": "https://quickchart.io/chart",
+        "options": {},
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "c",
+              "value": "={{ $json.toJsonString() }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "encoding",
+              "value": "url"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "QuickChart Bar Chart",
+      "type": "n8n-nodes-base.quickChart",
+      "position": [
+        3740,
+        560
+      ],
+      "parameters": {
+        "data": "={{ $json.population_analysis.effect_sizes.values() }}",
+        "output": "bar_chart",
+        "labelsMode": "array",
+        "labelsArray": "={{ $json.population_analysis.effect_sizes.keys() }}",
+        "chartOptions": {
+          "format": "png"
+        },
+        "datasetOptions": {
+          "label": "={{ $('SET company_name').item.json.company_name }} Effect Size on Employee Experience"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        480,
+        40
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 3741.593083126444,
+        "height": 1044.8111554136713,
+        "content": "# Spot Workplace Discrimination Patterns using ScrapingBee, Glassdoor, OpenAI, and QuickChart\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        900,
+        180
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 1237.3377621763516,
+        "height": 575.9439659309116,
+        "content": "## Use ScrapingBee to gather raw data from Glassdoor"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        920,
+        240
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 804.3951263154196,
+        "height": 125.73173301324687,
+        "content": "### Due to javascript restrictions, a normal HTTP request cannot be used to gather user-reported details from Glassdoor. \n\nInstead, [ScrapingBee](https://www.scrapingbee.com/) offers a great tool with a very generous package of free tokens per month, which works out to roughly 4-5 runs of this workflow."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2180,
+        99.69933502879758
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 311.0523273992095,
+        "height": 843.8786512173932,
+        "content": "## Extract details with AI"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2516.1138215303854,
+        100
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 423.41585047129973,
+        "height": 309.71740416262054,
+        "content": "### Calculate variance and standard deviation from review rating distributions."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3320,
+        706.46982689582
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 639.5579220386832,
+        "height": 242.80759628871897,
+        "content": "## Formatting datasets for Scatterplot"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note7",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        500,
+        120
+      ],
+      "parameters": {
+        "width": 356.84794255678776,
+        "height": 186.36110628732342,
+        "content": "## How this workflow works\n1. Replace ScrapingBee and OpenAI credentials\n2. Replace company_name with company of choice (workflow performs better with larger US-based organizations)\n3. Preview QuickChart data visualizations and AI data analysis"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note8",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        500,
+        880
+      ],
+      "parameters": {
+        "color": 6,
+        "width": 356.84794255678776,
+        "height": 181.54335665904924,
+        "content": "### Inspired by [Wes Medford's Medium Post](https://medium.com/@wryanmedford/an-open-letter-to-twilios-leadership-f06f661ecfb4)\n\nWes performed the initial data analysis highlighting problematic behaviors at Twilio. I wanted to try and democratize the data analysis they performed for those less technical.\n\n**Hi, Wes!**"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note9",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        4020,
+        880
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 847.5931795867759,
+        "height": 522.346478008115,
+        "content": "![image](https://quickchart.io/chart?c=%7B%0A%20%20%22type%22%3A%20%22scatter%22%2C%0A%20%20%22data%22%3A%20%7B%0A%20%20%20%20%22datasets%22%3A%20%5B%0A%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%22label%22%3A%20%22Demographics%20Data%22%2C%0A%20%20%20%20%20%20%20%20%22data%22%3A%20%5B%0A%20%20%20%20%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%22x%22%3A%201.1786657494327952%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22y%22%3A%200.16190219204909295%0A%20%20%20%20%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%22x%22%3A%200.5119796850491362%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22y%22%3A%200.0809510960245463%0A%20%20%20%20%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%22x%22%3A%20-0.9300572848378476%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22y%22%3A%20-0.16190219204909329%0A%20%20%20%20%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%22x%22%3A%20-0.42835293687811976%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22y%22%3A%20-0.16190219204909329%0A%20%20%20%20%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%22x%22%3A%20-1.0890856121128139%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22y%22%3A%20-0.08095109602454664%0A%20%20%20%20%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%22x%22%3A%20-1.7362075843299012%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22y%22%3A%20-0.16190219204909329%0A%20%20%20%20%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%22x%22%3A%20-2.9142394568836774%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22y%22%3A%20-0.971413152294559%0A%20%20%20%20%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%22x%22%3A%20-1.2088576542791578%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22y%22%3A%20-0.08095109602454664%0A%20%20%20%20%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%22x%22%3A%20-2.5276971632072494%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22y%22%3A%20-0.4047554801227329%0A%20%20%20%20%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%22x%22%3A%200%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22y%22%3A%200%0A%20%20%20%20%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%22x%22%3A%20-5.504674529669168%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22y%22%3A%20-1.376168632417292%0A%20%20%20%20%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%22x%22%3A%20-0.8412684674574105%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22y%22%3A%20-0.24285328807363996%0A%20%20%20%20%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%22x%22%3A%20-2.896194457023989%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22y%22%3A%20-0.32380438409818657%0A%20%20%20%20%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%22x%22%3A%20-1.0303392409819254%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22y%22%3A%20-0.08095109602454664%0A%20%20%20%20%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%22x%22%3A%20-1.2670850749479952%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22y%22%3A%20-0.08095109602454664%0A%20%20%20%20%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%22x%22%3A%201.535939055147413%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22y%22%3A%200.4857065761472792%0A%20%20%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20%5D%0A%20%20%20%20%20%20%7D%0A%20%20%20%20%5D%2C%0A%20%20%20%20%22labels%22%3A%20%5B%0A%20%20%20%20%20%20%22asian%22%2C%0A%20%20%20%20%20%20%22hispanic%22%2C%0A%20%20%20%20%20%20%22black%22%2C%0A%20%20%20%20%20%20%22middle_eastern%22%2C%0A%20%20%20%20%20%20%22male%22%2C%0A%20%20%20%20%20%20%22female%22%2C%0A%20%20%20%20%20%20%22trans%22%2C%0A%20%20%20%20%20%20%22hetero%22%2C%0A%20%20%20%20%20%20%22lgbtqia%22%2C%0A%20%20%20%20%20%20%22nondisabled%22%2C%0A%20%20%20%20%20%20%22disabled%22%2C%0A%20%20%20%20%20%20%22caregiver%22%2C%0A%20%20%20%20%20%20%22parent%22%2C%0A%20%20%20%20%20%20%22nonparent%22%2C%0A%20%20%20%20%20%20%22nonveteran%22%2C%0A%20%20%20%20%20%20%22veteran%22%0A%20%20%20%20%5D%0A%20%20%7D%2C%0A%20%20%22options%22%3A%20%7B%0A%20%20%20%20%22title%22%3A%20%7B%0A%20%20%20%20%20%20%22display%22%3A%20true%2C%0A%20%20%20%20%20%20%22position%22%3A%20%22top%22%2C%0A%20%20%20%20%20%20%22fontSize%22%3A%2012%2C%0A%20%20%20%20%20%20%22fontFamily%22%3A%20%22sans-serif%22%2C%0A%20%20%20%20%20%20%22fontColor%22%3A%20%22%23666666%22%2C%0A%20%20%20%20%20%20%22fontStyle%22%3A%20%22bold%22%2C%0A%20%20%20%20%20%20%22padding%22%3A%2010%2C%0A%20%20%20%20%20%20%22lineHeight%22%3A%201.2%2C%0A%20%20%20%20%20%20%22text%22%3A%20%22Twilio%20Workplace%20Population%20Bias%22%0A%20%20%20%20%7D%2C%0A%20%20%20%20%22legend%22%3A%20%7B%0A%20%20%20%20%20%20%22display%22%3A%20false%0A%20%20%20%20%7D%2C%0A%20%20%20%20%22scales%22%3A%20%7B%0A%20%20%20%20%20%20%22xAxes%22%3A%20%5B%0A%20%20%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%20%20%22scaleLabel%22%3A%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%22display%22%3A%20true%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22labelString%22%3A%20%22Z-Score%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22fontColor%22%3A%20%22%23666666%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22fontSize%22%3A%2012%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22fontFamily%22%3A%20%22sans-serif%22%0A%20%20%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%5D%2C%0A%20%20%20%20%20%20%22yAxes%22%3A%20%5B%0A%20%20%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20%20%20%22scaleLabel%22%3A%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%22display%22%3A%20true%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22labelString%22%3A%20%22Effect%20Score%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22fontColor%22%3A%20%22%23666666%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22fontSize%22%3A%2012%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%22fontFamily%22%3A%20%22sans-serif%22%0A%20%20%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%5D%0A%20%20%20%20%7D%2C%0A%20%20%20%20%22plugins%22%3A%20%7B%0A%20%20%20%20%20%20%22datalabels%22%3A%20%7B%0A%20%20%20%20%20%20%20%20%22display%22%3A%20true%2C%0A%20%20%20%20%20%20%20%20%22align%22%3A%20%22top%22%2C%0A%20%20%20%20%20%20%20%20%22anchor%22%3A%20%22center%22%2C%0A%20%20%20%20%20%20%20%20%22backgroundColor%22%3A%20%22%23eee%22%2C%0A%20%20%20%20%20%20%20%20%22borderColor%22%3A%20%22%23ddd%22%2C%0A%20%20%20%20%20%20%20%20%22borderRadius%22%3A%206%2C%0A%20%20%20%20%20%20%20%20%22borderWidth%22%3A%201%2C%0A%20%20%20%20%20%20%20%20%22padding%22%3A%204%2C%0A%20%20%20%20%20%20%20%20%22color%22%3A%20%22%23000%22%2C%0A%20%20%20%20%20%20%20%20%22font%22%3A%20%7B%0A%20%20%20%20%20%20%20%20%20%20%22family%22%3A%20%22sans-serif%22%2C%0A%20%20%20%20%20%20%20%20%20%20%22size%22%3A%2010%2C%0A%20%20%20%20%20%20%20%20%20%20%22style%22%3A%20%22normal%22%0A%20%20%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%20%20%22formatter%22%3A%20function(value%2C%20context)%20%7B%0A%20%20%20%20%20%20%20%20%20%20var%20idx%20%3D%20context.dataIndex%3B%0A%20%20%20%20%20%20%20%20%20%20return%20context.chart.data.labels%5Bidx%5D%3B%0A%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%7D%0A%20%20%20%20%7D%0A%20%20%7D%0A%7D%0A#full-width)"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note10",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3980,
+        800
+      ],
+      "parameters": {
+        "color": 6,
+        "width": 989.7621518164046,
+        "height": 636.6345107975716,
+        "content": "## Example Scatterplot output"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note11",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2540,
+        800
+      ],
+      "parameters": {
+        "color": 6,
+        "width": 737.6316136259719,
+        "height": 444.9087184962878,
+        "content": "## Glossary\n**Z-Score** – A statistical measure that indicates how many standard deviations a data point is from the mean. In this analysis, a negative z-score suggests a group rates their workplace experience lower than the average, while a positive z-score suggests a better-than-average experience.\n\n**Effect Size** – A measure of the magnitude of difference between groups. Larger negative effect sizes indicate a more substantial disparity in workplace experiences for certain groups, making it useful for identifying meaningful gaps beyond just statistical significance.\n\n**P-Score (P-Value)** – The probability that the observed differences occurred by chance. A lower p-score (typically below 0.05) suggests the difference is statistically significant and unlikely to be random. In this analysis, high p-scores confirm that the disparities in ratings for marginalized groups are unlikely to be due to chance alone.\n\n### Relevance to This Analysis\nThese metrics help quantify workplace disparities among demographic groups. Z-scores show which groups report better or worse experiences, effect sizes reveal the severity of these differences, and p-scores confirm whether the disparities are statistically meaningful. This data allows for a more informed discussion about workplace equity and areas needing improvement."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note12",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        4140,
+        80
+      ],
+      "parameters": {
+        "color": 6,
+        "width": 643.5995639515581,
+        "height": 646.0030521944287,
+        "content": "## Example AI Analysis (Twilio Example)\n\n### Key Takeaways\n1. **Significant Disparity Among Disabled Employees**\nDisabled employees reported the lowest average ratings, with a z-score of -5.50, indicating a far worse experience compared to their non-disabled peers. \n2. **LGBTQIA Community's Challenges**\nMembers of the LGBTQIA community showed significantly lower ratings (z-score of -2.53), suggesting they may experience a workplace environment that is less inclusive or supportive compared to others.\n3. **Transgender Experiences Are Particularly Negative**\nTransgender employees rated their experiences considerably lower (z-score of -2.91), highlighting a critical area for improvement in workplace culture and acceptance.\n4. **Veterans Report Higher Satisfaction**\nIn contrast, veterans had the highest ratings (z-score of 1.54), which could indicate a supportive environment or programs tailored to their needs.\n5. **Overall Gender Discrepancies**\nA noticeable gap exists in average ratings by gender, with female employees scoring below male employees, suggesting potential gender biases or challenges in workplace dynamics.\n\n### Employee Experiences\n#### Perceptions of Workplace Environment\nFor members of groups reporting significantly worse experiences, such as disabled, transgender, and LGBTQIA employees, the workplace may feel alienating or unwelcoming. These individuals might perceive that their contributions are undervalued or overlooked and that necessary support systems are lacking, creating a culture of exclusion rather than one of inclusivity. This feeling of being marginalized can lead to poorer engagement, higher turnover rates, and diminished overall job satisfaction, adversely impacting both employees and the organization."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Text Analysis of Bias Data",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "position": [
+        3720,
+        280
+      ],
+      "parameters": {
+        "text": "=This data compares the average rating given by different demographic groups against a baseline (the overall mean rating).\n\nObjective:\n1. Analyze the data and offer between 2 and 5 key takeaways with a title and short (one-sentence) summary.\n2. Below the key takeaways, Include a heading called \"Employee Experiences\". Under this heading, include a subheader and paragraph describing the possible perception of the workplace for members of any groups reporting significantly worse (or better) experiences than others.\n3. Ensure there are between 2-5 key takeaways and employee experiences\n\nData for analysis:\n{{ $json.population_analysis.toJsonString() }}",
+        "promptType": "define"
+      },
+      "typeVersion": 1.4
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "ff1df786-ebaf-4ed0-aeca-1872b93ef275",
+  "connections": {
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Calculate Z-Scores and Effect Sizes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SET company_name": {
+      "main": [
+        [
+          {
+            "node": "Define dictionary of demographic keys",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Text Analysis of Bias Data",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sort Effect Sizes": {
+      "main": [
+        [
+          {
+            "node": "QuickChart Bar Chart",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Text Analysis of Bias Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate P-Scores": {
+      "main": [
+        [
+          {
+            "node": "Sort Effect Sizes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Extract demographic distributions",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Extract overall ratings and distribution percentages",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract company url path": {
+      "main": [
+        [
+          {
+            "node": "ScrapingBee GET company page contents",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set variance and std_dev": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Demographics Module": {
+      "main": [
+        [
+          {
+            "node": "Extract demographic distributions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ScrapingBee Search Glassdoor": {
+      "main": [
+        [
+          {
+            "node": "Extract company url path",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract reviews page url path": {
+      "main": [
+        [
+          {
+            "node": "ScrapingBee GET Glassdoor Reviews Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Overall Review Summary": {
+      "main": [
+        [
+          {
+            "node": "Extract overall ratings and distribution percentages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format dataset for scatterplot": {
+      "main": [
+        [
+          {
+            "node": "Specify additional parameters for scatterplot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Define contributions to variance": {
+      "main": [
+        [
+          {
+            "node": "Set variance and std_dev",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract demographic distributions": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "SET company_name",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate Z-Scores and Effect Sizes": {
+      "main": [
+        [
+          {
+            "node": "Calculate P-Scores",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Format dataset for scatterplot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Define dictionary of demographic keys": {
+      "main": [
+        [
+          {
+            "node": "ScrapingBee Search Glassdoor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ScrapingBee GET company page contents": {
+      "main": [
+        [
+          {
+            "node": "Extract reviews page url path",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ScrapingBee GET Glassdoor Reviews Content": {
+      "main": [
+        [
+          {
+            "node": "Extract Demographics Module",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Extract Overall Review Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Specify additional parameters for scatterplot": {
+      "main": [
+        [
+          {
+            "node": "Quickchart Scatterplot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract overall ratings and distribution percentages": {
+      "main": [
+        [
+          {
+            "node": "Define contributions to variance",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

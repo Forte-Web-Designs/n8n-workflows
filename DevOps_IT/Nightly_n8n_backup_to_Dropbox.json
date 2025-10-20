@@ -1,0 +1,507 @@
+{
+  "meta": {
+    "instanceId": "257476b1ef58bf3cb6a46e65fac7ee34a53a5e1a8492d5c6e4da5f87c9b82833",
+    "templateId": "2075"
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        380,
+        240
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "PURGE DAYS",
+      "type": "n8n-nodes-base.dateTime",
+      "position": [
+        920,
+        460
+      ],
+      "parameters": {
+        "options": {},
+        "duration": 30,
+        "magnitude": "={{ $now }}",
+        "operation": "subtractFromDate"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "DELETE OLD BACKUPS",
+      "type": "n8n-nodes-base.dropbox",
+      "position": [
+        1520,
+        460
+      ],
+      "parameters": {
+        "path": "={{ $json.pathDisplay }}",
+        "operation": "delete",
+        "authentication": "oAuth2"
+      },
+      "credentials": {
+        "dropboxOAuth2Api": {
+          "id": "28",
+          "name": "Dropbox account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        820,
+        -20
+      ],
+      "parameters": {
+        "width": 932.4394074276975,
+        "height": 223.80675203725258,
+        "content": "MOVE CURRENT BACKUPS TO OLD FOLDER"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        820,
+        220
+      ],
+      "parameters": {
+        "width": 931.4765002625034,
+        "height": 185.32013969732247,
+        "content": "BACKUP ALL CURRENT WORKFLOWS"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        817.111278504417,
+        420
+      ],
+      "parameters": {
+        "width": 932.4394074276973,
+        "height": 203.55064027939466,
+        "content": "PURGE BACKUPS OLDER THEN 30 DAYS\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "GET WORKFLOWS",
+      "type": "n8n-nodes-base.n8n",
+      "position": [
+        1100,
+        260
+      ],
+      "parameters": {
+        "filters": {}
+      },
+      "credentials": {
+        "n8nApi": {
+          "id": "9zn8iY4B9oVtPrcc",
+          "name": "n8n account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "MAKE JSON FILES",
+      "type": "n8n-nodes-base.moveBinaryData",
+      "position": [
+        1300,
+        260
+      ],
+      "parameters": {
+        "mode": "jsonToBinary",
+        "options": {
+          "fileName": "={{ $json.name }}"
+        }
+      },
+      "notesInFlow": true,
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "UPLOAD WORKFLOWS",
+      "type": "n8n-nodes-base.dropbox",
+      "position": [
+        1520,
+        260
+      ],
+      "parameters": {
+        "path": "={{ $('DESTINATION FOLDER').last().json.folder }}{{ $('GET WORKFLOWS').item.json.name }}.json",
+        "binaryData": true,
+        "authentication": "oAuth2"
+      },
+      "credentials": {
+        "dropboxOAuth2Api": {
+          "id": "28",
+          "name": "Dropbox account"
+        }
+      },
+      "notesInFlow": true,
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "DESTINATION FOLDER",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        580,
+        240
+      ],
+      "parameters": {
+        "fields": {
+          "values": [
+            {
+              "name": "folder",
+              "stringValue": "/n8n_backups/"
+            }
+          ]
+        },
+        "include": "none",
+        "options": {}
+      },
+      "notesInFlow": true,
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "WAIT FOR MOVE TO FINISH",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        900,
+        260
+      ],
+      "parameters": {
+        "mode": "chooseBranch",
+        "output": "input2"
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "GET CURRENT BACKUPS",
+      "type": "n8n-nodes-base.dropbox",
+      "onError": "continueRegularOutput",
+      "position": [
+        1100,
+        40
+      ],
+      "parameters": {
+        "path": "={{ $('DESTINATION FOLDER').last().json.folder }}",
+        "limit": 250,
+        "filters": {},
+        "resource": "folder",
+        "operation": "list",
+        "authentication": "oAuth2"
+      },
+      "credentials": {
+        "dropboxOAuth2Api": {
+          "id": "28",
+          "name": "Dropbox account"
+        }
+      },
+      "typeVersion": 1,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "IGNORE FOLDERS",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        1300,
+        40
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              },
+              "leftValue": "={{ $json.type }}",
+              "rightValue": "folder"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "MOVE INTO OLD FOLDER",
+      "type": "n8n-nodes-base.dropbox",
+      "onError": "continueRegularOutput",
+      "position": [
+        1520,
+        40
+      ],
+      "parameters": {
+        "path": "={{ $json.pathDisplay }}",
+        "toPath": "={{ $('DESTINATION FOLDER').last().json.folder }}old/{{ $json.name }}_{{ $('GET CURRENT DATE').last().json.formattedDate }}.json",
+        "operation": "move",
+        "authentication": "oAuth2"
+      },
+      "credentials": {
+        "dropboxOAuth2Api": {
+          "id": "28",
+          "name": "Dropbox account"
+        }
+      },
+      "executeOnce": false,
+      "notesInFlow": true,
+      "retryOnFail": false,
+      "typeVersion": 1,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "LIST OLD BACKUPS",
+      "type": "n8n-nodes-base.dropbox",
+      "onError": "continueRegularOutput",
+      "position": [
+        1100,
+        460
+      ],
+      "parameters": {
+        "path": "={{ $('DESTINATION FOLDER').last().json.folder }}old",
+        "limit": 500,
+        "filters": {},
+        "resource": "folder",
+        "operation": "list",
+        "authentication": "oAuth2"
+      },
+      "credentials": {
+        "dropboxOAuth2Api": {
+          "id": "28",
+          "name": "Dropbox account"
+        }
+      },
+      "typeVersion": 1,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "CHECK DATES",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1300,
+        460
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "dateTime",
+                "operation": "before"
+              },
+              "leftValue": "={{ $json.lastModifiedServer }}",
+              "rightValue": "={{ $('PURGE DAYS').item.json.newDate }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "GET CURRENT DATE",
+      "type": "n8n-nodes-base.dateTime",
+      "position": [
+        900,
+        40
+      ],
+      "parameters": {
+        "date": "={{ $now }}",
+        "format": "=yyyy-MM-dd_HHmm",
+        "options": {},
+        "operation": "formatDate"
+      },
+      "typeVersion": 2
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "PURGE DAYS": {
+      "main": [
+        [
+          {
+            "node": "LIST OLD BACKUPS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CHECK DATES": {
+      "main": [
+        [
+          {
+            "node": "DELETE OLD BACKUPS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET WORKFLOWS": {
+      "main": [
+        [
+          {
+            "node": "MAKE JSON FILES",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IGNORE FOLDERS": {
+      "main": [
+        [
+          {
+            "node": "MOVE INTO OLD FOLDER",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MAKE JSON FILES": {
+      "main": [
+        [
+          {
+            "node": "UPLOAD WORKFLOWS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET CURRENT DATE": {
+      "main": [
+        [
+          {
+            "node": "GET CURRENT BACKUPS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LIST OLD BACKUPS": {
+      "main": [
+        [
+          {
+            "node": "CHECK DATES",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "DESTINATION FOLDER",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DESTINATION FOLDER": {
+      "main": [
+        [
+          {
+            "node": "GET CURRENT DATE",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "WAIT FOR MOVE TO FINISH",
+            "type": "main",
+            "index": 1
+          },
+          {
+            "node": "PURGE DAYS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET CURRENT BACKUPS": {
+      "main": [
+        [
+          {
+            "node": "IGNORE FOLDERS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MOVE INTO OLD FOLDER": {
+      "main": [
+        [
+          {
+            "node": "WAIT FOR MOVE TO FINISH",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WAIT FOR MOVE TO FINISH": {
+      "main": [
+        [
+          {
+            "node": "GET WORKFLOWS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,462 @@
+{
+  "id": "mNbQmMNEvpiZqASG",
+  "meta": {
+    "instanceId": "f80e038bf7b8c99e3db7e7d6a34de2c19f0af25e5d7445b15c36d79b6e8e9e55"
+  },
+  "name": "Format US Phone Number",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "position": [
+        0,
+        275
+      ],
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "Phone Number",
+              "type": "any"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check if first digit is valid country code",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        660,
+        275
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json['Phone Number'].toString().slice(0,1).toNumber() }}",
+              "rightValue": 1
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Add valid country code",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        880,
+        475
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Phone Number",
+              "type": "number",
+              "value": "=1{{ $json['Phone Number'] }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Strip phone number formatting",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        220,
+        275
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Phone Number",
+              "type": "number",
+              "value": "={{ $json['Phone Number'].match(/[0-9]+/gmi).join('') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check number of digits in phone number",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        440,
+        254
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "outputKey": "Full Number",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "type": "number",
+                      "operation": "gte"
+                    },
+                    "leftValue": "={{ $json['Phone Number'].toString().length }}",
+                    "rightValue": 11
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "Number",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "type": "number",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $json['Phone Number'].toString().length }}",
+                    "rightValue": 10
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "Invalid Number",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "type": "number",
+                      "operation": "lt"
+                    },
+                    "leftValue": "={{ $json['Phone Number'].toString().length }}",
+                    "rightValue": 10
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "Not a Number",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "type": "number",
+                      "operation": "notExists",
+                      "singleValue": true
+                    },
+                    "leftValue": "={{ $json['Phone Number'] }}",
+                    "rightValue": ""
+                  }
+                ]
+              },
+              "renameOutput": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Format phone numbers",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1100,
+        325
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Phone Number (Input)",
+              "type": "string",
+              "value": "={{ $('When Executed by Another Workflow').item.json['Phone Number'] }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Phone Number",
+              "type": "number",
+              "value": "={{ $json['Phone Number'].toString().slice(0,11).toNumber() }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "=Phone Number (E-164)",
+              "type": "string",
+              "value": "={{ $json['Phone Number'] ? '+' + $json['Phone Number'] : '' }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Phone Number (National)",
+              "type": "string",
+              "value": "={{ $json['Phone Number'] ? '(' + $json['Phone Number'].toString().slice(1,4) + ') ' + $json['Phone Number'].toString().slice(4,7) + '-' + $json['Phone Number'].toString().slice(7,11) : '' }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Phone Number (Full National)",
+              "type": "string",
+              "value": "={{ $json['Phone Number'] ? '1 (' + $json['Phone Number'].toString().slice(1,4) + ') ' + $json['Phone Number'].toString().slice(4,7) + '-' + $json['Phone Number'].toString().slice(7,11) : '' }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Phone Number (International)",
+              "type": "string",
+              "value": "={{ $json['Phone Number'] ? '00-1-' + $json['Phone Number'].toString().slice(1,4) + '-' + $json['Phone Number'].toString().slice(4,7) + '-' + $json['Phone Number'].toString().slice(7,11) : '' }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Extension",
+              "type": "number",
+              "value": "={{ $json['Phone Number'].toString().slice(11).toNumber() }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Extension (String)",
+              "type": "string",
+              "value": "={{ $json['Phone Number'].toString().slice(11).toNumber() > 0 ? $json['Phone Number'].toString().slice(11).toNumber() : '' }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Clear invalid number",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        880,
+        125
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Phone Number",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        "includeOtherFields": true
+      },
+      "typeVersion": 3.4
+    }
+  ],
+  "active": false,
+  "pinData": {
+    "When Executed by Another Workflow": [
+      {
+        "json": {
+          "Phone Number": "1-800-555-5555"
+        }
+      },
+      {
+        "json": {
+          "Phone Number": "1.800.555.5555"
+        }
+      },
+      {
+        "json": {
+          "Phone Number": "800.555.5555"
+        }
+      },
+      {
+        "json": {
+          "Phone Number": "1.800.555.55551234"
+        }
+      },
+      {
+        "json": {
+          "Phone Number": "1(800)555-55"
+        }
+      },
+      {
+        "json": {
+          "Phone Number": "5(800)555-5555"
+        }
+      },
+      {
+        "json": {
+          "Phone Number": "1(800)555-5555 extension 1234"
+        }
+      },
+      {
+        "json": {
+          "Phone Number": "A string"
+        }
+      }
+    ]
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1b7626d5-b32b-41bd-989a-a79616769278",
+  "connections": {
+    "Clear invalid number": {
+      "main": [
+        [
+          {
+            "node": "Format phone numbers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format phone numbers": {
+      "main": [
+        []
+      ]
+    },
+    "Add valid country code": {
+      "main": [
+        [
+          {
+            "node": "Format phone numbers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Strip phone number formatting": {
+      "main": [
+        [
+          {
+            "node": "Check number of digits in phone number",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Strip phone number formatting",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check number of digits in phone number": {
+      "main": [
+        [
+          {
+            "node": "Check if first digit is valid country code",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Add valid country code",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Clear invalid number",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Clear invalid number",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if first digit is valid country code": {
+      "main": [
+        [
+          {
+            "node": "Format phone numbers",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Clear invalid number",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "name": "Post Threads to Mastodon",
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        0,
+        -180
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 23,
+              "triggerAtMinute": 59
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get statuses from threads.net",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        220,
+        -180
+      ],
+      "parameters": {
+        "url": "https://mastodon.social/api/v1/accounts/<ACCOUNT_ID>/statuses",
+        "options": {}
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter today",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        440,
+        -180
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "dateTime",
+                "operation": "afterOrEquals"
+              },
+              "leftValue": "={{ $json.created_at }}",
+              "rightValue": "={{ new Date().toISOString().split('T')[0] }}\n"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Boost statuses",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        660,
+        -180
+      ],
+      "parameters": {
+        "url": "=https://mastodon.social/api/v1/statuses/{{ $json.id }}/reblog",
+        "options": {},
+        "requestMethod": "POST",
+        "authentication": "headerAuth"
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "<ID WILL AUTOMATICALLY GENERATE>",
+          "name": "<MASTODON_ACCESS_TOKEN>"
+        }
+      },
+      "typeVersion": 1
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Filter today": {
+      "main": [
+        [
+          {
+            "node": "Boost statuses",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get statuses from threads.net",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get statuses from threads.net": {
+      "main": [
+        [
+          {
+            "node": "Filter today",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,480 @@
+{
+  "meta": {
+    "instanceId": "257476b1ef58bf3cb6a46e65fac7ee34a53a5e1a8492d5c6e4da5f87c9b82833"
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -3180,
+        820
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 654.1162790697673,
+        "height": 144.52300171817149,
+        "content": "### 👨‍🎤 Setup\n1. Add your **Hunter.io**, **Clearbit** and **Pipedrive** credentials \n2. Click the test workflow button\n3. Activate the workflow and use the form trigger production URL to collect your leads in a smart way "
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "n8n Form Trigger",
+      "type": "n8n-nodes-base.formTrigger",
+      "position": [
+        -3120,
+        1000
+      ],
+      "webhookId": "09f63412-7c4a-4752-93cd-ff1c87774226",
+      "parameters": {
+        "path": "0bf8840f-1cc4-46a9-86af-a3fa8da80608",
+        "options": {},
+        "formTitle": "Contact us",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "What's your business email?"
+            }
+          ]
+        },
+        "formDescription": "We'll get back to you soon"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check if the email is valid",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -2700,
+        1000
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "valid"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -3120,
+        1140
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 162,
+        "height": 139,
+        "content": "👆 You can exchange this with any form you like (*e.g. Typeform, Google forms, Survey Monkey...*)"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Email is not valid, do nothing",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        -2460,
+        1120
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Verify email with Hunter",
+      "type": "n8n-nodes-base.hunter",
+      "position": [
+        -2900,
+        1000
+      ],
+      "parameters": {
+        "email": "={{ $json['What\\'s your business email?'] }}",
+        "operation": "emailVerifier"
+      },
+      "credentials": {
+        "hunterApi": {
+          "id": "oIxKoEBTBJeT1UrT",
+          "name": "Hunter account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Clearbit",
+      "type": "n8n-nodes-base.clearbit",
+      "position": [
+        -2040,
+        900
+      ],
+      "parameters": {
+        "email": "={{ $('Check if the email is valid').item.json.email }}",
+        "resource": "person",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "clearbitApi": {
+          "id": "cKDImrinp9tg0ZHW",
+          "name": "Clearbit account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Person already exists in Pipedrive, do nothing",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        -2040,
+        1120
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Is this a new person?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -2240,
+        920
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "notExists",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.id }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "executeOnce": true,
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Search for person in Pipedrive",
+      "type": "n8n-nodes-base.pipedrive",
+      "position": [
+        -2460,
+        920
+      ],
+      "parameters": {
+        "term": "={{ $json.email }}",
+        "resource": "person",
+        "operation": "search",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "pipedriveApi": {
+          "id": "M3l7gIG8DdOex6wX",
+          "name": "Pipedrive account"
+        }
+      },
+      "typeVersion": 1,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Is this a new organization?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -1660,
+        900
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "notExists",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.id }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "executeOnce": true,
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Organization",
+      "type": "n8n-nodes-base.pipedrive",
+      "position": [
+        -1460,
+        780
+      ],
+      "parameters": {
+        "name": "={{ $('Clearbit').item.json.employment.name }}",
+        "resource": "organization",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "pipedriveApi": {
+          "id": "M3l7gIG8DdOex6wX",
+          "name": "Pipedrive account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Search for organization in Pipedrive",
+      "type": "n8n-nodes-base.pipedrive",
+      "position": [
+        -1820,
+        900
+      ],
+      "parameters": {
+        "term": "={{ $json.employment.name }}",
+        "resource": "organization",
+        "operation": "search",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "pipedriveApi": {
+          "id": "M3l7gIG8DdOex6wX",
+          "name": "Pipedrive account"
+        }
+      },
+      "typeVersion": 1,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Person",
+      "type": "n8n-nodes-base.pipedrive",
+      "position": [
+        -1280,
+        920
+      ],
+      "parameters": {
+        "name": "={{ $('Clearbit').item.json.name.fullName }}",
+        "resource": "person",
+        "additionalFields": {
+          "email": [
+            "={{ $('Clearbit').item.json.email }}"
+          ],
+          "org_id": "={{ $json.id }}"
+        }
+      },
+      "credentials": {
+        "pipedriveApi": {
+          "id": "M3l7gIG8DdOex6wX",
+          "name": "Pipedrive account"
+        }
+      },
+      "typeVersion": 1,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create lead",
+      "type": "n8n-nodes-base.pipedrive",
+      "position": [
+        -1120,
+        920
+      ],
+      "parameters": {
+        "title": "={{ $json.name }} from {{ $json.org_id.name }}",
+        "resource": "lead",
+        "person_id": "={{ $json.id }}",
+        "associateWith": "person",
+        "additionalFields": {
+          "organization_id": "={{ $json.org_id.value }}"
+        }
+      },
+      "credentials": {
+        "pipedriveApi": {
+          "id": "M3l7gIG8DdOex6wX",
+          "name": "Pipedrive account"
+        }
+      },
+      "typeVersion": 1
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Clearbit": {
+      "main": [
+        [
+          {
+            "node": "Search for organization in Pipedrive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Person": {
+      "main": [
+        [
+          {
+            "node": "Create lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "n8n Form Trigger": {
+      "main": [
+        [
+          {
+            "node": "Verify email with Hunter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Organization": {
+      "main": [
+        [
+          {
+            "node": "Create Person",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is this a new person?": {
+      "main": [
+        [
+          {
+            "node": "Clearbit",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Person already exists in Pipedrive, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify email with Hunter": {
+      "main": [
+        [
+          {
+            "node": "Check if the email is valid",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if the email is valid": {
+      "main": [
+        [
+          {
+            "node": "Search for person in Pipedrive",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Email is not valid, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is this a new organization?": {
+      "main": [
+        [
+          {
+            "node": "Create Organization",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create Person",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search for person in Pipedrive": {
+      "main": [
+        [
+          {
+            "node": "Is this a new person?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search for organization in Pipedrive": {
+      "main": [
+        [
+          {
+            "node": "Is this a new organization?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

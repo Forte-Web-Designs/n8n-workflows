@@ -1,0 +1,739 @@
+{
+  "meta": {
+    "instanceId": "cb484ba7b742928a2048bf8829668bed5b5ad9787579adea888f05980292a4a7",
+    "templateCredsSetupCompleted": true
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Loop to next call",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        4820,
+        120
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Execute Workflow Trigger",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "position": [
+        700,
+        -40
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Notion DB Page",
+      "type": "n8n-nodes-base.notion",
+      "position": [
+        3240,
+        60
+      ],
+      "parameters": {
+        "title": "={{ $json.metaData.title }}",
+        "options": {
+          "icon": "📞"
+        },
+        "resource": "databasePage",
+        "databaseId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1a85b6e0-c94f-81a3-aa21-e3ccf8296d72",
+          "cachedResultUrl": "https://www.notion.so/1a85b6e0c94f81a3aa21e3ccf8296d72",
+          "cachedResultName": "Sales Call Summaries Demo"
+        },
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Call Date|date",
+              "date": "={{ $json.metaData.started }}"
+            },
+            {
+              "key": "Recording URL|url",
+              "urlValue": "={{ $json.metaData.url }}"
+            },
+            {
+              "key": "Company|rich_text",
+              "textContent": "={{ $json.metaData.CompanyName }}"
+            },
+            {
+              "key": "Call Name|title",
+              "title": "={{ $json.metaData.title }}"
+            },
+            {
+              "key": "Gong Call ID|rich_text",
+              "textContent": "={{ $json.metaData.GongCallID }}"
+            },
+            {
+              "key": "SF Opp ID|rich_text",
+              "textContent": "={{ $json.sfOpp[0].SFOppId }}"
+            },
+            {
+              "key": "SF Opp Stage|select",
+              "selectValue": "={{ $json.sfOpp[0].sfStage }}"
+            },
+            {
+              "key": "SF Company ID|rich_text",
+              "textContent": "={{ $json.sfOpp[0].companyAccountId }}"
+            },
+            {
+              "key": "SF Opp Won|checkbox",
+              "checkboxValue": "={{ $json.sfOpp[0].IsWon }}"
+            },
+            {
+              "key": "SF Opp Closed|checkbox",
+              "checkboxValue": "={{ $json.sfOpp[0].IsClosed }}"
+            },
+            {
+              "key": "Company Size|select",
+              "selectValue": "={{ $json.sfOpp[0].Employees }}"
+            },
+            {
+              "key": "Sales Rep|multi_select",
+              "multiSelectValue": "={{ $json.Attendees.internalNames }}"
+            },
+            {
+              "key": "SF Opp Link|url",
+              "urlValue": "=https://data-drive-1632.lightning.force.com/lightning/r/Opportunity/{{ $json.sfOpp[0].SFOppId }}/view"
+            },
+            {
+              "key": "SF Company Link|url",
+              "urlValue": "=https://data-drive-1632.lightning.force.com/lightning/r/Account/{{ $json.sfOpp[0].companyAccountId }}/view"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "notionApi": {
+          "id": "2B3YIiD4FMsF9Rjn",
+          "name": "Angelbot Notion"
+        }
+      },
+      "retryOnFail": true,
+      "typeVersion": 2.2,
+      "waitBetweenTries": 3000
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        620,
+        -280
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 1240,
+        "height": 600,
+        "content": "## Process Queue Logic\nIf the run fails for any reason, it can be rerun on only the remaining calls, allowing for greater resilisience in api calls. The main issue I ran into was Notion rate limiting."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2700,
+        -280
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 1360,
+        "height": 600,
+        "content": "## Loop over calls for analysis and Create Parent \n## DB Object to relate other DB objects to\nThe output is a structured JSON object that is then \npassed into a subworkflow for processing in a linear fashion. "
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        4080,
+        -340
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 420,
+        "height": 660,
+        "content": "## Pass Parent Notion ID and Call data into AI Subworkflow for final prompt processing\nThis allows for multiple agents to process and generate structured data from the calls."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        4520,
+        -340
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 520,
+        "height": 660,
+        "content": "## Alert on Progress\nIn Slack, a progress alert is generated and updated in real time to keep the company updated on the progress of the call processing. "
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3460,
+        -600
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 600,
+        "height": 300,
+        "content": "## Alert Slack Job Complete\nSince this runs in the background, this alerts the team that job finished successfully. "
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        260,
+        -500
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 340,
+        "height": 820,
+        "content": "![Callforge](https://uploads.n8n.io/templates/callforgeshadow.png)\n## CallForge - The AI Gong Sales Call Processor\nCallForge allows you to extract important information for different departments from your Sales Gong Calls. \n\n### Call Processor\nThis is where the parent object in notion is generated to store the AI Call data once it's generated. This is done first so that it can be passed into multiple sub objects for storage. Once that's done, it's passed into the AI Processor."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note7",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1880,
+        -360
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 800,
+        "height": 300,
+        "content": "## Alert Slack Job Started\nSince this runs in the background, this alerts the team that job has begun successfully."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Post Slack Receipt",
+      "type": "n8n-nodes-base.slack",
+      "position": [
+        2260,
+        -220
+      ],
+      "webhookId": "11dd0884-adc7-40f4-a8a3-f3082a0324fc",
+      "parameters": {
+        "text": "=Queu Started, Processing {{ $json.data.length }} calls.",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "C080KBCK1TL",
+          "cachedResultName": "project-call-forge-alerts"
+        },
+        "otherOptions": {}
+      },
+      "credentials": {
+        "slackApi": {
+          "id": "OfRxDxHFIqk1q44a",
+          "name": "Knowledge Ninja n8n labs auth"
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "AI Team Processor",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "position": [
+        4160,
+        -40
+      ],
+      "parameters": {
+        "options": {},
+        "workflowId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "4Uol9xlNKyNH213f",
+          "cachedResultName": "AI Team Processor Demo"
+        }
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Update Slack Progress",
+      "type": "n8n-nodes-base.slack",
+      "position": [
+        4580,
+        -40
+      ],
+      "webhookId": "d69dcd59-add1-4fd1-99c0-eee5c6a7fc4f",
+      "parameters": {
+        "ts": "={{ $('Loop Over Calls').item.json.slackdata[0].message.ts }}",
+        "text": "=Queu Started, Processing calls.\nProgress: {{$node[\"Loop Over Calls\"].context[\"currentRunIndex\"]+1;}}/{{ $('Reduce down to One object').item.json.data.length }}",
+        "channelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "C080KBCK1TL"
+        },
+        "operation": "update",
+        "otherOptions": {},
+        "updateFields": {}
+      },
+      "credentials": {
+        "slackApi": {
+          "id": "OfRxDxHFIqk1q44a",
+          "name": "Knowledge Ninja n8n labs auth"
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge call data and parent notion id",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        3720,
+        -40
+      ],
+      "parameters": {
+        "mode": "combine",
+        "options": {},
+        "combineBy": "combineByPosition"
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Reduce down to 1 object",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        980,
+        100
+      ],
+      "parameters": {
+        "options": {},
+        "aggregate": "aggregateAllItemData"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get all older Calls",
+      "type": "n8n-nodes-base.notion",
+      "position": [
+        1220,
+        100
+      ],
+      "parameters": {
+        "options": {},
+        "resource": "databasePage",
+        "operation": "getAll",
+        "returnAll": true,
+        "databaseId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1a85b6e0-c94f-81a3-aa21-e3ccf8296d72",
+          "cachedResultUrl": "https://www.notion.so/1a85b6e0c94f81a3aa21e3ccf8296d72",
+          "cachedResultName": "Sales Call Summaries Demo"
+        }
+      },
+      "credentials": {
+        "notionApi": {
+          "id": "2B3YIiD4FMsF9Rjn",
+          "name": "Angelbot Notion"
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Isolate Only Call IDs",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1440,
+        100
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Call ID",
+              "type": "string",
+              "value": "={{ $json.property_gong_call_id ? $json.property_gong_call_id : \"none\" }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Only Process New Calls",
+      "type": "n8n-nodes-base.compareDatasets",
+      "position": [
+        1680,
+        -40
+      ],
+      "parameters": {
+        "options": {},
+        "resolve": "preferInput1",
+        "mergeByFields": {
+          "values": [
+            {
+              "field1": "metaData.GongCallID",
+              "field2": "Call ID"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Reduce down to One object",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        2020,
+        -220
+      ],
+      "parameters": {
+        "options": {},
+        "aggregate": "aggregateAllItemData"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Bundle Slack Message Data",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        2480,
+        -220
+      ],
+      "parameters": {
+        "options": {},
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "slackdata"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge Slack and Call Data",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        2800,
+        -80
+      ],
+      "parameters": {
+        "mode": "combine",
+        "options": {},
+        "combineBy": "combineAll"
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Loop Over Calls",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        3020,
+        -80
+      ],
+      "parameters": {
+        "options": {}
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Bundle Notion Parent Object Data",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        3440,
+        60
+      ],
+      "parameters": {
+        "options": {},
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "notionData"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Bundle Processed Calls",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        3540,
+        -480
+      ],
+      "parameters": {
+        "options": {},
+        "aggregate": "aggregateAllItemData"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Post Completed Calls Message",
+      "type": "n8n-nodes-base.slack",
+      "position": [
+        3840,
+        -480
+      ],
+      "webhookId": "9d4f5a56-5be9-4373-8961-3627498713dd",
+      "parameters": {
+        "text": "=Queu Processed, {{ $json.data.length }} calls successfully added to Database.",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "C080KBCK1TL",
+          "cachedResultName": "project-call-forge-alerts"
+        },
+        "otherOptions": {}
+      },
+      "credentials": {
+        "slackApi": {
+          "id": "OfRxDxHFIqk1q44a",
+          "name": "Knowledge Ninja n8n labs auth"
+        }
+      },
+      "typeVersion": 2.2
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Loop Over Calls": {
+      "main": [
+        [
+          {
+            "node": "Bundle Processed Calls",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Merge call data and parent notion id",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Create Notion DB Page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Team Processor": {
+      "main": [
+        [
+          {
+            "node": "Update Slack Progress",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop to next call": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Calls",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post Slack Receipt": {
+      "main": [
+        [
+          {
+            "node": "Bundle Slack Message Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get all older Calls": {
+      "main": [
+        [
+          {
+            "node": "Isolate Only Call IDs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Notion DB Page": {
+      "main": [
+        [
+          {
+            "node": "Bundle Notion Parent Object Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Isolate Only Call IDs": {
+      "main": [
+        [
+          {
+            "node": "Only Process New Calls",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Update Slack Progress": {
+      "main": [
+        [
+          {
+            "node": "Loop to next call",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bundle Processed Calls": {
+      "main": [
+        [
+          {
+            "node": "Post Completed Calls Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Only Process New Calls": {
+      "main": [
+        [
+          {
+            "node": "Reduce down to One object",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge Slack and Call Data",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Reduce down to 1 object": {
+      "main": [
+        [
+          {
+            "node": "Get all older Calls",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute Workflow Trigger": {
+      "main": [
+        [
+          {
+            "node": "Only Process New Calls",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Reduce down to 1 object",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bundle Slack Message Data": {
+      "main": [
+        [
+          {
+            "node": "Merge Slack and Call Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Slack and Call Data": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Calls",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reduce down to One object": {
+      "main": [
+        [
+          {
+            "node": "Post Slack Receipt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bundle Notion Parent Object Data": {
+      "main": [
+        [
+          {
+            "node": "Merge call data and parent notion id",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge call data and parent notion id": {
+      "main": [
+        [
+          {
+            "node": "AI Team Processor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

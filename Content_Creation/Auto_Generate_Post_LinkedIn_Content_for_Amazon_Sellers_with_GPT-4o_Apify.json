@@ -1,0 +1,481 @@
+{
+  "meta": {
+    "instanceId": "4e229722e6c43a4914d2d66178b48335adf795d73afbee5b0ea0c52938ef4d8e",
+    "templateCredsSetupCompleted": true
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Idea Generator",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        300,
+        315
+      ],
+      "parameters": {},
+      "retryOnFail": true,
+      "typeVersion": 1.7
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        320,
+        535
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Structured Output Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        440,
+        535
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Generate Image",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "position": [
+        660,
+        315
+      ],
+      "parameters": {},
+      "typeVersion": 1.8
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Schedule ",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        -1680,
+        825
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Fetch Influencer Usernames",
+      "type": "n8n-nodes-base.airtable",
+      "position": [
+        -1460,
+        565
+      ],
+      "parameters": {},
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Loop Through Influencer List",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        -1240,
+        565
+      ],
+      "parameters": {},
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Run LinkedIn Scraper",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -1020,
+        315
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait for Scraper to Finish",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        -800,
+        315
+      ],
+      "webhookId": "a57e3a3f-84ff-493b-9a5f-b92152dd8ffd",
+      "parameters": {},
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Fetch Scraper Output",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -580,
+        240
+      ],
+      "parameters": {},
+      "typeVersion": 4.2,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If Post Exists in Scraper Response",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -360,
+        315
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Fetch Last Post in Airtable",
+      "type": "n8n-nodes-base.airtable",
+      "position": [
+        -140,
+        315
+      ],
+      "parameters": {},
+      "typeVersion": 2.1,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If New Post Found",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        80,
+        315
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Upload Image to Google Drive",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        880,
+        315
+      ],
+      "parameters": {},
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Airtable Record",
+      "type": "n8n-nodes-base.airtable",
+      "position": [
+        1100,
+        440
+      ],
+      "parameters": {},
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Find Approved LinkedIn Posts",
+      "type": "n8n-nodes-base.airtable",
+      "position": [
+        -1460,
+        825
+      ],
+      "parameters": {},
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Pick One Approved Post",
+      "type": "n8n-nodes-base.limit",
+      "position": [
+        -1240,
+        825
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Download Post Image from Drive",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        -1020,
+        825
+      ],
+      "parameters": {},
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Publish Post to LinkedIn",
+      "type": "n8n-nodes-base.linkedIn",
+      "position": [
+        -800,
+        825
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Mark Post as Posted in Airtable",
+      "type": "n8n-nodes-base.airtable",
+      "position": [
+        -580,
+        825
+      ],
+      "parameters": {},
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        -1680,
+        565
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule ": {
+      "main": [
+        [
+          {
+            "node": "Find Approved LinkedIn Posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Image": {
+      "main": [
+        [
+          {
+            "node": "Upload Image to Google Drive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Idea Generator": {
+      "main": [
+        [
+          {
+            "node": "Generate Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Fetch Influencer Usernames",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If New Post Found": {
+      "main": [
+        [
+          {
+            "node": "Idea Generator",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Through Influencer List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Idea Generator",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Scraper Output": {
+      "main": [
+        [
+          {
+            "node": "If Post Exists in Scraper Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run LinkedIn Scraper": {
+      "main": [
+        [
+          {
+            "node": "Wait for Scraper to Finish",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Airtable Record": {
+      "main": [
+        [
+          {
+            "node": "Loop Through Influencer List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pick One Approved Post": {
+      "main": [
+        [
+          {
+            "node": "Download Post Image from Drive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publish Post to LinkedIn": {
+      "main": [
+        [
+          {
+            "node": "Mark Post as Posted in Airtable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Idea Generator",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Influencer Usernames": {
+      "main": [
+        [
+          {
+            "node": "Loop Through Influencer List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for Scraper to Finish": {
+      "main": [
+        [
+          {
+            "node": "Fetch Scraper Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Last Post in Airtable": {
+      "main": [
+        [
+          {
+            "node": "If New Post Found",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Approved LinkedIn Posts": {
+      "main": [
+        [
+          {
+            "node": "Pick One Approved Post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Through Influencer List": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Run LinkedIn Scraper",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Image to Google Drive": {
+      "main": [
+        [
+          {
+            "node": "Create Airtable Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Post Image from Drive": {
+      "main": [
+        [
+          {
+            "node": "Publish Post to LinkedIn",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Post Exists in Scraper Response": {
+      "main": [
+        [
+          {
+            "node": "Fetch Last Post in Airtable",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait for Scraper to Finish",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

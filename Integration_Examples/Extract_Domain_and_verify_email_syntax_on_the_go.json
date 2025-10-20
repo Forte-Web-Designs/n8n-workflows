@@ -1,0 +1,165 @@
+{
+  "meta": {
+    "instanceId": "8eadf351d49a11e77d3a57adf374670f06c5294af8b1b7c86a1123340397e728"
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When clicking \"Test workflow\"",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        140,
+        240
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        100,
+        22
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 818,
+        "height": 446,
+        "content": "## Email Validation and extract domain\n** This workflow is aimed at making email validation and domain extract using the native functionalities in n8n\n\n** Replace the debugger node with your actual data source to validate your own emails"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set these fields to extract domain",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        660,
+        240
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Valid EmailIs email ",
+              "type": "string",
+              "value": "={{ $json.email.isEmail() }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Extract Domain",
+              "type": "string",
+              "value": "={{ $json.email.extractDomain() }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "email",
+              "type": "string",
+              "value": "={{ $json.email }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Generate random data",
+      "type": "n8n-nodes-base.debugHelper",
+      "position": [
+        420,
+        240
+      ],
+      "parameters": {
+        "category": "randomData",
+        "randomDataType": "email"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        360,
+        160
+      ],
+      "parameters": {
+        "height": 253,
+        "content": "\nMake sure you replace the Generate random data with your actual data"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "pinData": {
+    "Generate random data": [
+      {
+        "email": "Megan.Lueilwitz@yahoo.com",
+        "confirmed": true
+      },
+      {
+        "email": "Tommie70@yahoo.com",
+        "confirmed": true
+      },
+      {
+        "email": "Joanna.Fisher@yahoo.com",
+        "confirmed": false
+      },
+      {
+        "email": "Terrence.Hettinger@yahoo.com",
+        "confirmed": false
+      },
+      {
+        "email": "Eddie.Bradtke@hotmail.com",
+        "confirmed": false
+      },
+      {
+        "email": "Marcus.Considine64@yahoo.com",
+        "confirmed": true
+      },
+      {
+        "email": "Constance.Markshotmail.com",
+        "confirmed": false
+      },
+      {
+        "email": "Dominick.Corwin@yahoo.com",
+        "confirmed": true
+      },
+      {
+        "email": "Ellen54@yahoo.com",
+        "confirmed": true
+      },
+      {
+        "email": "Angel.Hartmann40@hotmail.com",
+        "confirmed": false
+      }
+    ]
+  },
+  "connections": {
+    "Generate random data": {
+      "main": [
+        [
+          {
+            "node": "Set these fields to extract domain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking \"Test workflow\"": {
+      "main": [
+        [
+          {
+            "node": "Generate random data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

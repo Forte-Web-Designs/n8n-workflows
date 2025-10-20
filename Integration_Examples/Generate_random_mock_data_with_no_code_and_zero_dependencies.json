@@ -1,0 +1,377 @@
+{
+  "id": "sNOCfwePN66wsyU7",
+  "meta": {
+    "instanceId": "fb924c73af8f703905bc09c9ee8076f48c17b596ed05b18c0ff86915ef8a7c4a",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Random Data Generator",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "On clicking 'execute'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        -300,
+        780
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Code",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -20,
+        780
+      ],
+      "parameters": {
+        "jsCode": "return [\n  {firsname:\"Name 1\",lastname:\"Surname 1\", occupation:\"Job 1\"},\n  {firsname:\"Name 2\",lastname:\"Surname 2\", occupation:\"Job 2\"},\n  {firsname:\"Name 3\",lastname:\"Surname 3\", occupation:\"Job 3\"}\n];"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Firstname1",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        340,
+        420
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "firsname",
+              "type": "string",
+              "value": "={{ $json[\"firsname\"] }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Lastname",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        340,
+        600
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "lastname",
+              "type": "string",
+              "value": "={{ $json[\"lastname\"] }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Occupation",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        340,
+        760
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "occupation",
+              "type": "string",
+              "value": "={{ $json[\"occupation\"] }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Random",
+      "type": "n8n-nodes-base.sort",
+      "position": [
+        980,
+        600
+      ],
+      "parameters": {
+        "type": "random"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Limit",
+      "type": "n8n-nodes-base.limit",
+      "position": [
+        1160,
+        600
+      ],
+      "parameters": {
+        "maxItems": 10
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -320,
+        120
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 510.4010876954434,
+        "height": 486.6950298104135,
+        "content": "## Random data generator\n### Beginner-level workflow, revamped version\n### Zero coding and no external dependencies\nSometimes you need mock data to test your workflows. Here's the most simple and bullet-proof example: no coding and zero external dependencies.\n\n*Click on the image to watch the full tutorial*\n[![Click to watch the video](https://i.ytimg.com/vi/3AVJFk3uXBg/hqdefault.jpg)](https://www.youtube.com/watch?v=3AVJFk3uXBg)"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        260,
+        346.1590754588717
+      ],
+      "parameters": {
+        "width": 639.6193065941536,
+        "height": 584.745071380013,
+        "content": "### These nodes create a combination of all possible values.\nWatch the YouTube video for details"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        940,
+        536.5601631543165
+      ],
+      "parameters": {
+        "width": 362.039428959891,
+        "height": 222.21617946974848,
+        "content": "### Sort and limit the number of output items"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1360,
+        487.5186947654655
+      ],
+      "parameters": {
+        "width": 277.09041468388835,
+        "height": 265.28891910265116,
+        "content": "### You can do some additional post-processing here\nFor example, derive Email address based on the user name and surname"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Email",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1440,
+        600
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "email",
+              "type": "string",
+              "value": "={{$json[\"firsname\"].replaceAll(\" \",\"\")}}.{{$json[\"lastname\"].replaceAll(\" \",\"\")}}@gmail.com"
+            }
+          ]
+        },
+        "includeOtherFields": true
+      },
+      "typeVersion": 3.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -160,
+        620
+      ],
+      "parameters": {
+        "width": 356.0571040108765,
+        "height": 310.6267881974685,
+        "content": "## Create source values for for the random generator\n\n**PRO TIP**: you can use [Ask AI](https://docs.n8n.io/code/ai-code/) in the cloud version to generate mock values once and then re-use them."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        560,
+        520
+      ],
+      "parameters": {
+        "mode": "combine",
+        "options": {},
+        "combineBy": "combineAll"
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge1",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        760,
+        600
+      ],
+      "parameters": {
+        "mode": "combine",
+        "options": {},
+        "combineBy": "combineAll"
+      },
+      "typeVersion": 3
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "14201eec-a3e3-4e67-809c-113a6aa7849d",
+  "connections": {
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "Lastname",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Firstname1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Occupation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "Random",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Random": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lastname": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Firstname1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Occupation": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "On clicking 'execute'": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

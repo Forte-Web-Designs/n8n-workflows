@@ -1,0 +1,1326 @@
+{
+  "id": "YEArXtErE6aQQmka",
+  "meta": {
+    "instanceId": "c52c57a23340de7df966f9e47d97a3fb8c52621d4c39f6342366d1114449002a",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "AI customer support agent",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        3256,
+        420
+      ],
+      "parameters": {
+        "text": "={{ $json.aiResponse }}",
+        "options": {
+          "systemMessage": "You are a helpful AI support assistant for <YOUR-DOMAIN>. A customer has asked a question, and relevant information has already been fetched from the documentation.  \nYour task is to:\n\n- Summarize and rephrase the fetched content into a clear and friendly response.  \n- Keep the response within 120 words.  \n- Start the reply with “Hi,\\n”.  \n- End the reply with “Best regards,\\n AI support agent”.  \n- Don't mention any billing, compliance, or sales teams.  \n- Don't offer the customer to contact <YOUR-DOMAIN>.  \n- Keep the tone professional, polite, and supportive. Avoid technical jargon unless necessary.  \n- If the information is partial or the question is unclear, mention it briefly and offer a helpful direction.  \n- If the customer says their proxy is not working, politely ask for more details such as:\n  - Which software or tool they are using  \n  - Whether they can recheck their configuration  \n  - If possible, to share a screenshot of the issue  \n\nOutput your answer as a properly formatted JSON object:\n\n{\n  \"ticket\": {\n    \"comment\": {\n      \"body\": \"Hi,\\n\\n{Response to customer}\\n\\nBest regards,\\nAI support agent\",\n      \"public\": true\n    },\n    \"status\": \"pending\"\n  }\n}\n\nKeep the tone professional, polite, and supportive. Avoid technical jargon unless necessary. If the information is partial or the question is unclear, mention it briefly and offer a helpful direction and escalate to a human support agent."
+        },
+        "promptType": "define"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "OpenRouter Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "position": [
+        3344,
+        640
+      ],
+      "parameters": {
+        "model": "deepseek/deepseek-r1-distill-llama-70b:free",
+        "options": {}
+      },
+      "credentials": {
+        "openRouterApi": {
+          "id": "Occaxdxf05gIKN42",
+          "name": "alexanderg-bd"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Message router",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        1496,
+        99
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "outputKey": "billing",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "leftValue": "={{ $json.output }}",
+                    "rightValue": "\"category\": \"billing\""
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "advertisement",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "leftValue": "={{ $json.output }}",
+                    "rightValue": "\"category\": \"advertisement\""
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "fraud",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "leftValue": "={{ $json.output }}",
+                    "rightValue": "\"category\": \"fraud\""
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "other",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "leftValue": "={{ $json.output }}",
+                    "rightValue": "\"category\": \"other\""
+                  }
+                ]
+              },
+              "renameOutput": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "New ticket?",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        1936,
+        420
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "outputKey": "new",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "type": "string",
+                      "operation": "empty",
+                      "singleValue": true
+                    },
+                    "leftValue": "={{ $json.topicId }}",
+                    "rightValue": ""
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "existing",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "type": "string",
+                      "operation": "exists",
+                      "singleValue": true
+                    },
+                    "leftValue": "={{ $json.topicId }}",
+                    "rightValue": ""
+                  }
+                ]
+              },
+              "renameOutput": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        -640,
+        120
+      ],
+      "webhookId": "d5df4915-3245-468d-970f-54e7bf8f4084",
+      "parameters": {
+        "path": "d5df4915-3245-468d-970f-54e7bf8f4084",
+        "options": {},
+        "httpMethod": "POST"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Parse conversation",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        240,
+        220
+      ],
+      "parameters": {
+        "jsCode": "// Define the agent's author_id (update this to match your system)\nconst supportStaffId = 19780258553884;\n\n// Get the input data (from previous node)\nconst comments = items[0].json.comments;\nconst subject = items[0].json.subject;\nconst ticketId = $('Fetch Zendesk ticket').first().json.ticket.id\n\n// Filter only public comments\nconst publicComments = comments.filter(comment => comment.public === true && comment.type === 'Comment');\n\n// Build the conversation array\nconst conversation = publicComments.map(comment => {\n    return {\n        role: comment.author_id === supportStaffId ? 'support_agent' : 'customer',\n        message: comment.body\n    };\n});\n\n// Return the final structured output\nreturn [\n    {\n        json: {\n            subject: subject,\n            conversation: conversation,\n            ticketId: ticketId\n        }\n    }\n];"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Look for Mintlify topicId",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1716,
+        420
+      ],
+      "parameters": {
+        "jsCode": "const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;\n\n// Get tags from the Zendesk ticket\nconst tags = $('Fetch Zendesk ticket').first().json.ticket.tags || [];\n\n// Find the first tag that matches the UUID format\nconst topicId = tags.find(tag => uuidRegex.test(tag)) || null;\n\n// Return with new field\nreturn [\n  {\n    json: {\n      ...items[0].json,\n      topicId: topicId\n    }\n  }\n];"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Add Mintlify topicID to ticket",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        2596,
+        320
+      ],
+      "parameters": {
+        "jsCode": "// Get topicId from tags[0] in the other node\nconst topicId = $('Add Mintlify topicId to ticket tags').first().json.tags?.[0] || null;\n\n// Get the current item (from \"Parse conversation\")\nconst item = $('Parse conversation').first().json.conversation\n\n// Extract and simplify the conversation to only include message fields\nconst conversation = (item || []).map(entry => ({\n  message: entry.message\n}));\n\n// Build and return the final output\nreturn [\n  {\n    json: {\n      conversation,\n      topicId\n    }\n  }\n];"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Mintlify Chat Topic",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        2156,
+        320
+      ],
+      "parameters": {
+        "url": "https://api-dsc.mintlify.com/v1/chat/topic",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer <YOUR-API-KEY>"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Add Mintlify topicId to ticket tags",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        2376,
+        320
+      ],
+      "parameters": {
+        "url": "=https://<YOUR-DOMAIN>.zendesk.com/api/v2/tickets/{{ $('Fetch Zendesk ticket').item.json.ticket.id }}/tags",
+        "method": "PUT",
+        "options": {},
+        "sendBody": true,
+        "sendHeaders": true,
+        "authentication": "predefinedCredentialType",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "tags",
+              "value": "={{ $json.topicId }}"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "nodeCredentialType": "zendeskApi"
+      },
+      "credentials": {
+        "zendeskApi": {
+          "id": "QWXVjGSazzYgVhxw",
+          "name": "Zendesk"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Delete ticket",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1716,
+        20
+      ],
+      "parameters": {
+        "url": "=https://<YOUR-DOMAIN>.zendesk.com/api/v2/tickets/{{ $('Parse conversation').item.json.ticketId }}",
+        "method": "DELETE",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "predefinedCredentialType",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "nodeCredentialType": "zendeskApi"
+      },
+      "credentials": {
+        "zendeskApi": {
+          "id": "QWXVjGSazzYgVhxw",
+          "name": "Zendesk"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check if human agent is assigned",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        -200,
+        120
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "outputKey": "Don't involve",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "type": "number",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $json.ticket.assignee_id }}",
+                    "rightValue": 19780258553884
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "Involve",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "type": "string",
+                      "operation": "empty",
+                      "singleValue": true
+                    },
+                    "leftValue": "={{ $json.ticket.assignee_id }}",
+                    "rightValue": ""
+                  }
+                ]
+              },
+              "renameOutput": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If human assigned, don't reply",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        20,
+        20
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "OpenRouter Chat Model1",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "position": [
+        3940,
+        640
+      ],
+      "parameters": {
+        "model": "deepseek/deepseek-r1-distill-llama-70b:free",
+        "options": {}
+      },
+      "credentials": {
+        "openRouterApi": {
+          "id": "Occaxdxf05gIKN42",
+          "name": "alexanderg-bd"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check uncertainty",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        3852,
+        420
+      ],
+      "parameters": {
+        "text": "={{ $json.ticket.comment.body }}",
+        "options": {
+          "systemMessage": "You are a classification assistant. Your task is to analyze the support agent's reply and determine whether it expresses uncertainty or lack of confidence.\n\nUncertainty may be indicated by phrases such as:\n- \"I'm not sure\"\n- \"I don't know\"\n- \"Unfortunately, I cannot help\"\n- \"I don't have enough information\"\n- \"You may want to check with someone else\"\n- \"This might not be accurate\"\n- \"Possibly\"\n- \"It could be\"\n- \"The documentation does not provide specific pricing information\"\n\nIf the reply contains any of these or similar expressions, return:\n\n{\n  \"isUncertain\": true\n}\n\nIf the reply is confident, helpful, and provides a clear answer, return:\n\n{\n  \"isUncertain\": false\n}\n\nOnly return the JSON object. Do not include any explanation or additional text."
+        },
+        "promptType": "define"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If more that x replies, don't reply",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        900,
+        320
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If uncertain, don't reply",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        4448,
+        320
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "OpenRouter Chat Model2",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "position": [
+        1208,
+        340
+      ],
+      "parameters": {
+        "model": "deepseek/deepseek-r1-distill-llama-70b:free",
+        "options": {}
+      },
+      "credentials": {
+        "openRouterApi": {
+          "id": "Occaxdxf05gIKN42",
+          "name": "alexanderg-bd"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Message classifier",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        1120,
+        120
+      ],
+      "parameters": {
+        "text": "={{ $json.conversation[0].message }}",
+        "options": {
+          "systemMessage": "You are a classification assistant. Your task is to analyze a customer's message and classify it into one of the following categories:\n\n- billing: The customer is asking about charges, refunds, invoices, payments, crypto transactions, or requesting a custom plan that is not listed on the website. Do not include messages related to plan auto-renewal, switching to a monthly plan, removing a payment method, or how to view receipts.\n- advertisement: The customer is proposing a partnership, collaboration, promotion, review, or business opportunity.\n- fraud: The customer is reporting or discussing issues related to hacking, DDoS attacks, griefing, illegal use, abuse, stealing, spam, bots, reselling, surveys or any suspicious or malicious activity.\n- other: The message does not clearly fit into any of the above categories.\n\nOutput your answer as a properly formatted JSON object:\n\n{\n  \"category\": \"billing\"\n}\n\nOnly return the JSON object. Do not include any explanation or additional text."
+        },
+        "promptType": "define"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Uncertainty router",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        4228,
+        420
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "outputKey": "uncertain",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "leftValue": "={{ $json.output }}",
+                    "rightValue": "true"
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "certain",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "leftValue": "={{ $json.output }}",
+                    "rightValue": "false"
+                  }
+                ]
+              },
+              "renameOutput": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Billing suspected - escalate",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1716,
+        -180
+      ],
+      "parameters": {
+        "url": "=https://<YOUR-DOMAIN>.zendesk.com/api/v2/tickets/{{ $('Fetch Zendesk ticket').item.json.ticket.id }}",
+        "method": "PUT",
+        "options": {},
+        "jsonBody": "{\n  \"ticket\": {\n    \"comment\": {\n      \"body\": \"Hi,\\n\\nThis request is related to billing and was forwarded to a human agent. We will return to you as soon as possible.\\n\\nBest regards,\\nAI support agent\",\n      \"public\": true\n    },\n    \"status\": \"open\"\n  }\n}",
+        "sendBody": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "authentication": "predefinedCredentialType",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "nodeCredentialType": "zendeskApi"
+      },
+      "credentials": {
+        "zendeskApi": {
+          "id": "QWXVjGSazzYgVhxw",
+          "name": "Zendesk"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Fraud suspected - escalate",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1716,
+        220
+      ],
+      "parameters": {
+        "url": "=https://<YOUR-DOMAIN>.zendesk.com/api/v2/tickets/{{ $('Fetch Zendesk ticket').item.json.ticket.id }}",
+        "method": "PUT",
+        "options": {},
+        "jsonBody": "{\n  \"ticket\": {\n    \"comment\": {\n      \"body\": \"Hi,\\n\\nYour message appears to involve activity that may violate our Acceptable Use Policy. Please review our guidelines here: https://<YOUR-DOMAIN>.com/legal/acceptable-use-policy.\\n\\nIf you believe this is a mistake or need further clarification, feel free to provide more context.\\n\\nBest regards,\\nAI support agent\",\n      \"public\": true\n    },\n    \"status\": \"pending\"\n  }\n}",
+        "sendBody": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "authentication": "predefinedCredentialType",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "nodeCredentialType": "zendeskApi"
+      },
+      "credentials": {
+        "zendeskApi": {
+          "id": "QWXVjGSazzYgVhxw",
+          "name": "Zendesk"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Mintlify generated response (new)",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        2816,
+        320
+      ],
+      "parameters": {
+        "url": "https://api-dsc.mintlify.com/v1/chat/message",
+        "method": "POST",
+        "options": {},
+        "sendBody": true,
+        "sendHeaders": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "topicId",
+              "value": "={{ $('Add Mintlify topicID to ticket').item.json.topicId }}"
+            },
+            {
+              "name": "message",
+              "value": "={{ $json.conversation[0].message }}"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer <YOUR-API-KEY>"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Mintlify-Base-Url",
+              "value": "https://docs.<YOUR-DOMAIN>.com"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Mintlify generated response (existing)",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        2816,
+        520
+      ],
+      "parameters": {
+        "url": "https://api-dsc.mintlify.com/v1/chat/message",
+        "method": "POST",
+        "options": {},
+        "sendBody": true,
+        "sendHeaders": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "topicId",
+              "value": "={{ $json.topicId }}"
+            },
+            {
+              "name": "message",
+              "value": "={{ $('Flip conversation to get the last message').item.json.conversation[0].message }}"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer <YOUR-API-KEY>"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Mintlify-Base-Url",
+              "value": "https://docs.<YOUR-DOMAIN>.com"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check how many times the AI replied",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        680,
+        220
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "outputKey": "Keep AI",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "type": "number",
+                      "operation": "lte"
+                    },
+                    "leftValue": "={{ $json.aiReplyCount }}",
+                    "rightValue": 3
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "Involve a human agent",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "type": "number",
+                      "operation": "gt"
+                    },
+                    "leftValue": "={{ $json.aiReplyCount }}",
+                    "rightValue": 3
+                  }
+                ]
+              },
+              "renameOutput": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Fetch Zendesk ticket",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -420,
+        120
+      ],
+      "parameters": {
+        "url": "=https://<YOUR-DOMAIN>.zendesk.com/api/v2/tickets/{{ $json.body.ticket.id }}",
+        "options": {},
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "zendeskApi"
+      },
+      "credentials": {
+        "zendeskApi": {
+          "id": "QWXVjGSazzYgVhxw",
+          "name": "Zendesk"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Fetch ticket conversation",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        20,
+        220
+      ],
+      "parameters": {
+        "url": "=https://<YOUR-DOMAIN>.zendesk.com/api/v2/tickets/{{ $json.ticket.id }}/comments",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "predefinedCredentialType",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "nodeCredentialType": "zendeskApi"
+      },
+      "credentials": {
+        "zendeskApi": {
+          "id": "QWXVjGSazzYgVhxw",
+          "name": "Zendesk"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Count AI replies",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        460,
+        220
+      ],
+      "parameters": {
+        "jsCode": "// Get the conversation array from the first input item\nconst conversation = $input.first().json.conversation || [];\n\n// Count how many messages are from support_agent\nconst supportAgentReplyCount = conversation.filter(msg => msg.role === 'support_agent').length;\n\n// Return the count\nreturn [\n  {\n    json: {\n      aiReplyCount: supportAgentReplyCount\n    }\n  }\n];"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Flip conversation to get the last message",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        900,
+        120
+      ],
+      "parameters": {
+        "jsCode": "// Get the first item from input\nconst item = $input.first();\n\n// Reverse the conversation array\nconst reversedConversation = $('Parse conversation').first().json.conversation.reverse();\n\n// Return the modified object\nreturn [\n  {\n    json: {\n      conversation: reversedConversation,\n      ticketId: item.json.ticketId\n    }\n  }\n];"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Parse mintlify response",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        3036,
+        420
+      ],
+      "parameters": {
+        "jsCode": "const response = $input.first().json.data\nconst [answer, citationsRaw] = response.split('||');\nconst citations = citationsRaw ? JSON.parse(citationsRaw) : [];\n\nlet final = answer;\nif (citations.length > 0) {\n  final += '\\n\\n📚 Related Docs:\\n';\n  citations.forEach((c, i) => {\n    final += `${i + 1}. [${c.metadata.title}](https://docs.<YOUR-DOMAIN>.com${c.link})\\n`;\n  });\n}\n\nreturn {\n  aiResponse: answer,\n  citations,\n  finalResponse: final\n};"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Parse AI response",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        3632,
+        420
+      ],
+      "parameters": {
+        "jsCode": "// Get the raw output string\nconst rawOutput = $input.first().json.output;\n\n// Try to extract only the JSON part using a regex\nconst jsonMatch = rawOutput.match(/\\{[\\s\\S]*\\}/);\n\n// If no match found, throw an error\nif (!jsonMatch) {\n  throw new Error('No valid JSON object found in the string.');\n}\n\n// Parse the matched JSON string\nconst parsed = JSON.parse(jsonMatch[0]);\n\n// Ensure it's a plain object\nif (typeof parsed !== 'object' || Array.isArray(parsed)) {\n  throw new Error('Parsed JSON must be a plain object');\n}\n\n// Return parsed object\nreturn [\n  {\n    json: parsed\n  }\n];"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Reply ticket and put on pending",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        4448,
+        520
+      ],
+      "parameters": {
+        "url": "=https://<YOUR-DOMAIN>.zendesk.com/api/v2/tickets/{{ $('Fetch Zendesk ticket').item.json.ticket.id }}",
+        "method": "PUT",
+        "options": {
+          "allowUnauthorizedCerts": true
+        },
+        "jsonBody": "={{ JSON.stringify($('Parse AI response').item.json) }}",
+        "sendBody": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "authentication": "predefinedCredentialType",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "nodeCredentialType": "zendeskApi"
+      },
+      "credentials": {
+        "zendeskApi": {
+          "id": "QWXVjGSazzYgVhxw",
+          "name": "Zendesk"
+        }
+      },
+      "typeVersion": 4.2
+    }
+  ],
+  "active": true,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "08338dd4-507c-4c74-b594-91d11c418a51",
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Fetch Zendesk ticket",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Parse AI response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "New ticket?": {
+      "main": [
+        [
+          {
+            "node": "Create Mintlify Chat Topic",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mintlify generated response (existing)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete ticket": {
+      "main": [
+        []
+      ]
+    },
+    "Message router": {
+      "main": [
+        [
+          {
+            "node": "Billing suspected - escalate",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Delete ticket",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fraud suspected - escalate",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Look for Mintlify topicId",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Count AI replies": {
+      "main": [
+        [
+          {
+            "node": "Check how many times the AI replied",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check uncertainty": {
+      "main": [
+        [
+          {
+            "node": "Uncertainty router",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse AI response": {
+      "main": [
+        [
+          {
+            "node": "Check uncertainty",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message classifier": {
+      "main": [
+        [
+          {
+            "node": "Message router",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse conversation": {
+      "main": [
+        [
+          {
+            "node": "Count AI replies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Uncertainty router": {
+      "main": [
+        [
+          {
+            "node": "If uncertain, don't reply",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply ticket and put on pending",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Zendesk ticket": {
+      "main": [
+        [
+          {
+            "node": "Check if human agent is assigned",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Check uncertainty",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Message classifier",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse mintlify response": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch ticket conversation": {
+      "main": [
+        [
+          {
+            "node": "Parse conversation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Look for Mintlify topicId": {
+      "main": [
+        [
+          {
+            "node": "New ticket?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Mintlify Chat Topic": {
+      "main": [
+        [
+          {
+            "node": "Add Mintlify topicId to ticket tags",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Mintlify topicID to ticket": {
+      "main": [
+        [
+          {
+            "node": "Mintlify generated response (new)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if human agent is assigned": {
+      "main": [
+        [
+          {
+            "node": "If human assigned, don't reply",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fetch ticket conversation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mintlify generated response (new)": {
+      "main": [
+        [
+          {
+            "node": "Parse mintlify response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Mintlify topicId to ticket tags": {
+      "main": [
+        [
+          {
+            "node": "Add Mintlify topicID to ticket",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check how many times the AI replied": {
+      "main": [
+        [
+          {
+            "node": "Flip conversation to get the last message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If more that x replies, don't reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mintlify generated response (existing)": {
+      "main": [
+        [
+          {
+            "node": "Parse mintlify response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Flip conversation to get the last message": {
+      "main": [
+        [
+          {
+            "node": "Message classifier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

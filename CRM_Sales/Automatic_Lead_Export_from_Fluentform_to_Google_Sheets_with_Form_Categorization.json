@@ -1,0 +1,411 @@
+{
+  "id": "utlCHj75iFNNfZRx",
+  "meta": {
+    "instanceId": "c2650793f644091dc80fb900fe63448ad1f4b774008de9608064d67294f8307c",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Fluentform Export",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "position": [
+        1080,
+        0
+      ],
+      "parameters": {
+        "options": {},
+        "respondWith": "json",
+        "responseBody": "={\n  \"status\": \"success\"\n}"
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "newsletter",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        620,
+        -100
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "email",
+              "type": "string",
+              "value": "={{ $json.body.__submission.user_inputs.email }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "form",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        620,
+        100
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "fullname",
+              "type": "string",
+              "value": "={{ $json.body.names.first_name }} {{ $json.body.names.last_name }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "email",
+              "type": "string",
+              "value": "={{ $json.body.email }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "no hp",
+              "type": "string",
+              "value": "={{ $json.body.numeric_field }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "subject",
+              "type": "string",
+              "value": "={{ $json.body.subject }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "message",
+              "type": "string",
+              "value": "={{ $json.body.message }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Append newsletter",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        840,
+        -100
+      ],
+      "parameters": {
+        "columns": {
+          "value": {
+            "Email": "={{ $json.email }}"
+          },
+          "schema": [
+            {
+              "id": "Email",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "Email",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [
+            "Email"
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {},
+        "operation": "appendOrUpdate",
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1fnNjkwA12R1wDyevySgkMaYbkJVAtagfRC8dyeyJMII/edit#gid=0",
+          "cachedResultName": "News Letter"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1fnNjkwA12R1wDyevySgkMaYbkJVAtagfRC8dyeyJMII",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1fnNjkwA12R1wDyevySgkMaYbkJVAtagfRC8dyeyJMII/edit?usp=drivesdk",
+          "cachedResultName": "leads"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "gnUSHhCw4cKx3pwo",
+          "name": "khaisa sheet"
+        }
+      },
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "POST - Retreive Leads",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        180,
+        0
+      ],
+      "webhookId": "1c16c205-1617-43ca-83de-207e5fcc6de6",
+      "parameters": {
+        "path": "your-path",
+        "options": {},
+        "httpMethod": "POST",
+        "responseMode": "responseNode"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Form or newsletter?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        400,
+        0
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.body._fluentform_2_fluentformnonce }}",
+              "rightValue": "c40c9119f6"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "append form",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        840,
+        100
+      ],
+      "parameters": {
+        "columns": {
+          "value": {
+            "email": "={{ $json.email }}",
+            "no hp": "={{ $json['no hp'] }}",
+            "message": "={{ $json.message }}",
+            "subject": "={{ $json.subject }}",
+            "full name": "={{ $json.fullname }}"
+          },
+          "schema": [
+            {
+              "id": "full name",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "full name",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "email",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "no hp",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "no hp",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "subject",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "subject",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "message",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "message",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [
+            "email"
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {},
+        "operation": "appendOrUpdate",
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": 799661662,
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1fnNjkwA12R1wDyevySgkMaYbkJVAtagfRC8dyeyJMII/edit#gid=799661662",
+          "cachedResultName": "form"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1fnNjkwA12R1wDyevySgkMaYbkJVAtagfRC8dyeyJMII",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1fnNjkwA12R1wDyevySgkMaYbkJVAtagfRC8dyeyJMII/edit?usp=drivesdk",
+          "cachedResultName": "leads"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "gnUSHhCw4cKx3pwo",
+          "name": "khaisa sheet"
+        }
+      },
+      "typeVersion": 4.6
+    },
+    {
+      "id": "node_tuuo8spg6",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        180,
+        -200
+      ],
+      "parameters": {
+        "width": 320,
+        "content": "## Guideline\n\n- adjust your ```webhook url``` on fluent form\n- configure your spreadsheet credentials"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky - Parser1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1020,
+        160
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 280,
+        "content": "### This Workflow is free!\n Got ideas, feedback, or just wanna chat? Hit me up [here](https://khmuhtadin.com)  \n\nFeeling generous? Buy me a  [coffee](coff.ee/khmuhtadin) to keep the buzz going! ☕"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "6fc3feab-072e-4c00-92a9-b5d4399dd624",
+  "connections": {
+    "form": {
+      "main": [
+        [
+          {
+            "node": "append form",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "newsletter": {
+      "main": [
+        [
+          {
+            "node": "Append newsletter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "append form": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append newsletter": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Form or newsletter?": {
+      "main": [
+        [
+          {
+            "node": "newsletter",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "form",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "POST - Retreive Leads": {
+      "main": [
+        [
+          {
+            "node": "Form or newsletter?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

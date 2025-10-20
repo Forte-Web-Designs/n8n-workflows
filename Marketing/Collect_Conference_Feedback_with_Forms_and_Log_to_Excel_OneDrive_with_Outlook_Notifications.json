@@ -1,0 +1,710 @@
+{
+  "meta": {
+    "instanceId": "7d8066d2f56a07000fe7d753d3eeabf0ecdf68413466f30d10afe0906f058427",
+    "templateCredsSetupCompleted": true
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "On form submission",
+      "type": "n8n-nodes-base.formTrigger",
+      "position": [
+        -80,
+        -125
+      ],
+      "webhookId": "174827bd-4783-4b89-8b60-1bc15f8fb8d6",
+      "parameters": {
+        "options": {
+          "path": "feedback",
+          "buttonLabel": "Submit",
+          "appendAttribution": false,
+          "useWorkflowTimezone": true
+        },
+        "formTitle": "Conference Feedback Form",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Full Name",
+              "placeholder": "eg: John Doe",
+              "requiredField": true
+            },
+            {
+              "fieldType": "email",
+              "fieldLabel": "Email",
+              "placeholder": "eg: johndoe@gmail.com",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Company Name",
+              "placeholder": "eg: Apple Inc"
+            },
+            {
+              "fieldLabel": "Job Title",
+              "placeholder": "eg: CEO"
+            },
+            {
+              "fieldType": "dropdown",
+              "fieldLabel": "How did you hear about the conference?",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Email"
+                  },
+                  {
+                    "option": "Social Media"
+                  },
+                  {
+                    "option": "Colleague/Friend"
+                  },
+                  {
+                    "option": "Website"
+                  },
+                  {
+                    "option": "Other"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldType": "dropdown",
+              "fieldLabel": "How would you rate the overall experience?",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "⭐⭐⭐⭐⭐"
+                  },
+                  {
+                    "option": "⭐⭐⭐⭐"
+                  },
+                  {
+                    "option": "⭐⭐⭐"
+                  },
+                  {
+                    "option": "⭐⭐"
+                  },
+                  {
+                    "option": "⭐"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldType": "textarea",
+              "fieldLabel": "Which sessions or speakers did you enjoy the most?"
+            },
+            {
+              "fieldType": "dropdown",
+              "fieldLabel": "Was the content relevant to your interests or work?",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Very relevant"
+                  },
+                  {
+                    "option": "Somewhat relevant"
+                  },
+                  {
+                    "option": "Not really"
+                  },
+                  {
+                    "option": "Not at all"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldType": "dropdown",
+              "fieldLabel": "Did you have enough networking opportunities?",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Yes"
+                  },
+                  {
+                    "option": "No"
+                  },
+                  {
+                    "option": "Not sure / Didn't participate"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldType": "textarea",
+              "fieldLabel": "What could we improve for next time?"
+            },
+            {
+              "fieldType": "textarea",
+              "fieldLabel": "Are there any topics or speakers you'd like to see in the future?"
+            },
+            {
+              "fieldType": "dropdown",
+              "fieldLabel": "Would you attend this conference again?",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Definitely"
+                  },
+                  {
+                    "option": "Maybe"
+                  },
+                  {
+                    "option": "Probably not"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldType": "textarea",
+              "fieldLabel": "Any other comments or feedback you'd like to share?"
+            },
+            {
+              "fieldType": "dropdown",
+              "fieldLabel": "Would you be open to being contacted for follow-up or future events?",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Yes"
+                  },
+                  {
+                    "option": "No"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "formDescription": "\nThanks for joining us at the conference! 🎉\n\nWe’d love to hear your thoughts — the good, the great, and anything we can improve.\n\n\n"
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Parse Data",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        140,
+        -125
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "full_name",
+              "type": "string",
+              "value": "={{ $json['Full Name'] }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "email",
+              "type": "string",
+              "value": "={{ $json.Email }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "company_name",
+              "type": "string",
+              "value": "={{ $json['Company Name'] }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "job_title",
+              "type": "string",
+              "value": "={{ $json['Job Title'] }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "referral_source",
+              "type": "string",
+              "value": "={{ $json['How did you hear about the conference?'] }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "rating",
+              "type": "string",
+              "value": "={{ $json['How would you rate the overall experience?'] }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "preferred_sessions",
+              "type": "string",
+              "value": "={{ $json['Which sessions or speakers did you enjoy the most?'] }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "content_relevancy",
+              "type": "string",
+              "value": "={{ $json['Was the content relevant to your interests or work?'] }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "networking_opportunities",
+              "type": "string",
+              "value": "={{ $json['Did you have enough networking opportunities?'] }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "improvement_suggestions",
+              "type": "string",
+              "value": "={{ $json['What could we improve for next time?'] }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "future_suggestions",
+              "type": "string",
+              "value": "={{ $json['Are there any topics or speakers you\\'d like to see in the future?'] }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "would_attend_again",
+              "type": "string",
+              "value": "={{ $json['Would you attend this conference again?'] }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "additional_comments",
+              "type": "string",
+              "value": "={{ $json['Any other comments or feedback you\\'d like to share?'] }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "open_to_contact",
+              "type": "string",
+              "value": "={{ $json['Would you be open to being contacted for follow-up or future events?'] }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "submitted_at",
+              "type": "string",
+              "value": "={{ $json.submittedAt }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Search Document",
+      "type": "n8n-nodes-base.microsoftOneDrive",
+      "position": [
+        580,
+        -125
+      ],
+      "parameters": {
+        "query": "test-n8n-feedback-form-data.xlsx",
+        "operation": "search"
+      },
+      "credentials": {
+        "microsoftOneDriveOAuth2Api": {
+          "id": "eLq62M68naYY5BsN",
+          "name": "Microsoft Drive account"
+        }
+      },
+      "typeVersion": 1,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Build Sheet Data",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1240,
+        -200
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "full_name",
+              "type": "string",
+              "value": "={{ $('Parse Data').item.json.full_name }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "email",
+              "type": "string",
+              "value": "={{ $('Parse Data').item.json.email }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "company_name",
+              "type": "string",
+              "value": "={{ $('Parse Data').item.json.company_name }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "job_title",
+              "type": "string",
+              "value": "={{ $('Parse Data').item.json.job_title }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "referral_source",
+              "type": "string",
+              "value": "={{ $('Parse Data').item.json.referral_source }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "rating",
+              "type": "string",
+              "value": "={{ $('Parse Data').item.json.rating }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "preferred_sessions",
+              "type": "string",
+              "value": "={{ $('Parse Data').item.json.preferred_sessions }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "content_relevancy",
+              "type": "string",
+              "value": "={{ $('Parse Data').item.json.content_relevancy }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "networking_opportunities",
+              "type": "string",
+              "value": "={{ $('Parse Data').item.json.networking_opportunities }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "improvement_suggestions",
+              "type": "string",
+              "value": "={{ $('Parse Data').item.json.improvement_suggestions }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "future_suggestions",
+              "type": "string",
+              "value": "={{ $('Parse Data').item.json.future_suggestions }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "would_attend_again",
+              "type": "string",
+              "value": "={{ $('Parse Data').item.json.would_attend_again }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "additional_comments",
+              "type": "string",
+              "value": "={{ $('Parse Data').item.json.additional_comments }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "open_to_contact",
+              "type": "string",
+              "value": "={{ $('Parse Data').item.json.open_to_contact }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "submitted_at",
+              "type": "string",
+              "value": "={{ $('Parse Data').item.json.submitted_at }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Code",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        800,
+        -125
+      ],
+      "parameters": {
+        "jsCode": "const id = $input.first().json.id;\n\nif (id !== undefined && id !== null && id !== '') {\n  return [\n    {\n      json: {\n        id: id\n      }\n    }\n  ];\n}\n\nreturn [\n  {\n    json: {\n      id: null\n    }\n  }\n];\n"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If Document Exists",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1020,
+        -125
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.id }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Append Data",
+      "type": "n8n-nodes-base.microsoftExcel",
+      "position": [
+        1460,
+        -200
+      ],
+      "parameters": {
+        "options": {
+          "rawData": true
+        },
+        "dataMode": "autoMap",
+        "resource": "worksheet",
+        "workbook": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Code').item.json.id }}"
+        },
+        "operation": "append",
+        "worksheet": {
+          "__rl": true,
+          "mode": "list",
+          "value": "{00000000-0001-0000-0000-000000000000}",
+          "cachedResultName": "Sheet1"
+        }
+      },
+      "credentials": {
+        "microsoftExcelOAuth2Api": {
+          "id": "bMuPdHl1l2TEFO5I",
+          "name": "Microsoft Excel account"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "End Workflow",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        1900,
+        -125
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Notify Support",
+      "type": "n8n-nodes-base.microsoftOutlook",
+      "position": [
+        1680,
+        -125
+      ],
+      "webhookId": "a80cbb77-8027-49b0-a421-02cb0e4efe0b",
+      "parameters": {
+        "subject": "New Feedback Submission Received",
+        "bodyContent": "=Hi Support Team,\n\n📝 You’ve received new feedback from a user. Here are the details:\n\n---\n\nSubmitted At: {{ $('Parse Data').item.json.submitted_at }}\nName: {{ $('Parse Data').item.json.full_name }}\nEmail: {{ $('Parse Data').item.json.email }}\nRating: {{ $('Parse Data').item.json.rating }}\nFeedback:\n{{ $('Parse Data').item.json.additional_comments }}\n\n---\n\nYou can view this feedback in your system or tracker.\n\nThank you,  \nFeedback Notification System",
+        "toRecipients": "akhilgadiraju@gmail.com",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "microsoftOutlookOAuth2Api": {
+          "id": "tAxWsrpJgc2T0Cdm",
+          "name": "Outlook - Akhil"
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        520,
+        40
+      ],
+      "parameters": {
+        "color": 4,
+        "height": 120,
+        "content": "### 📁 Update File Name\nPlease update the file name according to your requirements before proceeding.\n\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sample File",
+      "type": "n8n-nodes-base.convertToFile",
+      "position": [
+        360,
+        -125
+      ],
+      "parameters": {
+        "options": {
+          "fileName": "test-n8n-feedback-form-data.xlsx"
+        },
+        "operation": "xlsx"
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        280,
+        -400
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 280,
+        "height": 260,
+        "content": "### 📄 Sample Document Notice\nThis document will be used in the next step of the workflow to append new feedback data.\n\nTo ensure accurate tracking and centralized record-keeping, please upload the document to your OneDrive account before proceeding. This allows all future feedback submissions to be appended automatically."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1600,
+        40
+      ],
+      "parameters": {
+        "width": 280,
+        "height": 240,
+        "content": "### ✉️ Customize Email Settings\nPlease update the following email details as needed:\n\nSubject – Set an appropriate subject line that reflects the content or purpose of the email.\n\nBody – Modify the message body to include relevant information and tone based on your audience."
+      },
+      "typeVersion": 1
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "If Document Exists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Data": {
+      "main": [
+        [
+          {
+            "node": "Sample File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append Data": {
+      "main": [
+        [
+          {
+            "node": "Notify Support",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample File": {
+      "main": [
+        [
+          {
+            "node": "Search Document",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify Support": {
+      "main": [
+        [
+          {
+            "node": "End Workflow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search Document": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Sheet Data": {
+      "main": [
+        [
+          {
+            "node": "Append Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Document Exists": {
+      "main": [
+        [
+          {
+            "node": "Build Sheet Data",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Notify Support",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Parse Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

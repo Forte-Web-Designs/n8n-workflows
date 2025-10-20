@@ -1,0 +1,1236 @@
+{
+  "id": "IBfjTnWypBRXCPvj",
+  "meta": {
+    "instanceId": "98efd8f034313c65d85cf0927667bbf93252214bae7096a8dd3c1d18b0b96a02"
+  },
+  "name": "Twitter Thread (Flood) Translator & Poster",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        920,
+        -20
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Execute Workflow",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "position": [
+        1440,
+        -20
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1360,
+        -180
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1060,
+        -180
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "config",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1140,
+        -20
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Translator_openai",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        2140,
+        160
+      ],
+      "parameters": {},
+      "typeVersion": 1.7
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        2220,
+        400
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Rewriter",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        2520,
+        160
+      ],
+      "parameters": {},
+      "typeVersion": 1.8
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note10",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2480,
+        100
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2080,
+        100
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Login Twitter",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        3560,
+        640
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait for 2fa code",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        4060,
+        640
+      ],
+      "webhookId": "edf03471-76bd-4d9a-8c3e-7c18b0e4f039",
+      "parameters": {},
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Login Twitter with 2fa",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        4300,
+        640
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check login",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        4520,
+        640
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check session data",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        3160,
+        540
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set first tweet id and session",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        5180,
+        620
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Post first tweet",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        5440,
+        620
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check posting",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        5660,
+        620
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Authorization Error",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        5880,
+        760
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Update twitter session",
+      "type": "n8n-nodes-base.notion",
+      "position": [
+        4800,
+        600
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get twitter session",
+      "type": "n8n-nodes-base.notion",
+      "position": [
+        2940,
+        540
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "login_2fa error",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        3880,
+        920
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check login status",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        3720,
+        640
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "First tweet or thread",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        4840,
+        200
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set tweet infos",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        5160,
+        -240
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check posting1",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        5680,
+        -240
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Authorization Error1",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        5820,
+        -80
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Post reply tweet",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        5420,
+        -240
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2880,
+        480
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "set_iteration_outputs",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        6220,
+        200
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "MAIN_LOOP",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        1900,
+        -20
+      ],
+      "parameters": {},
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        5100,
+        540
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        5100,
+        -320
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extract tweets list",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1660,
+        -20
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1060,
+        -360
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note7",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1360,
+        -360
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note8",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2080,
+        -100
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note11",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2480,
+        -100
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note9",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2880,
+        1080
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send error message",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        4760,
+        920
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note12",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        5100,
+        1020
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note13",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        5100,
+        -560
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "DONE",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        2100,
+        -280
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge first tweet and others",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        2940,
+        2120
+      ],
+      "parameters": {},
+      "typeVersion": 3.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "position": [
+        1160,
+        2120
+      ],
+      "parameters": {},
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "No Operation, do nothing",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        3400,
+        2120
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extract Tweet ID and Username",
+      "type": "n8n-nodes-base.function",
+      "position": [
+        1520,
+        2240
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get first tweet",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1740,
+        2020
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extract Conversation and Author ID",
+      "type": "n8n-nodes-base.function",
+      "position": [
+        1960,
+        2120
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge all tweet infos",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        2180,
+        2240
+      ],
+      "parameters": {},
+      "typeVersion": 3.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Tweet Replies",
+      "type": "n8n-nodes-base.httpRequest",
+      "onError": "continueRegularOutput",
+      "position": [
+        2400,
+        2240
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Fetch tweets which are connected to first tweet",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        2620,
+        2240
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter empty ones",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        3160,
+        2120
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note14",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1460,
+        1960
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note15",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1920,
+        1960
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note16",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2780,
+        1960
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note17",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1460,
+        1800
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note18",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1920,
+        1800
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note19",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2780,
+        1800
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note20",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1000,
+        1800
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note21",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1000,
+        1660
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "REMOVE THIS NODE",
+      "type": "n8n-nodes-base.twitter",
+      "position": [
+        2320,
+        -280
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    }
+  ],
+  "active": false,
+  "pinData": {
+    "When clicking ‘Test workflow’": [
+      {
+        "json": {
+          "language": "German",
+          "tweet_url": ""
+        }
+      }
+    ]
+  },
+  "settings": {
+    "timezone": "Europe/London",
+    "callerPolicy": "workflowsFromSameOwner",
+    "executionOrder": "v1"
+  },
+  "versionId": "156bf779-c9ab-4cae-b275-cdf7dd5b57e3",
+  "connections": {
+    "DONE": {
+      "main": [
+        [
+          {
+            "node": "REMOVE THIS NODE",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "config": {
+      "main": [
+        [
+          {
+            "node": "Execute Workflow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rewriter": {
+      "main": [
+        [
+          {
+            "node": "Get twitter session",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MAIN_LOOP": {
+      "main": [
+        [
+          {
+            "node": "DONE",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Translator_openai",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check login": {
+      "main": [
+        [
+          {
+            "node": "Update twitter session",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send error message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check posting": {
+      "main": [
+        [
+          {
+            "node": "set_iteration_outputs",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Authorization Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Login Twitter": {
+      "main": [
+        [
+          {
+            "node": "Check login status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check posting1": {
+      "main": [
+        [
+          {
+            "node": "set_iteration_outputs",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Authorization Error1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get first tweet": {
+      "main": [
+        [
+          {
+            "node": "Extract Conversation and Author ID",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge first tweet and others",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set tweet infos": {
+      "main": [
+        [
+          {
+            "node": "Post reply tweet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "login_2fa error": {
+      "main": [
+        [
+          {
+            "node": "Login Twitter with 2fa",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait for 2fa code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute Workflow": {
+      "main": [
+        [
+          {
+            "node": "Extract tweets list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post first tweet": {
+      "main": [
+        [
+          {
+            "node": "Check posting",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post reply tweet": {
+      "main": [
+        [
+          {
+            "node": "Check posting1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter empty ones": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Tweet Replies": {
+      "main": [
+        [
+          {
+            "node": "Fetch tweets which are connected to first tweet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Translator_openai",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Rewriter",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Translator_openai": {
+      "main": [
+        [
+          {
+            "node": "Rewriter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for 2fa code": {
+      "main": [
+        [
+          {
+            "node": "Login Twitter with 2fa",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check login status": {
+      "main": [
+        [
+          {
+            "node": "Get twitter session",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "login_2fa error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check session data": {
+      "main": [
+        [
+          {
+            "node": "First tweet or thread",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Login Twitter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Authorization Error": {
+      "main": [
+        [
+          {
+            "node": "Login Twitter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract tweets list": {
+      "main": [
+        [
+          {
+            "node": "MAIN_LOOP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get twitter session": {
+      "main": [
+        [
+          {
+            "node": "Check session data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Authorization Error1": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Get twitter session",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "First tweet or thread": {
+      "main": [
+        [
+          {
+            "node": "Set tweet infos",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set first tweet id and session",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge all tweet infos": {
+      "main": [
+        [
+          {
+            "node": "Get Tweet Replies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "set_iteration_outputs": {
+      "main": [
+        [
+          {
+            "node": "MAIN_LOOP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Login Twitter with 2fa": {
+      "main": [
+        [
+          {
+            "node": "Check login",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update twitter session": {
+      "main": [
+        [
+          {
+            "node": "Get twitter session",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge first tweet and others": {
+      "main": [
+        [
+          {
+            "node": "Filter empty ones",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Tweet ID and Username": {
+      "main": [
+        [
+          {
+            "node": "Get first tweet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge all tweet infos",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Set first tweet id and session": {
+      "main": [
+        [
+          {
+            "node": "Post first tweet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Extract Tweet ID and Username",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Conversation and Author ID": {
+      "main": [
+        [
+          {
+            "node": "Merge all tweet infos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch tweets which are connected to first tweet": {
+      "main": [
+        [
+          {
+            "node": "Merge first tweet and others",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    }
+  }
+}

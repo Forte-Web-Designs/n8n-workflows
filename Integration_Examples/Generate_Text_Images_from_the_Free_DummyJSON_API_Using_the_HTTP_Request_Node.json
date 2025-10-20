@@ -1,0 +1,141 @@
+{
+  "name": "Generate Image Workflow",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        340,
+        -200
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Fetch Image from API",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        780,
+        -200
+      ],
+      "parameters": {
+        "url": "=https://dummyjson.com/image/{{ $json.size }}/{{ $json.backgroundColor }}/{{ $json.textColor }}",
+        "options": {},
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "text",
+              "value": "={{ $json.text }}"
+            },
+            {
+              "name": "fontSize",
+              "value": "={{ $json.fontSize }}"
+            },
+            {
+              "name": "type",
+              "value": "={{ $json.type }}"
+            },
+            {
+              "name": "fontFamily",
+              "value": "={{ $json.fontFamily }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Image Properties",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        560,
+        -200
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "size",
+              "type": "string",
+              "value": "600x400"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "backgroundColor",
+              "type": "string",
+              "value": "cc22e3"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "textColor",
+              "type": "string",
+              "value": "ffffff"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "text",
+              "type": "string",
+              "value": "Generated!"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "fontSize",
+              "type": "string",
+              "value": "100"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "fontFamily",
+              "type": "string",
+              "value": "pacifico"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "type",
+              "type": "string",
+              "value": "png"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "c2d9939a-6766-4b7c-8331-63a655946208",
+  "connections": {
+    "Set Image Properties": {
+      "main": [
+        [
+          {
+            "node": "Fetch Image from API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Set Image Properties",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

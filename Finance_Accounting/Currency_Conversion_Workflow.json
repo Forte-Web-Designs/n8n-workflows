@@ -1,0 +1,175 @@
+{
+  "id": "pDDOf7oK0FAxGLtm",
+  "meta": {
+    "instanceId": "92786e96ce436aecd3a1d62d818a74e51ca684bb36c805928bef93a3b46549ad"
+  },
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Fetch Exchange Rate",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -100,
+        160
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extract Conversion Data",
+      "type": "n8n-nodes-base.html",
+      "position": [
+        220,
+        160
+      ],
+      "parameters": {},
+      "executeOnce": true,
+      "retryOnFail": false,
+      "typeVersion": 1.2,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Format Currency Response",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        560,
+        160
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Capture Conversion Query",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        -420,
+        160
+      ],
+      "webhookId": "974e55e6-7898-41ec-8981-d265fb814213",
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send Conversion Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "position": [
+        920,
+        160
+      ],
+      "parameters": {},
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Note - Webhook",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -480,
+        20
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Note - HTTP Request",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -160,
+        20
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Note - HTML Extract",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        160,
+        20
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Note - Format Response",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        520,
+        20
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Note - Send Response",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        880,
+        20
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    }
+  ],
+  "active": true,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "11e4c097-dfb8-4c1d-8851-3988751c9927",
+  "connections": {
+    "Fetch Exchange Rate": {
+      "main": [
+        [
+          {
+            "node": "Extract Conversion Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Conversion Data": {
+      "main": [
+        [
+          {
+            "node": "Format Currency Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Capture Conversion Query": {
+      "main": [
+        [
+          {
+            "node": "Fetch Exchange Rate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Currency Response": {
+      "main": [
+        [
+          {
+            "node": "Send Conversion Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

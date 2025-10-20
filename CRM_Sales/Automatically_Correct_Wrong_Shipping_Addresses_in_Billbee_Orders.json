@@ -1,0 +1,1081 @@
+{
+  "id": "VaU41OXvni95OlAL",
+  "meta": {
+    "instanceId": "1bc0f4fa5e7d17ac362404cbb49337e51e5061e019cfa24022a8667c1f1ce287",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "address validation",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "get order data",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        2500,
+        880
+      ],
+      "parameters": {
+        "url": "=https://api.billbee.io/api/v1/orders/{{ $json.orderID }}",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Billbee-Api-Key",
+              "value": "={{ $json['X-Billbee-Api-Key'] }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Out Order Data",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        2660,
+        880
+      ],
+      "parameters": {
+        "options": {},
+        "fieldToSplitOut": "Data.ShippingAddress.BillbeeId, Data.ShippingAddress.FirstName, Data.ShippingAddress.LastName, Data.ShippingAddress.Street, Data.ShippingAddress.HouseNumber, Data.ShippingAddress.Zip, Data.ShippingAddress.City, Data.ShippingAddress.CountryISO2, Data.ShippingAddress.Line2, Data.ShippingAddress.NameAddition"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Address Fields",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        2820,
+        880
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "first_name",
+              "type": "string",
+              "value": "={{ $json['Data.ShippingAddress.FirstName'] }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "family_name",
+              "type": "string",
+              "value": "={{ $json['Data.ShippingAddress.LastName'] }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Street",
+              "type": "string",
+              "value": "={{ $json['Data.ShippingAddress.Street'] }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "housenumber",
+              "type": "string",
+              "value": "={{ $json['Data.ShippingAddress.HouseNumber'].replace(\"/\",\"\")}}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "zip",
+              "type": "string",
+              "value": "={{ $json['Data.ShippingAddress.Zip'] }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "location",
+              "type": "string",
+              "value": "={{ $json['Data.ShippingAddress.City'] }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "BillbeeID",
+              "type": "string",
+              "value": "={{ $('Webhook').item.json.query.Id }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "BillbeeShippingAddressID",
+              "type": "string",
+              "value": "={{ $json['Data.ShippingAddress.BillbeeId'] }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "CountryISO2",
+              "type": "string",
+              "value": "={{ $json['Data.ShippingAddress.CountryISO2'] }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "AddressLine2",
+              "type": "string",
+              "value": "={{ $json['Data.ShippingAddress.Line2'] }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "NameAddition",
+              "type": "string",
+              "value": "={{ $json['Data.ShippingAddress.NameAddition'] }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check Address endereco api",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        4140,
+        760
+      ],
+      "parameters": {
+        "url": "https://endereco-service.de/rpc/v1",
+        "method": "POST",
+        "options": {},
+        "jsonBody": "={\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"addressCheck\",\n  \"params\": {\n    \"country\": \"{{ $json['CountryISO2']}}\",\n    \"language\": \"{{ $json[\"CountryISO2\"] }}\",\n    \"postCode\": \"{{ $json[\"zip\"] }}\",\n    \"cityName\": \"{{ $json[\"location\"] }}\",\n    \"street\": \"{{ $json[\"Street\"] }}\",\n    \"houseNumber\": \"{{ $json[\"housenumber\"] }}\"\n  }\n}",
+        "sendBody": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Auth-Key",
+              "value": "={{ $('ConfigNode').item.json['X-Auth-Key-Endereco'] }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Transaction-Id",
+              "value": "not_required"
+            },
+            {
+              "name": "X-Transaction-Referer",
+              "value": "n8n"
+            },
+            {
+              "name": "X-Agent",
+              "value": "n8n"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Out Corrected Address",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        4600,
+        720
+      ],
+      "parameters": {
+        "options": {},
+        "fieldToSplitOut": "result.predictions"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "set new delivery address to billbee",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        4920,
+        720
+      ],
+      "parameters": {
+        "url": "=https://api.billbee.io/api/v1/customers/addresses/{{ $('Set Address Fields').item.json[\"BillbeeShippingAddressID\"] }}",
+        "method": "PATCH",
+        "options": {},
+        "sendBody": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "Housenumber",
+              "value": "={{ $json.houseNumber }}"
+            },
+            {
+              "name": "Street",
+              "value": "={{ $json.street }}"
+            },
+            {
+              "name": "Zip",
+              "value": "={{ $json.postCode }}"
+            },
+            {
+              "name": "City",
+              "value": "={{ $json.cityName }}"
+            }
+          ]
+        },
+        "genericAuthType": "httpBasicAuth",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Billbee-Api-Key",
+              "value": "={{ $('ConfigNode').item.json['X-Billbee-Api-Key'] }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        2120,
+        960
+      ],
+      "webhookId": "0f7b87d2-ec90-4f54-9971-31e564206980",
+      "parameters": {
+        "amount": 1
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait1",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        4760,
+        720
+      ],
+      "webhookId": "b7a0738c-0890-45f5-a435-bc9d9a9062bb",
+      "parameters": {
+        "amount": 1
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "check if new address is not empty",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        4320,
+        760
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "array",
+                "operation": "notEmpty",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.result.predictions }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "set billbee tag",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        4580,
+        920
+      ],
+      "parameters": {
+        "url": "=https://api.billbee.io/api/v1/orders/{{ $('Set Address Fields').item.json[\"BillbeeID\"] }}/tags",
+        "method": "POST",
+        "options": {},
+        "jsonBody": "{\n  \"Tags\": [\n    \"endereco_address_failed\"\n  ]\n}",
+        "sendBody": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Billbee-Api-Key",
+              "value": "={{ $('ConfigNode').item.json['X-Billbee-Api-Key'] }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2260,
+        820
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 481,
+        "height": 198,
+        "content": "## Get and Prepare Oder Data"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        460,
+        460
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 1110.4301052736698,
+        "height": 544.444950562247,
+        "content": "# **Address Validation Workflow**\n### **Requirements**\n- **Billbee Developer API Key**: Request via email: `support@billbee.io`.\n- **Billbee User API Key**: Found in the **Billbee settings**.\n- **Endereco API Key**: Register at [Endereco API](https://www.endereco.de/en/integrations/address-api/). **30-Day Free Trial available**.\n## **About**\nThis workflow automates the process of validating client shipping addresses, saving time and reducing errors. Your **warehouse team** will appreciate it!\n## **How it Works**\n1. **Start**: The workflow is triggered by a **Webhook** sent from Billbee (see configuration). The webhook provides the **Order ID**.\n2. **Retrieve Order Data**: Use the Order ID to call the **Billbee Order Endpoint**. This fetches the client's shipping address.\n3. **Data Mapping and Manipulation**: Rename and map the fields. Apply optional filters and data adjustments.\n3.1 **Validating the housenumber** (Most common error)\n4. **Validate Address**: Send the shipping address to the **Endereco API**. The API validates the address and, if necessary, suggests a corrected address.\n5. **Conditional Check**: **Was a new address suggested?** **Yes**: Update the client’s shipping address in Billbee. **No**: Add a **\"Validation Error\"** tag to the Billbee order.\n6. **Tag the Order**: For successfully validated orders, add a tag in Billbee to mark them as processed.\n### **Benefits**\n- **Time-Saving**: Automates address validation, reducing manual effort.\n- **Error Reduction**: Identifies incorrect addresses and suggests corrections automatically.\n- **Transparency**: Tracks the validation status with tags in Billbee.\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1060,
+        1040
+      ],
+      "parameters": {
+        "width": 276,
+        "height": 219,
+        "content": "## API Docs\n\nEndereco:\nhttps://github.com/Endereco/enderecoservice_api\n\nBillbee:\nhttps://app.billbee.io//swagger/ui/index\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        460,
+        1040
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 574.5277463210057,
+        "height": 573.7065374509425,
+        "content": "### Bilbee Setup \n### **Rule Settings**\n- **Name of the Rule:** Endereco Address Validation\n- **Comment:** *No comment provided.*\n- **Active:** ✅ Active\n- **Stop Rule Processing After This Rule:** ⬜ Disabled\n### **Trigger:**\n- **Event:** Order imported  \n- **Import Type:** All import types\n### **Conditions:**\n- **Restrict Shop:** Rule applies only if the order comes from one of the defined shops.\n### **Actions:**\n- **Call External URL:**  \n  - **URL:** `YOUR_N8N_WEBHOOK_LINK?Id={OrderId}`\nThis rule ensures that for every imported order from a specific shop, the external webhook URL is triggered with the `OrderId` as a parameter.\n\n### Option 2\n\nIf order state gets changed to \"gepackt\", \"In Fulfillment\" by this you can manually correct the orders within Billbee as most address are fine. Make sure that the State does not trigger a different automation"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "check if housenumer is not empty",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        3260,
+        880
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.housenumber }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "check if addressline 2 contains number",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        3420,
+        980
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.AddressLine2.isNumeric() }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        1360,
+        1320
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1080,
+        1300
+      ],
+      "parameters": {
+        "color": 3,
+        "height": 239.63602562365423,
+        "content": "## Include Filter \nYou want to filter out PickUp Shops or Parcel Stations for example in Germany:\n\n\"Postfiliale, Paketshop, Packstation\"\n\nThis can also be set up within Billbee"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "set value of addressline2 as housenumber",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        3600,
+        900
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "housenumber",
+              "type": "string",
+              "value": "={{ $json.AddressLine2 }}"
+            }
+          ]
+        },
+        "includeOtherFields": true
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter Out PickUpShops",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        3040,
+        880
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "or",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              },
+              "leftValue": "={{ $json.Street }}",
+              "rightValue": "Postfiliale"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              },
+              "leftValue": "={{ $json.Street }}",
+              "rightValue": "Packstation"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              },
+              "leftValue": "={{ $json.Street }}",
+              "rightValue": "Paketshop"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3020,
+        820
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 155.04025478630723,
+        "height": 185.20127393153615,
+        "content": "## Open ME!"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "check if addressline 2 contains number and letter",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        3560,
+        1080
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "loose"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json[\"AddressLine2\"].match(/^(?=.*\\d)(?=.*[A-Za-z]).+$/) !== null }}\n",
+              "rightValue": ""
+            }
+          ]
+        },
+        "looseTypeValidation": true
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "set billbee tag manual check",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        3780,
+        1200
+      ],
+      "parameters": {
+        "url": "=https://api.billbee.io/api/v1/orders/{{ $('Set Address Fields').item.json[\"BillbeeID\"] }}/tags",
+        "method": "POST",
+        "options": {},
+        "jsonBody": "{\n  \"Tags\": [\n    \"manual_address_check\"\n  ]\n}",
+        "sendBody": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Billbee-Api-Key",
+              "value": "={{ $('ConfigNode').item.json['X-Billbee-Api-Key'] }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "set value of addressline2 as housenumber number+letter",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        3760,
+        1020
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "housenumber",
+              "type": "string",
+              "value": "={{ $json.AddressLine2 }}"
+            }
+          ]
+        },
+        "includeOtherFields": true
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3000,
+        760
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 907.6568579769853,
+        "height": 627.257034553087,
+        "content": "## House Number Validation"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note7",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        4040,
+        700
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 1325.4150814203485,
+        "height": 354.5727675883748,
+        "content": "## Address Validation & Correction"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "set billbee success",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        5080,
+        720
+      ],
+      "parameters": {
+        "url": "=https://api.billbee.io/api/v1/orders/{{ $('Set Address Fields').item.json[\"BillbeeID\"] }}/tags",
+        "method": "POST",
+        "options": {},
+        "jsonBody": "{\n  \"Tags\": [\n    \"endereco_address_validated\"\n  ]\n}",
+        "sendBody": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBasicAuth",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Billbee-Api-Key",
+              "value": "={{ $('ConfigNode').item.json['X-Billbee-Api-Key'] }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "ConfigNode",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1860,
+        960
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "X-Billbee-Api-Key",
+              "type": "string",
+              "value": "INSERT BILLBEE DEVELOPER API KEY"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "X-Auth-Key-Endereco",
+              "type": "string",
+              "value": "INSERT ENDERECO API KEY"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "orderID",
+              "type": "string",
+              "value": "={{ $json.query.Id }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note8",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1800,
+        1120
+      ],
+      "parameters": {
+        "color": 3,
+        "height": 251.61012258936577,
+        "content": "### **Setup**\n\n**Create an Basic Auth for BillbeeUser**\n-E-Mail as Username, Password User API Key\n\nPaste your Billbee Developer Key (X Key) and Endereco API Key\n\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note9",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2500,
+        1100
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 150,
+        "height": 135.6842625042993,
+        "content": "### **Setup**\n\nSelect your BillbeeUser Basic Auth \n\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        1640,
+        960
+      ],
+      "webhookId": "786e8a93-9837-44e6-81ae-a173ce25a14f",
+      "parameters": {
+        "path": "786e8a93-9837-44e6-81ae-a173ce25a14f",
+        "options": {}
+      },
+      "typeVersion": 2
+    }
+  ],
+  "active": false,
+  "pinData": {
+    "Webhook": [
+      {
+        "json": {
+          "body": {},
+          "query": {
+            "Id": "300000221273261"
+          },
+          "params": {},
+          "headers": {
+            "host": "sfx-ecommerce.app.n8n.cloud",
+            "x-real-ip": "49.12.91.132",
+            "tracestate": "dd=s:-1",
+            "traceparent": "00-00000000000000004c0234c4a8ce641b-3f1af42f856c7eb3-00",
+            "accept-encoding": "gzip",
+            "x-forwarded-for": "49.12.91.132",
+            "x-forwarded-host": "sfx-ecommerce.app.n8n.cloud",
+            "x-forwarded-port": "443",
+            "x-forwarded-proto": "https",
+            "x-datadog-trace-id": "5476998116086277147",
+            "x-forwarded-server": "traefik-78bdf4fd45-vvczp",
+            "x-datadog-parent-id": "4547215258723057331",
+            "x-datadog-sampling-priority": "-1"
+          },
+          "webhookUrl": "https://sfx-ecommerce.app.n8n.cloud/webhook/786e8a93-9837-44e6-81ae-a173ce25a14f",
+          "executionMode": "production"
+        }
+      }
+    ]
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1f498c7a-468a-48c4-b044-64455eb51aa2",
+  "connections": {
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "get order data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait1": {
+      "main": [
+        [
+          {
+            "node": "set new delivery address to billbee",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "ConfigNode",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ConfigNode": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get order data": {
+      "main": [
+        [
+          {
+            "node": "Split Out Order Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Address Fields": {
+      "main": [
+        [
+          {
+            "node": "Filter Out PickUpShops",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out Order Data": {
+      "main": [
+        [
+          {
+            "node": "Set Address Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Out PickUpShops": {
+      "main": [
+        [
+          {
+            "node": "check if housenumer is not empty",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Address endereco api": {
+      "main": [
+        [
+          {
+            "node": "check if new address is not empty",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out Corrected Address": {
+      "main": [
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "check if housenumer is not empty": {
+      "main": [
+        [
+          {
+            "node": "Check Address endereco api",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "check if addressline 2 contains number",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "check if new address is not empty": {
+      "main": [
+        [
+          {
+            "node": "Split Out Corrected Address",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "set billbee tag",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "set new delivery address to billbee": {
+      "main": [
+        [
+          {
+            "node": "set billbee success",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "check if addressline 2 contains number": {
+      "main": [
+        [
+          {
+            "node": "set value of addressline2 as housenumber",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "check if addressline 2 contains number and letter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "set value of addressline2 as housenumber": {
+      "main": [
+        [
+          {
+            "node": "Check Address endereco api",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "check if addressline 2 contains number and letter": {
+      "main": [
+        [
+          {
+            "node": "set value of addressline2 as housenumber number+letter",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "set billbee tag manual check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "set value of addressline2 as housenumber number+letter": {
+      "main": [
+        [
+          {
+            "node": "Check Address endereco api",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

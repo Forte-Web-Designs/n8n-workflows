@@ -1,0 +1,784 @@
+{
+  "id": "oowUGM7ey6gWxzEG",
+  "meta": {
+    "instanceId": "6d46e25379ef430a7067964d1096b885c773564549240cb3ad4c087f6cf94bd3",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "MCP_SUPABASE_AGENT",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "MCP_SUPABASE",
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "position": [
+        -1460,
+        1180
+      ],
+      "webhookId": "affff59c-9c5c-4a07-b531-616c1d631601",
+      "parameters": {
+        "path": "affff59c-9c5c-4a07-b531-616c1d631601"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "RAG",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "position": [
+        1240,
+        760
+      ],
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "topK": 5,
+        "options": {},
+        "toolName": "ITERACOES",
+        "tableName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "documents",
+          "cachedResultName": "documents"
+        },
+        "toolDescription": "lembra das interacoes e consulta as instrucoes do system como assim tambem vai guardando o que aprende"
+      },
+      "credentials": {
+        "supabaseApi": {
+          "id": "yfa6fXRKgmrEx175",
+          "name": "Supabase account"
+        }
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Embeddings OpenAI",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "position": [
+        1500,
+        960
+      ],
+      "parameters": {
+        "model": "text-embedding-ada-002",
+        "options": {}
+      },
+      "credentials": {
+        "openAiApi": {
+          "id": "zUnIUrOWA279vAoC",
+          "name": "OpenAi account"
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -260,
+        120
+      ],
+      "parameters": {
+        "width": 1380,
+        "height": 520,
+        "content": "## AGENT_MESSAGE\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -260,
+        720
+      ],
+      "parameters": {
+        "width": 1380,
+        "height": 520,
+        "content": "## AGENT_TASK\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -260,
+        1320
+      ],
+      "parameters": {
+        "width": 1380,
+        "height": 520,
+        "content": "## AGENT_STATUS\n\n\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -260,
+        1900
+      ],
+      "parameters": {
+        "width": 1380,
+        "height": 520,
+        "content": "## AGENT_KNOWLEDGE\n\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "DELETE_ROW_INSCRICOES_CURSOS",
+      "type": "n8n-nodes-base.supabaseTool",
+      "position": [
+        260,
+        2020
+      ],
+      "parameters": {
+        "tableId": "agent_knowledge",
+        "operation": "delete"
+      },
+      "credentials": {
+        "supabaseApi": {
+          "id": "yfa6fXRKgmrEx175",
+          "name": "Supabase account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "GET_ROW_AGENT_MESSAGE",
+      "type": "n8n-nodes-base.supabaseTool",
+      "position": [
+        80,
+        260
+      ],
+      "parameters": {
+        "tableId": "agent_messages",
+        "operation": "get"
+      },
+      "credentials": {
+        "supabaseApi": {
+          "id": "yfa6fXRKgmrEx175",
+          "name": "Supabase account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "CREATE_ROW_AGENT_MESSAGE",
+      "type": "n8n-nodes-base.supabaseTool",
+      "position": [
+        -100,
+        260
+      ],
+      "parameters": {
+        "tableId": "agent_messages"
+      },
+      "credentials": {
+        "supabaseApi": {
+          "id": "yfa6fXRKgmrEx175",
+          "name": "Supabase account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "DELETE_ROW_AGENT_MESSAGE",
+      "type": "n8n-nodes-base.supabaseTool",
+      "position": [
+        260,
+        260
+      ],
+      "parameters": {
+        "tableId": "agent_messages",
+        "operation": "delete"
+      },
+      "credentials": {
+        "supabaseApi": {
+          "id": "yfa6fXRKgmrEx175",
+          "name": "Supabase account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "UPDATE_ROW_AGENT_MESSAGE",
+      "type": "n8n-nodes-base.supabaseTool",
+      "position": [
+        440,
+        260
+      ],
+      "parameters": {
+        "tableId": "agent_messages",
+        "operation": "update"
+      },
+      "credentials": {
+        "supabaseApi": {
+          "id": "yfa6fXRKgmrEx175",
+          "name": "Supabase account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "GET_MANY_ROW_AGENT_MESSAGE",
+      "type": "n8n-nodes-base.supabaseTool",
+      "position": [
+        620,
+        260
+      ],
+      "parameters": {
+        "limit": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Limit', ``, 'number') }}",
+        "tableId": "agent_messages",
+        "operation": "getAll"
+      },
+      "credentials": {
+        "supabaseApi": {
+          "id": "yfa6fXRKgmrEx175",
+          "name": "Supabase account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "CREATE_ROW_AGENT_TASKS",
+      "type": "n8n-nodes-base.supabaseTool",
+      "position": [
+        -100,
+        840
+      ],
+      "parameters": {
+        "tableId": "agent_tasks"
+      },
+      "credentials": {
+        "supabaseApi": {
+          "id": "yfa6fXRKgmrEx175",
+          "name": "Supabase account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "GET_ROW_AGENT_TASKS",
+      "type": "n8n-nodes-base.supabaseTool",
+      "position": [
+        80,
+        840
+      ],
+      "parameters": {
+        "tableId": "agent_tasks",
+        "operation": "get"
+      },
+      "credentials": {
+        "supabaseApi": {
+          "id": "yfa6fXRKgmrEx175",
+          "name": "Supabase account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "DELETE_ROW_AGENT_TASKS",
+      "type": "n8n-nodes-base.supabaseTool",
+      "position": [
+        260,
+        840
+      ],
+      "parameters": {
+        "tableId": "agent_tasks",
+        "operation": "delete"
+      },
+      "credentials": {
+        "supabaseApi": {
+          "id": "yfa6fXRKgmrEx175",
+          "name": "Supabase account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "UPDATE_ROW_AGENT_TASKS",
+      "type": "n8n-nodes-base.supabaseTool",
+      "position": [
+        440,
+        840
+      ],
+      "parameters": {
+        "tableId": "agent_tasks",
+        "operation": "update"
+      },
+      "credentials": {
+        "supabaseApi": {
+          "id": "yfa6fXRKgmrEx175",
+          "name": "Supabase account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "GET_MANY_ROW_AGENT_TASKS",
+      "type": "n8n-nodes-base.supabaseTool",
+      "position": [
+        620,
+        840
+      ],
+      "parameters": {
+        "limit": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Limit', ``, 'number') }}",
+        "tableId": "agent_tasks",
+        "operation": "getAll"
+      },
+      "credentials": {
+        "supabaseApi": {
+          "id": "yfa6fXRKgmrEx175",
+          "name": "Supabase account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "CREATE_ROW_AGENT_STATUS",
+      "type": "n8n-nodes-base.supabaseTool",
+      "position": [
+        -100,
+        1440
+      ],
+      "parameters": {
+        "tableId": "agent_status"
+      },
+      "credentials": {
+        "supabaseApi": {
+          "id": "yfa6fXRKgmrEx175",
+          "name": "Supabase account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "GET_ROW_AGENT_STATUS",
+      "type": "n8n-nodes-base.supabaseTool",
+      "position": [
+        80,
+        1440
+      ],
+      "parameters": {
+        "tableId": "agent_status",
+        "operation": "get"
+      },
+      "credentials": {
+        "supabaseApi": {
+          "id": "yfa6fXRKgmrEx175",
+          "name": "Supabase account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "DELETE_ROW_AGENT_STATUS",
+      "type": "n8n-nodes-base.supabaseTool",
+      "position": [
+        260,
+        1440
+      ],
+      "parameters": {
+        "tableId": "agent_status",
+        "operation": "delete"
+      },
+      "credentials": {
+        "supabaseApi": {
+          "id": "yfa6fXRKgmrEx175",
+          "name": "Supabase account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "UPDATE_ROW_AGENT_STATUS",
+      "type": "n8n-nodes-base.supabaseTool",
+      "position": [
+        440,
+        1440
+      ],
+      "parameters": {
+        "tableId": "agent_status",
+        "operation": "update"
+      },
+      "credentials": {
+        "supabaseApi": {
+          "id": "yfa6fXRKgmrEx175",
+          "name": "Supabase account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "GET_MANY_ROW_AGENT_STATUS",
+      "type": "n8n-nodes-base.supabaseTool",
+      "position": [
+        620,
+        1440
+      ],
+      "parameters": {
+        "limit": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Limit', ``, 'number') }}",
+        "tableId": "agent_status",
+        "operation": "getAll"
+      },
+      "credentials": {
+        "supabaseApi": {
+          "id": "yfa6fXRKgmrEx175",
+          "name": "Supabase account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "CREATE_ROW_AGENT_KNOWLEDGE",
+      "type": "n8n-nodes-base.supabaseTool",
+      "position": [
+        -100,
+        2020
+      ],
+      "parameters": {
+        "tableId": "agent_knowledge"
+      },
+      "credentials": {
+        "supabaseApi": {
+          "id": "yfa6fXRKgmrEx175",
+          "name": "Supabase account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "GET_ROW_AGENT_KNOWLEDGE",
+      "type": "n8n-nodes-base.supabaseTool",
+      "position": [
+        80,
+        2020
+      ],
+      "parameters": {
+        "tableId": "agent_knowledge",
+        "operation": "get"
+      },
+      "credentials": {
+        "supabaseApi": {
+          "id": "yfa6fXRKgmrEx175",
+          "name": "Supabase account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "UPDATE_ROW_INSCRICOES_AGENT_KNOWLEDGE",
+      "type": "n8n-nodes-base.supabaseTool",
+      "position": [
+        440,
+        2020
+      ],
+      "parameters": {
+        "tableId": "agent_knowledge",
+        "operation": "update"
+      },
+      "credentials": {
+        "supabaseApi": {
+          "id": "yfa6fXRKgmrEx175",
+          "name": "Supabase account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "GET_MANY_ROW_AGENT_KNOWLEDGE",
+      "type": "n8n-nodes-base.supabaseTool",
+      "position": [
+        620,
+        2020
+      ],
+      "parameters": {
+        "limit": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Limit', ``, 'number') }}",
+        "tableId": "agent_knowledge",
+        "operation": "getAll"
+      },
+      "credentials": {
+        "supabaseApi": {
+          "id": "yfa6fXRKgmrEx175",
+          "name": "Supabase account"
+        }
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "d32edd9b-7508-45a9-adcc-049543647145",
+  "connections": {
+    "RAG": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP_SUPABASE",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI": {
+      "ai_embedding": [
+        [
+          {
+            "node": "RAG",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET_ROW_AGENT_TASKS": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP_SUPABASE",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET_ROW_AGENT_STATUS": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP_SUPABASE",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET_ROW_AGENT_MESSAGE": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP_SUPABASE",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CREATE_ROW_AGENT_TASKS": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP_SUPABASE",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DELETE_ROW_AGENT_TASKS": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP_SUPABASE",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "UPDATE_ROW_AGENT_TASKS": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP_SUPABASE",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CREATE_ROW_AGENT_STATUS": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP_SUPABASE",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DELETE_ROW_AGENT_STATUS": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP_SUPABASE",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET_ROW_AGENT_KNOWLEDGE": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP_SUPABASE",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "UPDATE_ROW_AGENT_STATUS": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP_SUPABASE",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CREATE_ROW_AGENT_MESSAGE": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP_SUPABASE",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DELETE_ROW_AGENT_MESSAGE": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP_SUPABASE",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET_MANY_ROW_AGENT_TASKS": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP_SUPABASE",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "UPDATE_ROW_AGENT_MESSAGE": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP_SUPABASE",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET_MANY_ROW_AGENT_STATUS": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP_SUPABASE",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CREATE_ROW_AGENT_KNOWLEDGE": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP_SUPABASE",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET_MANY_ROW_AGENT_MESSAGE": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP_SUPABASE",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DELETE_ROW_INSCRICOES_CURSOS": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP_SUPABASE",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET_MANY_ROW_AGENT_KNOWLEDGE": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP_SUPABASE",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "UPDATE_ROW_INSCRICOES_AGENT_KNOWLEDGE": {
+      "ai_tool": [
+        [
+          {
+            "node": "MCP_SUPABASE",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

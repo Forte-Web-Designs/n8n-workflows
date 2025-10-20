@@ -1,0 +1,1252 @@
+{
+  "meta": {
+    "instanceId": "cb484ba7b742928a2048bf8829668bed5b5ad9787579adea888f05980292a4a7",
+    "templateCredsSetupCompleted": true
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check if Competitor Data Found",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        2780,
+        240
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "loose"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "array",
+                "operation": "lengthGte",
+                "rightType": "number"
+              },
+              "leftValue": "={{ $('Execute Workflow Trigger').item.json.AIoutput.Competitors }}",
+              "rightValue": 1
+            }
+          ]
+        },
+        "looseTypeValidation": true
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check if Integration Data Found",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        2800,
+        -400
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "array",
+                "operation": "lengthGte",
+                "rightType": "number"
+              },
+              "leftValue": "={{ $json.AIoutput.Integrations }}",
+              "rightValue": 1
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Execute Workflow Trigger",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "position": [
+        2280,
+        -400
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check if objection found",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        2900,
+        -1020
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.AIoutput.Objection.Nature }}",
+              "rightValue": "null"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Competitors in DB",
+      "type": "n8n-nodes-base.notion",
+      "position": [
+        3580,
+        80
+      ],
+      "parameters": {
+        "title": "={{ $('Execute Workflow Trigger').item.json.metaData.title }}",
+        "options": {
+          "icon": "🤺"
+        },
+        "resource": "databasePage",
+        "databaseId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1375b6e0-c94f-8010-9161-c65e2c0f093a",
+          "cachedResultUrl": "https://www.notion.so/1375b6e0c94f80109161c65e2c0f093a",
+          "cachedResultName": "Competitors Database"
+        },
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Competitor Status|select",
+              "selectValue": "={{ $json['aiResponse.Competitors'].Tag }}"
+            },
+            {
+              "key": "Summary|rich_text",
+              "textContent": "={{ $json['aiResponse.Competitors'].Reason }}"
+            },
+            {
+              "key": "Pricing Summary|rich_text",
+              "textContent": "={{ $json['aiResponse.Competitors'].Pricing ? $json['aiResponse.Competitors'].Pricing : 'None Found' }}"
+            },
+            {
+              "key": "Competitor Tracked?|checkbox",
+              "checkboxValue": "={{ typeof $json['aiResponse.Competitors'].Known === 'string' ? false : $json['aiResponse.Competitors'].Known }}"
+            },
+            {
+              "key": "Name|title",
+              "title": "={{ $json['aiResponse.Competitors'].Name }}"
+            },
+            {
+              "key": "Sales Call Summaries|relation",
+              "relationValue": [
+                "={{ $('Execute Workflow Trigger').item.json.notionData[0].id }}"
+              ]
+            },
+            {
+              "key": "Competitor Sentiment|multi_select",
+              "multiSelectValue": "={{ $json['aiResponse.Competitors'].Sentiment }}"
+            },
+            {
+              "key": "Mentioned Date|date",
+              "date": "={{ $('Execute Workflow Trigger').item.json.metaData.started }}"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "notionApi": {
+          "id": "80",
+          "name": "Notion david-internal"
+        }
+      },
+      "retryOnFail": true,
+      "typeVersion": 2.2,
+      "waitBetweenTries": 3000
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Integrations",
+      "type": "n8n-nodes-base.notion",
+      "position": [
+        3400,
+        -560
+      ],
+      "parameters": {
+        "title": "={{ $('Execute Workflow Trigger').item.json.metaData.title }}",
+        "options": {
+          "icon": "⚙️"
+        },
+        "resource": "databasePage",
+        "databaseId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1375b6e0-c94f-80f2-a449-c47795337c3d",
+          "cachedResultUrl": "https://www.notion.so/1375b6e0c94f80f2a449c47795337c3d",
+          "cachedResultName": "Integrations Database"
+        },
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Name|title",
+              "title": "={{ $json[\"AIoutput.Integrations\"].IntegrationName }}"
+            },
+            {
+              "key": "IntegrationStatus|select",
+              "selectValue": "={{ $json[\"AIoutput.Integrations\"].IntegrationStatus }}"
+            },
+            {
+              "key": "Summary|rich_text",
+              "textContent": "={{ $json[\"AIoutput.Integrations\"].SummaryOfUse }}"
+            },
+            {
+              "key": "UsageStatus|select",
+              "selectValue": "={{ $json[\"AIoutput.Integrations\"].UsageStatus }}"
+            },
+            {
+              "key": "Sales Call Summaries|relation",
+              "relationValue": [
+                "={{ $('Execute Workflow Trigger').item.json.notionData[0].id }}"
+              ]
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "notionApi": {
+          "id": "80",
+          "name": "Notion david-internal"
+        }
+      },
+      "retryOnFail": true,
+      "typeVersion": 2.2,
+      "waitBetweenTries": 3000
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Update Call with Objection Summary",
+      "type": "n8n-nodes-base.notion",
+      "position": [
+        4320,
+        -1180
+      ],
+      "parameters": {
+        "pageId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Execute Workflow Trigger').item.json.notionData[0].id }}"
+        },
+        "options": {},
+        "resource": "databasePage",
+        "operation": "update",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Objection Summary|rich_text",
+              "textContent": "={{ $('Execute Workflow Trigger').item.json.AIoutput.Objection.Nature }}"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "notionApi": {
+          "id": "80",
+          "name": "Notion david-internal"
+        }
+      },
+      "retryOnFail": true,
+      "typeVersion": 2.2,
+      "waitBetweenTries": 3000
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2720,
+        -760
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 1480,
+        "height": 620,
+        "content": "## Integration Data Processing\nIf it's found, we add it to Notion. "
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2720,
+        -120
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 1480,
+        "height": 620,
+        "content": "## Competitor Data Processing"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2140,
+        -760
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 560,
+        "height": 620,
+        "content": "## Receives AI Data from other workflow\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note7",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1780,
+        -960
+      ],
+      "parameters": {
+        "width": 340,
+        "height": 820,
+        "content": "![Callforge](https://uploads.n8n.io/templates/callforgeshadow.png)\n## CallForge - The AI Gong Sales Call Processor\nCallForge allows you to extract important information for different departments from your Sales Gong Calls. \n\n### AI Output Processor\nOnce the AI data is generated, it is then added (or not!) to the Notion Database here. This is also where the Pipedrive or Salesforce integration will be added once that portion is complete. "
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2720,
+        -1260
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 2140,
+        "height": 480,
+        "content": "## Objection Data Processing\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note8",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2720,
+        520
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 1480,
+        "height": 620,
+        "content": "## Use Case Processing"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check for use cases",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        2860,
+        960
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "array",
+                "operation": "lengthGte",
+                "rightType": "number"
+              },
+              "leftValue": "={{ $json.AIoutput.UseCases }}",
+              "rightValue": 1
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2720,
+        -1640
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 420,
+        "height": 360,
+        "content": "## Core Data Processing\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Update Notion Call object with AI data",
+      "type": "n8n-nodes-base.notion",
+      "position": [
+        2840,
+        -1520
+      ],
+      "parameters": {
+        "pageId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Execute Workflow Trigger').item.json.notionData[0].id }}"
+        },
+        "options": {},
+        "resource": "databasePage",
+        "operation": "update",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Call Summary|rich_text",
+              "textContent": "={{ $json.AIoutput.CallSummary }}"
+            },
+            {
+              "key": "Next Steps|rich_text",
+              "textContent": "={{ $json.AIoutput.NextSteps.map(step => `• ${step}`).join('\\n\\n') }}"
+            },
+            {
+              "key": "Sentiment|select",
+              "selectValue": "={{ $json.AIoutput.Sentiment }}"
+            },
+            {
+              "key": "Customer Pain Points|rich_text",
+              "textContent": "={{ $json.AIoutput.CustomerPainPoints.map(painPoint => `• ${painPoint}`).join('\\n\\n') }}"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "notionApi": {
+          "id": "80",
+          "name": "Notion david-internal"
+        }
+      },
+      "retryOnFail": true,
+      "typeVersion": 2.2,
+      "waitBetweenTries": 3000
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Out all objections",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        3360,
+        -1180
+      ],
+      "parameters": {
+        "include": "selectedOtherFields",
+        "options": {},
+        "fieldToSplitOut": "AIoutput.Objection.ObjectionTags",
+        "fieldsToInclude": "id"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Format Tag Data for notion",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        3560,
+        -1180
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "tag",
+              "type": "object",
+              "value": "={\"name\": \"{{ $json[\"AIoutput.Objection.ObjectionTags\"] }}\"}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Bundle all Tags",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        3720,
+        -1180
+      ],
+      "parameters": {
+        "options": {
+          "mergeLists": false
+        },
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "tag"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Add Objection Tag to Notion",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        3920,
+        -1180
+      ],
+      "parameters": {
+        "url": "=https://api.notion.com/v1/pages/{{ $('Execute Workflow Trigger').item.json.notionData[0].id }}",
+        "method": "PATCH",
+        "options": {},
+        "jsonBody": "={\n    \"object\": \"page\",\n    \"id\": \"{{ $('Execute Workflow Trigger').item.json.notionData[0].id }}\",\n    \"properties\": {\n    \"Objections\": {\n      \"multi_select\": {{ $json.tag.toJsonString() }}\n    }\n  }\n}",
+        "sendBody": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "authentication": "predefinedCredentialType",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Notion-Version",
+              "value": "2022-06-28"
+            }
+          ]
+        },
+        "nodeCredentialType": "notionApi"
+      },
+      "credentials": {
+        "notionApi": {
+          "id": "80",
+          "name": "Notion david-internal"
+        }
+      },
+      "retryOnFail": true,
+      "typeVersion": 4.2,
+      "waitBetweenTries": 3000
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait for rate limiting again",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        4100,
+        -1180
+      ],
+      "webhookId": "d5d6be58-6adb-4cff-a05a-c96b5647b72e",
+      "parameters": {
+        "amount": 4
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge Objection Threads",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        4660,
+        -1000
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "aiResponse",
+              "type": "object",
+              "value": "={{ $('Execute Workflow Trigger').item.json.aiResponse }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait for rate limiting - Integration",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        3000,
+        -560
+      ],
+      "webhookId": "9b4c5462-04ef-44ec-a7cf-a061e8c9e108",
+      "parameters": {
+        "amount": 3
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Out Integration data",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        3200,
+        -560
+      ],
+      "parameters": {
+        "include": "selectedOtherFields",
+        "options": {},
+        "fieldToSplitOut": "AIoutput.Integrations",
+        "fieldsToInclude": "id"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Bundle Integration Data to 1 object",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        3600,
+        -560
+      ],
+      "parameters": {
+        "options": {},
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "tagdata"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge Integration Thread",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        3860,
+        -380
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "AIoutput",
+              "type": "string",
+              "value": "={{ $json.AIoutput }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait for rate limiting - Competitors",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        3000,
+        80
+      ],
+      "webhookId": "1cf8f53b-5981-4ba1-84b4-8f1921b9b417",
+      "parameters": {
+        "amount": 3
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait for rate limiting - Objection",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        3160,
+        -1180
+      ],
+      "webhookId": "5dae7747-7d12-4e66-990c-bca7ce6fc0d2",
+      "parameters": {
+        "amount": 3
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait for rate limiting - Use Cases",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        3080,
+        800
+      ],
+      "webhookId": "ba9f17ac-4fec-47c1-80e4-31e6d81e47f6",
+      "parameters": {
+        "amount": 3
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Out Use Cases",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        3280,
+        800
+      ],
+      "parameters": {
+        "options": {},
+        "fieldToSplitOut": "AIoutput.UseCases"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Use Cases",
+      "type": "n8n-nodes-base.notion",
+      "position": [
+        3500,
+        800
+      ],
+      "parameters": {
+        "title": "={{ $('Execute Workflow Trigger').item.json.metaData.title }}",
+        "options": {
+          "icon": "💼"
+        },
+        "resource": "databasePage",
+        "databaseId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "17c5b6e0-c94f-80e8-bf90-f290e8c78f9d",
+          "cachedResultUrl": "https://www.notion.so/17c5b6e0c94f80e8bf90f290e8c78f9d",
+          "cachedResultName": "Use Cases"
+        },
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Department Tag|multi_select",
+              "multiSelectValue": "={{ $json.DepartmentTags }}"
+            },
+            {
+              "key": "Industry Tag|multi_select",
+              "multiSelectValue": "={{ $json.IndustryTags }}"
+            },
+            {
+              "key": "Summary|title",
+              "title": "={{ $json.Summary }}"
+            },
+            {
+              "key": "Sales Call Summaries|relation",
+              "relationValue": [
+                "={{ $('Execute Workflow Trigger').item.json.notionData[0].id }}"
+              ]
+            },
+            {
+              "key": "Implementation|select",
+              "selectValue": "={{ $json.ImplementationStatus }}"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "notionApi": {
+          "id": "2B3YIiD4FMsF9Rjn",
+          "name": "Angelbot Notion"
+        }
+      },
+      "retryOnFail": true,
+      "typeVersion": 2.2,
+      "waitBetweenTries": 3000
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Bundle Use Case Data to 1 object",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        3700,
+        800
+      ],
+      "parameters": {
+        "options": {},
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "tagdata"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Bundle Competitor Data to 1 object",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        3800,
+        80
+      ],
+      "parameters": {
+        "options": {},
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "tagdata"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Out Competitor Data",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        3360,
+        80
+      ],
+      "parameters": {
+        "include": "selectedOtherFields",
+        "options": {},
+        "fieldToSplitOut": "aiResponse.Competitors",
+        "fieldsToInclude": "id"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get AI Response - Competitors",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        3180,
+        80
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "aiResponse",
+              "type": "object",
+              "value": "={{ $('Execute Workflow Trigger').item.json.AIoutput }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge Competitor Thread",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        4000,
+        260
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "aiResponse",
+              "type": "object",
+              "value": "={{ $('Execute Workflow Trigger').item.json.AIoutput }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge Use Case Thread",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        4000,
+        980
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "aiResponse",
+              "type": "object",
+              "value": "={{ $('Execute Workflow Trigger').item.json.aiResponse }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Bundle all Tags": {
+      "main": [
+        [
+          {
+            "node": "Add Objection Tag to Notion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Use Cases": {
+      "main": [
+        [
+          {
+            "node": "Bundle Use Case Data to 1 object",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check for use cases": {
+      "main": [
+        [
+          {
+            "node": "Wait for rate limiting - Use Cases",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Merge Use Case Thread",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Integrations": {
+      "main": [
+        [
+          {
+            "node": "Bundle Integration Data to 1 object",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out Use Cases": {
+      "main": [
+        [
+          {
+            "node": "Create Use Cases",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Competitor Thread": {
+      "main": [
+        []
+      ]
+    },
+    "Merge Objection Threads": {
+      "main": [
+        []
+      ]
+    },
+    "Check if objection found": {
+      "main": [
+        [
+          {
+            "node": "Wait for rate limiting - Objection",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Merge Objection Threads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Competitors in DB": {
+      "main": [
+        [
+          {
+            "node": "Bundle Competitor Data to 1 object",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute Workflow Trigger": {
+      "main": [
+        [
+          {
+            "node": "Check if Integration Data Found",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Check if Competitor Data Found",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Check if objection found",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Update Notion Call object with AI data",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Check for use cases",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Integration Thread": {
+      "main": [
+        []
+      ]
+    },
+    "Split Out all objections": {
+      "main": [
+        [
+          {
+            "node": "Format Tag Data for notion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out Competitor Data": {
+      "main": [
+        [
+          {
+            "node": "Create Competitors in DB",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Tag Data for notion": {
+      "main": [
+        [
+          {
+            "node": "Bundle all Tags",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out Integration data": {
+      "main": [
+        [
+          {
+            "node": "Create Integrations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Objection Tag to Notion": {
+      "main": [
+        [
+          {
+            "node": "Wait for rate limiting again",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for rate limiting again": {
+      "main": [
+        [
+          {
+            "node": "Update Call with Objection Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get AI Response - Competitors": {
+      "main": [
+        [
+          {
+            "node": "Split Out Competitor Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if Competitor Data Found": {
+      "main": [
+        [
+          {
+            "node": "Wait for rate limiting - Competitors",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Merge Competitor Thread",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if Integration Data Found": {
+      "main": [
+        [
+          {
+            "node": "Wait for rate limiting - Integration",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Merge Integration Thread",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bundle Use Case Data to 1 object": {
+      "main": [
+        [
+          {
+            "node": "Merge Use Case Thread",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bundle Competitor Data to 1 object": {
+      "main": [
+        [
+          {
+            "node": "Merge Competitor Thread",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Call with Objection Summary": {
+      "main": [
+        [
+          {
+            "node": "Merge Objection Threads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for rate limiting - Objection": {
+      "main": [
+        [
+          {
+            "node": "Split Out all objections",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for rate limiting - Use Cases": {
+      "main": [
+        [
+          {
+            "node": "Split Out Use Cases",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bundle Integration Data to 1 object": {
+      "main": [
+        [
+          {
+            "node": "Merge Integration Thread",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for rate limiting - Competitors": {
+      "main": [
+        [
+          {
+            "node": "Get AI Response - Competitors",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for rate limiting - Integration": {
+      "main": [
+        [
+          {
+            "node": "Split Out Integration data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

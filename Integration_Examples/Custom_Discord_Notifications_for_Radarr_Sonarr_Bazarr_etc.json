@@ -1,0 +1,1069 @@
+{
+  "id": "DuPvLu9nGwryNe1H",
+  "meta": {
+    "instanceId": "0474a64210dbf4997d3d0ef45d7a3ada37c6ee1bf9febb43754c2af71828b968",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Radarr Notifications",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        240,
+        60
+      ],
+      "webhookId": "2db8a783-ffee-484f-b36d-ea92bc6d3b6b",
+      "parameters": {
+        "path": "radarr",
+        "options": {},
+        "httpMethod": "POST"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Switch",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        460,
+        -40
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "outputKey": "Bazarr",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "leftValue": "={{ $json.body.title }}",
+                    "rightValue": "Bazarr"
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "Radarr",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "name": "filter.operator.equals",
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $json.body.instanceName }}",
+                    "rightValue": "Radarr"
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "Sonarr",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "name": "filter.operator.equals",
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $json.body.instanceName }}",
+                    "rightValue": "Sonarr"
+                  }
+                ]
+              },
+              "renameOutput": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Notify Discord",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        2440,
+        60
+      ],
+      "parameters": {
+        "url": "https://discord.com/api/webhooks/...",
+        "method": "POST",
+        "options": {},
+        "jsonBody": "={{ $json.body }}",
+        "sendBody": true,
+        "specifyBody": "json"
+      },
+      "retryOnFail": true,
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set subtitle properties",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1340,
+        -240
+      ],
+      "parameters": {
+        "include": "selected",
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "title",
+              "type": "string",
+              "value": "={{ $json.body.message.replace(/\\((\\d{4})\\) \\(\\d{4}\\)/, '($1)').match(/^(.+? \\(\\d{4}\\))(?: - (S\\d{2}E\\d{2}))?/)[0].trim()\n }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "language",
+              "type": "string",
+              "value": "={{ $json.body.message.match(/: ([A-Za-z ]+) subtitles/)[1].trim() }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "provider",
+              "type": "string",
+              "value": "={{ $json.body.message.match(/from ([a-zA-Z0-9]+) with/)[1].trim() }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "score",
+              "type": "string",
+              "value": "={{ $json.body.message.match(/score of ([\\d.]+%)/)[1].trim() }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "=description",
+              "type": "string",
+              "value": "={{ $json.body.message.match(/ : .+ (subtitles .+) from/)[1].trim() }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "image",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        "includeFields": "color,avatar,username",
+        "includeOtherFields": true
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set subtitle fields",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1560,
+        -240
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "$input.item.json.fields = [\n  {\n    name: \"Language\",\n    value: $json.language,\n    inline: true,\n  },\n  {\n    name: \"Score\",\n    value: $json.score,\n    inline: true,\n  },\n];\n\nreturn $input.item;"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Radarr properties",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1120,
+        -40
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "color",
+              "type": "number",
+              "value": 16761392
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "avatar",
+              "type": "string",
+              "value": "https://raw.githubusercontent.com/Radarr/Radarr/refs/heads/develop/Logo/64.png"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "username",
+              "type": "string",
+              "value": "Radarr"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "body",
+              "type": "object",
+              "value": "={{ $json.body }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Bazarr properties",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1120,
+        -240
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "color",
+              "type": "number",
+              "value": 16777215
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "avatar",
+              "type": "string",
+              "value": "https://raw.githubusercontent.com/morpheus65535/bazarr/refs/heads/master/frontend/public/images/logo64.png"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "username",
+              "type": "string",
+              "value": "Bazarr"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "body",
+              "type": "object",
+              "value": "={{ $json.body }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Sonarr properties",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        680,
+        235
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "color",
+              "type": "number",
+              "value": 52479
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "avatar",
+              "type": "string",
+              "value": "https://raw.githubusercontent.com/Sonarr/Sonarr/refs/heads/main/Logo/64.png"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "username",
+              "type": "string",
+              "value": "Sonarr"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "body",
+              "type": "object",
+              "value": "={{ $json.body }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set movie properties",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1340,
+        -40
+      ],
+      "parameters": {
+        "include": "selected",
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "title",
+              "type": "string",
+              "value": "={{ $json.body.movie.title }} ({{ $json.body.movie.year ? $json.body.movie.year : $json.body.remoteMovie.year }})"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "description",
+              "type": "string",
+              "value": "={{ $json.body.eventType }}{{ $json.body.deleteReason ? $json.body.deleteReason : \"\" }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "quality",
+              "type": "string",
+              "value": "={{ ($json.body.movieFile ? $json.body.movieFile.quality : $json.body.downloadInfo.quality) }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "size",
+              "type": "string",
+              "value": "={{ (($json.body.movieFile ? $json.body.movieFile.size : $json.body.release.size) / (1024 * 1024 * 1024)).toFixed(1) }} GB"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "release",
+              "type": "string",
+              "value": "={{ $json.body.release ? $json.body.release.releaseTitle : $json.body.movieFile.sceneName }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "image",
+              "type": "string",
+              "value": "={{ $json.body.movie.images.find(item => item.coverType === 'poster').remoteUrl }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "subtitles",
+              "type": "string",
+              "value": "={{ $json.body.movieFile.mediaInfo.subtitles.join('/') }}"
+            }
+          ]
+        },
+        "includeFields": "color,avatar,username",
+        "includeOtherFields": true
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set series properties",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1340,
+        235
+      ],
+      "parameters": {
+        "include": "selected",
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "title",
+              "type": "string",
+              "value": "={{ $json.body.series.title }} - S{{$json.body.episodes[0].seasonNumber.toString().padStart(2, '0') }}E{{ $json.body.episodes[0].episodeNumber.toString().padStart(2, '0')}}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "action",
+              "type": "string",
+              "value": "={{ $json.body.eventType }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "quality",
+              "type": "string",
+              "value": "={{ $json.body.episodeFile ? $json.body.episodeFile.quality : $json.body.release.quality }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "size",
+              "type": "string",
+              "value": "={{ (($json.body.episodeFile ? $json.body.episodeFile.size : $json.body.release.size) / (1024 * 1024 * 1024)).toFixed(1) }} GB"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "release",
+              "type": "string",
+              "value": "={{ $json.body.episodeFile ? $json.body.episodeFile.sceneName : $json.body.release.releaseTitle }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "image",
+              "type": "string",
+              "value": "={{ $json.body.series.images.find(item => item.coverType === 'poster').remoteUrl }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "description",
+              "type": "string",
+              "value": "={{ $json.body.eventType }}{{ $json.body.deleteReason ? $json.body.deleteReason : \"\" }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "subtitles",
+              "type": "string",
+              "value": "={{ $json.body.episodeFile && $json.body.episodeFile.mediaInfo && $json.body.episodeFile.mediaInfo.subtitles ? $json.body.episodeFile.mediaInfo.subtitles.join('/') : 'None' }}"
+            }
+          ]
+        },
+        "includeFields": "color,avatar,username",
+        "includeOtherFields": true
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set movie fields",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1560,
+        -40
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "$input.item.json.fields = [];\n\n$input.item.json.fields.push({\n  \"name\": \"Quality\",\n  \"value\": $json.quality,\n  \"inline\": true\n});\n\n$input.item.json.fields.push({\n  \"name\": \"Size\",\n  \"value\": $json.size,\n  \"inline\": true\n});\n\nif ($json.subtitles && $json.subtitles != \"\") {\n  $input.item.json.fields.push({\n    \"name\": \"Subtitles\",\n    \"value\": $json.subtitles,\n    \"inline\": true\n  });\n}\n\n$input.item.json.fields.push({\n  \"name\": \"Release\",\n  \"value\": \"```\" + $json.release + \"```\"\n});\n\nreturn $input.item;"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set series fields",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1560,
+        235
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "$input.item.json.fields = [\n  {\n    \"name\": \"Quality\",\n    \"value\": $json.quality,\n    \"inline\": true\n  },\n  {\n    \"name\": \"Size\",\n    \"value\": $json.size,\n    \"inline\": true\n  },\n  {\n    \"name\": \"Subtitles\",\n    \"value\": $json.subtitles && $json.subtitles !== 'None' ? `${$json.subtitles.split('/')[0]}/... (${$json.subtitles.split('/').length})` : $json.subtitles\n,\n    \"inline\": true\n  },\n  {\n    \"name\": \"Release\",\n    \"value\": \"```\" + $json.release + \"```\"\n  }\n];\n\nreturn $input.item;"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Out",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        1120,
+        160
+      ],
+      "parameters": {
+        "include": "allOtherFields",
+        "options": {
+          "destinationFieldName": "body.episodeFile"
+        },
+        "fieldToSplitOut": "body.episodeFiles"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Is multiple",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        900,
+        235
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "array",
+                "operation": "exists",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.body.episodeFiles }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Translate Bazarr description",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1780,
+        -240
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "switch ($json.description) {\n  case \"subtitles downloaded\":\n    $json.description = \"Subtitles downloaded\";\n    break;\n}\n\nreturn $input.item;"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Translate Radarr description",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1780,
+        -40
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "switch ($json.description) {\n  case \"MovieFileDeleteupgrade\":\n    $json.description = \"Movie upgraded\";\n    break;\n  case \"MovieFileDeletemanual\":\n    $json.description = \"Movie file deleted\";\n    break;\n  case \"Download\":\n    $json.description = \"Movie imported\";\n    break;\n  case \"ManualInteractionRequired\":\n    $json.description = \"Manual interaction required\";\n    break;\n}\n\nreturn $input.item;"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Translate Sonarr description",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1780,
+        235
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "switch ($json.description) {\n  case \"EpisodeFileDeleteupgrade\":\n    $json.description = \"Episode upgraded\";\n    break;\n  case \"EpisodeFileDeletemanual\":\n    $json.description = \"Episode file deleted\";\n    break;\n  case \"Download\":\n    $json.description = \"Episode Imported\";\n    break;\n  case \"ManualInteractionRequired\":\n    $json.description = \"Manual interaction required\";\n    break;\n}\n\nreturn $input.item;"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Evaluation",
+      "type": "n8n-nodes-base.evaluation",
+      "position": [
+        2440,
+        -140
+      ],
+      "parameters": {
+        "outputs": {
+          "values": [
+            {
+              "outputName": "actual_output",
+              "outputValue": "={{ $json.body }}"
+            }
+          ]
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Sco9nfetll-LH3g4fplcGOs5TedL0NrDjPLiXAo8oX4/edit#gid=0",
+          "cachedResultName": "Radarr"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1Sco9nfetll-LH3g4fplcGOs5TedL0NrDjPLiXAo8oX4",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Sco9nfetll-LH3g4fplcGOs5TedL0NrDjPLiXAo8oX4/edit?usp=drivesdk",
+          "cachedResultName": "n8n tests"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "FrOzR3HBlGfTYAIJ",
+          "name": "Google Sheets account"
+        }
+      },
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Is Test",
+      "type": "n8n-nodes-base.evaluation",
+      "position": [
+        2220,
+        -40
+      ],
+      "parameters": {
+        "operation": "checkIfEvaluating"
+      },
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Run Tests",
+      "type": "n8n-nodes-base.evaluationTrigger",
+      "position": [
+        -200,
+        -140
+      ],
+      "parameters": {
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Sco9nfetll-LH3g4fplcGOs5TedL0NrDjPLiXAo8oX4/edit#gid=0",
+          "cachedResultName": "Radarr"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1Sco9nfetll-LH3g4fplcGOs5TedL0NrDjPLiXAo8oX4",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Sco9nfetll-LH3g4fplcGOs5TedL0NrDjPLiXAo8oX4/edit?usp=drivesdk",
+          "cachedResultName": "n8n tests"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "FrOzR3HBlGfTYAIJ",
+          "name": "Google Sheets account"
+        }
+      },
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Test is enabled",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        20,
+        -140
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.input }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Prepare notification JSON",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        2000,
+        -40
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "var content = {\n  username: $json.username,\n  avatar_url: $json.avatar,\n  embeds: [\n    {\n      title: $json.title,\n      description: $json.description,\n      author: {\n        name: $json.username,\n        icon_url: $json.avatar,\n      },\n      thumbnail: {\n        url: $json.image\n      },\n      color: $json.color,\n      fields: $json.fields,\n    },\n  ],\n};\n\nreturn { json: { body: content } };\n"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Convert to JSON",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        240,
+        -140
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "let item = JSON.parse($json.input);\nreturn item;"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        820,
+        -240
+      ],
+      "parameters": {
+        "height": 100,
+        "content": "Bazarr events:\n- subtitle downloaded\n- subtitle upgraded"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        820,
+        -40
+      ],
+      "parameters": {
+        "content": "Radarr events:\n- File Import\n- Movie File Delete\n- Movie File Delete for Upgrade\n- Manual Interaction Required"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        400,
+        220
+      ],
+      "parameters": {
+        "content": "Sonarr events:\n- File Import\n- Movie File Delete\n- Movie File Delete for Upgrade\n- Manual Interaction Required"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -680,
+        -560
+      ],
+      "parameters": {
+        "width": 380,
+        "height": 780,
+        "content": "### Custom Radarr / Sonarr / Bazarr notifications\n\nIf you are self hosting Radarr / Sonarr / Bazarr or similar you might want to customise the notifications. This workflow allows you to easily make them look like anything you want.\n\nFor my use case I wanted the notifications to look like the default ones but with less data (simplified). Only few event types were tested since I also did not want to have too many notifications per event. Still, it is easy to add more event types and more fields. Feel free to play around.\n\nConfiguring this workflow:\n1. Change your Webhook trigger endpoint in the first node\n2. Change the Discord channel Webhook URL in the last node (or use a bot if you prefer)\n3. You can ignore the Evaluation triggers. I am just using them to test all notification types.\n\n\nConfiguring your *arr:\n1. Go to Settings > Connect\n2. Add Webhook connection and point it to the one you configured here (remember to use production Webhook)\n3. Select File Import, Movie File Delete, Movie File Delete for Upgrade, Manual Interaction Required (Other types should also work. I just did not test them)\n\n\nNote about Bazarr:\nIt is using ultra simple configuration compared to others. There are no event types at all. You also have to use \"JSON\" (there is no Webhook type) and in url use jsons instead of https like \"jsons://n8n.com/webhook/radarr\"\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1980,
+        -300
+      ],
+      "parameters": {
+        "height": 240,
+        "content": "### Output\nDiscord format of notification.\n\n- Title (Year) - Episode\n- What happened\n- Thumbnail\n- Quality\n- Size\n- Subtitle count\n- Release name"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": true,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "98cc24c8-5aba-4b3c-8e5c-e8c358d085cd",
+  "connections": {
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Set Bazarr properties",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set Radarr properties",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set Sonarr properties",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Test": {
+      "main": [
+        [
+          {
+            "node": "Evaluation",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Notify Discord",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Tests": {
+      "main": [
+        [
+          {
+            "node": "Test is enabled",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Set series properties",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is multiple": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set series properties",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify Discord": {
+      "main": [
+        []
+      ]
+    },
+    "Convert to JSON": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Test is enabled": {
+      "main": [
+        [
+          {
+            "node": "Convert to JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set movie fields": {
+      "main": [
+        [
+          {
+            "node": "Translate Radarr description",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set series fields": {
+      "main": [
+        [
+          {
+            "node": "Translate Sonarr description",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set subtitle fields": {
+      "main": [
+        [
+          {
+            "node": "Translate Bazarr description",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set movie properties": {
+      "main": [
+        [
+          {
+            "node": "Set movie fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Bazarr properties": {
+      "main": [
+        [
+          {
+            "node": "Set subtitle properties",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Radarr properties": {
+      "main": [
+        [
+          {
+            "node": "Set movie properties",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Sonarr properties": {
+      "main": [
+        [
+          {
+            "node": "Is multiple",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set series properties": {
+      "main": [
+        [
+          {
+            "node": "Set series fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set subtitle properties": {
+      "main": [
+        [
+          {
+            "node": "Set subtitle fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare notification JSON": {
+      "main": [
+        [
+          {
+            "node": "Is Test",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Translate Bazarr description": {
+      "main": [
+        [
+          {
+            "node": "Prepare notification JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Translate Radarr description": {
+      "main": [
+        [
+          {
+            "node": "Prepare notification JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Translate Sonarr description": {
+      "main": [
+        [
+          {
+            "node": "Prepare notification JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

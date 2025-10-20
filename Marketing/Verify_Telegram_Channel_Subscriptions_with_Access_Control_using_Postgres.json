@@ -1,0 +1,981 @@
+{
+  "id": "At3piGg3jQlWocQ0",
+  "meta": {
+    "instanceId": "888b5b52ac2aa3f8f1bab6800cae8fce6f3d7947e840e64245b5198449908655",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "TG-Bot-Module-Check_Subscription-v4-db-sell-full",
+  "tags": [
+    {
+      "id": "EwFGeL3ePPNgm0R7",
+      "name": "telegram",
+      "createdAt": "2025-02-10T18:10:47.435Z",
+      "updatedAt": "2025-02-10T18:10:47.435Z"
+    },
+    {
+      "id": "XPad0ERjSdqfxG52",
+      "name": "module",
+      "createdAt": "2025-03-31T08:11:00.151Z",
+      "updatedAt": "2025-03-31T08:11:00.151Z"
+    },
+    {
+      "id": "2ocrWSzdKoCOU2AC",
+      "name": "sell",
+      "createdAt": "2025-04-19T15:39:51.859Z",
+      "updatedAt": "2025-04-19T15:39:51.859Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -60,
+        140
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Subscription statuses",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        2820,
+        -1980
+      ],
+      "webhookId": "55bb75a5-c9d5-4cec-a3de-d7bcf9205d75",
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Channels",
+      "type": "n8n-nodes-base.postgres",
+      "position": [
+        2600,
+        -1980
+      ],
+      "parameters": {},
+      "typeVersion": 2.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Union statuses",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        3040,
+        -1980
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        3260,
+        -1980
+      ],
+      "parameters": {},
+      "executeOnce": true,
+      "typeVersion": 2.2,
+      "alwaysOutputData": false
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check failed",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        3480,
+        -1780
+      ],
+      "webhookId": "3b1f1918-46ea-49c3-b741-263ccf7d82ad",
+      "parameters": {},
+      "executeOnce": true,
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get File",
+      "type": "n8n-nodes-base.googleDrive",
+      "disabled": true,
+      "position": [
+        3480,
+        -2180
+      ],
+      "parameters": {},
+      "executeOnce": false,
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Download File",
+      "type": "n8n-nodes-base.googleDrive",
+      "disabled": true,
+      "position": [
+        3700,
+        -2180
+      ],
+      "parameters": {},
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Add Channel",
+      "type": "n8n-nodes-base.postgres",
+      "onError": "continueErrorOutput",
+      "position": [
+        1940,
+        -780
+      ],
+      "parameters": {},
+      "typeVersion": 2.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Variables TG",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        160,
+        -180
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Initialization",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        400,
+        -180
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Telegram Trigger",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "position": [
+        -60,
+        -180
+      ],
+      "webhookId": "809e5116-a193-4afc-83d3-37c9cbce58cc",
+      "parameters": {},
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Bot Status",
+      "type": "n8n-nodes-base.postgres",
+      "position": [
+        840,
+        -380
+      ],
+      "parameters": {},
+      "typeVersion": 2.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Define flow",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        1060,
+        -420
+      ],
+      "parameters": {},
+      "typeVersion": 3.2,
+      "alwaysOutputData": false
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Commands",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        1500,
+        -1260
+      ],
+      "parameters": {},
+      "retryOnFail": false,
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Channel Exists",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        2160,
+        -780
+      ],
+      "webhookId": "76e016a2-1140-4188-8604-228ebf6bdf2e",
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Update bot status on CHECK SUBSCRIPTION REQUEST CHANNEL",
+      "type": "n8n-nodes-base.postgres",
+      "position": [
+        1940,
+        -1380
+      ],
+      "parameters": {},
+      "typeVersion": 2.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Request Add Channel",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        1720,
+        -1380
+      ],
+      "webhookId": "0176253b-d769-47ed-a87a-64b8bc12d16f",
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Update bot status on CHECK SUBSCRIPTION REQUEST CHANNEL1",
+      "type": "n8n-nodes-base.postgres",
+      "position": [
+        1940,
+        -1180
+      ],
+      "parameters": {},
+      "typeVersion": 2.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Request Delete Channel",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        1720,
+        -1180
+      ],
+      "webhookId": "912db76f-817b-43fd-bb50-47cd96246ff8",
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Request New Delete Channel",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        2160,
+        -580
+      ],
+      "webhookId": "f94be931-c212-40ba-b153-027f035d4d5b",
+      "parameters": {},
+      "executeOnce": true,
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Request New Add Channel",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        2160,
+        -980
+      ],
+      "webhookId": "20371a10-6111-4adc-b5ac-761350b6a3d7",
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Channel Not Exists",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        2160,
+        -380
+      ],
+      "webhookId": "bfb33130-79bf-4dda-b691-cd045ef3db02",
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Delete Channel",
+      "type": "n8n-nodes-base.postgres",
+      "onError": "continueErrorOutput",
+      "position": [
+        1940,
+        -580
+      ],
+      "parameters": {},
+      "typeVersion": 2.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Channels ",
+      "type": "n8n-nodes-base.postgres",
+      "position": [
+        1720,
+        -1580
+      ],
+      "parameters": {},
+      "typeVersion": 2.5,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Add Divide Channels",
+      "type": "n8n-nodes-base.summarize",
+      "position": [
+        1940,
+        -1580
+      ],
+      "parameters": {},
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Channels",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        2160,
+        -1580
+      ],
+      "webhookId": "ededf0ab-5b67-4992-a817-7f1792bf36ed",
+      "parameters": {},
+      "executeOnce": true,
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Define Type",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        620,
+        -380
+      ],
+      "parameters": {},
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Update bot status on START",
+      "type": "n8n-nodes-base.postgres",
+      "position": [
+        1060,
+        -780
+      ],
+      "parameters": {},
+      "typeVersion": 2.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Buttons",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        840,
+        -780
+      ],
+      "parameters": {},
+      "typeVersion": 3.2,
+      "alwaysOutputData": false
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Success",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        1280,
+        -780
+      ],
+      "webhookId": "748d3746-a859-4481-add4-f961563c3ef9",
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Channels  ",
+      "type": "n8n-nodes-base.postgres",
+      "position": [
+        1500,
+        -380
+      ],
+      "parameters": {},
+      "typeVersion": 2.5,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1720,
+        -380
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Welcome message Referal",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        1940,
+        -1980
+      ],
+      "webhookId": "e3232618-af57-499a-8a09-2a67e9d13f9d",
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Welcome message Manager",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        1940,
+        -1780
+      ],
+      "webhookId": "72fdfc11-adee-4111-9754-e0c9a9096433",
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Upsert bot status on START",
+      "type": "n8n-nodes-base.postgres",
+      "position": [
+        2160,
+        -1780
+      ],
+      "parameters": {},
+      "typeVersion": 2.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Referal?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1720,
+        -1780
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Update bot status and referal",
+      "type": "n8n-nodes-base.postgres",
+      "position": [
+        2160,
+        -1980
+      ],
+      "parameters": {},
+      "typeVersion": 2.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Referal",
+      "type": "n8n-nodes-base.postgres",
+      "position": [
+        2380,
+        -1980
+      ],
+      "parameters": {},
+      "typeVersion": 2.5,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check success",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        3480,
+        -1980
+      ],
+      "webhookId": "8a3ab6e4-e327-43d0-bbcc-af62ee69bfec",
+      "parameters": {},
+      "executeOnce": true,
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check success + File",
+      "type": "n8n-nodes-base.telegram",
+      "disabled": true,
+      "position": [
+        3920,
+        -2180
+      ],
+      "webhookId": "585738a3-d849-47af-a118-c38d70b14204",
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Is Admin?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        620,
+        -180
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -500,
+        -500
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -500,
+        -180
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -500,
+        140
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "2142c115-ceca-4a1c-811f-12cca4b35069",
+  "connections": {
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Delete Channel",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Channel Not Exists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check": {
+      "main": [
+        [
+          {
+            "node": "Get File",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Check success",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Check failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buttons": {
+      "main": [
+        [
+          {
+            "node": "Update bot status on START",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Channels": {
+      "main": [
+        []
+      ]
+    },
+    "Commands": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Referal?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get Channels ",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Request Add Channel",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Request Delete Channel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get File": {
+      "main": [
+        [
+          {
+            "node": "Download File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Referal?": {
+      "main": [
+        [
+          {
+            "node": "Welcome message Referal",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Welcome message Manager",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Admin?": {
+      "main": [
+        [
+          {
+            "node": "Define Type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Channel": {
+      "main": [
+        [
+          {
+            "node": "Request New Add Channel",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Channel Exists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Define Type": {
+      "main": [
+        [
+          {
+            "node": "Buttons",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get Bot Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Define flow": {
+      "main": [
+        [
+          {
+            "node": "Commands",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Add Channel",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get Channels  ",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Get Referal": {
+      "main": [
+        [
+          {
+            "node": "Get Channels",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Channels": {
+      "main": [
+        [
+          {
+            "node": "Get Subscription statuses",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Variables TG": {
+      "main": [
+        [
+          {
+            "node": "Initialization",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download File": {
+      "main": [
+        [
+          {
+            "node": "Check success + File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Channels ": {
+      "main": [
+        [
+          {
+            "node": "Add Divide Channels",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete Channel": {
+      "main": [
+        [
+          {
+            "node": "Request New Delete Channel",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Get Bot Status": {
+      "main": [
+        [
+          {
+            "node": "Define flow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Channels  ": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Initialization": {
+      "main": [
+        [
+          {
+            "node": "Is Admin?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Union statuses": {
+      "main": [
+        [
+          {
+            "node": "Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Variables TG",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Divide Channels": {
+      "main": [
+        [
+          {
+            "node": "Channels",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Request Add Channel": {
+      "main": [
+        [
+          {
+            "node": "Update bot status on CHECK SUBSCRIPTION REQUEST CHANNEL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check success + File": {
+      "main": [
+        []
+      ]
+    },
+    "Request Delete Channel": {
+      "main": [
+        [
+          {
+            "node": "Update bot status on CHECK SUBSCRIPTION REQUEST CHANNEL1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Welcome message Manager": {
+      "main": [
+        [
+          {
+            "node": "Upsert bot status on START",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Welcome message Referal": {
+      "main": [
+        [
+          {
+            "node": "Update bot status and referal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Subscription statuses": {
+      "main": [
+        [
+          {
+            "node": "Union statuses",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update bot status on START": {
+      "main": [
+        [
+          {
+            "node": "Success",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update bot status and referal": {
+      "main": [
+        [
+          {
+            "node": "Get Referal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

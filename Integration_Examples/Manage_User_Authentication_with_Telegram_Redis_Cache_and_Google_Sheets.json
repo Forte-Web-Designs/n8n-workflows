@@ -1,0 +1,350 @@
+{
+  "id": "wQIlBiGuRAehquVv",
+  "meta": {
+    "instanceId": "933df83c84196d70ce3ffd0bf5d3e1aca31b7366f2f84e1f3482640096e4a3a9",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Login System",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Message",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "position": [
+        -160,
+        800
+      ],
+      "webhookId": "36b5c727-a6f8-4fee-9055-c9ad06b93a38",
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Find User",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        560,
+        600
+      ],
+      "parameters": {},
+      "typeVersion": 4.6,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Is New User",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        760,
+        600
+      ],
+      "parameters": {},
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get UserId",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        920,
+        780
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create User",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        1120,
+        780
+      ],
+      "parameters": {},
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "UserId",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        1500,
+        900
+      ],
+      "parameters": {},
+      "typeVersion": 3.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Find Cached User",
+      "type": "n8n-nodes-base.redis",
+      "position": [
+        60,
+        1040
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Is Cached",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        280,
+        1040
+      ],
+      "parameters": {},
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Cache User",
+      "type": "n8n-nodes-base.redis",
+      "position": [
+        1120,
+        580
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -320,
+        420
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "position": [
+        -160,
+        600
+      ],
+      "parameters": {},
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        -160,
+        1040
+      ],
+      "parameters": {},
+      "typeVersion": 3.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get User",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        60,
+        600
+      ],
+      "parameters": {},
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Edit Fields",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        60,
+        800
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Edit Fields2",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        320,
+        600
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "c91fe9b2-0dd1-4aeb-a3d5-37e962b09495",
+  "connections": {
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Find Cached User",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "UserId": {
+      "main": [
+        []
+      ]
+    },
+    "Get User": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find User": {
+      "main": [
+        [
+          {
+            "node": "Is New User",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Cached": {
+      "main": [
+        [
+          {
+            "node": "Find User",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "UserId",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Cache User": {
+      "main": [
+        [
+          {
+            "node": "UserId",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get UserId": {
+      "main": [
+        [
+          {
+            "node": "Create User",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create User": {
+      "main": [
+        [
+          {
+            "node": "UserId",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Get Message": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is New User": {
+      "main": [
+        [
+          {
+            "node": "Cache User",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get UserId",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Cached User": {
+      "main": [
+        [
+          {
+            "node": "Is Cached",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Get User",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

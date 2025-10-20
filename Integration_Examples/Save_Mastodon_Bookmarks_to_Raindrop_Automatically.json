@@ -1,0 +1,376 @@
+{
+  "id": "CtgqZVTypq95HoSi",
+  "meta": {
+    "instanceId": "b5a155997dbc2be3a6aa76351ad1a54b9631c4ec8a46687fa6b9f4856a6dbdce"
+  },
+  "name": "Save Mastodon Bookmarks to Raindrop Automatically",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Allows manual testing of the workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        -1540,
+        100
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Triggers the workflow on a set interval",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        -1540,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Retrieves the last processed min_id to avoid duplicates",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -1320,
+        200
+      ],
+      "parameters": {
+        "jsCode": "// initialize staticData object\nconst workflowStaticData = $getWorkflowStaticData('global');\n\n// initialize accessToken on staticData if it desn't exist yet\nif (!workflowStaticData.hasOwnProperty('min_id')) {\n  workflowStaticData.min_id = 0\n}\n\n\n\nreturn [\n  {\n      // data: $input.all(),\n      min_id: workflowStaticData.min_id,\n      // today: $today\n  }\n];"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Makes authenticated request to Mastodon’s bookmarks API",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -1100,
+        200
+      ],
+      "parameters": {
+        "url": "{VOTRE SERVEUR MASTODON}/api/v1/bookmarks",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true
+            }
+          },
+          "lowercaseHeaders": true
+        },
+        "sendQuery": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "min_id",
+              "value": "={{ $json.min_id }}"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "wset0GXL1IPdfhJS",
+          "name": "Bearer Auth account"
+        }
+      },
+      "typeVersion": 4.2,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Ensures the response has bookmarks before continuing",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -880,
+        200
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "array",
+                "operation": "lengthGt",
+                "rightType": "number"
+              },
+              "leftValue": "={{ $json.body }}",
+              "rightValue": 0
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extracts pagination data (like next min_id) from HTTP headers",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -660,
+        200
+      ],
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\nconst links = $input.first().json.headers.link;\nlet regexp = /(?:\\?|\\&)(?<key>[\\w]+)=(?<value>[\\w+,.-]+)/g;\nlet results = links.matchAll(regexp);\nfor (let match of results) {\n  console.log(match.groups.key);\n  let key = match.groups.key;\n  console.log(match.groups.value);\n  let value = match.groups.value;\n  $input.last().json[key] = value;\n }\n\n\n\nreturn $input.all();"
+      },
+      "typeVersion": 2,
+      "alwaysOutputData": false
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Saves the new min_id to workflow static data",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -440,
+        300
+      ],
+      "parameters": {
+        "jsCode": "const workflowStaticData = $getWorkflowStaticData('global');\n\n// get new access token\nworkflowStaticData.min_id = $input.first().json.min_id ;\n// set timestamp of new access token\n\nreturn [\n  {\n      // data: $input.all(),\n      accessToken: workflowStaticData.min_id,\n      // today: $today\n  }\n];"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Splits API response into individual bookmark items",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        -440,
+        100
+      ],
+      "parameters": {
+        "options": {},
+        "fieldToSplitOut": "=body"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filters out invalid or incomplete bookmark data",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -220,
+        100
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.card.url}}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Saves valid bookmark using post metadata (e.g., title, card.url)",
+      "type": "n8n-nodes-base.raindrop",
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "link": "={{ $json.card.url }}",
+        "resource": "bookmark",
+        "operation": "create",
+        "collectionId": "=-1",
+        "additionalFields": {
+          "title": "={{ $json.card.title }}",
+          "pleaseParse": true
+        }
+      },
+      "credentials": {
+        "raindropOAuth2Api": {
+          "id": "l1dJhIsqhWvUWcDw",
+          "name": "Raindrop account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Saves bookmark using alternate fields if card data is missing",
+      "type": "n8n-nodes-base.raindrop",
+      "position": [
+        0,
+        200
+      ],
+      "parameters": {
+        "link": "={{ $json.url }}",
+        "resource": "bookmark",
+        "operation": "create",
+        "collectionId": "=-1",
+        "additionalFields": {
+          "title": "={{ $json.account.username }}",
+          "pleaseParse": true
+        }
+      },
+      "credentials": {
+        "raindropOAuth2Api": {
+          "id": "l1dJhIsqhWvUWcDw",
+          "name": "Raindrop account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1800,
+        -380
+      ],
+      "parameters": {
+        "width": 780,
+        "height": 400,
+        "content": "## 🗂️ Sync Mastodon Bookmarks to Raindrop\n\nThis workflow fetches your latest bookmarks from Mastodon and saves them to Raindrop.io, allowing you to organize and access saved posts outside of Mastodon.\n\n🔧 Requirements:\n\n    A Mastodon access token with permission to read bookmarks\n\n    A Raindrop.io OAuth2 credential\n\n    Replace {VOTRE SERVEUR MASTODON} with your Mastodon server base URL (e.g., https://mastodon.social)\n\n    First run will default to min_id = 0, then it updates to fetch only new bookmarks\n\n🕒 Triggered on schedule or manually\n\n💡 Pagination data is extracted from HTTP headers to support future syncs without duplication."
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "208d09f1-9aab-41a0-a6b6-ad6bc10c450f",
+  "connections": {
+    "Allows manual testing of the workflow": {
+      "main": [
+        [
+          {
+            "node": "Retrieves the last processed min_id to avoid duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Triggers the workflow on a set interval": {
+      "main": [
+        [
+          {
+            "node": "Retrieves the last processed min_id to avoid duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filters out invalid or incomplete bookmark data": {
+      "main": [
+        [
+          {
+            "node": "Saves valid bookmark using post metadata (e.g., title, card.url)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Saves bookmark using alternate fields if card data is missing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Splits API response into individual bookmark items": {
+      "main": [
+        [
+          {
+            "node": "Filters out invalid or incomplete bookmark data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ensures the response has bookmarks before continuing": {
+      "main": [
+        [
+          {
+            "node": "Extracts pagination data (like next min_id) from HTTP headers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retrieves the last processed min_id to avoid duplicates": {
+      "main": [
+        [
+          {
+            "node": "Makes authenticated request to Mastodon’s bookmarks API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Makes authenticated request to Mastodon’s bookmarks API": {
+      "main": [
+        [
+          {
+            "node": "Ensures the response has bookmarks before continuing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extracts pagination data (like next min_id) from HTTP headers": {
+      "main": [
+        [
+          {
+            "node": "Splits API response into individual bookmark items",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Saves the new min_id to workflow static data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

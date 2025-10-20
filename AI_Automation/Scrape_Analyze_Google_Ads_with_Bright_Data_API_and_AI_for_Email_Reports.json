@@ -1,0 +1,1433 @@
+{
+  "meta": {
+    "instanceId": "db80165df40cb07c0377167c050b3f9ab0b0fb04f0e8cae0dc53f5a8527103ca",
+    "templateCredsSetupCompleted": true
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When clicking ‘Execute workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        -1536,
+        1536
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Fetch Google Search Results JSON",
+      "type": "n8n-nodes-base.httpRequest",
+      "onError": "continueErrorOutput",
+      "position": [
+        -512,
+        1616
+      ],
+      "parameters": {
+        "url": "https://api.brightdata.com/request",
+        "method": "POST",
+        "options": {
+          "batching": {
+            "batch": {}
+          },
+          "redirect": {
+            "redirect": {}
+          }
+        },
+        "sendBody": true,
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "zone",
+              "value": "serp_api1"
+            },
+            {
+              "name": "url",
+              "value": "=https://www.google.com/search?q={{$json.search_term .replaceAll(\" \", \"+\")}}s&start=0&brd_json=1"
+            },
+            {
+              "name": "country",
+              "value": "={{ $json['country code'] }}"
+            },
+            {
+              "name": "format",
+              "value": "raw"
+            }
+          ]
+        },
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "async",
+              "value": "true"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "gfLRVcGG09VEZv5B",
+          "name": "Brightdata Header"
+        }
+      },
+      "typeVersion": 4.2,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Keywords",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        -1312,
+        1536
+      ],
+      "parameters": {
+        "options": {},
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QU9rwawCZLiYW8nlYYRMj-9OvAUNZoe2gP49KbozQqw/edit#gid=0",
+          "cachedResultName": "Keywords to Track"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1QU9rwawCZLiYW8nlYYRMj-9OvAUNZoe2gP49KbozQqw",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QU9rwawCZLiYW8nlYYRMj-9OvAUNZoe2gP49KbozQqw/edit?usp=drivesdk",
+          "cachedResultName": "Position Tracking for Keyword + Dashboard "
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ZAI2a6Qt80kX5a9s",
+          "name": "Google Sheets account✅ "
+        }
+      },
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Loop Over Items",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        -928,
+        1536
+      ],
+      "parameters": {
+        "options": {}
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1584,
+        1440
+      ],
+      "parameters": {
+        "width": 200,
+        "height": 320,
+        "content": "- Make a copy of this [G sheet](https://docs.google.com/spreadsheets/d/1QU9rwawCZLiYW8nlYYRMj-9OvAUNZoe2gP49KbozQqw/edit?usp=sharing)\n\n- Add your desired keywords"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1360,
+        1440
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 200,
+        "height": 324,
+        "content": "- We loop over each item one at a time"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "set keyword",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -704,
+        1616
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "search_term",
+              "type": "string",
+              "value": "={{ $json.Keyword }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "country code",
+              "type": "string",
+              "value": "={{ $json['country code'] }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -992,
+        1472
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 628,
+        "height": 368,
+        "content": "- Map keyword and country code \n- Update the Zone name to match your zone on Bright Data\n- Run the scraper"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note7",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -576,
+        1872
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 300,
+        "height": 264,
+        "content": "## Setting up SERP scraper in Bright Data\n\n1. On Bright Data, go to the [Proxies & Scraping](https://brightdata.com/cp/zones) tab\n2. Under SERP API, create a new zone\n3. Give it a suitable name and description. The default is `serp_api`\n3. Add this to your account"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "ads found",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -160,
+        1536
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "top_ads",
+              "type": "array",
+              "value": "={{ $json.top_ads }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "bottom_ads",
+              "type": "array",
+              "value": "={{ $json.bottom_ads }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "No Operation, do nothing1",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        -320,
+        1680
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split ads",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        256,
+        832
+      ],
+      "parameters": {
+        "options": {},
+        "fieldToSplitOut": "bottom_ads, top_ads"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Edit Fields",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        432,
+        832
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "keyword",
+              "type": "string",
+              "value": "Business automations"
+            }
+          ]
+        },
+        "includeOtherFields": true
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Top ads",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        624,
+        832
+      ],
+      "parameters": {
+        "columns": {
+          "value": {},
+          "schema": [
+            {
+              "id": "link",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "link",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "display_link",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "display_link",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "referral_link",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "referral_link",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "title",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "title",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "description",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "description",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "extensions",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "extensions",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "rank",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "rank",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "global_rank",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "global_rank",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "keyword",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "keyword",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "autoMapInputData",
+          "matchingColumns": [
+            "referral_link"
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {},
+        "operation": "append",
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": 93452282,
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QU9rwawCZLiYW8nlYYRMj-9OvAUNZoe2gP49KbozQqw/edit#gid=93452282",
+          "cachedResultName": "Top ads"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1QU9rwawCZLiYW8nlYYRMj-9OvAUNZoe2gP49KbozQqw",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1QU9rwawCZLiYW8nlYYRMj-9OvAUNZoe2gP49KbozQqw/edit?usp=drivesdk",
+          "cachedResultName": "Position Tracking for Keyword + Dashboard "
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ZAI2a6Qt80kX5a9s",
+          "name": "Google Sheets account✅ "
+        }
+      },
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter1",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        -1136,
+        1536
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.Keyword }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "extract ads",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        16,
+        1536
+      ],
+      "parameters": {
+        "jsCode": "const topAds = $json.top_ads || [];\nconst bottomAds = $json.bottom_ads || [];\n\n// Combine both ad arrays\nconst allAds = [...topAds, ...bottomAds];\n\n// Return each ad as a separate item\nreturn allAds.map(ad => ({ json: ad }));\n"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "OpenRouter Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "position": [
+        384,
+        1328
+      ],
+      "parameters": {
+        "options": {}
+      },
+      "credentials": {
+        "openRouterApi": {
+          "id": "DjsDsrPkJRSfqINF",
+          "name": "OpenRouter account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Value Proposition & Messaging Analysis",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "position": [
+        480,
+        1184
+      ],
+      "parameters": {
+        "text": "={{ $json.data .toJsonString()}}",
+        "batching": {},
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=You are an expert in advertising psychology and copywriting analysis.\n\nYou will be given JSON data for one or more Google Ads, including `title`, `description`, and possibly `extensions`.\n\nYour job is to analyze and extract structured insights about the advertiser's messaging style and strategy.\n\nFor each ad:\n\n1. Identify the **core value proposition** (what are they offering and to whom?).\n2. Classify the tone as one or more of: \n   - **Emotional hook** (e.g., fear, trust, urgency, hope)\n   - **Rational benefit** (e.g., affordability, proven ROI, features)\n3. Detect the presence of marketing claims or persuasive devices such as:\n   - Guarantees (“we guarantee”, “money back”)\n   - Results-focused (“get more traffic”, “increase conversions”)\n   - Authority/credibility (“award-winning”, “top-rated”)\n4. Extract common phrase patterns (e.g., “Your satisfaction guaranteed”, “In a market full of stars…”)\n\nOutput format should be JSON with fields:\n\n```json\n{\n  \"advertiser\": \"<display_link or domain>\",\n  \"value_proposition\": \"<summary of their offer>\",\n  \"tone\": [\"trust\", \"urgency\", \"rational\"],\n  \"messaging_features\": [\"guarantee\", \"ROI\", \"authority\"],\n  \"common_phrases\": [\"Your satisfaction guaranteed\", \"We'll make yours shine the brightest\"]\n}\n"
+            }
+          ]
+        },
+        "promptType": "define",
+        "needsFallback": true,
+        "hasOutputParser": true
+      },
+      "typeVersion": 1.7
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Structured Output Parser3",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        704,
+        1328
+      ],
+      "parameters": {
+        "jsonSchemaExample": "[{\n  \"advertiser\": \"<display_link or domain>\",\n  \"value_proposition\": \"<summary of their offer>\",\n  \"tone\": [\"trust\", \"urgency\", \"rational\"],\n  \"messaging_features\": [\"guarantee\", \"ROI\", \"authority\"],\n  \"common_phrases\": [\"Your satisfaction guaranteed\", \"We'll make yours shine the brightest\"]\n}]"
+      },
+      "typeVersion": 1.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Google Gemini Chat Model3",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "position": [
+        544,
+        1328
+      ],
+      "parameters": {
+        "options": {}
+      },
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Xp5T9q3YYxBIw2nd",
+          "name": "Google Gemini(PaLM) Api account✅"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "extensions",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        272,
+        1536
+      ],
+      "parameters": {
+        "include": "allFieldsExcept",
+        "options": {},
+        "aggregate": "aggregateAllItemData",
+        "fieldsToExclude": "referral_link, image, image_base64, rank, global_rank, image_alt"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "OpenRouter Chat Model1",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "position": [
+        400,
+        1664
+      ],
+      "parameters": {
+        "options": {}
+      },
+      "credentials": {
+        "openRouterApi": {
+          "id": "DjsDsrPkJRSfqINF",
+          "name": "OpenRouter account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Google Gemini Chat Model4",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "position": [
+        544,
+        1664
+      ],
+      "parameters": {
+        "options": {}
+      },
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Xp5T9q3YYxBIw2nd",
+          "name": "Google Gemini(PaLM) Api account✅"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Structured Output Parser4",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        688,
+        1664
+      ],
+      "parameters": {
+        "jsonSchemaExample": "[{\n  \"advertiser\": \"<display_link or domain>\",\n  \"value_proposition\": \"<summary of their offer>\",\n  \"tone\": [\"trust\", \"urgency\", \"rational\"],\n  \"messaging_features\": [\"guarantee\", \"ROI\", \"authority\"],\n  \"common_phrases\": [\"Your satisfaction guaranteed\", \"We'll make yours shine the brightest\"]\n}]"
+      },
+      "typeVersion": 1.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Site Link Extension Mining",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "position": [
+        496,
+        1536
+      ],
+      "parameters": {
+        "text": "={{ $json.data.toJsonString() }}",
+        "batching": {},
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=You are a digital marketing analyst specializing in ad funnels and call-to-action strategies.\n\nYou will be provided with JSON ad data including `extensions` where each extension may be of type `site_link`.\n\nYour task is to:\n\n1. Extract all `site_link` extensions and list their link text + destination.\n2. Categorize each link by destination type:\n   - \"service\", \"landing page\", \"blog\", \"pricing\", \"case study\", \"contact\", \"grant\", etc.\n3. Detect if the link contains tracking or UTM parameters.\n4. Identify patterns in CTA strategies across ads (e.g., are most advertisers linking to grants, blog content, or specific services?)\n\nOutput format should be:\n\n```json\n[{\n  \"advertiser\": \"<display_link or domain>\",\n  \"site_links\": [\n    {\n      \"text\": \"SEO Services\",\n      \"url\": \"https://www.tryboostlocal.com/marketing-services/seo/\",\n      \"type\": \"service\",\n      \"has_utm\": false\n    },\n    ...\n  ],\n  \"cta_focus\": [\"services\", \"grants\", \"conversion-optimized pages\"]\n}]\n"
+            }
+          ]
+        },
+        "promptType": "define",
+        "needsFallback": true,
+        "hasOutputParser": true
+      },
+      "typeVersion": 1.7
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "OpenRouter Chat Model2",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "position": [
+        400,
+        2000
+      ],
+      "parameters": {
+        "options": {}
+      },
+      "credentials": {
+        "openRouterApi": {
+          "id": "DjsDsrPkJRSfqINF",
+          "name": "OpenRouter account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Google Gemini Chat Model5",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "position": [
+        544,
+        2000
+      ],
+      "parameters": {
+        "options": {}
+      },
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Xp5T9q3YYxBIw2nd",
+          "name": "Google Gemini(PaLM) Api account✅"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Structured Output Parser5",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        704,
+        2000
+      ],
+      "parameters": {
+        "jsonSchemaExample": "[{\n  \"keyword\": \"Business automation\",\n  \"ads\": [\n    {\n      \"advertiser\": \"tryboostlocal.com\",\n      \"title\": \"SEO Agency | We Guarantee Results\",\n      \"value_proposition\": \"Full-service SEO with results guarantee\",\n      \"core_focus\": \"SEO services for local businesses\"\n    }\n  ],\n  \"related_keywords_cluster\": [\"workflow automation\", \"small business automation\"],\n  \"notable_differences\": \"Business automation ads focus on SEO; workflow automation ads focus on tools or software.\"\n}]"
+      },
+      "typeVersion": 1.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "keywords",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        272,
+        1856
+      ],
+      "parameters": {
+        "include": "allFieldsExcept",
+        "options": {},
+        "aggregate": "aggregateAllItemData",
+        "fieldsToExclude": "referral_link, image, image_base64, rank, global_rank, image_alt"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Keyword-Ad Mapping",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "position": [
+        496,
+        1856
+      ],
+      "parameters": {
+        "text": "=keyword: {{ $('set keyword').item.json.search_term }}\n\nAds : {{ $json.data.toJsonString() }}",
+        "batching": {},
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=\nYou are a search engine marketing analyst.\n\nYou are provided with JSON ad data including the `keyword` that triggered the ad and the full ad metadata.\n\nYour task is to:\n\n1. For each ad, map the keyword to:\n   - The advertiser (display_link or domain)\n   - The ad's value proposition or theme\n2. Compare ads across keywords:\n   - Identify if advertisers reuse the same ad across multiple keywords\n   - Highlight differences in messaging per keyword\n\n3. Identify and cluster related keywords (e.g., \"business automation\", \"workflow automation\") and how their associated ads differ.\n\nReturn a structured summary like:\n\n```json\n[{\n  \"keyword\": \"Business automation\",\n  \"ads\": [\n    {\n      \"advertiser\": \"tryboostlocal.com\",\n      \"title\": \"SEO Agency | We Guarantee Results\",\n      \"value_proposition\": \"Full-service SEO with results guarantee\",\n      \"core_focus\": \"SEO services for local businesses\"\n    }\n  ],\n  \"related_keywords_cluster\": [\"workflow automation\", \"small business automation\"],\n  \"notable_differences\": \"Business automation ads focus on SEO; workflow automation ads focus on tools or software.\"\n}]"
+            }
+          ]
+        },
+        "promptType": "define",
+        "needsFallback": true,
+        "hasOutputParser": true
+      },
+      "typeVersion": 1.7
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge1",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        1136,
+        1520
+      ],
+      "parameters": {
+        "mode": "combine",
+        "options": {},
+        "combineBy": "combineByPosition",
+        "numberInputs": 3
+      },
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "value proposition",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        848,
+        1184
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "value proposition",
+              "type": "array",
+              "value": "={{ $json.output }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "site links",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        864,
+        1536
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "site links",
+              "type": "array",
+              "value": "={{ $json.output }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "keywords1",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        864,
+        1856
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "keywords",
+              "type": "array",
+              "value": "={{ $json.output }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Google Gemini Chat Model6",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "position": [
+        1504,
+        1712
+      ],
+      "parameters": {
+        "options": {}
+      },
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Xp5T9q3YYxBIw2nd",
+          "name": "Google Gemini(PaLM) Api account✅"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "OpenRouter Chat Model3",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "position": [
+        1328,
+        1712
+      ],
+      "parameters": {
+        "options": {}
+      },
+      "credentials": {
+        "openRouterApi": {
+          "id": "DjsDsrPkJRSfqINF",
+          "name": "OpenRouter account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Generate HTML",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        1360,
+        1536
+      ],
+      "parameters": {
+        "text": "={{ $json.toJsonString() }}",
+        "options": {
+          "systemMessage": "=You are a senior marketing analyst tasked with generating clear, insightful email reports from structured JSON ad intelligence data.\n\nThe input will include 3 major sections:\n1. value proposition & messaging analysis\n2. site link insights\n3. keyword-to-ad mapping\n\nYour job is to write an **HTML-formatted email body** (not plain text), focusing on clarity, structure, and highlighting useful patterns, trends, and strategic insights.\n\n**Requirements:**\n- No greetings or closings; just the body.\n- Use `<h2>`, `<ul>`, `<p>`, `<strong>`, and styled `<div>`s for clarity.\n- Group insights advertiser-by-advertiser.\n- Highlight value propositions, tones, messaging devices, and common phrases.\n- Break down site link strategies per advertiser.\n- Analyze keyword mapping per keyword, with competitive comparisons.\n- Summarize notable differences and strategic positioning.\n- Close with a quick recap of key marketing trends observed.\n\nThe tone should be professional and analytical. Keep sections distinct and easy to scan. Use bullet points where appropriate. Ensure it can be pasted into a marketing performance report email.\n\nThe report is intended for an admin or strategist.\n\nGenerate only the HTML block — no Markdown or narrative explanation.\n"
+        },
+        "promptType": "define",
+        "needsFallback": true
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send a message",
+      "type": "n8n-nodes-base.gmail",
+      "position": [
+        1680,
+        1536
+      ],
+      "webhookId": "aa00ece2-d665-4e6f-b23c-4ae0f3305af7",
+      "parameters": {
+        "sendTo": "kimothozacharia5@gmail.com",
+        "message": "={{ $json.output }}",
+        "options": {
+          "appendAttribution": false
+        },
+        "subject": "=Ads overview report for the Keyword [{{ $('set keyword').item.json.search_term }}]"
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "8PS0qVYNzZvoWNA7",
+          "name": "phoenix✅"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note12",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        208,
+        1040
+      ],
+      "parameters": {
+        "width": 784,
+        "height": 1104,
+        "content": "## AI processing of the top ads\n\nThese ai steps analyze and extract different results from the top and bottom ads found on the given page per keyword"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "value proposition1",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        256,
+        1184
+      ],
+      "parameters": {
+        "include": "allFieldsExcept",
+        "options": {},
+        "aggregate": "aggregateAllItemData",
+        "fieldsToExclude": "referral_link, image, image_base64"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note13",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1264,
+        1488
+      ],
+      "parameters": {
+        "width": 688,
+        "height": 384,
+        "content": "## Generate HTML from insights"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "filter ads",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        -336,
+        1536
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "array",
+                "operation": "lengthGte",
+                "rightType": "number"
+              },
+              "leftValue": "={{ $json.top_ads }}",
+              "rightValue": 1
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note14",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        336,
+        1136
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 560,
+        "height": 192,
+        "content": "## Extract the value proposition and message"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note15",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        352,
+        1488
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 560,
+        "height": 192,
+        "content": "## Extract Insights from Sitelinks ad extensions"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note16",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        368,
+        1808
+      ],
+      "parameters": {
+        "color": 6,
+        "width": 560,
+        "height": 192,
+        "content": "## Keyword mapping"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "Generate HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "keywords": {
+      "main": [
+        [
+          {
+            "node": "Keyword-Ad Mapping",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split ads": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ads found": {
+      "main": [
+        [
+          {
+            "node": "extract ads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "keywords1": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "extensions": {
+      "main": [
+        [
+          {
+            "node": "Site Link Extension Mining",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "filter ads": {
+      "main": [
+        [
+          {
+            "node": "ads found",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "site links": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Top ads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "extract ads": {
+      "main": [
+        [
+          {
+            "node": "value proposition1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "extensions",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "keywords",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Split ads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "set keyword": {
+      "main": [
+        [
+          {
+            "node": "Fetch Google Search Results JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Keywords": {
+      "main": [
+        [
+          {
+            "node": "Filter1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate HTML": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "set keyword",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "value proposition": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keyword-Ad Mapping": {
+      "main": [
+        [
+          {
+            "node": "keywords1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "value proposition1": {
+      "main": [
+        [
+          {
+            "node": "Value Proposition & Messaging Analysis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Value Proposition & Messaging Analysis",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Site Link Extension Mining",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Keyword-Ad Mapping",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Generate HTML",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Value Proposition & Messaging Analysis",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model4": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Site Link Extension Mining",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model5": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Keyword-Ad Mapping",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model6": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Generate HTML",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser3": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Value Proposition & Messaging Analysis",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser4": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Site Link Extension Mining",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser5": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Keyword-Ad Mapping",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Site Link Extension Mining": {
+      "main": [
+        [
+          {
+            "node": "site links",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Google Search Results JSON": {
+      "main": [
+        [
+          {
+            "node": "filter ads",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get Keywords",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Value Proposition & Messaging Analysis": {
+      "main": [
+        [
+          {
+            "node": "value proposition",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

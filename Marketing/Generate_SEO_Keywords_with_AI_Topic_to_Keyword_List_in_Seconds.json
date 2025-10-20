@@ -1,0 +1,205 @@
+{
+  "id": "fdmFbwuFWRNIrUOq",
+  "meta": {
+    "instanceId": "acd8d3f9e3e1f54a0f1e8891386f8d39713d521c50bf0fc51addf59415c709de",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "AI Keyword Generator by Gegenfeld",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Data from Form",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -160,
+        -20
+      ],
+      "parameters": {},
+      "notesInFlow": true,
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Select your Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "position": [
+        240,
+        180
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "AI Keyword Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        240,
+        -20
+      ],
+      "parameters": {},
+      "typeVersion": 1.8
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Aggregate Data Points for AI Keyword Agent",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        40,
+        -20
+      ],
+      "parameters": {},
+      "notesInFlow": true,
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extract and Format",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        600,
+        -20
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send Result",
+      "type": "n8n-nodes-base.gmail",
+      "position": [
+        800,
+        -20
+      ],
+      "webhookId": "5a22af29-3b72-4e75-8a60-624f93b88b4f",
+      "parameters": {},
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        800,
+        160
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -500,
+        140
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Input Form",
+      "type": "n8n-nodes-base.formTrigger",
+      "position": [
+        -360,
+        -20
+      ],
+      "webhookId": "46703448-dd28-468a-8e76-b55d844bf76b",
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        160,
+        340
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "42c87b85-ed7b-4b25-a46b-420819329b33",
+  "connections": {
+    "Input Form": {
+      "main": [
+        [
+          {
+            "node": "Set Data from Form",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Keyword Agent": {
+      "main": [
+        [
+          {
+            "node": "Extract and Format",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract and Format": {
+      "main": [
+        [
+          {
+            "node": "Send Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Data from Form": {
+      "main": [
+        [
+          {
+            "node": "Aggregate Data Points for AI Keyword Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select your Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Keyword Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate Data Points for AI Keyword Agent": {
+      "main": [
+        [
+          {
+            "node": "AI Keyword Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

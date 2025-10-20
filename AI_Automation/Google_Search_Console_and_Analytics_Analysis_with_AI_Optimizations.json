@@ -1,0 +1,876 @@
+{
+  "id": "Q0fs6FhvxUSO5kL4",
+  "meta": {
+    "instanceId": "bdce9ec27bbe2b742054f01d034b8b468d2e7758edd716403ad5bd4583a8f649",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Google Search Console and Analytics Analysis with AI Optimizations",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        -300,
+        -300
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Loop Over Items",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        40,
+        580
+      ],
+      "parameters": {
+        "options": {}
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -40,
+        480
+      ],
+      "parameters": {
+        "width": 1620,
+        "height": 640,
+        "content": "## Get Google Data and Push It Through AI"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Enforce Order - Positions Last",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        280,
+        260
+      ],
+      "parameters": {
+        "mode": "combine",
+        "options": {},
+        "combineBy": "combineByPosition"
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Remove Duplicates",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "position": [
+        940,
+        -60
+      ],
+      "parameters": {
+        "compare": "selectedFields",
+        "options": {},
+        "fieldsToCompare": "loc"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        240,
+        -140
+      ],
+      "parameters": {
+        "width": 880,
+        "height": 320,
+        "content": "## Get All Pages From Sitemap"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get sitemap XML",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        280,
+        -60
+      ],
+      "parameters": {
+        "url": "={{ $('Globals - CHANGE ME!').item.json.sitemap_url }}",
+        "options": {}
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Convert to JSON",
+      "type": "n8n-nodes-base.xml",
+      "position": [
+        500,
+        -60
+      ],
+      "parameters": {
+        "options": {}
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Out to Table",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        720,
+        -60
+      ],
+      "parameters": {
+        "options": {},
+        "fieldToSplitOut": "urlset.url"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Limit for Testing Purposes",
+      "type": "n8n-nodes-base.limit",
+      "position": [
+        1400,
+        -60
+      ],
+      "parameters": {
+        "maxItems": 5
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait to Comply with API Limits",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        900,
+        500
+      ],
+      "webhookId": "51b5aeba-6be7-45d4-97fd-4e5cb5a8401b",
+      "parameters": {
+        "amount": 1
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Globals - CHANGE ME!",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        40,
+        -60
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "sitemap_url",
+              "type": "string",
+              "value": "https://sailingbyte.com/sitemap.xml"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "search_console_selector",
+              "type": "string",
+              "value": "sc-domain:example.com"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "analysis_start_date",
+              "type": "string",
+              "value": "={{ $now.minus(30,'days').format('yyyy-MM-dd') }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "analysis_end_date",
+              "type": "string",
+              "value": "={{ $now.format('yyyy-MM-dd') }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "analytics_selector_id",
+              "type": "number",
+              "value": 0
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "report_receiver",
+              "type": "string",
+              "value": "email@eamil.com"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Page GSC Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "onError": "continueRegularOutput",
+      "position": [
+        280,
+        560
+      ],
+      "parameters": {
+        "url": "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect",
+        "method": "POST",
+        "options": {},
+        "sendQuery": true,
+        "authentication": "predefinedCredentialType",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "inspectionUrl",
+              "value": "={{ $json.loc }}"
+            },
+            {
+              "name": "siteUrl",
+              "value": "={{ $('Globals - CHANGE ME!').first().json.search_console_selector }}"
+            }
+          ]
+        },
+        "nodeCredentialType": "googleOAuth2Api"
+      },
+      "credentials": {
+        "googleOAuth2Api": {
+          "id": "wWLEdLgRqrkoJMke",
+          "name": "Google account"
+        }
+      },
+      "retryOnFail": true,
+      "typeVersion": 4.2,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Page GSC Stats",
+      "type": "n8n-nodes-base.httpRequest",
+      "onError": "continueRegularOutput",
+      "position": [
+        280,
+        740
+      ],
+      "parameters": {
+        "url": "=https://www.googleapis.com/webmasters/v3/sites/{{ $('Globals - CHANGE ME!').first().json.search_console_selector }}/searchAnalytics/query",
+        "method": "POST",
+        "options": {},
+        "jsonBody": "={\n  \"startDate\": \"{{ $('Globals - CHANGE ME!').first().json.analysis_start_date }}\",\n  \"endDate\": \"{{ $('Globals - CHANGE ME!').first().json.analysis_end_date }}\",\n  \"type\": \"web\",\n  \"dimensionFilterGroups\": [\n    {\n      \"groupType\": \"AND\",\n      \"filters\": [\n        {\n          \"dimension\": \"page\",\n          \"operator\": \"contains\",\n          \"expression\": \"{{ $json.loc }}\"\n        }\n      ]\n    }\n  ]\n}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleOAuth2Api"
+      },
+      "credentials": {
+        "googleOAuth2Api": {
+          "id": "wWLEdLgRqrkoJMke",
+          "name": "Google account"
+        }
+      },
+      "retryOnFail": true,
+      "typeVersion": 4.2,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge Status and Stats",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        540,
+        680
+      ],
+      "parameters": {
+        "mode": "combine",
+        "options": {},
+        "combineBy": "combineByPosition",
+        "numberInputs": 3
+      },
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        660,
+        880
+      ],
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "o4-mini",
+          "cachedResultName": "o4-mini"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "openAiApi": {
+          "id": "zjIZQuuuZMJpiUny",
+          "name": "OpenAi account"
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Google Analytics Data",
+      "type": "n8n-nodes-base.googleAnalytics",
+      "position": [
+        280,
+        920
+      ],
+      "parameters": {
+        "endDate": "={{ $('Globals - CHANGE ME!').first().json.analysis_end_date }}",
+        "dateRange": "custom",
+        "returnAll": true,
+        "startDate": "={{ $('Globals - CHANGE ME!').first().json.analysis_start_date }}",
+        "metricsGA4": {
+          "metricValues": [
+            {},
+            {
+              "listName": "screenPageViews"
+            },
+            {
+              "listName": "userEngagementDuration"
+            }
+          ]
+        },
+        "propertyId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Globals - CHANGE ME!').first().json.analytics_selector_id }}"
+        },
+        "dimensionsGA4": {
+          "dimensionValues": [
+            {
+              "listName": "pageLocation"
+            }
+          ]
+        },
+        "additionalFields": {
+          "dimensionFiltersUI": {
+            "filterExpressions": {
+              "expression": {
+                "stringFilter": [
+                  {
+                    "value": "={{ $json.loc }}",
+                    "listName": "pageLocation",
+                    "caseSensitive": false
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "credentials": {
+        "googleAnalyticsOAuth2": {
+          "id": "4JVj7vMgAo09ILvS",
+          "name": "Google Analytics account"
+        }
+      },
+      "typeVersion": 2,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "HTTP Request",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        940,
+        880
+      ],
+      "parameters": {
+        "url": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('URL', ``, 'string') }}",
+        "options": {},
+        "toolDescription": "Make HTTP request to get page data so you can further analyze page for SEO optimizations"
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge AI Output With AI Input",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        1400,
+        900
+      ],
+      "parameters": {},
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Markdown to HTML",
+      "type": "n8n-nodes-base.markdown",
+      "position": [
+        1120,
+        900
+      ],
+      "parameters": {
+        "mode": "markdownToHtml",
+        "options": {},
+        "markdown": "={{ $json.output }}",
+        "destinationKey": "output"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Keep Only Valuable Columns",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        500,
+        260
+      ],
+      "parameters": {
+        "options": {
+          "dotNotation": false,
+          "ignoreConversionErrors": true
+        },
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "loc",
+              "type": "string",
+              "value": "={{ $json.loc }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "inspectionResult.indexStatusResult.coverageState",
+              "type": "string",
+              "value": "={{ $json.inspectionResult.indexStatusResult.coverageState }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "output",
+              "type": "string",
+              "value": "={{ $json.output }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Change to HTML table for sending",
+      "type": "n8n-nodes-base.html",
+      "position": [
+        720,
+        260
+      ],
+      "parameters": {
+        "options": {},
+        "operation": "convertToHtmlTable"
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send Email with Full report",
+      "type": "n8n-nodes-base.emailSend",
+      "position": [
+        940,
+        260
+      ],
+      "webhookId": "843191c3-c853-43c1-9523-4661654fb58e",
+      "parameters": {
+        "html": "=<h2>Analysis is complete</h2>\n{{ $json.table }}\n\n",
+        "options": {},
+        "subject": "Your Analysis Is Complete",
+        "toEmail": "={{ $('Globals - CHANGE ME!').first().json['report_receiver'] }}",
+        "fromEmail": "={{ $('Globals - CHANGE ME!').first().json['report_receiver'] }}"
+      },
+      "credentials": {
+        "smtp": {
+          "id": "tkdzDgcUAt04af3B",
+          "name": "SMTP account"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sort For Testing Purposes",
+      "type": "n8n-nodes-base.sort",
+      "position": [
+        1180,
+        -60
+      ],
+      "parameters": {
+        "type": "random"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1140,
+        -140
+      ],
+      "parameters": {
+        "color": 6,
+        "width": 440,
+        "height": 320,
+        "content": "## Limit for Testing"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -20,
+        -140
+      ],
+      "parameters": {
+        "color": 4,
+        "height": 320,
+        "content": "## Setup Me First"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        240,
+        200
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 1340,
+        "height": 260,
+        "content": "## Get Email Report"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -420,
+        -140
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 380,
+        "height": 320,
+        "content": "- sitemap_url - self exlpainatory\n- search_console_selector - for example \"sc-domain:sailingbyte.com\" but can be URL aswell- depends on how did you set up your search console\n- analysis_start_date and analysis_end_date - date range for analytics, by default last 30 days\n- analytics_selector_id - ID of Google Analytics setup, it is a large integer, you can find it in analytics url preceeded with letter \"p\", ex (your number is where there are X's): https://analytics.google.com/analytics/web/#/pXXXXXXXXX/reports/intelligenthome\n- report_receiver - email which will receive report "
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "SEO analyst",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        780,
+        680
+      ],
+      "parameters": {
+        "text": "=You are professional SEO analyst and improver. You will receive in input data from Google Analytics and Google Search Console. Delivered data will be for single page.\n\nBased on this data, your task is to propose improvements, that are very specific to this page, and which will impact this web page positively. \n\nGeneral Data Evaluation:\n- How to get more users on this specific page\n- How to engage users more on this specific page\n- Analyze page itself for improvements\n- Look for potential issues in Google Analytics and Google Search Console data\n- Look for potential issues on website itself\n\nTechnical Evaluation:\n- Critical Fixes – Issues requiring immediate attention and resolution.\n- High-Impact Solutions – Simple adjustments that deliver significant results.\n- Enhancement Possibilities – Initiatives demanding greater investment but providing valuable long-term gains.\n\nContent Evaluation:\n- Keyword Strategy Assessment – Determine core and supporting search terms, evaluate keyword concentration levels, and examine strategic keyword positioning throughout the content.\n- Content Quality Review – Analyze the material's comprehensiveness, precision, and alignment with intended audience needs and expectations.\n- Accessibility and Clarity Analysis – Measure content comprehension difficulty through established readability frameworks including Flesch-Kincaid educational level, Flesch Reading Ease score, and Gunning-Fog complexity index.\n\nYou can add other improvement ideas, but they must be very specific to given page, no generalizations.\n\nWebsite is: {{ $json.pageLocation }}\n\nGoogle Analytics data is:\n- total users: {{ $json.totalUsers ?? 0}}\n- screen page views: {{ $json.screenPageViews ?? 0 }}\n- user engagement duration: {{ $json.userEngagementDuration ?? 0 }}\n\nGoogle Search Console data is:\n{{ $json.rows[0].toJsonString() }}\n\nIndexing status is as follows:\n{{ $json.inspectionResult.toJsonString() }}",
+        "options": {},
+        "promptType": "define"
+      },
+      "typeVersion": 2
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "5",
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "saveDataSuccessExecution": "all"
+  },
+  "versionId": "dc23ed85-f60d-4a41-b7c1-19cd5ac272b4",
+  "connections": {
+    "SEO analyst": {
+      "main": [
+        [
+          {
+            "node": "Markdown to HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "ai_tool": [
+        [
+          {
+            "node": "SEO analyst",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to JSON": {
+      "main": [
+        [
+          {
+            "node": "Split Out to Table",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get sitemap XML": {
+      "main": [
+        [
+          {
+            "node": "Convert to JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Enforce Order - Positions Last",
+            "type": "main",
+            "index": 1
+          }
+        ],
+        [
+          {
+            "node": "Get Page GSC Status",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get Page GSC Stats",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get Google Analytics Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Markdown to HTML": {
+      "main": [
+        [
+          {
+            "node": "Merge AI Output With AI Input",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "SEO analyst",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove Duplicates": {
+      "main": [
+        [
+          {
+            "node": "Sort For Testing Purposes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Page GSC Stats": {
+      "main": [
+        [
+          {
+            "node": "Merge Status and Stats",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Split Out to Table": {
+      "main": [
+        [
+          {
+            "node": "Remove Duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Page GSC Status": {
+      "main": [
+        [
+          {
+            "node": "Merge Status and Stats",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Globals - CHANGE ME!": {
+      "main": [
+        [
+          {
+            "node": "Get sitemap XML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Status and Stats": {
+      "main": [
+        [
+          {
+            "node": "SEO analyst",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Wait to Comply with API Limits",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Google Analytics Data": {
+      "main": [
+        [
+          {
+            "node": "Merge Status and Stats",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Sort For Testing Purposes": {
+      "main": [
+        [
+          {
+            "node": "Limit for Testing Purposes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep Only Valuable Columns": {
+      "main": [
+        [
+          {
+            "node": "Change to HTML table for sending",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit for Testing Purposes": {
+      "main": [
+        [
+          {
+            "node": "Enforce Order - Positions Last",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge AI Output With AI Input": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enforce Order - Positions Last": {
+      "main": [
+        [
+          {
+            "node": "Keep Only Valuable Columns",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait to Comply with API Limits": {
+      "main": [
+        [
+          {
+            "node": "Merge AI Output With AI Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Change to HTML table for sending": {
+      "main": [
+        [
+          {
+            "node": "Send Email with Full report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Globals - CHANGE ME!",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

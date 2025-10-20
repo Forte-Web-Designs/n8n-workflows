@@ -1,0 +1,2687 @@
+{
+  "id": "ft6Ik64LVNdEV6jN",
+  "meta": null,
+  "name": "AWS CodeDeploy MCP Server",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Advanced Warning",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1380,
+        -900
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 1380,
+        "height": 620,
+        "content": "# ⚠️ ADVANCED USE ONLY\n\n### 🚨 This workflow is for advanced users only!\n\nThis MCP server contains **47 operations** which is significantly more than the recommended maximum of 40 tools for most AI clients.\n\n### 🔍 Recommended Alternative\n**Seek a simplified MCP server** that utilizes the official n8n tool implementation for AWS CodeDeploy if available, as it will be more efficient and easier to manage.\n\n### 🛠️ Advanced Usage Instructions\n\n**BEFORE adding this MCP server to your client:**\n### Disable or delete unused nodes - Review sections and disable/delete those you don't need\n\n**AFTER adding the MCP server to your client:**\n1.**Selective tool enabling** - Instead of enabling all tools (default), manually select only the specific tools you need for *that* Workflow's MCP client.\n2. **Monitor performance** - Too many tools can slow down AI responses\n\n### 💡 Pro Tips\n**Keep maximum 40 enabled tools** - Most AI clients perform better with fewer tools\n- Group related operations and only enable one group at a time\n- Use the overview note to understand what each operation group does\n- Consider creating multiple smaller MCP servers for different use cases"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Setup Instructions",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1380,
+        -240
+      ],
+      "parameters": {
+        "color": 4,
+        "height": 1060,
+        "content": "### ⚙️ Setup Instructions\n\n1. **Import Workflow**: \nLoad this workflow into your n8n instance\n\n2. **Configure Authentication**: \nSet up apiKey credentials\n   - Type: API Key in header\n   - Key name: Authorization\n\n3. **Activate Workflow**:\nEnable the workflow to start the MCP server\n\n4. **Get MCP URL**: \nCopy the webhook URL from the MCP trigger\n\n5. **Connect AI Agent**:\nUse the MCP URL in your AI agent configuration\n\n\n### 💡 Usage Notes\n• Parameters are auto-populated by AI using $fromAI() expressions\n• With 47 API endpoints available as tools\n• Responses maintain original API structure\n\n\n### 🛠️ Customization\n• Add data transformation nodes if needed\n• Implement custom error handling\n• Add logging or monitoring nodes\n\n• Modify parameter defaults in any HTTP request node as needed\n\n### 💬 Need Help?\nPing me on [discord](https://discord.me/cfomodz) for integration guidance and custom automations. Check the [n8n documentation](https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.toolmcp/) for more information."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Workflow Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1120,
+        -100
+      ],
+      "parameters": {
+        "width": 320,
+        "height": 2180,
+        "content": "## 🛠️ AWS CodeDeploy MCP Server ✅ 47 operations\n\n### About\nCodeDeploy is a deployment service that automates application deployments to Amazon EC2 instances, on-premises instances running in your own facility, serverless Lambda functions, or applications in an Amazon ECS service. You can deploy a nearly unlimited variety of application content, such as an updated Lambda function, updated applications in an Amazon ECS service, code, web and configuration files, executables, packages, scripts, multimedia files, and so on. CodeDeploy can deploy application content stored in Amazon S3 buckets, GitHub repositories, or Bitbucket repositories. You do not need to make changes to your existing code before you can use CodeDeploy. CodeDeploy makes it easier for you to rapidly release new features, helps you avoid downtime during application deployment, and handles the complexity of updating your applications, without many of the risks associated with error-prone manual deployments. CodeDeploy Components Use the information in this guide to help you work with the following CodeDeploy components: Application: A name that uniquely identifies the application you want to deploy. CodeDeploy uses this name, which functions as a container, to ensure the correct combination of revision, deployment configuration, and deployment group are referenced during a deployment. Deployment group: A set of individual instances, CodeDeploy Lambda deployment configuration settings, or an Amazon ECS service and network details. A Lambda deployment group specifies how to route traffic to a new version of a Lambda function. An Amazon ECS deployment group specifies the service created in Amazon ECS to deploy, a load balancer, and a listener to reroute production traffic to an updated containerized application. An Amazon EC2/On-premises deployment group contains individually tagged instances, Amazon EC2 instances in Amazon EC2 Auto Scaling groups, or both. All deployment groups can specify optional trigger, alarm, and rollback settings. Deployment configuration: A set of deployment rules and deployment success and failure conditions used by CodeDeploy during a deployment. Deployment: The process and the components used when updating a Lambda function, a containerized application in an Amazon ECS service, or of installing content on one or more instances. Application revisions: For an Lambda deployment, this is an AppSpec file that specifies the Lambda function to be updated and one or more functions to validate deployment lifecycle events. For an Amazon ECS deployment, this is an AppSpec file that specifies the Amazon ECS task definition, container, and port where production traffic is rerouted. For an EC2/On-premises deployment, this is an archive file that contains source contentâsource code, webpages, executable files, and deployment scriptsâalong with an AppSpec file. Revisions are stored in Amazon S3 buckets or GitHub repositories. For Amazon S3, a revision is uniquely identified by its Amazon S3 object key and its ETag, version, or both. For GitHub, a revision is uniquely identified by its commit ID. This guide also contains information to help you get details about the instances in your deployments, to make on-premises instances available for CodeDeploy deployments, to get details about a Lambda function deployment, and to get details about Amazon ECS service deployments. CodeDeploy Information Resources CodeDeploy User Guide CodeDeploy API Reference Guide CLI Reference for CodeDeploy CodeDeploy Developer Forum\n\n### 🔧 How it Works\n\nThis workflow converts the AWS CodeDeploy API into an MCP-compatible interface for AI agents.\n\n• **MCP Trigger**: Serves as your server endpoint for AI agent requests\n• **HTTP Request Nodes**: Handle API calls to http://codedeploy.{region}.amazonaws.com\n• **AI Expressions**: Automatically populate parameters via `$fromAI()` placeholders\n• **Native Integration**: Returns responses directly to the AI agent\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "AWS CodeDeploy MCP Server",
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "position": [
+        -940,
+        -240
+      ],
+      "webhookId": "a3e190f7-f6f6-4ded-892a-bb6474a38112",
+      "parameters": {
+        "path": "aws-codedeploy-mcp"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Adds tags to on-premises instances.",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -400,
+        -200
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.AddTagsToOnPremisesInstances",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Adds tags to on-premises instances.\n\nParameters:\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -500,
+        -260
+      ],
+      "parameters": {
+        "color": 7,
+        "height": 220,
+        "content": "### Add Tags To On Premises Instances"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Gets information about one or more application rev",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -120,
+        -200
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.BatchGetApplicationRevisions",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Gets information about one or more application revisions. The maximum number of application revisions that can be returned is 25.\n\nParameters:\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -220,
+        -260
+      ],
+      "parameters": {
+        "color": 7,
+        "height": 220,
+        "content": "### Batch Get Application Revisions"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Gets information about one or more applications. T",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        160,
+        -200
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.BatchGetApplications",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Gets information about one or more applications. The maximum number of applications that can be returned is 100.\n\nParameters:\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        60,
+        -260
+      ],
+      "parameters": {
+        "color": 7,
+        "height": 220,
+        "content": "### Batch Get Applications"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Gets information about one or more deployment grou",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        440,
+        -200
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.BatchGetDeploymentGroups",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Gets information about one or more deployment groups.\n\nParameters:\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        340,
+        -260
+      ],
+      "parameters": {
+        "color": 7,
+        "height": 220,
+        "content": "### Batch Get Deployment Groups"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "<note> This method works, but is deprecated. Use B",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        720,
+        -200
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.BatchGetDeploymentInstances",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "<note> This method works, but is deprecated. Use BatchGetDeploymentTargets instead. </note> Returns an array of one or more instances associated with a deployment. This method works with EC2/On-premises and Lambda compute platforms. The newer BatchGetDeploymentTargets works with all compute platforms. The maximum number of instances that can be returned is 25.\n\nParameters:\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        620,
+        -260
+      ],
+      "parameters": {
+        "color": 7,
+        "height": 220,
+        "content": "### Batch Get Deployment Instances"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Returns an array of one or more targets associated",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -680,
+        20
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.BatchGetDeploymentTargets",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Returns an array of one or more targets associated with a deployment. This method works with all compute types and should be used instead of the deprecated BatchGetDeploymentInstances. The maximum number of targets that can be returned is 25. The type of targets returned depends on the deployment's compute platform or deployment method: EC2/On-premises: Information about Amazon EC2 instance targets. Lambda: Information about Lambda functions targets. Amazon ECS: Information about Amazon ECS service targets. CloudFormation: Information about targets of blue/green deployments initiated by a CloudFormation stack update.\n\nParameters:\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -780,
+        -40
+      ],
+      "parameters": {
+        "color": 7,
+        "height": 220,
+        "content": "### Batch Get Deployment Targets"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Gets information about one or more deployments. Th",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -400,
+        20
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.BatchGetDeployments",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Gets information about one or more deployments. The maximum number of deployments that can be returned is 25.\n\nParameters:\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 7",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -520,
+        -40
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 280,
+        "height": 220,
+        "content": "## Batch Get Deployments"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Gets information about one or more on-premises ins",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -120,
+        20
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.BatchGetOnPremisesInstances",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Gets information about one or more on-premises instances. The maximum number of on-premises instances that can be returned is 25.\n\nParameters:\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 8",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -220,
+        -40
+      ],
+      "parameters": {
+        "color": 7,
+        "height": 220,
+        "content": "### Batch Get On Premises Instances"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "For a blue/green deployment, starts the process of",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        160,
+        20
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.ContinueDeployment",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "For a blue/green deployment, starts the process of rerouting traffic from instances in the original environment to instances in the replacement environment without waiting for a specified wait time to elapse. (Traffic rerouting, which is achieved by registering instances in the replacement environment with the load balancer, can start as soon as all instances have a status of Ready.)\n\nParameters:\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 9",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        60,
+        -40
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 260,
+        "height": 220,
+        "content": "## Continue Deployment"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Creates an application.",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        440,
+        20
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.CreateApplication",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Creates an application.\n\nParameters:\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 10",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        340,
+        -40
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 260,
+        "height": 220,
+        "content": "## Create Application"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Deploys an application revision through the specif",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        720,
+        20
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.CreateDeployment",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Deploys an application revision through the specified deployment group.\n\nParameters:\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 11",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        620,
+        -40
+      ],
+      "parameters": {
+        "color": 7,
+        "height": 220,
+        "content": "## Create Deployment"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Creates a deployment configuration.",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -680,
+        240
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.CreateDeploymentConfig",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Creates a deployment configuration.\n\nParameters:\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 12",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -780,
+        180
+      ],
+      "parameters": {
+        "color": 7,
+        "height": 220,
+        "content": "### Create Deployment Config"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Creates a deployment group to which application re",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -400,
+        240
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.CreateDeploymentGroup",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Creates a deployment group to which application revisions are deployed.\n\nParameters:\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 13",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -500,
+        180
+      ],
+      "parameters": {
+        "color": 7,
+        "height": 220,
+        "content": "### Create Deployment Group"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Deletes an application.",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -120,
+        240
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.DeleteApplication",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Deletes an application.\n\nParameters:\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 14",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -220,
+        180
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 260,
+        "height": 220,
+        "content": "## Delete Application"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Deletes a deployment configuration. <note> A deplo",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        160,
+        240
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.DeleteDeploymentConfig",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Deletes a deployment configuration. <note> A deployment configuration cannot be deleted if it is currently in use. Predefined configurations cannot be deleted. </note>\n\nParameters:\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 15",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        60,
+        180
+      ],
+      "parameters": {
+        "color": 7,
+        "height": 220,
+        "content": "### Delete Deployment Config"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Deletes a deployment group.",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        440,
+        240
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.DeleteDeploymentGroup",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Deletes a deployment group.\n\nParameters:\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 16",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        340,
+        180
+      ],
+      "parameters": {
+        "color": 7,
+        "height": 220,
+        "content": "### Delete Deployment Group"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Deletes a GitHub account connection.",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        720,
+        240
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.DeleteGitHubAccountToken",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Deletes a GitHub account connection.\n\nParameters:\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 17",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        620,
+        180
+      ],
+      "parameters": {
+        "color": 7,
+        "height": 220,
+        "content": "### Delete G It Hub Account Token"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Deletes resources linked to an external ID.",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -680,
+        460
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.DeleteResourcesByExternalId",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Deletes resources linked to an external ID.\n\nParameters:\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 18",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -780,
+        400
+      ],
+      "parameters": {
+        "color": 7,
+        "height": 220,
+        "content": "### Delete Resources By External Id"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Deregisters an on-premises instance.",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -400,
+        460
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.DeregisterOnPremisesInstance",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Deregisters an on-premises instance.\n\nParameters:\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 19",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -500,
+        400
+      ],
+      "parameters": {
+        "color": 7,
+        "height": 220,
+        "content": "### De Register On Premises Instance"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Gets information about an application.",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -120,
+        460
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.GetApplication",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Gets information about an application.\n\nParameters:\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 20",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -220,
+        400
+      ],
+      "parameters": {
+        "color": 7,
+        "height": 220,
+        "content": "## Get Application"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Gets information about an application revision.",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        160,
+        460
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.GetApplicationRevision",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Gets information about an application revision.\n\nParameters:\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 21",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        60,
+        400
+      ],
+      "parameters": {
+        "color": 7,
+        "height": 220,
+        "content": "### Get Application Revision"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Gets information about a deployment. <note> The co",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        440,
+        460
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.GetDeployment",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Gets information about a deployment. <note> The content property of the appSpecContent object in the returned revision is always null. Use GetApplicationRevision and the sha256 property of the returned appSpecContent object to get the content of the deploymentâs AppSpec file. </note>\n\nParameters:\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 22",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        340,
+        400
+      ],
+      "parameters": {
+        "color": 7,
+        "height": 220,
+        "content": "## Get Deployment"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Gets information about a deployment configuration.",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        720,
+        460
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.GetDeploymentConfig",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Gets information about a deployment configuration.\n\nParameters:\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 23",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        600,
+        400
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 280,
+        "height": 220,
+        "content": "## Get Deployment Config"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Gets information about a deployment group.",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -680,
+        680
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.GetDeploymentGroup",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Gets information about a deployment group.\n\nParameters:\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 24",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -800,
+        620
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 280,
+        "height": 220,
+        "content": "## Get Deployment Group"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Gets information about an instance as part of a de",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -400,
+        680
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.GetDeploymentInstance",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Gets information about an instance as part of a deployment.\n\nParameters:\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 25",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -500,
+        620
+      ],
+      "parameters": {
+        "color": 7,
+        "height": 220,
+        "content": "### Get Deployment Instance"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Returns information about a deployment target.",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -120,
+        680
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.GetDeploymentTarget",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Returns information about a deployment target.\n\nParameters:\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 26",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -240,
+        620
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 280,
+        "height": 220,
+        "content": "## Get Deployment Target"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Gets information about an on-premises instance.",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        160,
+        680
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.GetOnPremisesInstance",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Gets information about an on-premises instance.\n\nParameters:\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 27",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        60,
+        620
+      ],
+      "parameters": {
+        "color": 7,
+        "height": 220,
+        "content": "### Get On Premises Instance"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Lists information about revisions for an applicati",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        440,
+        680
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.ListApplicationRevisions",
+        "method": "POST",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "nextToken",
+              "value": "={{ $fromAI('nextToken', 'Pagination token', 'string') }}"
+            }
+          ]
+        },
+        "toolDescription": "Lists information about revisions for an application.\n\nParameters:\n- Query parameters:\n  • nextToken (optional) - Pagination token\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 28",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        340,
+        620
+      ],
+      "parameters": {
+        "color": 7,
+        "height": 220,
+        "content": "### List Application Revisions"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Lists the applications registered with the IAM use",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        720,
+        680
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.ListApplications",
+        "method": "POST",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "nextToken",
+              "value": "={{ $fromAI('nextToken', 'Pagination token', 'string') }}"
+            }
+          ]
+        },
+        "toolDescription": "Lists the applications registered with the IAM user or Amazon Web Services account.\n\nParameters:\n- Query parameters:\n  • nextToken (optional) - Pagination token\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 29",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        620,
+        620
+      ],
+      "parameters": {
+        "color": 7,
+        "height": 220,
+        "content": "## List Applications"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Lists the deployment configurations with the IAM u",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -680,
+        900
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.ListDeploymentConfigs",
+        "method": "POST",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "nextToken",
+              "value": "={{ $fromAI('nextToken', 'Pagination token', 'string') }}"
+            }
+          ]
+        },
+        "toolDescription": "Lists the deployment configurations with the IAM user or Amazon Web Services account.\n\nParameters:\n- Query parameters:\n  • nextToken (optional) - Pagination token\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 30",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -780,
+        840
+      ],
+      "parameters": {
+        "color": 7,
+        "height": 220,
+        "content": "### List Deployment Config S"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Lists the deployment groups for an application reg",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -400,
+        900
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.ListDeploymentGroups",
+        "method": "POST",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "nextToken",
+              "value": "={{ $fromAI('nextToken', 'Pagination token', 'string') }}"
+            }
+          ]
+        },
+        "toolDescription": "Lists the deployment groups for an application registered with the IAM user or Amazon Web Services account.\n\nParameters:\n- Query parameters:\n  • nextToken (optional) - Pagination token\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 31",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -500,
+        840
+      ],
+      "parameters": {
+        "color": 7,
+        "height": 220,
+        "content": "### List Deployment Groups"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "<note> The newer BatchGetDeploymentTargets should ",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -120,
+        900
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.ListDeploymentInstances",
+        "method": "POST",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "nextToken",
+              "value": "={{ $fromAI('nextToken', 'Pagination token', 'string') }}"
+            }
+          ]
+        },
+        "toolDescription": "<note> The newer BatchGetDeploymentTargets should be used instead because it works with all compute types. ListDeploymentInstances throws an exception if it is used with a compute platform other than EC2/On-premises or Lambda. </note> Lists the instance for a deployment associated with the IAM user or Amazon Web Services account.\n\nParameters:\n- Query parameters:\n  • nextToken (optional) - Pagination token\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 32",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -220,
+        840
+      ],
+      "parameters": {
+        "color": 7,
+        "height": 220,
+        "content": "### List Deployment Instances"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Returns an array of target IDs that are associated",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        160,
+        900
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.ListDeploymentTargets",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Returns an array of target IDs that are associated a deployment.\n\nParameters:\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 33",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        60,
+        840
+      ],
+      "parameters": {
+        "color": 7,
+        "height": 220,
+        "content": "### List Deployment Targets"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Lists the deployments in a deployment group for an",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        440,
+        900
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.ListDeployments",
+        "method": "POST",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "nextToken",
+              "value": "={{ $fromAI('nextToken', 'Pagination token', 'string') }}"
+            }
+          ]
+        },
+        "toolDescription": "Lists the deployments in a deployment group for an application registered with the IAM user or Amazon Web Services account.\n\nParameters:\n- Query parameters:\n  • nextToken (optional) - Pagination token\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 34",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        340,
+        840
+      ],
+      "parameters": {
+        "color": 7,
+        "height": 220,
+        "content": "## List Deployments"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Lists the names of stored connections to GitHub ac",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        720,
+        900
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.ListGitHubAccountTokenNames",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Lists the names of stored connections to GitHub accounts.\n\nParameters:\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 35",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        620,
+        840
+      ],
+      "parameters": {
+        "color": 7,
+        "height": 220,
+        "content": "### List G It Hub Account Token Names"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Gets a list of names for one or more on-premises i",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -680,
+        1120
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.ListOnPremisesInstances",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Gets a list of names for one or more on-premises instances. Unless otherwise specified, both registered and deregistered on-premises instance names are listed. To list only registered or deregistered on-premises instance names, use the registration status parameter.\n\nParameters:\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 36",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -780,
+        1060
+      ],
+      "parameters": {
+        "color": 7,
+        "height": 220,
+        "content": "### List On Premises Instances"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Returns a list of tags for the resource identified",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -400,
+        1120
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.ListTagsForResource",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Returns a list of tags for the resource identified by a specified Amazon Resource Name (ARN). Tags are used to organize and categorize your CodeDeploy resources.\n\nParameters:\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 37",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -500,
+        1060
+      ],
+      "parameters": {
+        "color": 7,
+        "height": 220,
+        "content": "### List Tags For Resource"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sets the result of a Lambda validation function. T",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -120,
+        1120
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.PutLifecycleEventHookExecutionStatus",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Sets the result of a Lambda validation function. The function validates lifecycle hooks during a deployment that uses the Lambda or Amazon ECS compute platform. For Lambda deployments, the available lifecycle hooks are BeforeAllowTraffic and AfterAllowTraffic. For Amazon ECS deployments, the available lifecycle hooks are BeforeInstall, AfterInstall, AfterAllowTestTraffic, BeforeAllowTraffic, and AfterAllowTraffic. Lambda validation functions return Succeeded or Failed. For more information, see <a href=\"https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file-structure-hooks.html#appspec-hooks-lambda\">AppSpec 'hooks' Section for an Lambda Deployment </a> and <a href=\"https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file-structure-hooks.html#appspec-hooks-ecs\">AppSpec 'hooks' Section for an Amazon ECS Deployment</a>.\n\nParameters:\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 38",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -220,
+        1060
+      ],
+      "parameters": {
+        "color": 7,
+        "height": 220,
+        "content": "### Put Lifecycle Event Hook Execution Status"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Registers with CodeDeploy a revision for the speci",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        160,
+        1120
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.RegisterApplicationRevision",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Registers with CodeDeploy a revision for the specified application.\n\nParameters:\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 39",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        60,
+        1060
+      ],
+      "parameters": {
+        "color": 7,
+        "height": 220,
+        "content": "### Register Application Revision"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Registers an on-premises instance. <note> Only one",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        440,
+        1120
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.RegisterOnPremisesInstance",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Registers an on-premises instance. <note> Only one IAM ARN (an IAM session ARN or IAM user ARN) is supported in the request. You cannot use both. </note>\n\nParameters:\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 40",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        340,
+        1060
+      ],
+      "parameters": {
+        "color": 7,
+        "height": 220,
+        "content": "### Register On Premises Instance"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Removes one or more tags from one or more on-premi",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        720,
+        1120
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.RemoveTagsFromOnPremisesInstances",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Removes one or more tags from one or more on-premises instances.\n\nParameters:\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 41",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        620,
+        1060
+      ],
+      "parameters": {
+        "color": 7,
+        "height": 220,
+        "content": "### Remove Tags From On Premises Instances"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "In a blue/green deployment, overrides any specifie",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -680,
+        1340
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.SkipWaitTimeForInstanceTermination",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "In a blue/green deployment, overrides any specified wait time and starts terminating instances immediately after the traffic routing is complete.\n\nParameters:\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 42",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -780,
+        1280
+      ],
+      "parameters": {
+        "color": 7,
+        "height": 220,
+        "content": "### Skip Wait Time For Instance Termination"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Attempts to stop an ongoing deployment.",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -400,
+        1340
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.StopDeployment",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Attempts to stop an ongoing deployment.\n\nParameters:\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 43",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -500,
+        1280
+      ],
+      "parameters": {
+        "color": 7,
+        "height": 220,
+        "content": "## Stop Deployment"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Associates the list of tags in the input Tags para",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -120,
+        1340
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.TagResource",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Associates the list of tags in the input Tags parameter with the resource identified by the ResourceArn input parameter.\n\nParameters:\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 44",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -220,
+        1280
+      ],
+      "parameters": {
+        "color": 7,
+        "height": 220,
+        "content": "## Tag Resource"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Disassociates a resource from a list of tags. The ",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        160,
+        1340
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.UntagResource",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Disassociates a resource from a list of tags. The resource is identified by the ResourceArn input parameter. The tags are identified by the list of keys in the TagKeys input parameter.\n\nParameters:\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 45",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        60,
+        1280
+      ],
+      "parameters": {
+        "color": 7,
+        "height": 220,
+        "content": "## Un Tag Resource"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Changes the name of an application.",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        440,
+        1340
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.UpdateApplication",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Changes the name of an application.\n\nParameters:\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 46",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        340,
+        1280
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 260,
+        "height": 220,
+        "content": "## Update Application"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Changes information about a deployment group.",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        720,
+        1340
+      ],
+      "parameters": {
+        "url": "=http://codedeploy.{region}.amazonaws.com/#X-Amz-Target=CodeDeploy_20141006.UpdateDeploymentGroup",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Changes information about a deployment group.\n\nParameters:\n- Header parameters:\n  • X-Amz-Target (required)",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Amz-Target",
+              "value": "={{ $fromAI('X-Amz-Target', 'X Amz Target', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grid Note 47",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        620,
+        1280
+      ],
+      "parameters": {
+        "color": 7,
+        "height": 220,
+        "content": "### Update Deployment Group"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "project": {
+        "id": "G5fce9xGuBAsWBXe",
+        "icon": null,
+        "name": "David Ashby <david.ashby.lds@gmail.com>",
+        "type": "personal",
+        "createdAt": "2025-06-04T02:55:02.013Z",
+        "updatedAt": "2025-06-04T02:56:01.361Z",
+        "projectRelations": [
+          {
+            "role": "project:personalOwner",
+            "user": {
+              "id": "YOUR_CREDENTIAL_ID",
+              "role": "global:owner",
+              "email": "david.ashby.lds@gmail.com",
+              "disabled": false,
+              "lastName": "Ashby",
+              "settings": {
+                "npsSurvey": {
+                  "responded": true,
+                  "lastShownAt": 1749357655581
+                },
+                "userActivated": true,
+                "userActivatedAt": 1749075994495,
+                "easyAIWorkflowOnboarded": true,
+                "firstSuccessfulWorkflowId": "3N3vVikZb3MckFYm"
+              },
+              "createdAt": "2025-06-04T02:55:01.745Z",
+              "firstName": "David",
+              "isPending": false,
+              "updatedAt": "2025-06-08T04:40:58.399Z",
+              "mfaEnabled": false,
+              "personalizationAnswers": {
+                "version": "v4",
+                "personalization_survey_n8n_version": "1.95.3",
+                "personalization_survey_submitted_at": "2025-06-04T02:56:07.075Z"
+              }
+            },
+            "userId": "715c1c00-cb48-4712-9a32-f1f4b6db2b30",
+            "createdAt": "2025-06-04T02:55:02.013Z",
+            "projectId": "G5fce9xGuBAsWBXe",
+            "updatedAt": "2025-06-04T02:55:02.013Z"
+          }
+        ]
+      },
+      "createdAt": "2025-07-01T04:47:27.222Z",
+      "projectId": "G5fce9xGuBAsWBXe",
+      "updatedAt": "2025-07-01T04:47:27.222Z",
+      "workflowId": "ft6Ik64LVNdEV6jN"
+    }
+  ],
+  "pinData": {},
+  "settings": {
+    "timezone": "America/New_York"
+  },
+  "createdAt": "2025-07-01T04:47:27.219Z",
+  "updatedAt": "2025-07-01T04:52:22.000Z",
+  "versionId": "a9462f57-7d52-4c08-bf54-bfa9dc2eb38f",
+  "isArchived": false,
+  "staticData": null,
+  "connections": {
+    "Creates an application.": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deletes an application.": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deletes a deployment group.": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Adds tags to on-premises instances.": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Changes the name of an application.": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Creates a deployment configuration.": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deletes a GitHub account connection.": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deregisters an on-premises instance.": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gets information about an application.": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Attempts to stop an ongoing deployment.": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gets information about a deployment group.": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deletes resources linked to an external ID.": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Changes information about a deployment group.": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Returns information about a deployment target.": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gets information about an application revision.": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gets information about an on-premises instance.": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "<note> The newer BatchGetDeploymentTargets should ": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "<note> This method works, but is deprecated. Use B": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Associates the list of tags in the input Tags para": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Creates a deployment group to which application re": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deletes a deployment configuration. <note> A deplo": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deploys an application revision through the specif": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Disassociates a resource from a list of tags. The ": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "For a blue/green deployment, starts the process of": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gets a list of names for one or more on-premises i": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gets information about a deployment configuration.": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gets information about a deployment. <note> The co": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gets information about an instance as part of a de": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gets information about one or more application rev": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gets information about one or more applications. T": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gets information about one or more deployment grou": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gets information about one or more deployments. Th": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gets information about one or more on-premises ins": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "In a blue/green deployment, overrides any specifie": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lists information about revisions for an applicati": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lists the applications registered with the IAM use": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lists the deployment configurations with the IAM u": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lists the deployment groups for an application reg": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lists the deployments in a deployment group for an": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lists the names of stored connections to GitHub ac": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registers an on-premises instance. <note> Only one": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registers with CodeDeploy a revision for the speci": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Removes one or more tags from one or more on-premi": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Returns a list of tags for the resource identified": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Returns an array of one or more targets associated": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Returns an array of target IDs that are associated": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sets the result of a Lambda validation function. T": {
+      "ai_tool": [
+        [
+          {
+            "node": "AWS CodeDeploy MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "triggerCount": 0
+}

@@ -1,0 +1,434 @@
+{
+  "id": "EWIrJ8e9z7AijmTu",
+  "meta": {
+    "instanceId": "e8ec316b54e91908f34cbfdc330e5d1d5e97aa0ea8f7277c00d8a8a3892c9983",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Lead Generation System (Template)",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        160,
+        -80
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Edit Fields",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        840,
+        -80
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "first_name",
+              "type": "string",
+              "value": "={{ $json.first_name }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "last_name",
+              "type": "string",
+              "value": "={{ $json.last_name }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "email",
+              "type": "string",
+              "value": "={{ $json.email }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "email_status",
+              "type": "string",
+              "value": "={{ $json.email_status }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "linkedin_url",
+              "type": "string",
+              "value": "={{ $json.linkedin_url }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "headline",
+              "type": "string",
+              "value": "={{ $json.headline }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "organization",
+              "type": "string",
+              "value": "={{ $json.organization_name }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "organization_website",
+              "type": "string",
+              "value": "={{ $json.organization_website_url }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "organization_linkedin_url",
+              "type": "string",
+              "value": "={{ $json.organization_linkedin_url }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "current_job_title",
+              "type": "string",
+              "value": "={{ $json.title }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "country",
+              "type": "string",
+              "value": "={{ $json.country }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "city",
+              "type": "string",
+              "value": "={{ $json.city }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        80,
+        -280
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 1200,
+        "height": 520,
+        "content": "## Lead Generation\nGet thousands of enriched leads in seconds."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Scrape Leads",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        380,
+        -80
+      ],
+      "parameters": {
+        "url": "=",
+        "options": {},
+        "jsonBody": "{\n    \"getPersonalEmails\": true,\n    \"getWorkEmails\": true,\n    \"totalRecords\": 500,\n    \"url\": \"\"\n}",
+        "sendBody": true,
+        "specifyBody": "json"
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Save Leads in database",
+      "type": "n8n-nodes-base.airtable",
+      "position": [
+        1040,
+        -80
+      ],
+      "parameters": {
+        "base": {
+          "__rl": true,
+          "mode": "list",
+          "value": "appy1hlfTk0UuYwRb",
+          "cachedResultUrl": "https://airtable.com/appy1hlfTk0UuYwRb",
+          "cachedResultName": "Lead Gen - Mastersheet"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "list",
+          "value": "tbl0rwfpUYkqMiysR",
+          "cachedResultUrl": "https://airtable.com/appy1hlfTk0UuYwRb/tbl0rwfpUYkqMiysR",
+          "cachedResultName": "Leads"
+        },
+        "columns": {
+          "value": {
+            "city": "={{ $json.city }}",
+            "country": "={{ $json.country }}",
+            "headline": "={{ $json.headline }}",
+            "last_name": "={{ $json.last_name }}",
+            "first_name": "={{ $json.first_name }}",
+            "email_status": "={{ $json.email_status }}",
+            "linkedin_url": "={{ $json.linkedin_url }}",
+            "email_address": "={{ $json.email }}",
+            "current_job_title": "={{ $json.current_job_title }}",
+            "organization_name": "={{ $json.organization }}",
+            "organization_website": "={{ $json.organization_website }}",
+            "organization_linkedin_url": "={{ $json.organization_linkedin_url }}"
+          },
+          "schema": [
+            {
+              "id": "email_address",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "readOnly": false,
+              "required": false,
+              "displayName": "email_address",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "first_name",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "readOnly": false,
+              "required": false,
+              "displayName": "first_name",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_name",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "readOnly": false,
+              "required": false,
+              "displayName": "last_name",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "headline",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "readOnly": false,
+              "required": false,
+              "displayName": "headline",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "linkedin_url",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "readOnly": false,
+              "required": false,
+              "displayName": "linkedin_url",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "organization_name",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "readOnly": false,
+              "required": false,
+              "displayName": "organization_name",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "organization_website",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "readOnly": false,
+              "required": false,
+              "displayName": "organization_website",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "organization_linkedin_url",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "readOnly": false,
+              "required": false,
+              "displayName": "organization_linkedin_url",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "current_job_title",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "readOnly": false,
+              "required": false,
+              "displayName": "current_job_title",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "country",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "readOnly": false,
+              "required": false,
+              "displayName": "country",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email_status",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "readOnly": false,
+              "required": false,
+              "displayName": "email_status",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "city",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "readOnly": false,
+              "required": false,
+              "displayName": "city",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {},
+        "operation": "create"
+      },
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "WKxw33bpSEDiQEaU",
+          "name": "Airtable Personal Access Token account"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -400,
+        -280
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 460,
+        "height": 180,
+        "content": "## 🚨 readMeFirst 🚨\nThis template is built by [Not Another Marketer](https://notanothermarketer.com)\n\nStep-by-step setup guide: https://notanothermarketer.gitbook.io/\n\nAny questions? [Reach out on X](https://x.com/notanothermrktr) "
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter leads without email",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        600,
+        -80
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.email }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "f574ed33-bd0a-496b-865e-e6be2c1e3060",
+  "connections": {
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Save Leads in database",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scrape Leads": {
+      "main": [
+        [
+          {
+            "node": "Filter leads without email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter leads without email": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Scrape Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

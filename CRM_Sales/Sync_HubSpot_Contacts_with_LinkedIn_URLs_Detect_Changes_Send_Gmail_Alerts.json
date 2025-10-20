@@ -1,0 +1,1750 @@
+{
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        -160,
+        40
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get list of owners",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        280,
+        40
+      ],
+      "parameters": {
+        "url": "https://api.hubapi.com/crm/v3/owners",
+        "options": {},
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "hubspotOAuth2Api"
+      },
+      "credentials": {
+        "hubspotOAuth2Api": {
+          "id": "qubiIFrowxvUdpu6",
+          "name": "HubSpot account for node"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get list of clients for owner",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        280,
+        575
+      ],
+      "parameters": {
+        "url": "https://api.hubapi.com/crm/v3/objects/contacts/search",
+        "method": "POST",
+        "options": {},
+        "jsonBody": "={\n  \"filterGroups\": [\n    {\n      \"filters\": [\n        {\n          \"propertyName\": \"hubspot_owner_id\",\n          \"operator\": \"EQ\",\n          \"value\": \"{{ $('When Executed by Another Workflow').item.json.ownerId }}\"\n        }\n      ]\n    }\n  ],\n  \"properties\": [\"firstname\", \"lastname\", \"email\", \"linkedinURL\", \"company\"],\n\"limit\": 200,\n\"after\": {{ $node['Edit'].json[\"sofar\"] }}\n} ",
+        "sendBody": true,
+        "specifyBody": "json",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "hubspotOAuth2Api"
+      },
+      "credentials": {
+        "hubspotOAuth2Api": {
+          "id": "qubiIFrowxvUdpu6",
+          "name": "HubSpot account for node"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -210,
+        -260
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 420,
+        "height": 460,
+        "content": "## Settings\n- Set in \"Set data here\" the email you are registered with in Hubspot as an Owner, and the link of a Google sheet copied [from this one](https://docs.google.com/spreadsheets/d/1y17jIU6JnNPcmazWf2GsmRpdjBBMnkN41tRJnAO5KrQ/edit?usp=sharing)\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        720,
+        575
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "loose"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              },
+              "leftValue": "={{ $node['Edit'].json.sofar }}",
+              "rightValue": "={{ $('Get list of clients for owner').item.json.total }}"
+            }
+          ]
+        },
+        "looseTypeValidation": true
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Edit",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        60,
+        575
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "sofar",
+              "type": "number",
+              "value": "=0"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "results",
+              "type": "array",
+              "value": "[]"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Increment Page",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        500,
+        500
+      ],
+      "parameters": {
+        "values": {
+          "number": [
+            {
+              "name": "sofar",
+              "value": "={{$node[\"Edit\"].json[\"sofar\"] = $node[\"Edit\"].json[\"sofar\"] + $('Get list of clients for owner').item.json.results.length}}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "executeOnce": true,
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Out1",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        1160,
+        575
+      ],
+      "parameters": {
+        "options": {},
+        "fieldToSplitOut": "results"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge al the entries",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        940,
+        575
+      ],
+      "parameters": {
+        "jsCode": "let results = [],\n  i = 0;\n\ndo {\n  try {\n    results = results.concat($(\"Get list of clients for owner\").all(0, i));\n  } catch (error) {\n    console.log(results)\n    return results;\n  }\n  i++;\n} while (true);"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If linkedin url is empty",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1820,
+        40
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.linkedin_url }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "if new post",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        3580,
+        40
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              },
+              "leftValue": "={{ $('Get rows from document').item.json['last post'] }}",
+              "rightValue": "={{ $('Set last_post').item.json.last_post }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get list of clients",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "position": [
+        940,
+        40
+      ],
+      "parameters": {
+        "mode": "each",
+        "options": {},
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $workflow.id }}",
+          "cachedResultName": "={{ $workflow.id }}"
+        },
+        "workflowInputs": {
+          "value": {
+            "ownerId": "={{ $json.id }}"
+          },
+          "schema": [
+            {
+              "id": "ownerId",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "ownerId",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [
+            "ownerId"
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "position": [
+        -160,
+        575
+      ],
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "ownerId"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get last post",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "position": [
+        3140,
+        40
+      ],
+      "parameters": {
+        "mode": "each",
+        "options": {},
+        "workflowId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "rnVcO8Bw0avTm4GB",
+          "cachedResultName": "get personal posts for agent"
+        },
+        "workflowInputs": {
+          "value": {
+            "maxItems": 1,
+            "username": "={{ $json.username }}",
+            "responseType": "detail"
+          },
+          "schema": [
+            {
+              "id": "username",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "username",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "responseType",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "responseType",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "maxItems",
+              "type": "number",
+              "display": true,
+              "required": false,
+              "displayName": "maxItems",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "posted_after",
+              "display": true,
+              "required": false,
+              "displayName": "posted_after",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Gmail",
+      "type": "n8n-nodes-base.gmail",
+      "position": [
+        4680,
+        140
+      ],
+      "webhookId": "eea16996-1d02-4861-b83d-6145cee90ac6",
+      "parameters": {
+        "sendTo": "={{ $('Set data here').first().json.email }}",
+        "message": "={{ $json.text }}",
+        "options": {
+          "appendAttribution": false
+        },
+        "subject": "Changes in your clients",
+        "emailType": "text"
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "DLjspol9TLgpGaXa",
+          "name": "Gmail account 2"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Search for user by link",
+      "type": "n8n-nodes-base.httpRequest",
+      "notes": "Search by Name and company",
+      "position": [
+        2920,
+        140
+      ],
+      "parameters": {
+        "url": "https://linkedin-api8.p.rapidapi.com/get-profile-data-by-url",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "url",
+              "value": "={{ $json.profileURL }}"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-rapidapi-host",
+              "value": "linkedin-api8.p.rapidapi.com"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "nhoVFnkO31mejJrI",
+          "name": "RapidAPI Key"
+        }
+      },
+      "executeOnce": false,
+      "notesInFlow": true,
+      "typeVersion": 4.2,
+      "alwaysOutputData": false
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Do nothing",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        2480,
+        -160
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge profileURL",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        2700,
+        140
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Add a new field called 'myNewField' to the JSON of the item\n$input.item.json.profileURL = $json.profileURL;\n\nreturn $input.item;"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set last_post",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        3360,
+        40
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "last_post",
+              "type": "string",
+              "value": "={{ $json.text[0] }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set last_position",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        3360,
+        240
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "last_position",
+              "type": "string",
+              "value": "={{ $json.position[0].title }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "if new position",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        3580,
+        240
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              },
+              "leftValue": "={{ $json.last_position }}",
+              "rightValue": "={{ $('Get rows from document').item.json['current position'] }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set data here",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        60,
+        40
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "sheetLink",
+              "type": "string",
+              "value": "https://docs.google.com/spreadsheets/d/1y17jIU6JnNPcmazWf2GsmRpdjBBMnkN41tRJnAO5KrQ/edit?gid=0#gid=0"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "email",
+              "type": "string",
+              "value": "zeerobug@gmail.com"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        220,
+        -260
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 230,
+        "height": 460,
+        "content": "## Hubspot API\nCalls a Hubpot API endpoint to get the list of Owners\nYou have to select \"Predefined credential  type\" and choose \"Hubspot Oauth2 API\". Then folow the instructions [here](https://docs.n8n.io/integrations/builtin/credentials/hubspot/?utm_source=n8n_app&utm_medium=credential_settings&utm_campaign=create_new_credentials_modal#required-scopes-for-hubspot-trigger-node)"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Change this for testing",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        1160,
+        40
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "or",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.properties.email }}",
+              "rightValue": "=nuno.domingues@toyotacaetano.pt"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create entry with email",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        1380,
+        40
+      ],
+      "parameters": {
+        "columns": {
+          "value": {
+            "email": "={{ $json.properties.email }}"
+          },
+          "schema": [
+            {
+              "id": "email",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "email",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "linkedin_url",
+              "type": "string",
+              "display": true,
+              "removed": true,
+              "required": false,
+              "displayName": "linkedin_url",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last post",
+              "type": "string",
+              "display": true,
+              "removed": true,
+              "required": false,
+              "displayName": "last post",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "current position",
+              "type": "string",
+              "display": true,
+              "removed": true,
+              "required": false,
+              "displayName": "current position",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "date",
+              "type": "string",
+              "display": true,
+              "removed": true,
+              "required": false,
+              "displayName": "date",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [
+            "email"
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {},
+        "operation": "appendOrUpdate",
+        "sheetName": {
+          "__rl": true,
+          "mode": "url",
+          "value": "={{ $('Set data here').first().json.sheetLink }}"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "={{ $('Set data here').first().json.sheetLink }}"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "gdLmm513ROUyH6oU",
+          "name": "Google Sheets account"
+        }
+      },
+      "typeVersion": 4.5,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get rows from document",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        1600,
+        40
+      ],
+      "parameters": {
+        "options": {},
+        "filtersUI": {
+          "values": [
+            {
+              "lookupValue": "={{ $json.email }}",
+              "lookupColumn": "email"
+            }
+          ]
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "url",
+          "value": "={{ $('Set data here').first().json.sheetLink }}"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "={{ $('Set data here').first().json.sheetLink }}"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "gdLmm513ROUyH6oU",
+          "name": "Google Sheets account"
+        }
+      },
+      "typeVersion": 4.5,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Search for user profile by names",
+      "type": "n8n-nodes-base.httpRequest",
+      "notes": "Search by Name and company",
+      "position": [
+        2040,
+        -60
+      ],
+      "parameters": {
+        "url": "https://linkedin-api8.p.rapidapi.com/search-people",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "firstName",
+              "value": "={{ $('Get list of clients').item.json.properties.firstname }}"
+            },
+            {
+              "name": "lastName",
+              "value": "={{ $('Get list of clients').item.json.properties.lastname }}"
+            },
+            {
+              "name": "company",
+              "value": "={{ $('Get list of clients').item.json.properties.company }}"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-rapidapi-host",
+              "value": "linkedin-api8.p.rapidapi.com"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "nhoVFnkO31mejJrI",
+          "name": "RapidAPI Key"
+        }
+      },
+      "executeOnce": false,
+      "notesInFlow": true,
+      "typeVersion": 4.2,
+      "alwaysOutputData": false
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Profile URL not found?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        2260,
+        -60
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.data.items[0].profileURL }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set the profile URL",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        2480,
+        40
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "profileURL",
+              "type": "string",
+              "value": "={{ $json.data.items[0].profileURL }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set the profile URL1",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        2480,
+        240
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "profileURL",
+              "type": "string",
+              "value": "={{ $('Get rows from document').item.json.linkedin_url }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Update last post",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        3800,
+        40
+      ],
+      "parameters": {
+        "columns": {
+          "value": {
+            "date": "= {{new Date().format('dd-MM-yyyy')}}",
+            "email": "={{ $('Change this for testing').item.json.properties.email }}",
+            "last post": "={{ $('Set last_post').item.json.last_post }}",
+            "linkedin_url": "={{ $('Merge profileURL').item.json.profileURL }}",
+            "current position": "={{ $json.last_position }}"
+          },
+          "schema": [
+            {
+              "id": "email",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "email",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "linkedin_url",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "linkedin_url",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last post",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "last post",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "current position",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "current position",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "date",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "date",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [
+            "email"
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {},
+        "operation": "appendOrUpdate",
+        "sheetName": {
+          "__rl": true,
+          "mode": "url",
+          "value": "={{ $('Set data here').first().json.sheetLink }}"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "={{ $('Set data here').first().json.sheetLink }}"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "gdLmm513ROUyH6oU",
+          "name": "Google Sheets account"
+        }
+      },
+      "typeVersion": 4.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Updates last position",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        3800,
+        240
+      ],
+      "parameters": {
+        "columns": {
+          "value": {
+            "date": "= {{new Date().format('dd-MM-yyyy')}}",
+            "email": "={{ $('Change this for testing').item.json.properties.email }}",
+            "linkedin_url": "={{ $('Merge profileURL').item.json.profileURL }}",
+            "current position": "={{ $json.last_position }}"
+          },
+          "schema": [
+            {
+              "id": "email",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "email",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "linkedin_url",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "linkedin_url",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last post",
+              "type": "string",
+              "display": true,
+              "removed": true,
+              "required": false,
+              "displayName": "last post",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "current position",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "current position",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "date",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "date",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [
+            "email"
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {},
+        "operation": "appendOrUpdate",
+        "sheetName": {
+          "__rl": true,
+          "mode": "url",
+          "value": "={{ $('Set data here').first().json.sheetLink }}"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "={{ $('Set data here').first().json.sheetLink }}"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "gdLmm513ROUyH6oU",
+          "name": "Google Sheets account"
+        }
+      },
+      "typeVersion": 4.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set post_updated",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        4020,
+        40
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "post_updated",
+              "type": "boolean",
+              "value": true
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "email",
+              "type": "string",
+              "value": "={{ $('Change this for testing').item.json.properties.email }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set position_updated",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        4020,
+        240
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "position_updated",
+              "type": "boolean",
+              "value": true
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "email",
+              "type": "string",
+              "value": "={{ $('Change this for testing').item.json.properties.email }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Generate the email text",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        4460,
+        140
+      ],
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\nlet client_post = []\nlet client_position = []\nfor (const item of $input.all()) {\n  if(item.json.position_updated) {\n    client_position.push(item.json.email)\n  }\n  if(item.json.post_updated) {\n    client_post.push(item.json.email)\n  }\n}\nlet text = ''\nif (client_post.length > 0) {\n  text = text + 'There has been a post update for the following clients:\\n'\n  text = text + client_post.join(\"\\n\") + \"\\n\";\n}\nif (client_position.length > 0) {\n  text = text + 'There has been a position update for the following clients:\\n'\n  text = text + client_position.join(\"\\n\") + \"\\n\";\n}\n\nreturn {text};"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge on email",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        4240,
+        140
+      ],
+      "parameters": {
+        "mode": "combine",
+        "options": {},
+        "joinMode": "keepEverything",
+        "fieldsToMatchString": "email"
+      },
+      "typeVersion": 3.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Out owners",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        500,
+        40
+      ],
+      "parameters": {
+        "options": {},
+        "fieldToSplitOut": "results"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get current owner",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        720,
+        40
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.email }}",
+              "rightValue": "={{ $('Set data here').first().json.email }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        880,
+        -260
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 230,
+        "height": 460,
+        "content": "## Calling a Sub-workflow\nFor lisibility only\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1120,
+        -260
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 190,
+        "height": 460,
+        "content": "## For testing\nWe recommend to filter a small number of clients here\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1320,
+        -260
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 430,
+        "height": 460,
+        "content": "## Preparing the Google sheet\n- Create an entry for each client with his email\n- Get rows for later comparison\n\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3080,
+        -240
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 1090,
+        "height": 660,
+        "content": "## Adding other tests\nHere you can set other tests like:\n- New comments in LinkedIn\n- Hubspot activities\n- Hubspot updates\netc.\n\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1960,
+        -240
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 1090,
+        "height": 660,
+        "content": "## Searching for the LinkedIn URL\n- Set here you rapid API key\n- If we find the URL, searches for more info about the client\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note7",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        4200,
+        -240
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 670,
+        "height": 660,
+        "content": "## Generating the alert email\n\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note10",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -220,
+        400
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 1570,
+        "height": 460,
+        "content": "## Get all clients for this owner\nAs we are limited to 200 clients by the Hubsot API, we have to loop to get all of them\n\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note8",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -200,
+        -480
+      ],
+      "parameters": {
+        "width": 640,
+        "height": 200,
+        "content": "## Contact me\n- If you need any modification to this workflow\n- if you need some help with this workflow\n- Or if you need any workflow in n8n, Make, or Langchain / Langgraph\n\nWrite to me: [thomas@pollup.net](mailto:thomas@pollup.net)"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "connections": {
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Merge al the entries",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get list of clients for owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit": {
+      "main": [
+        [
+          {
+            "node": "Get list of clients for owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out1": {
+      "main": [
+        []
+      ]
+    },
+    "if new post": {
+      "main": [
+        [
+          {
+            "node": "Update last post",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Get last post": {
+      "main": [
+        [
+          {
+            "node": "Set last_post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set data here": {
+      "main": [
+        [
+          {
+            "node": "Get list of owners",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set last_post": {
+      "main": [
+        [
+          {
+            "node": "if new post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Increment Page": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge on email": {
+      "main": [
+        [
+          {
+            "node": "Generate the email text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "if new position": {
+      "main": [
+        [
+          {
+            "node": "Updates last position",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge profileURL": {
+      "main": [
+        [
+          {
+            "node": "Search for user by link",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set post_updated": {
+      "main": [
+        [
+          {
+            "node": "Merge on email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out owners": {
+      "main": [
+        [
+          {
+            "node": "Get current owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update last post": {
+      "main": [
+        [
+          {
+            "node": "Set post_updated",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get current owner": {
+      "main": [
+        [
+          {
+            "node": "Get list of clients",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set last_position": {
+      "main": [
+        [
+          {
+            "node": "if new position",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get list of owners": {
+      "main": [
+        [
+          {
+            "node": "Split Out owners",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get list of clients": {
+      "main": [
+        [
+          {
+            "node": "Change this for testing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set the profile URL": {
+      "main": [
+        [
+          {
+            "node": "Merge profileURL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge al the entries": {
+      "main": [
+        [
+          {
+            "node": "Split Out1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set position_updated": {
+      "main": [
+        [
+          {
+            "node": "Merge on email",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Set the profile URL1": {
+      "main": [
+        [
+          {
+            "node": "Merge profileURL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Updates last position": {
+      "main": [
+        [
+          {
+            "node": "Set position_updated",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get rows from document": {
+      "main": [
+        [
+          {
+            "node": "If linkedin url is empty",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Profile URL not found?": {
+      "main": [
+        [
+          {
+            "node": "Do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set the profile URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Change this for testing": {
+      "main": [
+        [
+          {
+            "node": "Create entry with email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create entry with email": {
+      "main": [
+        [
+          {
+            "node": "Get rows from document",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate the email text": {
+      "main": [
+        [
+          {
+            "node": "Gmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search for user by link": {
+      "main": [
+        [
+          {
+            "node": "Get last post",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Set last_position",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If linkedin url is empty": {
+      "main": [
+        [
+          {
+            "node": "Search for user profile by names",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set the profile URL1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get list of clients for owner": {
+      "main": [
+        [
+          {
+            "node": "Increment Page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search for user profile by names": {
+      "main": [
+        [
+          {
+            "node": "Profile URL not found?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Edit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Set data here",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

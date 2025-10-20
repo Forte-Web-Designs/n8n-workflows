@@ -1,0 +1,132 @@
+{
+  "id": "p2aCKqmpzyStMnvx",
+  "meta": {
+    "instanceId": "2000c64071c20843606b95c63795bb0797c41036047055a6586498e855b96efc",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Veo 3 Ad Script Automation with GPT4 and Google doc",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "On form submission",
+      "type": "n8n-nodes-base.formTrigger",
+      "position": [
+        -1160,
+        160
+      ],
+      "webhookId": "89fcbe6e-a6a4-4ffb-9fd9-3b01c32adea4",
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Build Persona",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "position": [
+        -940,
+        160
+      ],
+      "parameters": {},
+      "typeVersion": 1.8
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Build Environment",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "position": [
+        -564,
+        160
+      ],
+      "parameters": {},
+      "typeVersion": 1.8
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Generate Copy",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "position": [
+        -188,
+        160
+      ],
+      "parameters": {},
+      "typeVersion": 1.8
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Google Docs",
+      "type": "n8n-nodes-base.googleDocs",
+      "position": [
+        188,
+        160
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -940,
+        -340
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "806a78fe-94dc-49b3-945f-cbbfbf8ced78",
+  "connections": {
+    "Build Persona": {
+      "main": [
+        [
+          {
+            "node": "Build Environment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Copy": {
+      "main": [
+        [
+          {
+            "node": "Google Docs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Environment": {
+      "main": [
+        [
+          {
+            "node": "Generate Copy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Build Persona",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

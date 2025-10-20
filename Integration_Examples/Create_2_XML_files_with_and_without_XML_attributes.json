@@ -1,0 +1,383 @@
+{
+  "meta": {
+    "instanceId": "fb924c73af8f703905bc09c9ee8076f48c17b596ed05b18c0ff86915ef8a7c4a"
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When clicking \"Execute Workflow\"",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        720,
+        360
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Show 16 random products",
+      "type": "n8n-nodes-base.mySql",
+      "position": [
+        900,
+        360
+      ],
+      "parameters": {
+        "query": "SELECT * from products\nORDER BY RAND()\nLIMIT 16;",
+        "options": {},
+        "operation": "executeQuery"
+      },
+      "credentials": {
+        "mySql": {
+          "id": "EEPqCgKBDiRRZ3ua",
+          "name": "db4free MySQL"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Define file structure",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1120,
+        200
+      ],
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "Product.Code",
+              "value": "={{ $json.productCode }}"
+            },
+            {
+              "name": "Product.Name",
+              "value": "={{ $json.productName }}"
+            },
+            {
+              "name": "Product.Line",
+              "value": "={{ $json.productLine }}"
+            },
+            {
+              "name": "Product.Scale",
+              "value": "={{ $json.productScale }}"
+            },
+            {
+              "name": "Product.Price",
+              "value": "={{ $json.MSRP }}"
+            }
+          ]
+        },
+        "options": {},
+        "keepOnlySet": true
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Concatenate Items",
+      "type": "n8n-nodes-base.itemLists",
+      "position": [
+        1300,
+        200
+      ],
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "operation": "concatenateItems",
+        "destinationFieldName": "Products"
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Convert to XML",
+      "type": "n8n-nodes-base.xml",
+      "position": [
+        1480,
+        200
+      ],
+      "parameters": {
+        "mode": "jsonToxml",
+        "options": {
+          "headless": false
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Move Binary Data",
+      "type": "n8n-nodes-base.moveBinaryData",
+      "position": [
+        1680,
+        200
+      ],
+      "parameters": {
+        "mode": "jsonToBinary",
+        "options": {
+          "fileName": "simple.xml",
+          "mimeType": "text/xml",
+          "keepSource": false,
+          "useRawData": true
+        },
+        "convertAllData": false
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Define file structure1",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1120,
+        520
+      ],
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "Product.Name",
+              "value": "={{ $json.productName }}"
+            },
+            {
+              "name": "Product.Line",
+              "value": "={{ $json.productLine }}"
+            },
+            {
+              "name": "Product.Scale",
+              "value": "={{ $json.productScale }}"
+            },
+            {
+              "name": "Product.$.Price",
+              "value": "={{ $json.MSRP }}"
+            },
+            {
+              "name": "Product.$.Code",
+              "value": "={{ $json.productCode }}"
+            },
+            {
+              "name": "Product.Description",
+              "value": "={{ $json.productDescription }}"
+            }
+          ]
+        },
+        "options": {},
+        "keepOnlySet": true
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Concatenate Items1",
+      "type": "n8n-nodes-base.itemLists",
+      "position": [
+        1300,
+        520
+      ],
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "operation": "concatenateItems",
+        "destinationFieldName": "Products"
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Convert to XML1",
+      "type": "n8n-nodes-base.xml",
+      "position": [
+        1480,
+        520
+      ],
+      "parameters": {
+        "mode": "jsonToxml",
+        "options": {
+          "attrkey": "$",
+          "headless": false
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Move Binary Data1",
+      "type": "n8n-nodes-base.moveBinaryData",
+      "position": [
+        1680,
+        520
+      ],
+      "parameters": {
+        "mode": "jsonToBinary",
+        "options": {
+          "fileName": "intermediate.xml",
+          "mimeType": "text/xml",
+          "keepSource": false,
+          "useRawData": true
+        },
+        "convertAllData": false
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1080,
+        132
+      ],
+      "parameters": {
+        "width": 830,
+        "height": 226,
+        "content": "## Simple conversion to XML"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1080,
+        460
+      ],
+      "parameters": {
+        "width": 830,
+        "height": 231,
+        "content": "## XML tags with attributes"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Write Binary File",
+      "type": "n8n-nodes-base.writeBinaryFile",
+      "position": [
+        1980,
+        360
+      ],
+      "parameters": {
+        "options": {},
+        "fileName": "=/home/node/.n8n/{{ $binary.data.fileName }}"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "connections": {
+    "Convert to XML": {
+      "main": [
+        [
+          {
+            "node": "Move Binary Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to XML1": {
+      "main": [
+        [
+          {
+            "node": "Move Binary Data1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Move Binary Data": {
+      "main": [
+        [
+          {
+            "node": "Write Binary File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Concatenate Items": {
+      "main": [
+        [
+          {
+            "node": "Convert to XML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Move Binary Data1": {
+      "main": [
+        [
+          {
+            "node": "Write Binary File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Concatenate Items1": {
+      "main": [
+        [
+          {
+            "node": "Convert to XML1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Define file structure": {
+      "main": [
+        [
+          {
+            "node": "Concatenate Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Define file structure1": {
+      "main": [
+        [
+          {
+            "node": "Concatenate Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Show 16 random products": {
+      "main": [
+        [
+          {
+            "node": "Define file structure",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Define file structure1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking \"Execute Workflow\"": {
+      "main": [
+        [
+          {
+            "node": "Show 16 random products",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

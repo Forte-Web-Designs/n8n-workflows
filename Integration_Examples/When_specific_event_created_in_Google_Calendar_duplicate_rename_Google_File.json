@@ -1,0 +1,330 @@
+{
+  "id": "7LLcCRXJjlHUoO4h",
+  "meta": {
+    "instanceId": "cb484ba7b742928a2048bf8829668bed5b5ad9787579adea888f05980292a4a7"
+  },
+  "name": "New interview > Create new doc (template n8n)",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter specific event",
+      "type": "n8n-nodes-base.filter",
+      "notes": "creator.email + source.url",
+      "position": [
+        780,
+        60
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.creator.email }}",
+              "rightValue": "candice@n8n.io"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              },
+              "leftValue": "={{ $json.source.url }}",
+              "rightValue": "https://n8n.workable.com/events/"
+            }
+          ]
+        }
+      },
+      "notesInFlow": true,
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "New event in Google Calendar",
+      "type": "n8n-nodes-base.googleCalendarTrigger",
+      "notes": "match term: \"interview with\"",
+      "position": [
+        560,
+        60
+      ],
+      "parameters": {
+        "options": {
+          "matchTerm": "=Interview with"
+        },
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "triggerOn": "eventCreated",
+        "calendarId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "candice@n8n.io",
+          "cachedResultName": "candice@n8n.io"
+        }
+      },
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "0kMvgMbkVY1qYjMv",
+          "name": "Google Calendar account 4"
+        }
+      },
+      "notesInFlow": true,
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Search folder",
+      "type": "n8n-nodes-base.googleDrive",
+      "notes": "Search for \"Screening\" folder",
+      "position": [
+        980,
+        60
+      ],
+      "parameters": {
+        "limit": 1,
+        "filter": {},
+        "options": {},
+        "resource": "fileFolder",
+        "queryString": "SCREENING"
+      },
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "PWs1S7xTzQUfUtRl",
+          "name": "Google Drive account 5"
+        }
+      },
+      "executeOnce": false,
+      "notesInFlow": true,
+      "retryOnFail": false,
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Search file to duplicate",
+      "type": "n8n-nodes-base.googleDrive",
+      "notes": "Search \"Template screening\" file",
+      "position": [
+        1200,
+        60
+      ],
+      "parameters": {
+        "limit": 1,
+        "filter": {},
+        "options": {},
+        "resource": "fileFolder",
+        "queryString": "Template | M1 | Senior AE | "
+      },
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "PWs1S7xTzQUfUtRl",
+          "name": "Google Drive account 5"
+        }
+      },
+      "notesInFlow": true,
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create and rename Google File",
+      "type": "n8n-nodes-base.googleDrive",
+      "notes": "Create new doc",
+      "position": [
+        1420,
+        60
+      ],
+      "parameters": {
+        "name": "={{ $('Filter specific event').item.json.source.title }}",
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.id }}"
+        },
+        "options": {},
+        "operation": "copy"
+      },
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "PWs1S7xTzQUfUtRl",
+          "name": "Google Drive account 5"
+        }
+      },
+      "notesInFlow": true,
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        520,
+        -300
+      ],
+      "parameters": {
+        "color": 6,
+        "width": 783.9001364220326,
+        "height": 201.86891048588683,
+        "content": "## Set up\n\n- Set up credentials for **Google Calendar**, **Google Drive**, and **Google File**. You'll need a Google Workspace account. \n- Set up the **Filter** node with the pattern you want to look for to retreive specific events in your calendar \n- Set up the **Google Drive** you want to search in\n- Set up the **Google File** you want to duplicate\n- Set up variable at the last step to rename your duplicated file however you want it, or add a description"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        520,
+        40
+      ],
+      "parameters": {
+        "width": 183.1090661050851,
+        "height": 387.56373557965946,
+        "content": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n👆\n\nYou can exchange with a trigger from another scheduling tool (Calendly, Hubspot)"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        740,
+        40
+      ],
+      "parameters": {
+        "width": 185.58258497008137,
+        "height": 390.03725444465573,
+        "content": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n👆\n\nYou can filter with any pattern that matches the type of event you're trying to retrieve (Event title, description, organiser, attendees...)"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        940,
+        40
+      ],
+      "parameters": {
+        "width": 185.58258497008137,
+        "height": 390.03725444465573,
+        "content": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n👆\n\nSearch the folder where the file you want to duplicate is located. "
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1160,
+        40
+      ],
+      "parameters": {
+        "width": 185.58258497008137,
+        "height": 390.03725444465573,
+        "content": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n👆\n\nSearch the file you want to duplicate."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1380,
+        40
+      ],
+      "parameters": {
+        "width": 185.58258497008137,
+        "height": 441.9811506095781,
+        "content": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n👆\n\nRename the new file whichever way you want, using variables from the first step (Calendar event). \n\nEx: {Title of the event} | {date of the event} | {attendees}"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        740,
+        -60
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 185.58258497008137,
+        "height": 80,
+        "content": "💡 ***You can create multiple path for different type of events***"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "ac39939b-0226-43b9-a8ac-2f38e9609ced",
+  "connections": {
+    "Search folder": {
+      "main": [
+        [
+          {
+            "node": "Search file to duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter specific event": {
+      "main": [
+        [
+          {
+            "node": "Search folder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search file to duplicate": {
+      "main": [
+        [
+          {
+            "node": "Create and rename Google File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "New event in Google Calendar": {
+      "main": [
+        [
+          {
+            "node": "Filter specific event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

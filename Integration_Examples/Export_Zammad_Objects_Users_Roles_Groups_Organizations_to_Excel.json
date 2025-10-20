@@ -1,0 +1,642 @@
+{
+  "id": "IXumIzS9WtPAhKFX",
+  "meta": {
+    "instanceId": "494d0146a0f47676ad70a44a32086b466621f62da855e3eaf0ee51dee1f76753",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Export Zammad Objects Users, Roles, Groups and Organizations to Excel",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        -120,
+        -80
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Zammad Univeral User Object",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        600,
+        -80
+      ],
+      "parameters": {
+        "values": {
+          "number": [
+            {
+              "name": "user_id",
+              "value": "={{ $json.id }}"
+            },
+            {
+              "name": "organization_id",
+              "value": "={{ $json.organization_id }}"
+            }
+          ],
+          "string": [
+            {
+              "name": "email",
+              "value": "={{ $json.email }}"
+            },
+            {
+              "name": "firstname",
+              "value": "={{ $json.firstname }}"
+            },
+            {
+              "name": "lastname",
+              "value": "={{ $json.lastname }}"
+            },
+            {
+              "name": "role_ids",
+              "value": "={{ $json.role_ids.join() }}\n"
+            },
+            {
+              "name": "groups",
+              "value": "={{ $json.group_ids }}"
+            }
+          ]
+        },
+        "options": {},
+        "keepOnlySet": true
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Zammad Univeral Organization Object",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        600,
+        160
+      ],
+      "parameters": {
+        "values": {
+          "number": [
+            {
+              "name": "organization_id",
+              "value": "={{ $json.id }}"
+            },
+            {
+              "name": "name",
+              "value": "={{ $json.name }}"
+            }
+          ]
+        },
+        "options": {},
+        "keepOnlySet": true
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Zammad Univeral Role Object",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        600,
+        400
+      ],
+      "parameters": {
+        "values": {
+          "number": [
+            {
+              "name": "role_id",
+              "value": "={{ $json.id }}"
+            },
+            {
+              "name": "name",
+              "value": "={{ $json.name }}"
+            }
+          ]
+        },
+        "options": {},
+        "keepOnlySet": true
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get all Organizations",
+      "type": "n8n-nodes-base.zammad",
+      "position": [
+        340,
+        160
+      ],
+      "parameters": {
+        "resource": "organization",
+        "operation": "getAll",
+        "returnAll": true
+      },
+      "credentials": {
+        "zammadTokenAuthApi": {
+          "id": "fj5GuzcJuNLQeMxz",
+          "name": "Zammad Token Auth account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get all Roles",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        340,
+        400
+      ],
+      "parameters": {
+        "url": "={{ $json.zammad_base_url }}/api/v1/roles",
+        "options": {},
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $json.zammad_api_key }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Convert to Excel Organizations",
+      "type": "n8n-nodes-base.convertToFile",
+      "position": [
+        1320,
+        140
+      ],
+      "parameters": {
+        "options": {
+          "fileName": "Zammad_Organizations.xlsx"
+        },
+        "operation": "xlsx"
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Convert to Excel Roles",
+      "type": "n8n-nodes-base.convertToFile",
+      "position": [
+        1340,
+        380
+      ],
+      "parameters": {
+        "options": {
+          "fileName": "Zammad_Roles.xlsx"
+        },
+        "operation": "xlsx"
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Convert to Excel Users",
+      "type": "n8n-nodes-base.convertToFile",
+      "position": [
+        1300,
+        -100
+      ],
+      "parameters": {
+        "options": {
+          "fileName": "Zammad_Users.xslx"
+        },
+        "operation": "xlsx"
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get all Users",
+      "type": "n8n-nodes-base.zammad",
+      "position": [
+        340,
+        -80
+      ],
+      "parameters": {
+        "filters": {},
+        "operation": "getAll",
+        "returnAll": true
+      },
+      "credentials": {
+        "zammadTokenAuthApi": {
+          "id": "fj5GuzcJuNLQeMxz",
+          "name": "Zammad Token Auth account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Zammad Univeral Group Object",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        620,
+        620
+      ],
+      "parameters": {
+        "values": {
+          "number": [
+            {
+              "name": "group_id",
+              "value": "={{ $json.id }}"
+            },
+            {
+              "name": "name",
+              "value": "={{ $json.name }}"
+            }
+          ]
+        },
+        "options": {},
+        "keepOnlySet": true
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get all Groups",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        340,
+        620
+      ],
+      "parameters": {
+        "url": "={{ $json.zammad_base_url }}/api/v1/groups",
+        "options": {},
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $json.zammad_api_key }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        900,
+        -80
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "object",
+                "operation": "exists",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json }}",
+              "rightValue": 1781
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Basic Variables",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        60,
+        400
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "zammad_base_url",
+              "type": "string",
+              "value": "-put-your-zammad-base-url-"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "zammad_api_key",
+              "type": "string",
+              "value": "-put-your-api-key-"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Convert to Excel Groups",
+      "type": "n8n-nodes-base.convertToFile",
+      "position": [
+        1340,
+        600
+      ],
+      "parameters": {
+        "options": {
+          "fileName": "Zammad_Groups.xlsx"
+        },
+        "operation": "xlsx"
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter Groups if needed",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        900,
+        620
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "object",
+                "operation": "exists",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json }}",
+              "rightValue": {}
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter Roles if needed",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        900,
+        400
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "object",
+                "operation": "exists",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json }}",
+              "rightValue": 1781
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter Organizations if needed",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        900,
+        160
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "object",
+                "operation": "exists",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json }}",
+              "rightValue": 1781
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "8282fc5a-1ed4-4730-8e08-3d9f279dc3b5",
+  "connections": {
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Convert to Excel Users",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get all Roles": {
+      "main": [
+        [
+          {
+            "node": "Zammad Univeral Role Object",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get all Users": {
+      "main": [
+        [
+          {
+            "node": "Zammad Univeral User Object",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get all Groups": {
+      "main": [
+        [
+          {
+            "node": "Zammad Univeral Group Object",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic Variables": {
+      "main": [
+        [
+          {
+            "node": "Get all Roles",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get all Groups",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get all Organizations": {
+      "main": [
+        [
+          {
+            "node": "Zammad Univeral Organization Object",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Roles if needed": {
+      "main": [
+        [
+          {
+            "node": "Convert to Excel Roles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Groups if needed": {
+      "main": [
+        [
+          {
+            "node": "Convert to Excel Groups",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Zammad Univeral Role Object": {
+      "main": [
+        [
+          {
+            "node": "Filter Roles if needed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Zammad Univeral User Object": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Zammad Univeral Group Object": {
+      "main": [
+        [
+          {
+            "node": "Filter Groups if needed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Organizations if needed": {
+      "main": [
+        [
+          {
+            "node": "Convert to Excel Organizations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get all Users",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Basic Variables",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get all Organizations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Zammad Univeral Organization Object": {
+      "main": [
+        [
+          {
+            "node": "Filter Organizations if needed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

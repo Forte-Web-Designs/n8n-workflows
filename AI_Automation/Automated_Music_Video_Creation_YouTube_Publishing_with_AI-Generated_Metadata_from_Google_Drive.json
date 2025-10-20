@@ -1,0 +1,1574 @@
+{
+  "id": "AJt025gDBAUD2X5a",
+  "meta": {
+    "instanceId": "51b90de3801d5692ca397de394447e07bae7e35aa9a27ffdc72d65d9d40f8ec7",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "GoogleUpload_To_Youtube",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Watch New Song in Drive",
+      "type": "n8n-nodes-base.googleDriveTrigger",
+      "position": [
+        -2660,
+        -240
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Description",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "notes": "Attempt failed so retrying",
+      "position": [
+        -580,
+        -240
+      ],
+      "parameters": {},
+      "notesInFlow": true,
+      "retryOnFail": true,
+      "typeVersion": 1.8,
+      "waitBetweenTries": 3000
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Transcribe",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "position": [
+        -860,
+        -240
+      ],
+      "parameters": {},
+      "typeVersion": 1.8
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Image Prompt",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "notes": "Attempt failed so retrying",
+      "maxTries": 5,
+      "position": [
+        1660,
+        -220
+      ],
+      "parameters": {},
+      "notesInFlow": true,
+      "retryOnFail": true,
+      "typeVersion": 1.8,
+      "waitBetweenTries": 3000
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Cover Art",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "position": [
+        2700,
+        -200
+      ],
+      "parameters": {},
+      "typeVersion": 1.8
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Upload Art",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        2980,
+        -200
+      ],
+      "parameters": {},
+      "retryOnFail": true,
+      "typeVersion": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Download Audio",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        -1520,
+        -240
+      ],
+      "parameters": {},
+      "retryOnFail": true,
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Combine Audio + Image",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        4760,
+        40
+      ],
+      "parameters": {},
+      "retryOnFail": true,
+      "typeVersion": 1,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Upload",
+      "type": "n8n-nodes-base.youTube",
+      "position": [
+        1300,
+        1240
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Tags",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "notes": "Attempt failed so retrying",
+      "position": [
+        -1520,
+        1240
+      ],
+      "parameters": {},
+      "notesInFlow": true,
+      "retryOnFail": true,
+      "typeVersion": 1.8,
+      "waitBetweenTries": 3000
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Schedule",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        -580,
+        1240
+      ],
+      "parameters": {},
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Update Row",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        2540,
+        1240
+      ],
+      "parameters": {},
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Add",
+      "type": "n8n-nodes-base.dateTime",
+      "position": [
+        80,
+        1240
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        2240,
+        -220
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Search Art",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        2040,
+        -220
+      ],
+      "parameters": {},
+      "retryOnFail": true,
+      "typeVersion": 3,
+      "alwaysOutputData": true,
+      "waitBetweenTries": 3000
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Search Video",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        3900,
+        -200
+      ],
+      "parameters": {},
+      "retryOnFail": true,
+      "typeVersion": 3,
+      "alwaysOutputData": true,
+      "waitBetweenTries": 3000
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Download Video",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        1100,
+        1240
+      ],
+      "parameters": {},
+      "retryOnFail": true,
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If1",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        4160,
+        -200
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Delete Art",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        2460,
+        -400
+      ],
+      "parameters": {},
+      "retryOnFail": true,
+      "typeVersion": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Delete Video",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        4420,
+        -320
+      ],
+      "parameters": {},
+      "retryOnFail": true,
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Format Date For Youtube",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        340,
+        1240
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sort",
+      "type": "n8n-nodes-base.sort",
+      "position": [
+        -360,
+        1240
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Limit",
+      "type": "n8n-nodes-base.limit",
+      "position": [
+        -160,
+        1240
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Message",
+      "type": "n8n-nodes-base.discord",
+      "position": [
+        2840,
+        1500
+      ],
+      "webhookId": "f89fcd49-c854-4152-a346-4362a3adb8ee",
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Message1",
+      "type": "n8n-nodes-base.discord",
+      "position": [
+        -1060,
+        1500
+      ],
+      "webhookId": "f89fcd49-c854-4152-a346-4362a3adb8ee",
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Message2",
+      "type": "n8n-nodes-base.discord",
+      "position": [
+        -100,
+        -460
+      ],
+      "webhookId": "f89fcd49-c854-4152-a346-4362a3adb8ee",
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Message3",
+      "type": "n8n-nodes-base.discord",
+      "position": [
+        3260,
+        -380
+      ],
+      "webhookId": "f89fcd49-c854-4152-a346-4362a3adb8ee",
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Message4",
+      "type": "n8n-nodes-base.discord",
+      "position": [
+        5380,
+        0
+      ],
+      "webhookId": "f89fcd49-c854-4152-a346-4362a3adb8ee",
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Message5",
+      "type": "n8n-nodes-base.discord",
+      "disabled": true,
+      "position": [
+        -1520,
+        -440
+      ],
+      "webhookId": "f89fcd49-c854-4152-a346-4362a3adb8ee",
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Execution Data6",
+      "type": "n8n-nodes-base.executionData",
+      "position": [
+        2060,
+        -460
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Log",
+      "type": "n8n-nodes-base.executionData",
+      "position": [
+        -620,
+        -40
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Log2",
+      "type": "n8n-nodes-base.executionData",
+      "position": [
+        -200,
+        -80
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Log1",
+      "type": "n8n-nodes-base.executionData",
+      "position": [
+        3260,
+        -40
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Log3",
+      "type": "n8n-nodes-base.executionData",
+      "position": [
+        5380,
+        240
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Log4",
+      "type": "n8n-nodes-base.executionData",
+      "position": [
+        2840,
+        1240
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Log5",
+      "type": "n8n-nodes-base.executionData",
+      "position": [
+        1520,
+        1040
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Log6",
+      "type": "n8n-nodes-base.executionData",
+      "position": [
+        -1060,
+        1740
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Log7",
+      "type": "n8n-nodes-base.executionData",
+      "position": [
+        4760,
+        -180
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Log8",
+      "type": "n8n-nodes-base.executionData",
+      "position": [
+        -2300,
+        -40
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Log9",
+      "type": "n8n-nodes-base.executionData",
+      "position": [
+        640,
+        1700
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Format",
+      "type": "n8n-nodes-base.dateTime",
+      "position": [
+        340,
+        1500
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Reggae",
+      "type": "n8n-nodes-base.youTube",
+      "position": [
+        2100,
+        800
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "EDM",
+      "type": "n8n-nodes-base.youTube",
+      "position": [
+        2100,
+        1020
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Switch",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        1740,
+        1180
+      ],
+      "parameters": {},
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Determine Playlist",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1520,
+        1240
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Format1",
+      "type": "n8n-nodes-base.dateTime",
+      "position": [
+        -1680,
+        -440
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Date & Time",
+      "type": "n8n-nodes-base.dateTime",
+      "position": [
+        -1840,
+        -440
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If2",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        80,
+        1060
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Upload Video",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        5060,
+        160
+      ],
+      "parameters": {},
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Clean Title",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -2100,
+        -240
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Keywords",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -2300,
+        -240
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Country",
+      "type": "n8n-nodes-base.youTube",
+      "position": [
+        2100,
+        1240
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Pop",
+      "type": "n8n-nodes-base.youTube",
+      "position": [
+        2100,
+        1680
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Disco",
+      "type": "n8n-nodes-base.youTube",
+      "position": [
+        2100,
+        1460
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Truncate",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -600,
+        -460
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Message6",
+      "type": "n8n-nodes-base.discord",
+      "position": [
+        -440,
+        -460
+      ],
+      "webhookId": "f89fcd49-c854-4152-a346-4362a3adb8ee",
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extract Genre",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -1840,
+        -240
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Pop Style",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        800,
+        60
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Genre Styles",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        460,
+        -300
+      ],
+      "parameters": {},
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "EDM Style",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        800,
+        -540
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Country Style",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        800,
+        -340
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Disco Style",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        800,
+        -140
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Reggae Style",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        800,
+        -740
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Random Style",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        800,
+        280
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Style",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1220,
+        -220
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -920,
+        -600
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        340,
+        -880
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1520,
+        -560
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3740,
+        -460
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -660,
+        920
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1040,
+        740
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1680,
+        1100
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note7",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2780,
+        -560
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": true,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "e7c3f121-edd8-4059-aac2-59ae1c8a2a99",
+  "connections": {
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Delete Art",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Cover Art",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add": {
+      "main": [
+        [
+          {
+            "node": "Format Date For Youtube",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Format",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "EDM": {
+      "main": [
+        [
+          {
+            "node": "Update Row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Delete Video",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Combine Audio + Image",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Log7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pop": {
+      "main": [
+        [
+          {
+            "node": "Update Row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log5": {
+      "main": [
+        []
+      ]
+    },
+    "Log9": {
+      "main": [
+        []
+      ]
+    },
+    "Sort": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tags": {
+      "main": [
+        [
+          {
+            "node": "Get Schedule",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Message1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Log6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Disco": {
+      "main": [
+        [
+          {
+            "node": "Update Row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Add",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format": {
+      "main": [
+        [
+          {
+            "node": "Log9",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reggae": {
+      "main": [
+        [
+          {
+            "node": "Update Row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Reggae",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "EDM",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Country",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Disco",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Pop",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update Row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload": {
+      "main": [
+        [
+          {
+            "node": "Determine Playlist",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Log5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Country": {
+      "main": [
+        [
+          {
+            "node": "Update Row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format1": {
+      "main": [
+        [
+          {
+            "node": "Message5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keywords": {
+      "main": [
+        [
+          {
+            "node": "Clean Title",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message5": {
+      "main": [
+        []
+      ]
+    },
+    "Truncate": {
+      "main": [
+        [
+          {
+            "node": "Message6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cover Art": {
+      "main": [
+        [
+          {
+            "node": "Upload Art",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "EDM Style": {
+      "main": [
+        [
+          {
+            "node": "Set Style",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pop Style": {
+      "main": [
+        [
+          {
+            "node": "Set Style",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Style": {
+      "main": [
+        [
+          {
+            "node": "Image Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete Art": {
+      "main": [
+        [
+          {
+            "node": "Cover Art",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search Art": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcribe": {
+      "main": [
+        [
+          {
+            "node": "Description",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Log",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Truncate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Row": {
+      "main": [
+        [
+          {
+            "node": "Log4",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Art": {
+      "main": [
+        [
+          {
+            "node": "Message3",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Log1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Search Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean Title": {
+      "main": [
+        [
+          {
+            "node": "Extract Genre",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Date & Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Date & Time": {
+      "main": [
+        [
+          {
+            "node": "Format1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Description": {
+      "main": [
+        [
+          {
+            "node": "Message2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Log2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Genre Styles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Disco Style": {
+      "main": [
+        [
+          {
+            "node": "Set Style",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete Video": {
+      "main": [
+        [
+          {
+            "node": "Combine Audio + Image",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Log7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Genre Styles": {
+      "main": [
+        [
+          {
+            "node": "Reggae Style",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "EDM Style",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Country Style",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Disco Style",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Pop Style",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Random Style",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Schedule": {
+      "main": [
+        [
+          {
+            "node": "Sort",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Image Prompt": {
+      "main": [
+        [
+          {
+            "node": "Search Art",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Execution Data6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Random Style": {
+      "main": [
+        [
+          {
+            "node": "Set Style",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reggae Style": {
+      "main": [
+        [
+          {
+            "node": "Set Style",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search Video": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Video": {
+      "main": [
+        [
+          {
+            "node": "Message4",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Log3",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Tags",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Country Style": {
+      "main": [
+        [
+          {
+            "node": "Set Style",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Genre": {
+      "main": [
+        [
+          {
+            "node": "Download Audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Audio": {
+      "main": [
+        [
+          {
+            "node": "Transcribe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Video": {
+      "main": [
+        [
+          {
+            "node": "Upload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Determine Playlist": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Combine Audio + Image": {
+      "main": [
+        [
+          {
+            "node": "Upload Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Date For Youtube": {
+      "main": [
+        [
+          {
+            "node": "Download Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Watch New Song in Drive": {
+      "main": [
+        [
+          {
+            "node": "Log8",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Keywords",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

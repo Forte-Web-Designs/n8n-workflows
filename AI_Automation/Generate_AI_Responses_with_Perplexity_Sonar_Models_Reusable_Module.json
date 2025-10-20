@@ -1,0 +1,157 @@
+{
+  "id": "YUOkKLDiARiuwpTP",
+  "meta": {
+    "instanceId": "a178adf4fc552be53aea873908ce86641ce2cc90fc0083d4c400639e377ba9d2",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Perplexity(sonar) for publication",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -420,
+        -520
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 980,
+        "height": 240,
+        "content": "## 🔍 Perplexity API Integration\n\nThis workflow sends a request to Perplexity’s chat completion API using the `sonar` or `sonar-pro` model.\n\n➡️ Triggered via \"Execute Workflow\"  \n📤 Accepts dynamic `SystemPrompt` and `UserPrompt`  \n🔐 Supports Header Auth\n\n📘 [API Docs](https://docs.perplexity.ai/api-reference/async-chat-completions-post)"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "SystemPrompt"
+            },
+            {
+              "name": "UserPrompt"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Parameters",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "model",
+              "type": "string",
+              "value": "sonar"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        240,
+        -260
+      ],
+      "parameters": {
+        "width": 330,
+        "height": 240,
+        "content": "## 🧠 Supported Models\n\n- `sonar`\n- `sonar-pro`\n\n📘 [Model cards and capabilities](https://docs.perplexity.ai/models/model-cards)\n\nTo switch models, change the `\"model\"` value in the **Parameters** node."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Perplexity API Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        460,
+        0
+      ],
+      "parameters": {
+        "url": "https://api.perplexity.ai/chat/completions",
+        "method": "POST",
+        "options": {},
+        "jsonBody": "={\n  \"model\": \"{{$('Parameters').item.json.model}}\",\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"{{ $('When Executed by Another Workflow').item.json.SystemPrompt }}\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"{{ $('When Executed by Another Workflow').item.json.UserPrompt }}\"\n    }\n  ]\n}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -420,
+        -260
+      ],
+      "parameters": {
+        "width": 380,
+        "height": 460,
+        "content": "## 🧩 Input Parameters\n\nThis workflow expects **two inputs** when triggered from another workflow:\n\n- `SystemPrompt` 🧠  \n  → Sets the system message (e.g., behavior or tone) for the LLM.\n\n- `UserPrompt` 💬  \n  → The main user question or instruction for the model.\n\n📌 These inputs are used to construct the `messages` array for the Perplexity API.\n\nYou can pass them via the “Execute Workflow” node in your parent workflow."
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "a1639271-f212-461b-b661-b0ecad7e9ebb",
+  "connections": {
+    "Parameters": {
+      "main": [
+        [
+          {
+            "node": "Perplexity API Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Perplexity API Request": {
+      "main": [
+        []
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Parameters",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

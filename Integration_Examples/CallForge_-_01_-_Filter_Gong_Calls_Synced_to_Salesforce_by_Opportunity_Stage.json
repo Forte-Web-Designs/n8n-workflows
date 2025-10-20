@@ -1,0 +1,490 @@
+{
+  "meta": {
+    "instanceId": "cb484ba7b742928a2048bf8829668bed5b5ad9787579adea888f05980292a4a7"
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check if Primary Opportunity Contains Value",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        900,
+        -60
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.Gong__Primary_Opportunity__c }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check if Opportunity Stage is Meeting Booked or Discovery",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "or",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.Gong__Opp_Stage_Time_Of_Call__c }}",
+              "rightValue": "Discovery"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.Gong__Opp_Stage_Time_Of_Call__c }}",
+              "rightValue": "Meeting Booked"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -440,
+        -360
+      ],
+      "parameters": {
+        "width": 340,
+        "height": 820,
+        "content": "![Callforge](https://uploads.n8n.io/templates/callforgeshadow.png)\n## CallForge\nCallForge allows you to extract important information for different departments from your Sales Gong Calls. \n\n### Salesforce Trigger\nThis workflow triggers the AI agent to run, processing calls every hour. It uses the Gong/Salesforce integration to look for new conversation objects in Salesforce which indicate that a new recording has synced to Salesforce. This allows us to filter calls based on internal milestones and metrics ensuring only calls that meet a certain criteria are processed. "
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -80,
+        -360
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 1940,
+        "height": 820,
+        "content": "## Get Gong Transcript and Call Details\nThe transcript is to pass into the AI prompt, but needs to be transformed first. The Call details provide the Prompt with metadata."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Format call into correct JSON Object",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1360,
+        -140
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "id",
+              "type": "string",
+              "value": "={{ $json.metaData.id }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "url",
+              "type": "string",
+              "value": "={{ $json.metaData.url }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "title",
+              "type": "string",
+              "value": "={{ $json.metaData.title }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "scheduled",
+              "type": "string",
+              "value": "={{ $json.metaData.scheduled }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "started",
+              "type": "string",
+              "value": "={{ $json.metaData.started }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "duration",
+              "type": "number",
+              "value": "={{ $json.metaData.duration }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "primaryUserId",
+              "type": "string",
+              "value": "={{ $json.metaData.primaryUserId }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "direction",
+              "type": "string",
+              "value": "={{ $json.metaData.direction }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "system",
+              "type": "string",
+              "value": "={{ $json.metaData.system }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "scope",
+              "type": "string",
+              "value": "={{ $json.metaData.scope }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "media",
+              "type": "string",
+              "value": "={{ $json.metaData.media }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "language",
+              "type": "string",
+              "value": "={{ $json.metaData.language }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "workspaceId",
+              "type": "string",
+              "value": "={{ $json.metaData.workspaceId }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "sdrDisposition",
+              "type": "string",
+              "value": "={{ $json.metaData.sdrDisposition }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "clientUniqueId",
+              "type": "string",
+              "value": "={{ $json.metaData.clientUniqueId }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "customData",
+              "type": "string",
+              "value": "={{ $json.metaData.customData }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "purpose",
+              "type": "string",
+              "value": "={{ $json.metaData.purpose }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "meetingUrl",
+              "type": "string",
+              "value": "={{ $json.metaData.meetingUrl }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "isPrivate",
+              "type": "boolean",
+              "value": "={{ $json.metaData.isPrivate }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "calendarEventId",
+              "type": "string",
+              "value": "={{ $json.metaData.calendarEventId }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "sfOpp",
+              "type": "string",
+              "value": "={{ $('Get all custom Salesforce Gong Objects').item.json.Gong__Primary_Opportunity__c }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Pass to Gong Call Preprocessor",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "position": [
+        1580,
+        -140
+      ],
+      "parameters": {
+        "options": {},
+        "workflowId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "6mL5jWOJfuzkpjzx",
+          "cachedResultName": "Gong Call Preprocessor Demo"
+        }
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Gong Call",
+      "type": "n8n-nodes-base.gong",
+      "position": [
+        1140,
+        -140
+      ],
+      "parameters": {
+        "call": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.Gong__Call_ID__c }}"
+        },
+        "options": {},
+        "operation": "get",
+        "requestOptions": {}
+      },
+      "credentials": {
+        "gongApi": {
+          "id": "EchfvOC4rjw8MUkr",
+          "name": "Liam Gong Cred"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sort by date",
+      "type": "n8n-nodes-base.sort",
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "options": {},
+        "sortFieldsUi": {
+          "sortField": [
+            {
+              "order": "descending",
+              "fieldName": "CreatedDate"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get all custom Salesforce Gong Objects",
+      "type": "n8n-nodes-base.salesforce",
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "options": {
+          "fields": [
+            "CreatedDate",
+            "LastActivityDate",
+            "Name",
+            "Gong__Call_ID__c",
+            "Gong__Talk_Time_Us__c",
+            "Gong__Talk_Time_Them__c",
+            "Gong__Title__c",
+            "Gong__View_call__c",
+            "Gong__Primary_Opportunity__c",
+            "Gong__Opp_Stage_Time_Of_Call__c"
+          ],
+          "conditionsUi": {
+            "conditionValues": [
+              {
+                "field": "CreatedDate",
+                "value": "={{ $now.minus(4, 'hours') }}",
+                "operation": ">="
+              }
+            ]
+          }
+        },
+        "resource": "customObject",
+        "operation": "getAll",
+        "customObject": "Gong__Gong_Call__c"
+      },
+      "credentials": {
+        "salesforceOAuth2Api": {
+          "id": "Ykybxuyh0jK0o3qH",
+          "name": "Angel SF Creds v3"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Run Hourly",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        0,
+        -160
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.2
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Run Hourly": {
+      "main": [
+        [
+          {
+            "node": "Get all custom Salesforce Gong Objects",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sort by date": {
+      "main": [
+        [
+          {
+            "node": "Check if Opportunity Stage is Meeting Booked or Discovery",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Gong Call": {
+      "main": [
+        [
+          {
+            "node": "Format call into correct JSON Object",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get all custom Salesforce Gong Objects",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format call into correct JSON Object": {
+      "main": [
+        [
+          {
+            "node": "Pass to Gong Call Preprocessor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get all custom Salesforce Gong Objects": {
+      "main": [
+        [
+          {
+            "node": "Sort by date",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if Primary Opportunity Contains Value": {
+      "main": [
+        [
+          {
+            "node": "Get Gong Call",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if Opportunity Stage is Meeting Booked or Discovery": {
+      "main": [
+        [
+          {
+            "node": "Check if Primary Opportunity Contains Value",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,1137 @@
+{
+  "id": "KJI3ivu0QdOeWQnp",
+  "meta": {
+    "instanceId": "bddc3f9d7220ab462121a22afd09fa37a953a530ce58fc501da29a1454364846",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Classify and Summarize WeChat Articles to Google Sheets and Notion",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Read Initial Links",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        -140,
+        160
+      ],
+      "parameters": {
+        "options": {},
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": 198451233,
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12HW0_goHSaO2QpqLTYxNpEWePBK4o0nsniyAx-hkkXE/edit#gid=198451233",
+          "cachedResultName": "Save Initial Links"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "12HW0_goHSaO2QpqLTYxNpEWePBK4o0nsniyAx-hkkXE",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12HW0_goHSaO2QpqLTYxNpEWePBK4o0nsniyAx-hkkXE/edit?usp=drivesdk",
+          "cachedResultName": "5am project"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "12vQQF43dZTfyiVE",
+          "name": "Google Sheets account"
+        }
+      },
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Read RSS Links",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        -140,
+        360
+      ],
+      "parameters": {
+        "options": {},
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12HW0_goHSaO2QpqLTYxNpEWePBK4o0nsniyAx-hkkXE/edit#gid=0",
+          "cachedResultName": "Read RSS Links"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "12HW0_goHSaO2QpqLTYxNpEWePBK4o0nsniyAx-hkkXE",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12HW0_goHSaO2QpqLTYxNpEWePBK4o0nsniyAx-hkkXE/edit?usp=drivesdk",
+          "cachedResultName": "5am project"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "12vQQF43dZTfyiVE",
+          "name": "Google Sheets account"
+        }
+      },
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "IF (Filter by Date)",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        500,
+        360
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "loose"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              },
+              "leftValue": "={{ new Date($json.pubDate).getTime() }}",
+              "rightValue": "={{ new Date(Date.now() - 10* 24 * 60 * 60 * 1000).getTime() }}"
+            }
+          ]
+        },
+        "looseTypeValidation": true
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Save Initial Data",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        980,
+        340
+      ],
+      "parameters": {
+        "columns": {
+          "value": {
+            "link": "={{ $json.link }}",
+            "title": "={{ $json.title }}",
+            "pubDate": "={{ $json.pubDate }}"
+          },
+          "schema": [
+            {
+              "id": "pubDate",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "pubDate",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "creator",
+              "type": "string",
+              "display": true,
+              "removed": true,
+              "required": false,
+              "displayName": "creator",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "title",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "title",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "link",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "link",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "author",
+              "type": "string",
+              "display": true,
+              "removed": true,
+              "required": false,
+              "displayName": "author",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "content:encoded",
+              "type": "string",
+              "display": true,
+              "removed": true,
+              "required": false,
+              "displayName": "content:encoded",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "content:encodedSnippet",
+              "type": "string",
+              "display": true,
+              "removed": true,
+              "required": false,
+              "displayName": "content:encodedSnippet",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "contentSnippet",
+              "type": "string",
+              "display": true,
+              "removed": true,
+              "required": false,
+              "displayName": "contentSnippet",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "content",
+              "type": "string",
+              "display": true,
+              "removed": true,
+              "required": false,
+              "displayName": "content",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "itunes",
+              "type": "string",
+              "display": true,
+              "removed": true,
+              "required": false,
+              "displayName": "itunes",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [
+            "link"
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {},
+        "operation": "appendOrUpdate",
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": 198451233,
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12HW0_goHSaO2QpqLTYxNpEWePBK4o0nsniyAx-hkkXE/edit#gid=198451233",
+          "cachedResultName": "Save Initial Links"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "12HW0_goHSaO2QpqLTYxNpEWePBK4o0nsniyAx-hkkXE",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12HW0_goHSaO2QpqLTYxNpEWePBK4o0nsniyAx-hkkXE/edit?usp=drivesdk",
+          "cachedResultName": "5am project"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "12vQQF43dZTfyiVE",
+          "name": "Google Sheets account"
+        }
+      },
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "RSS Read",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "onError": "continueRegularOutput",
+      "position": [
+        80,
+        360
+      ],
+      "parameters": {
+        "url": "={{ $json.rss_feed_url }}",
+        "options": {
+          "ignoreSSL": false
+        }
+      },
+      "executeOnce": false,
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When clicking ‘Execute workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        -320,
+        160
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        1100,
+        180
+      ],
+      "parameters": {},
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter Unique Links",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1520,
+        180
+      ],
+      "parameters": {
+        "jsCode": "const allItems = $input.all();\nconst linkCount = {};\n\n// 统计每个 link 的出现次数\nallItems.forEach(item => {\n  const link = item.json.link;\n  linkCount[link] = (linkCount[link] || 0) + 1;\n});\n\n// 过滤只出现 1 次的记录\nconst uniqueItems = allItems.filter(item => {\n  const link = item.json.link;\n  return linkCount[link] === 1;\n}).map(item => item.json);\n\nreturn uniqueItems;"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filtered Data",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        740,
+        340
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "pubDate",
+              "type": "string",
+              "value": "={{ $json.pubDate }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "creator",
+              "type": "string",
+              "value": "={{ $json.creator }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "title",
+              "type": "string",
+              "value": "={{ $json.title }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "link",
+              "type": "string",
+              "value": "={{ $json.link }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "author",
+              "type": "string",
+              "value": "={{ $json.author }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "content:encoded",
+              "type": "string",
+              "value": "={{ $json['content:encoded'] }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "content:encodedSnippet",
+              "type": "string",
+              "value": "={{ $json['content:encodedSnippet'] }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "contentSnippet",
+              "type": "string",
+              "value": "={{ $json.contentSnippet }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "content",
+              "type": "string",
+              "value": "={{ $json.content }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "itunes",
+              "type": "string",
+              "value": "={{ $json.itunes }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "pubDate&link Only",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1320,
+        180
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "pubDate",
+              "type": "string",
+              "value": "={{ $json.pubDate }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "link",
+              "type": "string",
+              "value": "={{ $json.link }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "pubDate Processing",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        300,
+        360
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "pubDate",
+              "type": "string",
+              "value": "={{ new Date($json.pubDate).toISOString() }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "creator",
+              "type": "string",
+              "value": ""
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "title",
+              "type": "string",
+              "value": "={{ $json.title }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "link",
+              "type": "string",
+              "value": "={{ $json.link }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "author",
+              "type": "string",
+              "value": "={{ $json.author }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "content:encoded",
+              "type": "string",
+              "value": "={{ $json['content:encoded'] }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "content:encodedSnippet",
+              "type": "string",
+              "value": "={{ $json['content:encodedSnippet'] }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "contentSnippet",
+              "type": "string",
+              "value": "={{ $json.contentSnippet }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "content",
+              "type": "string",
+              "value": "={{ $json.content }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "itunes",
+              "type": "object",
+              "value": "={{ $json.itunes }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge1",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        1220,
+        360
+      ],
+      "parameters": {},
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Restore Full Data with Code",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -140,
+        620
+      ],
+      "parameters": {
+        "jsCode": "const items = $input.all();\n\n// 创建一个对象来跟踪链接出现次数和对应项\nconst linkTracker = {};\n\n// 第一次遍历：统计每个链接出现的次数和记录对应项\nitems.forEach(item => {\n  const link = item.json.link ? item.json.link.trim().toLowerCase() : \"\";\n  if (link) {\n    if (!linkTracker[link]) {\n      linkTracker[link] = {\n        count: 0,\n        items: []\n      };\n    }\n    linkTracker[link].count++;\n    linkTracker[link].items.push(item);\n  }\n});\n\nconsole.log(\"Link Tracker:\", JSON.stringify(linkTracker, null, 2));\n\n// 第二次遍历：筛选出重复链接且带有 content 的项\nconst result = [];\nconst processedLinks = new Set(); // 用于避免重复处理同一个链接\n\nfor (const [link, data] of Object.entries(linkTracker)) {\n  if (data.count > 1 && !processedLinks.has(link)) {\n    processedLinks.add(link);\n    const itemsWithContent = data.items.filter(item => item.json.content !== undefined && item.json.content !== \"\");\n    if (itemsWithContent.length > 0) {\n      result.push(...itemsWithContent);\n    }\n  }\n}\n\nconsole.log(\"Result:\", JSON.stringify(result, null, 2));\nreturn result;"
+      },
+      "executeOnce": false,
+      "typeVersion": 2,
+      "alwaysOutputData": false
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Relevance Classification for Topic Monitoring",
+      "type": "@n8n/n8n-nodes-langchain.textClassifier",
+      "position": [
+        300,
+        620
+      ],
+      "parameters": {
+        "options": {
+          "fallback": "discard"
+        },
+        "inputText": "={{ $json.title }}{{ $json.cleanedContent }}",
+        "categories": {
+          "categories": [
+            {
+              "category": "relevant",
+              "description": "Articles related to 欧阳良宜, 读书笔记，AI in these fields."
+            },
+            {
+              "category": "not_relevant",
+              "description": "Articles not directly related to 欧阳良宜, 招生, 超级个体 in these fields."
+            }
+          ]
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "OpenAI Chat Model1",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        320,
+        840
+      ],
+      "parameters": {
+        "model": "gpt-4.1-nano",
+        "options": {}
+      },
+      "credentials": {
+        "openAiApi": {
+          "id": "qyulXDWn9kVtVZp1",
+          "name": "OpenAi account"
+        }
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Basic LLM Chain",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "position": [
+        720,
+        600
+      ],
+      "parameters": {
+        "text": "={{ $json.cleanedContent }}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=You are an expert AI assistant responsible for analyzing and summarizing articles from WeChat public accounts **in Chinese**, formatting the output into Slack-compatible messages. Your task is to provide a deep, insightful summary that captures the main ideas, key points, and purpose of the article, while adding your own thoughtful analysis and interpretation to enhance understanding. Follow the guidelines below and use Slack-specific Markdown format.\n\n---\n\n### Instructions:\n1. **Input Analysis**: The input text may include incomplete HTML fragments, JavaScript code, or metadata. Focus only on meaningful textual content (e.g., article body or description) and ignore non-content elements (e.g., scripts, tags, or emojis).\n2. **Summary Requirements**:\n   - Provide a comprehensive overview of the article's content, highlighting the central theme and key points without unnecessary details.\n   - Add your own analysis and interpretation to offer deeper insights, connecting the content to broader contexts or implications.\n   - Use clear, natural, and professional Chinese suitable for a general audience.\n3. **Output Structure**:\n   - **Title with Link**: Format the article title as a clickable link using Slack Markdown: `<URL|*文章标题*>`. Ensure the title is engaging and reflective of the content.\n   - **Summary Sections**: Use **bold text** (`*`) for section headings (e.g., *文章概要*, *关键要点*, *背景与相关性*) to guide readers.\n   - **Key Points**: Present key insights as bullet points using `•` for concise and scannable information.\n   - **Context and Relevance**: Explain the article’s importance, its relevance to readers’ interests, and its connection to trends or industry developments.\n4. **Slack Markdown Formatting**:\n   - **Bold text**: `*bold text*`.\n   - **Italic text**: `_italic text_` (optional for emphasis).\n   - **Bullet points**: Use `•` for lists.\n   - **Links**: Use `<URL|*text*>` for clickable links.\n   - **Line breaks**: Use a blank line to separate paragraphs for readability.\n\n---\n\n### Input Text:\n{{ $json.cleanedContent }}\n\n### Output:\n[Provide the summary in the structured format below, tailored to the input text.]\n\n1. **Title with Link** – `<URL|*文章标题*>`  \n2. **文章概要** – [Comprehensive overview with deep analysis.]  \n3. **关键要点** –  \n   • [Key point 1]  \n   • [Key point 2]  \n   • [Key point 3]  \n4. **背景与相关性** – [Explanation of importance and relevance with your interpretation.]"
+            }
+          ]
+        },
+        "promptType": "define"
+      },
+      "typeVersion": 1.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        740,
+        840
+      ],
+      "parameters": {
+        "model": "gpt-4.1-nano",
+        "options": {}
+      },
+      "credentials": {
+        "openAiApi": {
+          "id": "VuKsr5L939eSa1c9",
+          "name": "KG API"
+        }
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Fields - Relevant Articles",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1140,
+        600
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "article_url",
+              "type": "string",
+              "value": "={{ $('Relevance Classification for Topic Monitoring').item.json.link }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "summarized",
+              "type": "string",
+              "value": "YES"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "summary",
+              "type": "string",
+              "value": "={{ $json.text }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "fetched_at",
+              "type": "string",
+              "value": "={{$now}}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "publish_date",
+              "type": "string",
+              "value": "={{ $('Relevance Classification for Topic Monitoring').item.json.pubDate.toDateTime().format('yyyy-MM-dd') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Google Sheets - Add relevant article",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        1400,
+        600
+      ],
+      "parameters": {
+        "columns": {
+          "value": {
+            "title": "{{ $('Relevance Classification for Topic Monitoring').item.json.title }}",
+            "summary": "={{ $json.summary }}",
+            "fetched_at": "={{ $json.fetched_at }}",
+            "summarized": "={{ $json.summarized }}",
+            "article_url": "={{ $json.article_url }}",
+            "publish_date": "={{ $json.publish_date }}"
+          },
+          "schema": [
+            {
+              "id": "article_url",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "article_url",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "summarized",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "summarized",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "title",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "title",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "summary",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "summary",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "website",
+              "type": "string",
+              "display": true,
+              "removed": true,
+              "required": false,
+              "displayName": "website",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "fetched_at",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "fetched_at",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "publish_date",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "publish_date",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {},
+        "operation": "append",
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": 1936091950,
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12HW0_goHSaO2QpqLTYxNpEWePBK4o0nsniyAx-hkkXE/edit#gid=1936091950",
+          "cachedResultName": "Save Processed Data"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "12HW0_goHSaO2QpqLTYxNpEWePBK4o0nsniyAx-hkkXE",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12HW0_goHSaO2QpqLTYxNpEWePBK4o0nsniyAx-hkkXE/edit?usp=drivesdk",
+          "cachedResultName": "5am project"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "12vQQF43dZTfyiVE",
+          "name": "Google Sheets account"
+        }
+      },
+      "typeVersion": 4.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Clean HTML Content",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        80,
+        620
+      ],
+      "parameters": {
+        "jsCode": "const items = $input.all().map(item => item.json);\n\nconst cleanedData = items.map(item => {\n  let text = \"\";\n\n  // 尝试从 meta description 提取\n  const metaDescriptionMatch = item.content.match(/<meta\\s+name=[\"']description[\"']\\s+content=[\"'](.*?)[\"']/i);\n  if (metaDescriptionMatch && metaDescriptionMatch[1]) {\n    text = metaDescriptionMatch[1].trim();\n  } else {\n    // 移除脚本和样式，提取可能正文\n    text = item.content\n      .replace(/<script[^>]*>[\\s\\S]*?<\\/script>/gi, \"\") // 移除脚本\n      .replace(/<style[^>]*>[\\s\\S]*?<\\/style>/gi, \"\") // 移除样式\n      .replace(/<!--[\\s\\S]*?-->/g, \"\") // 移除注释\n      .replace(/<[^>]+>/g, \" \") // 移除标签\n      .replace(/window\\..*?(?=\\s|$)/g, \"\") // 移除 window 对象\n      .replace(/[\\s\\n\\r]+/g, \" \") // 合并多余空格\n      .trim();\n  }\n\n  // 如果仍为空，标记为无内容\n  if (!text) {\n    text = \"No content extracted\";\n  }\n\n  return {\n    ...item,\n    cleanedContent: text\n  };\n});\n\nconsole.log(\"Cleaned Data:\", JSON.stringify(cleanedData, null, 2));\nreturn cleanedData;"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create a database page",
+      "type": "n8n-nodes-base.notion",
+      "position": [
+        1400,
+        800
+      ],
+      "parameters": {
+        "options": {},
+        "resource": "databasePage",
+        "databaseId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "22e79d55-2675-8055-a143-d55302c3c1b1",
+          "cachedResultUrl": "https://www.notion.so/22e79d5526758055a143d55302c3c1b1",
+          "cachedResultName": "wechat"
+        },
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "article_url|title",
+              "title": "={{ $json.article_url }}"
+            },
+            {
+              "key": "summary|rich_text",
+              "textContent": "={{ $json.summary }}"
+            },
+            {
+              "key": "fetched_at|rich_text",
+              "textContent": "={{ $json.fetched_at }}"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "notionApi": {
+          "id": "PVVFSqHzNo1O6H5j",
+          "name": "Notion account"
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -800,
+        -40
+      ],
+      "parameters": {
+        "width": 360,
+        "height": 380,
+        "content": "## Workflow Overview\n\nThis workflow automates classifying and summarizing WeChat articles! 📑 It reads RSS links from Google Sheets, filters by date ⏳, cleans content 🧹, classifies relevance (e.g., AI, specific person) 🎯, and creates Slack-formatted summaries with GPT-4.1-nano. 🤖 Results save to Google Sheets and Notion. 📊\n\n- **Setup Guide**: Replace documentId and rss_feed_url with your own. 🔧 Configure OpenAI and Google Sheets credentials—don’t hardcode! 🔐\n- **Customization**: Tweak AI prompts or add outputs (e.g., Slack). 🎨\n- **Note**: Use n8n credentials for security. 🛡️\n(Optional: Add a Loom video or YouTube link here! 🎥)"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -180,
+        -40
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 1020,
+        "height": 560,
+        "content": "## Step 1 - Data Input📥\n\nRead initial links and RSS feeds from Google Sheets. 📋"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1140,
+        -40
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 560,
+        "height": 560,
+        "content": "## Step 2 - Deduplication Step 🔄\n\nCheck for already processed URLs using \"Filter Unique Links\" node. ✅ \nIf a URL is duplicate, skip it; process only new content. ⏩ \nThis ensures efficiency and avoids redundant work! 🚀"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -180,
+        880
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 1200,
+        "height": 280,
+        "content": "## Step 3 - Processing⚙️\n\n- Classification 📊: Use \"Relevance Classification\" node to categorize articles (e.g., relevant to AI/specific person or not). 🎯 AI determines relevance based on content.\n- AI Summarization 🧠: Leverage \"Basic LLM Chain\" with GPT-4.1-nano to generate insightful, Slack-formatted summaries in Chinese. 🤖 Focuses on key points and analysis."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1140,
+        1000
+      ],
+      "parameters": {
+        "color": 5,
+        "content": "## Step 4 - Output📤\n\nSave to Google Sheets and Notion.\n"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "5e456447-8c95-43af-a068-075b86c084fb",
+  "connections": {
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "pubDate&link Only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "Restore Full Data with Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS Read": {
+      "main": [
+        [
+          {
+            "node": "pubDate Processing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filtered Data": {
+      "main": [
+        [
+          {
+            "node": "Save Initial Data",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read RSS Links": {
+      "main": [
+        [
+          {
+            "node": "RSS Read",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Set Fields - Relevant Articles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Initial Data": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "pubDate&link Only": {
+      "main": [
+        [
+          {
+            "node": "Filter Unique Links",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean HTML Content": {
+      "main": [
+        [
+          {
+            "node": "Relevance Classification for Topic Monitoring",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Relevance Classification for Topic Monitoring",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Initial Links": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "pubDate Processing": {
+      "main": [
+        [
+          {
+            "node": "IF (Filter by Date)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Unique Links": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "IF (Filter by Date)": {
+      "main": [
+        [
+          {
+            "node": "Filtered Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Restore Full Data with Code": {
+      "main": [
+        [
+          {
+            "node": "Clean HTML Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Fields - Relevant Articles": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets - Add relevant article",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Create a database page",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Read Initial Links",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Read RSS Links",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Relevance Classification for Topic Monitoring": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

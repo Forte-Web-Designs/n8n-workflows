@@ -1,0 +1,1756 @@
+{
+  "id": "c5KEf1x6qMsdFPbT",
+  "meta": {
+    "instanceId": "26b813dbc9e6a5d4d0e9118e36933b8ffd29262f560a7abf71d40736214ae089"
+  },
+  "name": "Discover Hidden Website API Endpoints Using Regex and AI",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3080,
+        1820
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 800,
+        "height": 520,
+        "content": "# Validation tool: the AI agent self-evaluates and iteratively improves "
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        520
+      ],
+      "parameters": {
+        "color": 6,
+        "width": 1540,
+        "height": 420,
+        "content": "# 1. API Endpoints Extraction With a Predefined Regex  \n* Paste the **URL** of the target website into the **URL** field of the **Configuration** node.\n* Fetch the **HTML page** of the site and extract the **URLs of the JS files**.  \n* Keep relevant JS files with potential **API endpoints** (e.g. local, bundled, CDN sources). You can customise the logic to your needs: add or remove URL conditions.\n* Load JS content from kept URLs: convert references to JS files into properly formatted, complete URLs.\n* Apply predefined **regex** to extract API endpoints. \n* Keep JS files with enough URLs **(>4 endpoints)**. Assume that JS files with fewer URLs do not contain relevant API endpoints. Discard them to send only the necessary data to the LLM.\n* Clean up the extracted URLs by removing duplicated items. \n\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Auto-fixing Output Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserAutofixing",
+      "position": [
+        3320,
+        1500
+      ],
+      "parameters": {
+        "options": {}
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Start API Discovery",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        0,
+        980
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Configuration",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        180,
+        980
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "URL",
+              "type": "string",
+              "value": "<URL of the website i.e. https://example.com>"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "User-Agent",
+              "type": "string",
+              "value": "Mozilla/5.0 (compatible; API-Discovery-Bot/1.0)"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Fetch Website HTML",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        360,
+        980
+      ],
+      "parameters": {
+        "url": "={{ $json.URL }}",
+        "options": {
+          "timeout": 30000,
+          "redirect": {
+            "redirect": {}
+          },
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          },
+          "allowUnauthorizedCerts": true
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "={{ $json['User-Agent'] }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extract URLs of JS files",
+      "type": "n8n-nodes-base.html",
+      "position": [
+        540,
+        980
+      ],
+      "parameters": {
+        "options": {},
+        "operation": "extractHtmlContent",
+        "extractionValues": {
+          "values": [
+            {
+              "key": "JS URLs",
+              "attribute": "src",
+              "cssSelector": "script[src]",
+              "returnArray": true,
+              "returnValue": "attribute"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split URLs of JS files",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        720,
+        980
+      ],
+      "parameters": {
+        "options": {},
+        "fieldToSplitOut": "JS URLs"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Keep Relevant JS Files",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        900,
+        980
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "or",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json['JS URLs'].startsWith('/') || $json['JS URLs'].startsWith('./') }}",
+              "rightValue": true
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              },
+              "leftValue": "={{ $json['JS URLs'] }}",
+              "rightValue": "yimg"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              },
+              "leftValue": "={{ $json['JS URLs'] }}",
+              "rightValue": "={{ ($('Configuration').first().json.URL).extractDomain() }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              },
+              "leftValue": "={{ $json['JS URLs'] }}",
+              "rightValue": "/build/"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              },
+              "leftValue": "={{ $json['JS URLs'] }}",
+              "rightValue": "/dist/"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              },
+              "leftValue": "={{ $json['JS URLs'] }}",
+              "rightValue": "bundle"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              },
+              "leftValue": "={{ $json['JS URLs'].extractDomain() }}",
+              "rightValue": "cdn"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "startsWith"
+              },
+              "leftValue": "={{ $json['JS URLs'] }}",
+              "rightValue": "/dist"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              },
+              "leftValue": "={{ $json['JS URLs'] }}",
+              "rightValue": "/frontend/"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              },
+              "leftValue": "={{ $json['JS URLs'] }}",
+              "rightValue": "/packages/"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Fetch JS Content",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1080,
+        980
+      ],
+      "parameters": {
+        "url": "={{ !!$json['JS URLs'].extractDomain() ? $json['JS URLs'].replace(/^\\/\\//, 'https://') : ($('Configuration').first().json.URL+'/'+$json['JS URLs']).replaceAll(/(?<!:)\\/\\//g,'/').replaceAll(/(?<!:)\\/\\//g,'/') }}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 1
+            }
+          },
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extract API Endpoints",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1260,
+        980
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Endpoints",
+              "type": "array",
+              "value": "={{ [...$json.data.replace(/\\\\u002[Ff]/g, '/').matchAll(/(?:[\"'`])((?:https?:\\/\\/[^\\/\\s\"'`]+)?\\/[^\\s\"'`]*?)(?:[\"'`])/g)].map(m => m[1].split('?')[0].replace(/\\/\\*+$/, '')).filter(url => url.includes('/') && url.length > 2 && !url.match(/\\.(js|css|png|jpg|gif|svg|ico)$/i)) }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "JS",
+              "type": "boolean",
+              "value": true
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Source",
+              "type": "string",
+              "value": "={{ $('Split URLs of JS files').item.json['JS URLs'] }}"
+            }
+          ]
+        },
+        "includeOtherFields": true
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check Endpoints Count",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1440,
+        980
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              },
+              "leftValue": "={{ $json.Endpoints.length }}",
+              "rightValue": 4
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Endpoints",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        1640,
+        980
+      ],
+      "parameters": {
+        "include": "selectedOtherFields",
+        "options": {},
+        "fieldToSplitOut": "Endpoints",
+        "fieldsToInclude": "JS, Source"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Remove Duplicates",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "position": [
+        1800,
+        980
+      ],
+      "parameters": {
+        "options": {}
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "AI Endpoints Analysis",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1820,
+        1160
+      ],
+      "parameters": {
+        "url": "https://openrouter.ai/api/v1/chat/completions",
+        "method": "POST",
+        "options": {
+          "timeout": 1000000,
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 30000
+            }
+          }
+        },
+        "jsonBody": "={\n  \"model\": \"google/gemini-2.5-pro-preview\",\n   \"temperature\": 0.1,\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"Here is a JS file of the webseite. Please help me to discover API endpoints of the webseite. Look thouroughly at the provided JS code, identify all API endpoints and create a short summary for each one. Specify the methods for each API endpoint.\"\n    },{\n      \"role\": \"user\",\n      \"content\": {{ JSON.stringify($json.data) }}\n    }\n  ]\n}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openRouterApi"
+      },
+      "credentials": {
+        "openRouterApi": {
+          "id": "r1DY63sclH2QsDBK",
+          "name": "OpenRouter account"
+        }
+      },
+      "retryOnFail": true,
+      "typeVersion": 4.2,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Add Source Metadata",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        2000,
+        1160
+      ],
+      "parameters": {
+        "options": {
+          "stripBinary": true
+        },
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Source",
+              "type": "string",
+              "value": "={{ $('Reference for Source Metadata').item.json.Source }}"
+            }
+          ]
+        },
+        "includeOtherFields": true
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Reference for Source Metadata",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        1640,
+        1160
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Process Each Analyzed File",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        1640,
+        1480
+      ],
+      "parameters": {
+        "options": {}
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Format AI Results",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1820,
+        1480
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Filename",
+              "type": "string",
+              "value": "=file{{$node[\"Process Each Analyzed File\"].context[\"currentRunIndex\"].toString().padStart(2, '0');}}.txt"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Source",
+              "type": "string",
+              "value": "={{ $json.Source }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "choices[0].message.content",
+              "type": "string",
+              "value": "={{ $json?.choices[0]?.message?.content || $json?.choices[0]?.message?.reasoning }}"
+            }
+          ]
+        },
+        "includeOtherFields": true
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Prepare Endpoints File(s)",
+      "type": "n8n-nodes-base.convertToFile",
+      "position": [
+        2000,
+        1480
+      ],
+      "parameters": {
+        "options": {
+          "fileName": "={{ $json.Filename }}"
+        },
+        "operation": "toText",
+        "sourceProperty": "choices[0].message.content",
+        "binaryPropertyName": "=data"
+      },
+      "typeVersion": 1.1,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Save Endpoints File(s)",
+      "type": "n8n-nodes-base.readWriteFile",
+      "position": [
+        2180,
+        1480
+      ],
+      "parameters": {
+        "options": {},
+        "fileName": "={{ $binary.data.fileName }}",
+        "operation": "write"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Pass File Name, No Binary",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        2000,
+        1340
+      ],
+      "parameters": {
+        "options": {
+          "stripBinary": true
+        },
+        "assignments": {
+          "assignments": []
+        },
+        "includeOtherFields": true
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge AI Analysis & File Name",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        2320,
+        1260
+      ],
+      "parameters": {
+        "mode": "combine",
+        "options": {},
+        "combineBy": "combineByPosition"
+      },
+      "typeVersion": 3.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Endpoints Regex With AI",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        3280,
+        1260
+      ],
+      "parameters": {
+        "text": "=Here is the file name: {{ $json.fileName }}\n\nHere is the report:\n~~~~\n{{ $json.choices[0].message.content }}\n~~~~",
+        "options": {
+          "maxIterations": 4,
+          "systemMessage": "You are a helpful assistant. You will receive a report with a description of a hidden API. Your task is to generate a regex in a form of n8n expression. This regex should ONLY extract a clean endpoint URL, mentioned in the source file. Use tool to check the validity of the expression. \n\nSEARCH FOR THESE PATTERNS:\n1. /api/ endpoints: '/api/users', '/api/v1/data'\n2. Versioned paths: '/v1/', '/v2/', '/v3/', '/v9/'  \n3. Combined: '/api/v1/', '/api/v2/', '/api/v9/'\n4. Dynamic construction: '/api/' + version + '/users'\n5. Template literals: `/api/v${version}/data`\n6. Object properties: endpoints.v1.users, api.v2.messages\n\nHere is a regex which extracts endpoints from all report files. Use it as an example:\n\n{{ [...$json.data.replace(/\\\\u002[Ff]/g, '/').matchAll(/(?:[\"'`])((?:https?:\\/\\/[^\\/\\s\"'`]+)?\\/[^\\s\"'`]*?)(?:[\"'`])/g)].map(m => m[1].split('?')[0].replace(/\\/\\*+$/, '')).filter(url => url.includes('/') && url.length > 2 && !url.match(/\\.(js|css|png|jpg|gif|svg|ico)$/i)) }}\n\nGenerate expressions for ALL report files. "
+        },
+        "promptType": "define",
+        "hasOutputParser": true
+      },
+      "typeVersion": 1.9
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Regex Generation LLM",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "position": [
+        3160,
+        1560
+      ],
+      "parameters": {
+        "model": "anthropic/claude-3.7-sonnet",
+        "options": {
+          "timeout": 3600000,
+          "temperature": 0.2
+        }
+      },
+      "credentials": {
+        "openRouterApi": {
+          "id": "r1DY63sclH2QsDBK",
+          "name": "OpenRouter account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Validate LLM Regex",
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "position": [
+        3620,
+        1480
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $workflow.id }}",
+          "cachedResultName": "={{ $workflow.id }}"
+        },
+        "workflowInputs": {
+          "value": {
+            "Filename": "={{ $fromAI('Filename', `from the user prompt`, 'string') }}",
+            "query.n8nexpression": "={{ $fromAI('n8nexpression', `valid n8n expression with regex. example: \\{\\{ $json.data.match([PUT REGEX HERE])\\}\\}`, 'string') }}"
+          },
+          "schema": [
+            {
+              "id": "query.n8nexpression",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "query.n8nexpression",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Filename",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "Filename",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [
+            "query.n8nexpression"
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Parse AI Regex Output",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        3480,
+        1680
+      ],
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n\t\"type\": \"object\",\n\t\"properties\": {\n\t\t\"n8nexpression\": {\n\t\t\t\"type\": \"A valid regex to extract clean API endpoints. Example {{ $json.data.match([PUT REGEX HERE])}}\"\n\t\t}\n\t}\n}"
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Regex Validation Start",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "position": [
+        3140,
+        2040
+      ],
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "query.n8nexpression"
+            },
+            {
+              "name": "Filename"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Load Reference Endpoints",
+      "type": "n8n-nodes-base.readWriteFile",
+      "position": [
+        3380,
+        1940
+      ],
+      "parameters": {
+        "options": {},
+        "fileSelector": "={{ $json.Filename }}"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extract Endpoints File Text",
+      "type": "n8n-nodes-base.extractFromFile",
+      "position": [
+        3600,
+        1940
+      ],
+      "parameters": {
+        "options": {},
+        "operation": "text"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge Regex, File Name & Reference Endpoints",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        3400,
+        2160
+      ],
+      "parameters": {
+        "mode": "combine",
+        "options": {},
+        "combineBy": "combineByPosition"
+      },
+      "typeVersion": 3.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Evaluate LLM Regex",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        3620,
+        2160
+      ],
+      "parameters": {
+        "include": "except",
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Evaluation results",
+              "type": "string",
+              "value": "={{ $evaluateExpression($json['query.n8nexpression']) }}"
+            }
+          ]
+        },
+        "excludeFields": "data",
+        "includeOtherFields": true
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge Initial AI Analysis & AI Agent Output",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        3740,
+        1140
+      ],
+      "parameters": {
+        "mode": "combine",
+        "options": {},
+        "combineBy": "combineByPosition"
+      },
+      "typeVersion": 3.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Prepare Data for Regex Extraction",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        3940,
+        1140
+      ],
+      "parameters": {
+        "include": "selected",
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "data",
+              "type": "string",
+              "value": "={{ $json.choices[0].message.content }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "output.n8nexpression",
+              "type": "string",
+              "value": "={{ !!$json?.output?.n8nexpression ? $json?.output?.n8nexpression : \"\" }}"
+            }
+          ]
+        },
+        "includeFields": "output, fileName, Source",
+        "includeOtherFields": true
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Execute LLM Regex",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        4120,
+        1140
+      ],
+      "parameters": {
+        "include": "selected",
+        "options": {
+          "ignoreConversionErrors": true
+        },
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Endpoints",
+              "type": "array",
+              "value": "={{ $evaluateExpression($json.output.n8nexpression) }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "LLM",
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        },
+        "includeFields": "fileName, Source",
+        "includeOtherFields": true
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split LLM-extracted Endpoints",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        4300,
+        1140
+      ],
+      "parameters": {
+        "include": "selectedOtherFields",
+        "options": {},
+        "fieldToSplitOut": "Endpoints",
+        "fieldsToInclude": "LLM, fileName, Source"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Remove LLM Endpoints Duplicates",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "position": [
+        4500,
+        1140
+      ],
+      "parameters": {
+        "options": {}
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge Original And LLM Endpoints",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        5000,
+        1120
+      ],
+      "parameters": {
+        "mode": "combine",
+        "options": {},
+        "joinMode": "keepEverything",
+        "fieldsToMatchString": "Endpoints, Source"
+      },
+      "typeVersion": 3.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Final Merge with Enriched File Name",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        5200,
+        1120
+      ],
+      "parameters": {
+        "mode": "combine",
+        "options": {
+          "clashHandling": {
+            "values": {
+              "resolveClash": "preferLast",
+              "overrideEmpty": true
+            }
+          },
+          "multipleMatches": "all"
+        },
+        "joinMode": "enrichInput1",
+        "fieldsToMatchString": "Source"
+      },
+      "typeVersion": 3.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sort Merged Endpoints",
+      "type": "n8n-nodes-base.sort",
+      "position": [
+        5400,
+        1120
+      ],
+      "parameters": {
+        "options": {},
+        "sortFieldsUi": {
+          "sortField": [
+            {
+              "fieldName": "fileName"
+            },
+            {
+              "fieldName": "Endpoints"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Reorder Output Fields",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        5580,
+        1120
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Endpoints",
+              "type": "string",
+              "value": "={{ $json.Endpoints }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "JS",
+              "type": "string",
+              "value": "={{ $json.JS }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Source",
+              "type": "string",
+              "value": "={{ $json.Source }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "fileName",
+              "type": "string",
+              "value": "={{ $json.fileName }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "LLM",
+              "type": "string",
+              "value": "={{ $json.LLM }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Export Comparison Results To Excel",
+      "type": "n8n-nodes-base.convertToFile",
+      "position": [
+        5760,
+        1120
+      ],
+      "parameters": {
+        "options": {
+          "fileName": "api_comparison.xlsx",
+          "headerRow": true
+        },
+        "operation": "xlsx"
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Prepare Source & File Name for Merge",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "position": [
+        5200,
+        1280
+      ],
+      "parameters": {
+        "compare": "selectedFields",
+        "options": {
+          "removeOtherFields": true
+        },
+        "fieldsToCompare": "Source, fileName"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 1540,
+        "height": 520,
+        "content": "# The workflow helps to automatically find hidden API endpoints in web platforms that don't provide public APIs by analysing their JavaScript code.\n ## Modern web applications often use internal API endpoints for frontend-backend communication but don't provide them as documented public APIs. These endpoints are often embedded in JavaScript files and can be extracted for different use cases. When none or few relevant endpoints can be identified, we can still understand the site architecture, routing patterns and internal organisation. \n\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        20,
+        760
+      ],
+      "parameters": {
+        "width": 760,
+        "height": 140,
+        "content": "## Regex extracts all URL-like strings with API-focused filtering\n* Scans the code of each JS file for quoted URL strings\n* Captures relative, absolute URLs & internal routes\n* **Excludes:** static files (.js, .css, .png, .jpg, etc.), short strings (< 3 characters), non-path strings (without '/')\n* Cleans URLs (removes query parameters, slashes)"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        20,
+        220
+      ],
+      "parameters": {
+        "width": 760,
+        "height": 140,
+        "content": "## The workflow is best suited for:\n* Knockout.js & Next.js/Nuxt.js applications with embedded API calls \n* SPA platforms that use fetch/axios to communicate with the backend\n* Modern web apps with bundled JavaScript containing endpoint strings\n* Platforms that using standard patterns (/api/, /v*, internal routes, etc.)"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note7",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        780,
+        220
+      ],
+      "parameters": {
+        "width": 740,
+        "height": 140,
+        "content": "## The workflow may not be suited for:\n* Dynamically generated endpoints (runtime build)\n* WebSocket only communication without REST endpoints\n* Fully obfuscated code\n* Server-side only architecture with no client-side API calls "
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note8",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        500,
+        380
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 580,
+        "height": 120,
+        "content": "## Requirements:\n* The target platform must embed API endpoints in JS as string literals \n* JS files must be accessible and not heavily obfuscated\n* The platform must use standard endpoint patterns (/api/, versioned paths, etc.)"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note9",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2140,
+        140
+      ],
+      "parameters": {
+        "width": 1540,
+        "height": 800,
+        "content": "# 2. AI-supported API Endpoints Extraction  \n\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2160,
+        460
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 700,
+        "content": "## Stage 2. LLM Regex Generation\n* Feed the analysis results from the 1st LLM to the 2nd LLM via the **Tools Agent**.\n* By default, **Claude 3.7 Sonnet** is used to generate regex.\n* The LLM creates custom regexes based on the analysis of each AI JS file using the Agent's system prompt.  "
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2160,
+        640
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 700,
+        "height": 260,
+        "content": "## Stage 3. LLM Regex Validation \n* The **Agent** calls the **Validation tool** which checks the LLM regex accuracy. \n* The **Validation tool** calls a sub-workflow to test the LLM regex against the reference endpoint files prepared by the 1st LLM.\n* The **Validation tool** extracts the endpoints from the reference file using the LLM regex and sends the evaluation results back to the **Agent**.\n* The **Agent** compares the LLM regex evaluation results with the incoming data from the 1st LLM. \n* If the results do not match, the LLM creates a new regex and the Agent repeats the validation process.  \n* The **Agent** can iterate up to 4 times till it finds the optimal regex. "
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note10",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2160,
+        240
+      ],
+      "parameters": {
+        "color": 6,
+        "width": 700,
+        "height": 200,
+        "content": "## Stage 1. Initial AI Analysis\n* Send JS file content to **LLM** via the **OpenRouter API**.\n* LLM performs a comprehensive JS code analysis for each kept file to identify API endpoints with detailed descriptions, HTTP methods and query parameters. The default LLM is **Gemini 2.5 Pro-Preview**. You can specify a different model available through the OpenRouter API in the JSON body of the **HTTP Request node**.\n* **Loop Over Items** node saves the analysis result on the n8n instance drive one by one. This is necessary for the subsequent step when the **AI agent** validates the regex using the **Tool** node.\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note11",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3060,
+        240
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 520,
+        "height": 180,
+        "content": "## Warning!\n* The **Agent** does not generate regex in 100% of situations. Sometimes it gives the message **‘The Agent stopped due to max iterations’** or creates a regex which does not retrieve the relevant endpoints. \n* For these situations, we have the results of a fixed predefined regex and a detailed description of each API endpoint found by the 1st LLM.   "
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note13",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2900,
+        740
+      ],
+      "parameters": {
+        "color": 6,
+        "width": 760,
+        "content": "## Stage 4. LLM Regex Execution\n* After the **Agent** node, merge the results of the 1st LLM and the **Agent** output. \n* Execute a final LLM regex on the output of the 1st LLM similar to how the **Validation tool** did it.\n* Remove duplicates and clean up extracted endpoints."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note12",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        5000,
+        760
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 860,
+        "height": 200,
+        "content": "# Final comparison \n* Combine endpoints from both extraction approaches (predefined regex + LLM extraction).\n* Add filename references to the combined result.\n* Sort and organise results for side-by-side comparison.\n* Export merged comparison results to .xlsx."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note15",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        1160
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 1540,
+        "height": 500,
+        "content": "\n\n\n\n\n\n\n* https://www.sofaconcerts.org (**Knockout.js framework**). A music booking platform and starting point for this workflow. The **Google AI Studio** model helped define **most relevant endpoints** for automating booking communication between the platform and Slack: login, cookie session extension, fetching full event details, event ID and full dialog history endpoints. One endpoint for sending messages back to the platform as well as a detailed request format had to be explored using the **Network Tab in the Dev Tools** console.\n\n* https://bandcamp.com (**Knockout.js framework**). Found **20+ API endpoints**, some working without authentication, e.g. https://bandcamp.com/api/salesfeed/1/get_initial. **Warning:** in this example, due to inconsistent model results, had to manually upload LLM analysis results before sending them to the **Agent**. \n\n* https://www.otto.de (backend is written in **Rust**, frontend is likely custom). Discovered **search autocomplete API endpoint** that allows exploration of product categories and specific items sold on the platform. \n\n* https://www.airbnb.com (complex **React**-based architecture). Found over **500** URL strings with dozens of potential API endpoints. The workflow makes it much faster to understand the sophisticated structure of the platform by analyzing the code of JS files.   \n\n* https://www.jameda.de (**FOSJsRoutingBundle in Symfony**). Found several **ajax endpoints** for general information on specific doctors and their available time slots, e.g. https://www.jameda.de/ajax/doctor/slots-from-nearest-day/392937. To learn how to make requests, review the JS file + page source code for the required ID values. E.g. 327423 in the example URL is the code for a specific doctor.\n\n* https://www.espn.co.uk (**jQuery/Bootstrap** with **Node.js** components). Identified over **300** URL strings, some matching API endpoints listed on **GitHub:** https://gist.github.com/akeaswaran/b48b02f1c94f873c6655e7129910fc3b. LLM analysis revealed several fan API endpoints. "
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note14",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        1160
+      ],
+      "parameters": {
+        "height": 80,
+        "content": "# Examples: "
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Insufficient Endpoints",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        1640,
+        800
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "89d2f3db-d155-489b-bcf0-459a75fc4feb",
+  "connections": {
+    "Configuration": {
+      "main": [
+        [
+          {
+            "node": "Fetch Website HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Endpoints": {
+      "main": [
+        [
+          {
+            "node": "Remove Duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch JS Content": {
+      "main": [
+        [
+          {
+            "node": "Extract API Endpoints",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute LLM Regex": {
+      "main": [
+        [
+          {
+            "node": "Split LLM-extracted Endpoints",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format AI Results": {
+      "main": [
+        [
+          {
+            "node": "Prepare Endpoints File(s)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove Duplicates": {
+      "main": [
+        [
+          {
+            "node": "Merge Original And LLM Endpoints",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Website HTML": {
+      "main": [
+        [
+          {
+            "node": "Extract URLs of JS files",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate LLM Regex": {
+      "ai_tool": [
+        [
+          {
+            "node": "Create Endpoints Regex With AI",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Source Metadata": {
+      "main": [
+        [
+          {
+            "node": "Process Each Analyzed File",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge AI Analysis & File Name",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Start API Discovery": {
+      "main": [
+        [
+          {
+            "node": "Configuration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Regex Generation LLM": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Create Endpoints Regex With AI",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Auto-fixing Output Parser",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Endpoints Analysis": {
+      "main": [
+        [
+          {
+            "node": "Add Source Metadata",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Endpoints Count": {
+      "main": [
+        [
+          {
+            "node": "Split Endpoints",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Reference for Source Metadata",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Insufficient Endpoints",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract API Endpoints": {
+      "main": [
+        [
+          {
+            "node": "Check Endpoints Count",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse AI Regex Output": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Auto-fixing Output Parser",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reorder Output Fields": {
+      "main": [
+        [
+          {
+            "node": "Export Comparison Results To Excel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sort Merged Endpoints": {
+      "main": [
+        [
+          {
+            "node": "Reorder Output Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep Relevant JS Files": {
+      "main": [
+        [
+          {
+            "node": "Fetch JS Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Regex Validation Start": {
+      "main": [
+        [
+          {
+            "node": "Load Reference Endpoints",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge Regex, File Name & Reference Endpoints",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Save Endpoints File(s)": {
+      "main": [
+        [
+          {
+            "node": "Process Each Analyzed File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split URLs of JS files": {
+      "main": [
+        [
+          {
+            "node": "Keep Relevant JS Files",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract URLs of JS files": {
+      "main": [
+        [
+          {
+            "node": "Split URLs of JS files",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load Reference Endpoints": {
+      "main": [
+        [
+          {
+            "node": "Extract Endpoints File Text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Auto-fixing Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Create Endpoints Regex With AI",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pass File Name, No Binary": {
+      "main": [
+        [
+          {
+            "node": "Merge AI Analysis & File Name",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Endpoints File(s)": {
+      "main": [
+        [
+          {
+            "node": "Save Endpoints File(s)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process Each Analyzed File": {
+      "main": [
+        [
+          {
+            "node": "Pass File Name, No Binary",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Format AI Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Endpoints File Text": {
+      "main": [
+        [
+          {
+            "node": "Merge Regex, File Name & Reference Endpoints",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge AI Analysis & File Name": {
+      "main": [
+        [
+          {
+            "node": "Merge Initial AI Analysis & AI Agent Output",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Create Endpoints Regex With AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reference for Source Metadata": {
+      "main": [
+        [
+          {
+            "node": "AI Endpoints Analysis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split LLM-extracted Endpoints": {
+      "main": [
+        [
+          {
+            "node": "Remove LLM Endpoints Duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Endpoints Regex With AI": {
+      "main": [
+        [
+          {
+            "node": "Merge Initial AI Analysis & AI Agent Output",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Remove LLM Endpoints Duplicates": {
+      "main": [
+        [
+          {
+            "node": "Merge Original And LLM Endpoints",
+            "type": "main",
+            "index": 1
+          },
+          {
+            "node": "Prepare Source & File Name for Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Original And LLM Endpoints": {
+      "main": [
+        [
+          {
+            "node": "Final Merge with Enriched File Name",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Data for Regex Extraction": {
+      "main": [
+        [
+          {
+            "node": "Execute LLM Regex",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Final Merge with Enriched File Name": {
+      "main": [
+        [
+          {
+            "node": "Sort Merged Endpoints",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Source & File Name for Merge": {
+      "main": [
+        [
+          {
+            "node": "Final Merge with Enriched File Name",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge Initial AI Analysis & AI Agent Output": {
+      "main": [
+        [
+          {
+            "node": "Prepare Data for Regex Extraction",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Regex, File Name & Reference Endpoints": {
+      "main": [
+        [
+          {
+            "node": "Evaluate LLM Regex",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

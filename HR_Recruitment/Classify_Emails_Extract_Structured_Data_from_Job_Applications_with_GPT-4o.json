@@ -1,0 +1,306 @@
+{
+  "id": "39KuujB1fbOvx8Al",
+  "meta": {
+    "instanceId": "0a5638e14e0c728ef975d18d109cfb41edae575e3d911724f4f1eccde06a729f"
+  },
+  "name": "OpenAI e-mail classification - application",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Email trigger",
+      "type": "n8n-nodes-base.emailReadImap",
+      "position": [
+        -440,
+        120
+      ],
+      "parameters": {
+        "format": "resolved",
+        "options": {},
+        "postProcessAction": "nothing",
+        "dataPropertyAttachmentsPrefixName": "attachment"
+      },
+      "credentials": {
+        "imap": {
+          "id": "il5dS1iQxJvOMWbE",
+          "name": "IMAP account"
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "height": 200,
+        "content": "### Change or add any category you want\nEach category can be assigned it's own specific workflow"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Classify email",
+      "type": "@n8n/n8n-nodes-langchain.textClassifier",
+      "position": [
+        0,
+        120
+      ],
+      "parameters": {
+        "options": {},
+        "inputText": "={{ $('Email trigger').first().json.text }}\n\nattachment:\n{{ $('Extract data from attachment').first().json.text }}\n",
+        "categories": {
+          "categories": [
+            {
+              "category": "job_application",
+              "description": "for job applications"
+            },
+            {
+              "category": "inbound_lead",
+              "description": "for sales inquiries or requests for more information about our products/services"
+            },
+            {
+              "category": "invoice",
+              "description": "for invoices"
+            },
+            {
+              "category": "other",
+              "description": "for all other sorts of emails"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extract variables - email & attachment",
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "position": [
+        440,
+        20
+      ],
+      "parameters": {
+        "text": "={{ $('Email trigger').first().json.text }}\n\nResume:\n{{ $('Extract data from attachment').first().json.text }}\n",
+        "options": {},
+        "attributes": {
+          "attributes": [
+            {
+              "name": "first_name",
+              "description": "first name of the applicant"
+            },
+            {
+              "name": "last_name",
+              "description": "last name of the applicant"
+            },
+            {
+              "name": "age",
+              "description": "age of the applicant"
+            },
+            {
+              "name": "residence",
+              "description": "residence of the applicant"
+            },
+            {
+              "name": "study",
+              "description": "relevant completed study of the applicant"
+            },
+            {
+              "name": "work_experience",
+              "description": "relevant work experience of the applicant"
+            },
+            {
+              "name": "personal_character",
+              "description": "personal characteristics of the applicant"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extract data from attachment",
+      "type": "n8n-nodes-base.extractFromFile",
+      "onError": "continueRegularOutput",
+      "position": [
+        -220,
+        120
+      ],
+      "parameters": {
+        "options": {},
+        "operation": "pdf",
+        "binaryPropertyName": "attachment0"
+      },
+      "typeVersion": 1,
+      "alwaysOutputData": false
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "OpenAI Chat Model 2",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        660,
+        200
+      ],
+      "parameters": {
+        "model": "gpt-4o",
+        "options": {}
+      },
+      "credentials": {
+        "openAiApi": {
+          "id": "by5xbXU1Yz36JahE",
+          "name": "OpenAi account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        100,
+        320
+      ],
+      "parameters": {
+        "model": "gpt-4o",
+        "options": {}
+      },
+      "credentials": {
+        "openAiApi": {
+          "id": "by5xbXU1Yz36JahE",
+          "name": "OpenAi account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Workflow 2",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        440,
+        180
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Workflow 3",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        600,
+        360
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "workflow 4",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        440,
+        360
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "errorWorkflow": "rkMQmtrfcSF3XpMF",
+    "executionOrder": "v1"
+  },
+  "versionId": "28448ab7-6d45-41df-9de3-aad0e187edc5",
+  "connections": {
+    "Email trigger": {
+      "main": [
+        [
+          {
+            "node": "Extract data from attachment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify email": {
+      "main": [
+        [
+          {
+            "node": "Extract variables - email & attachment",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Workflow 2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Workflow 3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "workflow 4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Classify email",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model 2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Extract variables - email & attachment",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract data from attachment": {
+      "main": [
+        [
+          {
+            "node": "Classify email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract variables - email & attachment": {
+      "main": [
+        []
+      ]
+    }
+  }
+}

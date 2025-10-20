@@ -1,0 +1,322 @@
+{
+  "meta": {
+    "instanceId": "041bccf206a3546a759ec4c0a3bf1256e62051945bb270c48f91f3acb13dc080"
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        340,
+        -260
+      ],
+      "parameters": {
+        "width": 747,
+        "height": 428,
+        "content": "## Purpose \nTo verify the mailing address for new contacts in Groundhogg CRM. \n\nWhenever I add a new contact to Groundhogg CRM, I run this automation to ensure I have a valid mailing address. It also helps me check for misspellings if the contact address was manually entered.\n\nQuick Video Overview:\n\nhttps://www.youtube.com/watch?v=nrV0P0Yz8FI"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1480,
+        -180
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 561.9462602626872,
+        "height": 763,
+        "content": "Update Groundhogg CRM to indicate if the address is deliverable.\n\nPossible Options: \n- Add Tag\n- Add Note\n- Start Automation\n- Update a Field\n\nFor Deliverable Addresses - I apply a tag that the address was verified.\n\nFor Non Deliverable Addresses - I apply a tag, which triggers an automation for my team to manually verify the address. You could also trigger an automation to reach out to the contact to verify their address.\n\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        520,
+        200
+      ],
+      "parameters": {
+        "color": 4,
+        "height": 339,
+        "content": "Receive a webhook from your CRM with the contact address fields"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Address Fields",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        840,
+        280
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "address",
+              "type": "string",
+              "value": "={{ $json.address }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "address2",
+              "type": "string",
+              "value": ""
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "city",
+              "type": "string",
+              "value": "={{ $json.city }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "state",
+              "type": "string",
+              "value": "={{ $json.state }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "zip",
+              "type": "string",
+              "value": "={{ $json.zip_code }}"
+            }
+          ]
+        },
+        "includeOtherFields": true
+      },
+      "typeVersion": 3.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1000,
+        480
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 430,
+        "height": 216,
+        "content": "1. Create an Account a LOB.com\n2. Create API Key (https://help.lob.com/account-management/api-keys)\n3. Update Node with your Credentials (Basic Auth)"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "CRM Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        600,
+        280
+      ],
+      "webhookId": "a2df5279-0c49-49c1-83a3-cb1179930e91",
+      "parameters": {
+        "path": "727deb6f-9d10-4492-92e6-38f3292510b0",
+        "options": {},
+        "httpMethod": "POST"
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Update Groundhogg - Deliverable",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1800,
+        140
+      ],
+      "parameters": {
+        "url": "=webhook listener from Groundhogg funnel",
+        "method": "POST",
+        "options": {},
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "tag",
+              "value": "Mailing Address Deliverable"
+            },
+            {
+              "name": "id",
+              "value": "={{ $('CRM Webhook Trigger').item.json.id }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Update Groundhogg - NOT Deliverable",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1800,
+        360
+      ],
+      "parameters": {
+        "url": "=webhook listener from Groundhogg funnel",
+        "method": "POST",
+        "options": {},
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "tag",
+              "value": "Mailing Address NOT Deliverable"
+            },
+            {
+              "name": "id",
+              "value": "={{ $('CRM Webhook Trigger').item.json.id }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Address Verification",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1140,
+        280
+      ],
+      "parameters": {
+        "url": "https://api.lob.com/v1/us_verifications",
+        "method": "POST",
+        "options": {},
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "primary_line",
+              "value": "={{ $json.address }}"
+            },
+            {
+              "name": "secondary_line",
+              "value": "={{ $json.address2 }}"
+            },
+            {
+              "name": "city",
+              "value": "={{ $json.city }}"
+            },
+            {
+              "name": "state",
+              "value": "={{ $json.state }}"
+            },
+            {
+              "name": "zip_code",
+              "value": "={{ $json.zip_code }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Switch",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        1500,
+        280
+      ],
+      "parameters": {
+        "rules": {
+          "rules": [
+            {
+              "value2": "=deliverable",
+              "outputKey": "deliverable"
+            },
+            {
+              "value2": "deliverable",
+              "operation": "notEqual",
+              "outputKey": "NOT deliverable"
+            }
+          ]
+        },
+        "value1": "={{ $json.deliverability }}",
+        "dataType": "string"
+      },
+      "typeVersion": 2
+    }
+  ],
+  "pinData": {
+    "CRM Webhook Trigger": [
+      {
+        "id": "5551212",
+        "city": "Washington",
+        "email": "mr.president@gmail.com",
+        "phone": "877-555-1212",
+        "state": "DC",
+        "address": "1600 Pennsylvania Avenue NW",
+        "zip_code": "20500"
+      }
+    ]
+  },
+  "connections": {
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Update Groundhogg - Deliverable",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update Groundhogg - NOT Deliverable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Address Fields": {
+      "main": [
+        [
+          {
+            "node": "Address Verification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CRM Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set Address Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Address Verification": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,601 @@
+{
+  "id": "YeYi657TmrNBAlHy",
+  "meta": {
+    "instanceId": "473c658c7288f697d42ad8adb392c78c9ea1b1c3a9d169c508028d7c271b8621",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Airtable Full Backup",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Airtable",
+      "type": "n8n-nodes-base.airtable",
+      "position": [
+        380,
+        -40
+      ],
+      "parameters": {
+        "base": {
+          "__rl": true,
+          "mode": "list",
+          "value": "yourbase",
+          "cachedResultUrl": "https://airtable.com/yourbase",
+          "cachedResultName": "Sample Base"
+        },
+        "resource": "base",
+        "operation": "getSchema"
+      },
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "U1WMD4Gt9NhWpX3s",
+          "name": "Airtable"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Loop Over Items",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        600,
+        -40
+      ],
+      "parameters": {
+        "options": {}
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Table Metadata",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1040,
+        60
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "fileName",
+              "type": "string",
+              "value": "={{ $json.name.replace(/[^\\p{L}\\p{N}\\s_-]+/gu, '').trim().replace(/\\s+/g, '_')                      \n}}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "tableName",
+              "type": "string",
+              "value": "={{ $json.name }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "tableID",
+              "type": "string",
+              "value": "={{ $json.id }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Pull Records",
+      "type": "n8n-nodes-base.airtable",
+      "position": [
+        1260,
+        60
+      ],
+      "parameters": {
+        "base": {
+          "__rl": true,
+          "mode": "list",
+          "value": "yourbase",
+          "cachedResultUrl": "https://airtable.com/yourbase",
+          "cachedResultName": "LifeOS"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.tableID }}"
+        },
+        "options": {},
+        "operation": "search"
+      },
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "U1WMD4Gt9NhWpX3s",
+          "name": "Airtable"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Convert to File",
+      "type": "n8n-nodes-base.convertToFile",
+      "position": [
+        1480,
+        60
+      ],
+      "parameters": {
+        "options": {
+          "fileName": "={{ $('Create Table Metadata').item.json.fileName }}.csv"
+        }
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "AWS S3",
+      "type": "n8n-nodes-base.awsS3",
+      "position": [
+        1700,
+        60
+      ],
+      "parameters": {
+        "fileName": "={{ $('Create Table Metadata').item.json.fileName }}.csv",
+        "operation": "upload",
+        "bucketName": "aired-out",
+        "additionalFields": {
+          "parentFolderKey": "={{ $('Set Week').item.json.currentWeek }}"
+        }
+      },
+      "credentials": {
+        "aws": {
+          "id": "NijLkxXPqg88tIuO",
+          "name": "AWS S3 Access"
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Monthly Prune",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        -320,
+        500
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "months"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Timestamps",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -80,
+        500
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "cutoffDate",
+              "type": "string",
+              "value": "={{ $now.minus({ weeks: 4 }).toFormat(\"kkkk-'W'WW\") }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        340,
+        500
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "loose"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "dateTime",
+                "operation": "before"
+              },
+              "leftValue": "={{ $json.Key.replace(/\\/$/, '') }}",
+              "rightValue": "={{ $('Set Timestamps').item.json.cutoffDate }}"
+            }
+          ]
+        },
+        "looseTypeValidation": true
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Delete File",
+      "type": "n8n-nodes-base.awsS3",
+      "position": [
+        560,
+        420
+      ],
+      "parameters": {
+        "resource": "folder",
+        "folderKey": "={{ $('List Folders').item.json.Key }}",
+        "operation": "delete",
+        "bucketName": "aired-out"
+      },
+      "credentials": {
+        "aws": {
+          "id": "NijLkxXPqg88tIuO",
+          "name": "AWS S3 Access"
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Folder",
+      "type": "n8n-nodes-base.awsS3",
+      "position": [
+        140,
+        -40
+      ],
+      "parameters": {
+        "resource": "folder",
+        "bucketName": "aired-out",
+        "folderName": "={{ $json.currentWeek }}",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "aws": {
+          "id": "NijLkxXPqg88tIuO",
+          "name": "AWS S3 Access"
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "List Folders",
+      "type": "n8n-nodes-base.awsS3",
+      "position": [
+        120,
+        500
+      ],
+      "parameters": {
+        "options": {},
+        "resource": "folder",
+        "operation": "getAll",
+        "bucketName": "aired-out"
+      },
+      "credentials": {
+        "aws": {
+          "id": "NijLkxXPqg88tIuO",
+          "name": "AWS S3 Access"
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Week",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -80,
+        -40
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "currentWeek",
+              "type": "string",
+              "value": "={{ $now.toFormat(\"kkkk-'W'WW\") }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Weekly Backup",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        -320,
+        -40
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtHour": 12
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Slack",
+      "type": "n8n-nodes-base.slack",
+      "position": [
+        1260,
+        -140
+      ],
+      "webhookId": "909deccb-0c0a-4243-ac3c-c69dd39f1ab4",
+      "parameters": {
+        "text": "=:floppy_disk: *Airtable Backup Complete*",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "C08GPG2HTA4",
+          "cachedResultName": "general"
+        },
+        "otherOptions": {}
+      },
+      "credentials": {
+        "slackApi": {
+          "id": "RKqLvV8Ij1tfFCYJ",
+          "name": "Slack Content Bot"
+        }
+      },
+      "typeVersion": 2.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "No Operation, do nothing",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        560,
+        600
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -360,
+        -220
+      ],
+      "parameters": {
+        "width": 2240,
+        "height": 520,
+        "content": "## Airtable Weekly Backups\nEvery week backup all tables in an Airtable base into a dedicated week sub-folder in S3. Notify when complete."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -360,
+        360
+      ],
+      "parameters": {
+        "width": 1140,
+        "height": 480,
+        "content": "## Airtable Monthly Prune\nDelete backups > 1 month old"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Aggregate",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        1040,
+        -140
+      ],
+      "parameters": {
+        "options": {},
+        "aggregate": "aggregateAllItemData"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": true,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "6ae12e8e-f949-48f7-977e-65f5bb49be9b",
+  "connections": {
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Delete File",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AWS S3": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Airtable": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Week": {
+      "main": [
+        [
+          {
+            "node": "Create Folder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List Folders": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pull Records": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Folder": {
+      "main": [
+        [
+          {
+            "node": "Airtable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Monthly Prune": {
+      "main": [
+        [
+          {
+            "node": "Set Timestamps",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Weekly Backup": {
+      "main": [
+        [
+          {
+            "node": "Set Week",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Timestamps": {
+      "main": [
+        [
+          {
+            "node": "List Folders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        [
+          {
+            "node": "AWS S3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create Table Metadata",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Table Metadata": {
+      "main": [
+        [
+          {
+            "node": "Pull Records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

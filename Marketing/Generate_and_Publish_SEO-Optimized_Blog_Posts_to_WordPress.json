@@ -1,0 +1,371 @@
+{
+  "id": "lZI2xknLPhHU6gZB",
+  "meta": {
+    "instanceId": "c2650793f644091dc80fb900fe63448ad1f4b774008de9608064d67294f8307c",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "SEO friendly - Wordpress post generator",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Topic Chooser and Title Maker",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "position": [
+        320,
+        -320
+      ],
+      "parameters": {},
+      "typeVersion": 1.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Telegram Trigger",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "position": [
+        -180,
+        -380
+      ],
+      "webhookId": "a9b697dc-5b4e-418c-83ed-54966ce7ea34",
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "⚙️ Setup Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -420,
+        20
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "🧠 Overview - What This Workflow Does",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -180,
+        -680
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check command from telegram",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        0,
+        -380
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Scheduled Auto Trigger (Every 3 Hours)1",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        -80,
+        -140
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Notify Discord channel",
+      "type": "n8n-nodes-base.discord",
+      "position": [
+        1180,
+        -20
+      ],
+      "webhookId": "722513b9-8a0c-4ba1-b0ee-c712d8fb0af6",
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Attach Feature Image to Post",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        940,
+        60
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Upload Image to Wordpress",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        740,
+        80
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create WP Draft Post1",
+      "type": "n8n-nodes-base.wordpress",
+      "position": [
+        340,
+        80
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "ALT: Metadata Generator (Gemini)1",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "position": [
+        340,
+        -120
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Parse Blog Metadata JSON1",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        500,
+        -120
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Article Generator (alt)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        840,
+        -120
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Article Generator (alt2)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "position": [
+        1000,
+        -120
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Article Generator",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "position": [
+        680,
+        -120
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Generate Featured Image (OpenAI)",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "position": [
+        540,
+        80
+      ],
+      "parameters": {},
+      "typeVersion": 1.8
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Generate Article Body",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "position": [
+        640,
+        -320
+      ],
+      "parameters": {},
+      "typeVersion": 1.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Notify Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        1180,
+        220
+      ],
+      "webhookId": "29c01d67-35b0-4234-92dd-c729fcb6fe7e",
+      "parameters": {},
+      "typeVersion": 1.2
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "71c2ae60-8a20-4cb3-aef1-4e63308cf0f8",
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Check command from telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Article Generator": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Generate Article Body",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create WP Draft Post1": {
+      "main": [
+        [
+          {
+            "node": "Generate Featured Image (OpenAI)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Article Body": {
+      "main": [
+        [
+          {
+            "node": "Create WP Draft Post1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify Discord channel": {
+      "main": [
+        []
+      ]
+    },
+    "Article Generator (alt2)": {
+      "ai_languageModel": [
+        []
+      ]
+    },
+    "Parse Blog Metadata JSON1": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Topic Chooser and Title Maker",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Image to Wordpress": {
+      "main": [
+        [
+          {
+            "node": "Attach Feature Image to Post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check command from telegram": {
+      "main": [
+        [
+          {
+            "node": "Topic Chooser and Title Maker",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Attach Feature Image to Post": {
+      "main": [
+        [
+          {
+            "node": "Notify Discord channel",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Notify Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Topic Chooser and Title Maker": {
+      "main": [
+        [
+          {
+            "node": "Generate Article Body",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Featured Image (OpenAI)": {
+      "main": [
+        [
+          {
+            "node": "Upload Image to Wordpress",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ALT: Metadata Generator (Gemini)1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Topic Chooser and Title Maker",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scheduled Auto Trigger (Every 3 Hours)1": {
+      "main": [
+        [
+          {
+            "node": "Topic Chooser and Title Maker",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

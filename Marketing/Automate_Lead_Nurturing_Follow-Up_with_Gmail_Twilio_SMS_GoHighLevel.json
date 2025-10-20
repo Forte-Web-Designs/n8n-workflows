@@ -1,0 +1,275 @@
+{
+  "id": "j5mmnDs4wqwOaP64",
+  "meta": {
+    "instanceId": "0c91cd2a3133931f13781d4dcd6db321515413596b36e6bddb494176726841a7",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Automated Lead Nurturing Funnel V140525.8",
+  "tags": [
+    {
+      "id": "a6b41kNUtX65uzIo",
+      "name": "tuguidragos.com",
+      "createdAt": "2025-05-14T18:52:56.055Z",
+      "updatedAt": "2025-05-14T18:52:56.055Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        -1180,
+        340
+      ],
+      "webhookId": "REDACTED",
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extract Lead Info",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -960,
+        340
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Gmail",
+      "type": "n8n-nodes-base.gmail",
+      "position": [
+        -740,
+        140
+      ],
+      "webhookId": "ee976396-0c06-4fde-9d19-cb2def4c5c87",
+      "parameters": {},
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Twilio",
+      "type": "n8n-nodes-base.twilio",
+      "position": [
+        -740,
+        540
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait 24h",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        -740,
+        340
+      ],
+      "webhookId": "b3330ddb-b297-481a-a9cb-1f7ab4c9c399",
+      "parameters": {},
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Day 1 Follow-up",
+      "type": "n8n-nodes-base.gmail",
+      "position": [
+        -520,
+        240
+      ],
+      "webhookId": "e8083166-574c-4e64-998a-b3aeb79e6e4e",
+      "parameters": {},
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Day 1 - Check Your Inbox",
+      "type": "n8n-nodes-base.twilio",
+      "position": [
+        -520,
+        440
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait 48h",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        -300,
+        340
+      ],
+      "webhookId": "59ef7bc9-ed0c-4308-9e8c-ffd20bd2f6a5",
+      "parameters": {},
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Track Email Click",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -80,
+        340
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Mark as Interested",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        140,
+        240
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait Before Re-Engagement",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        140,
+        440
+      ],
+      "webhookId": "b9b11626-f749-4498-bb8a-f48247bd9dd6",
+      "parameters": {},
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Follow-up Email",
+      "type": "n8n-nodes-base.gmail",
+      "position": [
+        360,
+        440
+      ],
+      "webhookId": "377b9461-df09-44ce-8bd9-d6a52fe2448c",
+      "parameters": {},
+      "typeVersion": 2.1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "35e64c0e-5d1c-42fb-80fd-5497cf7487b1",
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Extract Lead Info",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 24h": {
+      "main": [
+        [
+          {
+            "node": "Day 1 Follow-up",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Day 1 - Check Your Inbox",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 48h": {
+      "main": [
+        [
+          {
+            "node": "Track Email Click",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Day 1 Follow-up": {
+      "main": [
+        [
+          {
+            "node": "Wait 48h",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Lead Info": {
+      "main": [
+        [
+          {
+            "node": "Gmail",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Wait 24h",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Twilio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Track Email Click": {
+      "main": [
+        [
+          {
+            "node": "Mark as Interested",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait Before Re-Engagement",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Day 1 - Check Your Inbox": {
+      "main": [
+        [
+          {
+            "node": "Wait 48h",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait Before Re-Engagement": {
+      "main": [
+        [
+          {
+            "node": "Follow-up Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "id": "1yA5mcestRYljmFM",
+  "meta": {
+    "instanceId": "3fed23de697c60307f3b4f5caeafbeffabaf7bbd62c1b20ae70d5faf5a9806b4",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Track Hourly Weather Conditions with OpenWeatherMap → Google Sheets",
+  "tags": [
+    {
+      "id": "F1KjxL3SjfvVqZqo",
+      "name": "training-n8n",
+      "createdAt": "2025-04-29T10:40:13.332Z",
+      "updatedAt": "2025-04-29T10:40:13.332Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        900,
+        -140
+      ],
+      "parameters": {
+        "operation": "append",
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "",
+          "cachedResultUrl": "",
+          "cachedResultName": ""
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": ""
+        },
+        "authentication": "serviceAccount"
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "zezjM010IlXk8xFU",
+          "name": "Google Service Account training"
+        }
+      },
+      "typeVersion": 4.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Weather Data from OpenWeatherMap",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "url": "=https://api.openweathermap.org/data/2.5/weather?q=Pasay,ph&APPID={{ $credentials.openWeatherMap.apiKey }}",
+        "options": {}
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If is raining",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        400,
+        0
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "or",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              },
+              "leftValue": "={{ $json.main.temp }}",
+              "rightValue": 303
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              },
+              "leftValue": "={{ $json.weather[0].description }}",
+              "rightValue": "rain"
+            }
+          ]
+        }
+      },
+      "notesInFlow": true,
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Format the data",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        640,
+        -140
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "city",
+              "type": "string",
+              "value": "={{ $json.name }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "temperature (K)",
+              "type": "string",
+              "value": "={{ $json.main.temp }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "humidity",
+              "type": "string",
+              "value": "={{ $json.main.humidity }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "conditions",
+              "type": "string",
+              "value": "={{ $json.weather[0].description }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "status",
+              "type": "string",
+              "value": "higher than average temperature"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        160,
+        -80
+      ],
+      "parameters": {
+        "width": 380,
+        "height": 260,
+        "content": "### Get Weather information and see if it is raining"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "a481a1a4-3b62-44d4-ad25-94debc8b353c",
+  "connections": {
+    "Google Sheets": {
+      "main": [
+        []
+      ]
+    },
+    "If is raining": {
+      "main": [
+        [
+          {
+            "node": "Format the data",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Format the data": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get Weather Data from OpenWeatherMap",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Weather Data from OpenWeatherMap": {
+      "main": [
+        [
+          {
+            "node": "If is raining",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

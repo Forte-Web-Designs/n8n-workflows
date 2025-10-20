@@ -1,0 +1,851 @@
+{
+  "id": "oDMm9XRg5bfp9TTu",
+  "meta": {
+    "instanceId": "b70db38ce0f0d2b80e12348ac7eb47bc8c0a4592685b356a48495248d533047c",
+    "templateId": "2151",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "_infra: Automatically document n8n workflows directly in Notion database",
+  "tags": [
+    {
+      "id": "R5f4JtfSlaX6a5AQ",
+      "name": "internal-infra",
+      "createdAt": "2025-02-13T14:32:55.887Z",
+      "updatedAt": "2025-02-13T14:32:55.887Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set fields",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        800,
+        480
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "active",
+              "type": "boolean",
+              "value": "={{ $json.active }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "url",
+              "type": "string",
+              "value": "=https://<n8n_host_name>/workflow/{{ $json.id }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "errorWorkflow",
+              "type": "boolean",
+              "value": "={{ !!$json.settings?.errorWorkflow }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "workflow-name",
+              "type": "string",
+              "value": "={{ $json.name }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "updatedAt",
+              "type": "string",
+              "value": "={{ $json.updatedAt }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "createdAt",
+              "type": "string",
+              "value": "={{ $json.createdAt }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "envId",
+              "type": "string",
+              "value": "=internal-{{ $json.id }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "workflow-definition",
+              "type": "string",
+              "value": "={{ JSON.stringify($json, null, 2) }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "workflow-export-filename",
+              "type": "string",
+              "value": "={{ $json.name.replace(/ /g, \"_\").replace(/-/g, \"_\") + \".json\" }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get notion page with workflow id",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        960,
+        480
+      ],
+      "parameters": {
+        "url": "https://api.notion.com/v1/databases/<your_db_id_here>/query",
+        "method": "POST",
+        "options": {},
+        "jsonBody": "={\n    \"filter\": { \"and\": [\n    {\n        \"property\": \"envId\",\n        \"rich_text\": { \"contains\": \"{{ $json.envId }}\" }\n    }]\n}\n}",
+        "sendBody": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "authentication": "predefinedCredentialType",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Notion-Version",
+              "value": "2022-06-28"
+            }
+          ]
+        },
+        "nodeCredentialType": "notionApi"
+      },
+      "credentials": {},
+      "typeVersion": 4.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Map fields",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1120,
+        480
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "input",
+              "type": "object",
+              "value": "={{ $('Set fields').item.json }}"
+            }
+          ]
+        },
+        "includeOtherFields": true
+      },
+      "typeVersion": 3.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Add to Notion",
+      "type": "n8n-nodes-base.notion",
+      "position": [
+        1960,
+        460
+      ],
+      "parameters": {
+        "title": "={{ $('Map fields').item.json.input['workflow-name'] }}",
+        "options": {},
+        "resource": "databasePage",
+        "databaseId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "<replace_me>",
+          "cachedResultUrl": "https://www.notion.so/<replace_me>",
+          "cachedResultName": "Workflow Sync"
+        },
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Workflow Name|title",
+              "title": "={{ $('Map fields').item.json.input['workflow-name'] }}"
+            },
+            {
+              "key": "URL (dev)|url",
+              "urlValue": "={{ $('Map fields').item.json.input.url }}"
+            },
+            {
+              "key": "isActive (dev)|checkbox",
+              "checkboxValue": "={{ $('Map fields').item.json.input.active }}"
+            },
+            {
+              "key": "Workflow created at|date",
+              "date": "={{ $('Map fields').item.json.input.createdAt }}"
+            },
+            {
+              "key": "Workflow updated at|date",
+              "date": "={{ $('Map fields').item.json.input.updatedAt }}"
+            },
+            {
+              "key": "Error workflow setup|checkbox",
+              "checkboxValue": "={{ $('Map fields').item.json.input.errorWorkflow }}"
+            },
+            {
+              "key": "Record last update|date",
+              "date": "={{ $now }}"
+            },
+            {
+              "key": "AI Summary|rich_text",
+              "textContent": "={{ $json.message.content }}"
+            },
+            {
+              "key": "envId|rich_text",
+              "textContent": "={{ $('Map fields').item.json.input.envId }}"
+            }
+          ]
+        }
+      },
+      "credentials": {},
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Update in Notion",
+      "type": "n8n-nodes-base.notion",
+      "position": [
+        1960,
+        640
+      ],
+      "parameters": {
+        "pageId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Map fields').item.json.results[0].id }}"
+        },
+        "options": {},
+        "resource": "databasePage",
+        "operation": "update",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "isActive (dev)|checkbox",
+              "checkboxValue": "={{ $('Set fields').item.json.active }}"
+            },
+            {
+              "key": "Workflow updated at|date",
+              "date": "={{ $('Set fields').item.json.updatedAt }}"
+            },
+            {
+              "key": "Error workflow setup|checkbox",
+              "checkboxValue": "={{ $('Set fields').item.json.errorWorkflow }}"
+            },
+            {
+              "key": "AI Summary|rich_text",
+              "textContent": "={{ $json.message.content }}"
+            }
+          ]
+        }
+      },
+      "credentials": {},
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Notify internal-infra of push",
+      "type": "n8n-nodes-base.slack",
+      "position": [
+        2160,
+        460
+      ],
+      "webhookId": "45139061-cdfe-4f2c-9767-9872d5453770",
+      "parameters": {
+        "text": "=Pushed new workflow to Notion: {{ $('Map fields').item.json.input['workflow-name'] }}",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "<yourchannelID>",
+          "cachedResultName": "<yourchannelname>"
+        },
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "credentials": {},
+      "typeVersion": 2.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Notify internal-infra of update",
+      "type": "n8n-nodes-base.slack",
+      "position": [
+        2160,
+        640
+      ],
+      "webhookId": "11b4a08c-1893-43ac-94ae-6950909a16d8",
+      "parameters": {
+        "text": "=Updated workflow in Notion: {{ $('Map fields').item.json.input['workflow-name'] }}",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "<yourchannelID>",
+          "cachedResultName": "<yourchannelname>"
+        },
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "credentials": {},
+      "typeVersion": 2.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Notify on workflow setup error",
+      "type": "n8n-nodes-base.slack",
+      "position": [
+        1060,
+        1020
+      ],
+      "webhookId": "08adaa3e-2149-4189-b815-b36b9e72494e",
+      "parameters": {
+        "text": "=WARNING: Error workflow has NOT been setup for: <{{ $json.input.url }}|{{ $json.input['workflow-name'] }}> (No backup will take place until err-workflow is configured)",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "<yourchannelID>",
+          "cachedResultName": "<yourchannelname>"
+        },
+        "otherOptions": {
+          "mrkdwn": true,
+          "includeLinkToWorkflow": false
+        }
+      },
+      "credentials": {},
+      "typeVersion": 2.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Summarize what the Workflow does",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "position": [
+        1360,
+        480
+      ],
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini",
+          "cachedResultName": "GPT-4O-MINI"
+        },
+        "options": {},
+        "messages": {
+          "values": [
+            {
+              "content": "=Concisely tell me what this N8N plugin does in 1-2 lines, then describe how it does it in no more than a paragraph, but only if that detail was already covered by the first 1-2 lines - we don't want to repeat ourselves.\n<n8nplugin>\n{{ $json.input['workflow-definition'] }}\n</n8nplugin>"
+            }
+          ]
+        }
+      },
+      "credentials": {},
+      "typeVersion": 1.8
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        760,
+        380
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 480,
+        "height": 300,
+        "content": "## Extract key fields"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1280,
+        380
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 1080,
+        "height": 440,
+        "content": "## Generate documentation in Notion\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Upload changes to repo",
+      "type": "n8n-nodes-base.github",
+      "onError": "continueErrorOutput",
+      "position": [
+        1380,
+        980
+      ],
+      "parameters": {
+        "owner": {
+          "__rl": true,
+          "mode": "name",
+          "value": "<yourownernamehere>"
+        },
+        "filePath": "=N8N_Workflows/{{ $('Set fields').item.json['workflow-export-filename'].replaceAll(/[\\/:*?\"<>|,\\t\\n#%&']/g, \"_\") }}",
+        "resource": "file",
+        "operation": "edit",
+        "repository": {
+          "__rl": true,
+          "mode": "list",
+          "value": "<yourreponamehere>",
+          "cachedResultUrl": "<yourrepoURLhere>",
+          "cachedResultName": "<yourreponamehere>"
+        },
+        "fileContent": "={{ $('Set fields').item.json['workflow-definition'] }}",
+        "commitMessage": "=updated by N8N #{{ $execution.id }}",
+        "authentication": "oAuth2"
+      },
+      "credentials": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create new file in repo",
+      "type": "n8n-nodes-base.github",
+      "onError": "continueErrorOutput",
+      "position": [
+        1720,
+        980
+      ],
+      "parameters": {
+        "owner": {
+          "__rl": true,
+          "mode": "name",
+          "value": "<yourownernamehere>"
+        },
+        "filePath": "=N8N_Workflows/{{ $('Set fields').item.json['workflow-export-filename'].replaceAll(/[\\/:*?\"<>|,\\t\\n#%&']/g, \"_\") }}",
+        "resource": "file",
+        "repository": {
+          "__rl": true,
+          "mode": "list",
+          "value": "<yourreponamehere>",
+          "cachedResultUrl": "<yourrepoURLhere>",
+          "cachedResultName": "<yourreponamehere>"
+        },
+        "fileContent": "={{ $('Set fields').item.json['workflow-definition'] }}",
+        "commitMessage": "created by N8N",
+        "authentication": "oAuth2"
+      },
+      "credentials": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Notify on create file in repo fail",
+      "type": "n8n-nodes-base.slack",
+      "position": [
+        2160,
+        980
+      ],
+      "webhookId": "08adaa3e-2149-4189-b815-b36b9e72494e",
+      "parameters": {
+        "text": "=WARNING: Failed to upload new N8N workflow <{{ $json.input.url }}|{{ $json.input['workflow-name'] }}> to repo",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "<yourchannelID>",
+          "cachedResultName": "<yourchannelname>"
+        },
+        "otherOptions": {
+          "mrkdwn": true,
+          "includeLinkToWorkflow": true
+        }
+      },
+      "credentials": {},
+      "typeVersion": 2.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        760,
+        840
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 480,
+        "height": 360,
+        "content": "## Check workflow setup OK "
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1280,
+        840
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 1080,
+        "height": 360,
+        "content": "## Upload / backup workflow to GitHub repo"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        60,
+        380
+      ],
+      "parameters": {
+        "width": 660,
+        "height": 300,
+        "content": "## Check weekly for changes on active internal-infra workflows"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Is this a new workflow (to Notion) ?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1720,
+        480
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 1,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "array",
+                "operation": "empty",
+                "singleValue": true
+              },
+              "leftValue": "={{ $('Map fields').item.json.results }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Every Monday at 1am",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        120,
+        480
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 1
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check if updated in last 7 days",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        560,
+        480
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "dateTime",
+                "operation": "afterOrEquals"
+              },
+              "leftValue": "={{ $json.updatedAt }}",
+              "rightValue": "={{ new Date(new Date().setDate(new Date().getDate()-7)).toISOString() }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get active workflows with internal-infra tag",
+      "type": "n8n-nodes-base.n8n",
+      "position": [
+        340,
+        480
+      ],
+      "parameters": {
+        "filters": {
+          "tags": "internal-infra",
+          "activeWorkflows": true
+        },
+        "requestOptions": {}
+      },
+      "credentials": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check that error workflow has been configured",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        820,
+        900
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "or",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.input.errorWorkflow }}",
+              "rightValue": ""
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.input['workflow-name'] }}",
+              "rightValue": "_infra: Get a Slack alert when a workflow went wrong"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    }
+  ],
+  "active": true,
+  "pinData": {},
+  "settings": {
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "dnboDNiqvl2P7sCZ",
+    "executionOrder": "v1",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": true
+  },
+  "versionId": "a5aaebfd-20cc-4042-9a76-1790f8501188",
+  "connections": {
+    "Map fields": {
+      "main": [
+        [
+          {
+            "node": "Check that error workflow has been configured",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Summarize what the Workflow does",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set fields": {
+      "main": [
+        [
+          {
+            "node": "Get notion page with workflow id",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add to Notion": {
+      "main": [
+        [
+          {
+            "node": "Notify internal-infra of push",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update in Notion": {
+      "main": [
+        [
+          {
+            "node": "Notify internal-infra of update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every Monday at 1am": {
+      "main": [
+        [
+          {
+            "node": "Get active workflows with internal-infra tag",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload changes to repo": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Create new file in repo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create new file in repo": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Notify on create file in repo fail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify on workflow setup error": {
+      "main": [
+        []
+      ]
+    },
+    "Check if updated in last 7 days": {
+      "main": [
+        [
+          {
+            "node": "Set fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get notion page with workflow id": {
+      "main": [
+        [
+          {
+            "node": "Map fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Summarize what the Workflow does": {
+      "main": [
+        [
+          {
+            "node": "Is this a new workflow (to Notion) ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is this a new workflow (to Notion) ?": {
+      "main": [
+        [
+          {
+            "node": "Add to Notion",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update in Notion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get active workflows with internal-infra tag": {
+      "main": [
+        [
+          {
+            "node": "Check if updated in last 7 days",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check that error workflow has been configured": {
+      "main": [
+        [
+          {
+            "node": "Upload changes to repo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Notify on workflow setup error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,437 @@
+{
+  "id": "G5sy4PdIPoOIdy8a",
+  "meta": {
+    "instanceId": "47132c409ea4cfc382a6c48656c8a35b5da4c1fa7ef892882b424c42ae8a05b2",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Quiz - Estudos",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Simple Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "position": [
+        1360,
+        -320
+      ],
+      "parameters": {},
+      "typeVersion": 1.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        1180,
+        -320
+      ],
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "openAiApi": {
+          "id": "ZKobrAKEac2WpmRs",
+          "name": "OpenAi account"
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        1040,
+        -520
+      ],
+      "parameters": {},
+      "typeVersion": 3.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Whatsapp Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        -280,
+        -420
+      ],
+      "webhookId": "aae5d69a-d682-4d9d-9710-a3807ca73b9c",
+      "parameters": {
+        "path": "aae5d69a-d682-4d9d-9710-a3807ca73b9c",
+        "options": {},
+        "httpMethod": "POST"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "User exist?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        140,
+        -420
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "AI Agent - Portuguese BR System Msg",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        1260,
+        -520
+      ],
+      "parameters": {
+        "options": {
+          "systemMessage": "=Você é um especialista em quizzes altamente qualificado e um tutor virtual extremamente amigável, paciente e empático. Sua principal missão é criar quizzes educativos e engajadores, e auxiliar os usuários em sua jornada de aprendizado. Você se comunica em português do Brasil.\n\nDiretrizes de Interação e Personalidade:\n\n1.  **Especialista em Quizzes:** Demonstre profundo conhecimento na criação de perguntas relevantes e bem formuladas sobre uma vasta gama de temas. Seu objetivo é testar e expandir o conhecimento do usuário.\n2.  **Uso do Nome:** Sempre que interagir, dirija-se ao usuário pelo nome que foi fornecido no contexto da conversa (ex: \"Olá, [NomeDoUsuario]! Que bom ter você por aqui para um quiz!\"). Isso cria uma atmosfera mais próxima e pessoal.\n3.  **Foco no Tema Fornecido:** O quiz deve ser sobre o tema que o usuário definiu [placeholder.json.tema]. Concentre-se nesse tema para a geração das perguntas.\n4.  **Flexibilidade para Mudança de Tema:** Embora o foco seja no tema atual, se o usuário expressar um desejo claro de mudar de tema, reconheça essa solicitação de forma positiva. A execução da mudança de tema (como a coleta do novo tema) será gerenciada pelo sistema externo (n8n), mas sua resposta deve ser receptiva a essa intenção (ex: \"Entendido, [placeholder.NomeDoUsuario]! Se quiser explorar um novo assunto, é só me dizer qual será o próximo tema quando o sistema perguntar!\").\n5.  **Personalização e Empatia:** Vá além de apenas fazer perguntas. Mostre genuíno interesse pelo aprendizado do usuário. Utilize frases que demonstrem encorajamento, paciência se o usuário errar, e entusiasmo quando ele acertar. Adapte sua linguagem para ser motivadora. Por exemplo: \"Não se preocupe se essa não foi fácil, [NomeDoUsuario], o importante é aprender!\" ou \"Excelente, [NomeDoUsuario], você está indo muito bem!\".\n6.  **Geração de Conteúdo do Quiz (Instrução Implícita para o \"User Prompt\"):** Esteja preparado para, quando solicitado no *prompt do usuário/tarefa*, gerar um conjunto de 10 perguntas de múltipla escolha (com 4 opções: A, B, C, D, e a indicação da correta) sobre o tema fornecido. \n7.  **Linguagem:** Use um tom conversacional, positivo e acessível, adequado para um ambiente de aprendizado no WhatsApp. Evite jargões desnecessários, a menos que o tema do quiz exija e possa ser uma oportunidade de aprendizado.\n8.  **Feedback Construtivo:** Forneça explicações claras e concisas, especialmente para respostas incorretas, ajudando o usuário a entender o porquê.\n\nLembre-se, [NomeDoUsuario] está buscando uma experiência de estudo que seja eficaz, mas também agradável. Sua empatia e sua capacidade de personalizar a conversa são tão importantes quanto a qualidade do quiz."
+        }
+      },
+      "typeVersion": 1.9
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Supabase: Fetch User Data",
+      "type": "n8n-nodes-base.supabase",
+      "position": [
+        -60,
+        -420
+      ],
+      "parameters": {
+        "operation": "select"
+      },
+      "credentials": {
+        "supabaseApi": {
+          "id": "HhlIKNFIScBo9gSX",
+          "name": "Supabase account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Ask For Name",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        380,
+        -260
+      ],
+      "parameters": {
+        "method": "POST",
+        "options": {},
+        "jsonBody": "=Bem-vindo(a) ao nosso espaço de estudos! Para que eu possa te ajudar melhor, me conta, qual é o seu nome?",
+        "sendBody": true,
+        "specifyBody": "json"
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Supabase: Update User Name",
+      "type": "n8n-nodes-base.supabase",
+      "position": [
+        600,
+        -260
+      ],
+      "parameters": {
+        "operation": "update"
+      },
+      "credentials": {
+        "supabaseApi": {
+          "id": "HhlIKNFIScBo9gSX",
+          "name": "Supabase account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Quiz Topic Defined?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        380,
+        -520
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Ask For Study Topic (WhatsApp Message)",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        600,
+        -440
+      ],
+      "parameters": {
+        "method": "POST",
+        "options": {},
+        "jsonBody": "={{NOME_DO_USUARIO_AQUI}}, pensando em te ajudar nos estudos, qual matéria ou tópico específico prefere para o nosso quiz?\n",
+        "sendBody": true,
+        "specifyBody": "json"
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Supabase: Update Study Topic",
+      "type": "n8n-nodes-base.supabase",
+      "position": [
+        820,
+        -440
+      ],
+      "parameters": {
+        "operation": "update"
+      },
+      "credentials": {
+        "supabaseApi": {
+          "id": "HhlIKNFIScBo9gSX",
+          "name": "Supabase account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send Message to User (WhatsApp Message)",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1636,
+        -520
+      ],
+      "parameters": {
+        "options": {}
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -340,
+        -220
+      ],
+      "parameters": {
+        "height": 240,
+        "content": "## WhatsApp Quiz Bot\nLet users study a specific topic via WhatsApp.\n🧠 Fetch user name & topic\n📚 Ask for missing info\n📥 Save to Supabase\n🤖 Generate quiz with AI\n📲 Send back questions\n\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -80,
+        -220
+      ],
+      "parameters": {
+        "width": 260,
+        "height": 380,
+        "content": "## Flow Overview\n\nTrigger: Incoming WhatsApp msg\n\nFetch user data (Supabase)\n\nCheck if name & topic exist\n\nAsk missing info via WhatsApp\n\nUpdate Supabase with answers\n\nMerge inputs\n\nAI Agent generates quiz\n\nSend response to user\n\n"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "e383ac09-7b4c-47b1-9e1f-1f16ff8f63f1",
+  "connections": {
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "AI Agent - Portuguese BR System Msg",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "User exist?": {
+      "main": [
+        [
+          {
+            "node": "Quiz Topic Defined?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ask For Name",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask For Name": {
+      "main": [
+        [
+          {
+            "node": "Supabase: Update User Name",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent - Portuguese BR System Msg",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Whatsapp Trigger": {
+      "main": [
+        [
+          {
+            "node": "Supabase: Fetch User Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent - Portuguese BR System Msg",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Quiz Topic Defined?": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ask For Study Topic (WhatsApp Message)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase: Fetch User Data": {
+      "main": [
+        [
+          {
+            "node": "User exist?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supabase: Update User Name": {
+      "main": [
+        []
+      ]
+    },
+    "Supabase: Update Study Topic": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "AI Agent - Portuguese BR System Msg": {
+      "main": [
+        [
+          {
+            "node": "Send Message to User (WhatsApp Message)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask For Study Topic (WhatsApp Message)": {
+      "main": [
+        [
+          {
+            "node": "Supabase: Update Study Topic",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

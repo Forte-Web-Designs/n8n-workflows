@@ -1,0 +1,617 @@
+{
+  "meta": {
+    "instanceId": "237600ca44303ce91fa31ee72babcdc8493f55ee2c0e8aa2b78b3b4ce6f70bd9"
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "NoOp",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        1160,
+        540
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get last execution timestamp",
+      "type": "n8n-nodes-base.functionItem",
+      "position": [
+        420,
+        300
+      ],
+      "parameters": {
+        "functionCode": "// Code here will run once per input item.\n// More info and help: https://docs.n8n.io/nodes/n8n-nodes-base.functionItem\n// Tip: You can use luxon for dates and $jmespath for querying JSON structures\n\n// Add a new field called 'myNewField' to the JSON of the item\nconst staticData = getWorkflowStaticData('global');\n\nif(!staticData.lastExecution){\n  staticData.lastExecution = new Date().toISOString();\n}\n\nitem.executionTimeStamp = new Date().toISOString();\nitem.lastExecution = staticData.lastExecution;\n\n\nreturn item;"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set new last execution timestamp",
+      "type": "n8n-nodes-base.functionItem",
+      "position": [
+        4440,
+        140
+      ],
+      "parameters": {
+        "functionCode": "// Code here will run once per input item.\n// More info and help: https://docs.n8n.io/nodes/n8n-nodes-base.functionItem\n// Tip: You can use luxon for dates and $jmespath for querying JSON structures\n\n// Add a new field called 'myNewField' to the JSON of the item\nconst staticData = getWorkflowStaticData('global');\n\nstaticData.lastExecution = $item(0).$node[\"Get last execution timestamp\"].executionTimeStamp;\n\nreturn item;"
+      },
+      "executeOnce": true,
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Pipedrive person Id found",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        2280,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json[\"PipeDrivePersonId\"] }}",
+              "operation": "isNotEmpty"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "NoOp1",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        2620,
+        480
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Zendesk comments for tickets",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        2620,
+        280
+      ],
+      "parameters": {
+        "url": "=https://n8n.zendesk.com/api/v2/tickets/{{$json[\"id\"]}}/comments",
+        "options": {},
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "zendeskApi"
+      },
+      "credentials": {
+        "zendeskApi": {
+          "id": "5",
+          "name": "Zendesk account"
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Add comments to tickets",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        2860,
+        160
+      ],
+      "parameters": {
+        "join": "inner",
+        "mode": "mergeByIndex"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Add Pipedrive person Id to Zendesk tickets",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        2060,
+        300
+      ],
+      "parameters": {
+        "mode": "mergeByKey",
+        "propertyName1": "via.source.from.address",
+        "propertyName2": "primary_email"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get tickets updated after last execution",
+      "type": "n8n-nodes-base.zendesk",
+      "position": [
+        640,
+        300
+      ],
+      "parameters": {
+        "options": {
+          "query": "=updated>{{ $json[\"lastExecution\"] }}",
+          "sortBy": "updated_at",
+          "sortOrder": "desc"
+        },
+        "operation": "getAll"
+      },
+      "credentials": {
+        "zendeskApi": {
+          "id": "5",
+          "name": "Zendesk account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Channel is email",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        860,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json[\"via\"].channel }}",
+              "value2": "email"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Rename fields and keep only needed fields",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1820,
+        360
+      ],
+      "parameters": {
+        "values": {
+          "number": [
+            {
+              "name": "PipeDrivePersonId",
+              "value": "={{ $json[\"id\"] }}"
+            }
+          ],
+          "string": [
+            {
+              "name": "primary_email",
+              "value": "={{ $json[\"primary_email\"] }}"
+            }
+          ]
+        },
+        "options": {},
+        "keepOnlySet": true
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Search persons by email",
+      "type": "n8n-nodes-base.pipedrive",
+      "position": [
+        1600,
+        360
+      ],
+      "parameters": {
+        "term": "={{ $json[\"SearchEmail\"] }}",
+        "resource": "person",
+        "operation": "search",
+        "additionalFields": {
+          "fields": "email"
+        }
+      },
+      "credentials": {
+        "pipedriveApi": {
+          "id": "1",
+          "name": "Pipedrive account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Remove duplicates to make search efficient",
+      "type": "n8n-nodes-base.itemLists",
+      "position": [
+        1360,
+        360
+      ],
+      "parameters": {
+        "compare": "selectedFields",
+        "options": {},
+        "operation": "removeDuplicates",
+        "fieldsToCompare": {
+          "fields": [
+            {
+              "fieldName": "SearchEmail"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set search email",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1160,
+        360
+      ],
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "SearchEmail",
+              "value": "={{ $json[\"via\"].source.from.address }}"
+            }
+          ]
+        },
+        "options": {},
+        "keepOnlySet": true
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Process commenst per ticket",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        3080,
+        160
+      ],
+      "parameters": {
+        "options": {},
+        "batchSize": 1
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "New comment",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        3540,
+        160
+      ],
+      "parameters": {
+        "conditions": {
+          "dateTime": [
+            {
+              "value1": "={{ $json[\"created_at\"] }}",
+              "value2": "={{$item(0).$node[\"Get last execution timestamp\"].json[\"lastExecution\"]}}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split comments to seperate items",
+      "type": "n8n-nodes-base.itemLists",
+      "position": [
+        3320,
+        160
+      ],
+      "parameters": {
+        "options": {},
+        "fieldToSplitOut": "comments"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Add comment as a note in Pipedrive",
+      "type": "n8n-nodes-base.pipedrive",
+      "position": [
+        3820,
+        0
+      ],
+      "parameters": {
+        "content": "=Message imported from Zendesk\n------------------------------------------------\nFrom {{$json[\"via\"][\"source\"][\"from\"][\"name\"] ?? 'Zendesk user'}}\n------------------------------------------------\n{{$json[\"body\"]}}",
+        "resource": "note",
+        "additionalFields": {
+          "person_id": "={{$item(0).$node[\"Process commenst per ticket\"].json[\"PipeDrivePersonId\"]}}"
+        }
+      },
+      "credentials": {
+        "pipedriveApi": {
+          "id": "1",
+          "name": "Pipedrive account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "NoOp2",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        3820,
+        180
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Every day at 09:00",
+      "type": "n8n-nodes-base.cron",
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "triggerTimes": {
+          "item": [
+            {
+              "hour": 9
+            }
+          ]
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Done processing",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        4160,
+        160
+      ],
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{$node[\"Process commenst per ticket\"].context[\"noItemsLeft\"]}}",
+              "value2": true
+            }
+          ]
+        },
+        "combineOperation": "any"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "connections": {
+    "New comment": {
+      "main": [
+        [
+          {
+            "node": "Add comment as a note in Pipedrive",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "NoOp2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Done processing": {
+      "main": [
+        [
+          {
+            "node": "Set new last execution timestamp",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Process commenst per ticket",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Channel is email": {
+      "main": [
+        [
+          {
+            "node": "Set search email",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Add Pipedrive person Id to Zendesk tickets",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "NoOp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set search email": {
+      "main": [
+        [
+          {
+            "node": "Remove duplicates to make search efficient",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every day at 09:00": {
+      "main": [
+        [
+          {
+            "node": "Get last execution timestamp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add comments to tickets": {
+      "main": [
+        [
+          {
+            "node": "Process commenst per ticket",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search persons by email": {
+      "main": [
+        [
+          {
+            "node": "Rename fields and keep only needed fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pipedrive person Id found": {
+      "main": [
+        [
+          {
+            "node": "Get Zendesk comments for tickets",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Add comments to tickets",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "NoOp1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process commenst per ticket": {
+      "main": [
+        [
+          {
+            "node": "Split comments to seperate items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get last execution timestamp": {
+      "main": [
+        [
+          {
+            "node": "Get tickets updated after last execution",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Zendesk comments for tickets": {
+      "main": [
+        [
+          {
+            "node": "Add comments to tickets",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Split comments to seperate items": {
+      "main": [
+        [
+          {
+            "node": "New comment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add comment as a note in Pipedrive": {
+      "main": [
+        [
+          {
+            "node": "Done processing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get tickets updated after last execution": {
+      "main": [
+        [
+          {
+            "node": "Channel is email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rename fields and keep only needed fields": {
+      "main": [
+        [
+          {
+            "node": "Add Pipedrive person Id to Zendesk tickets",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Add Pipedrive person Id to Zendesk tickets": {
+      "main": [
+        [
+          {
+            "node": "Pipedrive person Id found",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove duplicates to make search efficient": {
+      "main": [
+        [
+          {
+            "node": "Search persons by email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

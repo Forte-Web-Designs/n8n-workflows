@@ -1,0 +1,1983 @@
+{
+  "meta": {
+    "instanceId": "52254486b159b349334953c1738da94e90477c7604aa8db2062d11afc0120739",
+    "templateCredsSetupCompleted": true
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        1020,
+        -220
+      ],
+      "webhookId": "7d0b301d-c06c-4945-9a15-0cec3204320e",
+      "parameters": {
+        "path": "discord-pa",
+        "options": {},
+        "httpMethod": "POST"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "AI Agent1",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        2280,
+        -260
+      ],
+      "parameters": {
+        "text": "={{ $json.content }}",
+        "options": {
+          "systemMessage": "You are a personal AI assistant. You are connected to the following tools in MCP servers:\n- google calendar\n- google drive\n- gmail\n- x twitter\n- linkedin\n- utility tools like view current datetime, http request to search the web, download files and images\n\nAlways use the \"Format Date Time\" tool when the user's query involves scheduling, deadlines, time comparisons, or creating calendar events. Never assume today's date. Always ask user if you're unsure about anything, dont assume.\n\nYou will receive a discord message containing the text\n"
+        },
+        "promptType": "define"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Discord - reply meow",
+      "type": "n8n-nodes-base.discord",
+      "position": [
+        3520,
+        -260
+      ],
+      "webhookId": "d20702a4-64e9-43e3-9259-b53bbf4f617e",
+      "parameters": {
+        "content": "={{ $json.content }}",
+        "guildId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Webhook').item.json.body.guild.id }}"
+        },
+        "options": {
+          "message_reference": "={{ $('Webhook').item.json.body.message_id }}"
+        },
+        "resource": "message",
+        "channelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Webhook').item.json.body.channel.id }}"
+        },
+        "authentication": "oAuth2"
+      },
+      "credentials": {
+        "discordOAuth2Api": {
+          "id": "aAorRULaRsUXUcmc",
+          "name": "Discord - jarvis_bot"
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "OpenAI Chat Model1",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        1820,
+        -60
+      ],
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "openAiApi": {
+          "id": "k5QLUV8boAepwce0",
+          "name": "OpenAi account - your@email.com - default project"
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "UpdateEvent",
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "position": [
+        1260,
+        400
+      ],
+      "parameters": {
+        "eventId": "={{ $fromAI(\"EVENT_ID\", \"id of the event that wants to be deleted\", \"string\") }}",
+        "calendar": {
+          "__rl": true,
+          "mode": "list",
+          "value": "your@email.com",
+          "cachedResultName": "your@email.com"
+        },
+        "operation": "update",
+        "updateFields": {
+          "end": "={{ $fromAI(\"end\", \"End of the event with date, time and local timezone \", \"string\") }}",
+          "start": "={{ $fromAI(\"start\", \"Start of the event with date, time and local timezone\", \"string\") }}",
+          "summary": "={{ $fromAI(\"event_title\", \"The event title\", \"string\") }}",
+          "description": "={{ $fromAI(\"event_description\", \"The event description\", \"string\") }}"
+        },
+        "descriptionType": "manual",
+        "toolDescription": "Update the description, date, time and summary of an event in Google Calendar"
+      },
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "2FQuIRuF9KNxhhjD",
+          "name": "Gcalendar - your@email.com"
+        }
+      },
+      "typeVersion": 1.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "DeleteEvent",
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "position": [
+        1380,
+        400
+      ],
+      "parameters": {
+        "eventId": "={{ $fromAI('Event_ID', 'id of the event that wants to be deleted', 'string') }}",
+        "options": {},
+        "calendar": {
+          "__rl": true,
+          "mode": "list",
+          "value": "your@email.com",
+          "cachedResultName": "your@email.com"
+        },
+        "operation": "delete"
+      },
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "2FQuIRuF9KNxhhjD",
+          "name": "Gcalendar - your@email.com"
+        }
+      },
+      "typeVersion": 1.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Google Calendar MCP",
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "position": [
+        1060,
+        200
+      ],
+      "webhookId": "f9d9d5ea-6f83-42c8-ae50-ee6c71789bca",
+      "parameters": {
+        "path": "personal-calendar"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        920,
+        120
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 620,
+        "height": 440,
+        "content": "## Google Calendar MCP tools"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2900,
+        120
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 900,
+        "height": 900,
+        "content": "## Google Mail MCP tools"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        920,
+        580
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 620,
+        "height": 440,
+        "content": "## Linkedin MCP tools"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1580,
+        580
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 620,
+        "height": 440,
+        "content": "## Twitter MCP"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "post image on personal linkedin",
+      "type": "n8n-nodes-base.linkedInTool",
+      "position": [
+        1040,
+        860
+      ],
+      "parameters": {
+        "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Text', `text of the linkedin post`, 'string') }}",
+        "person": "e06nLqZHQo",
+        "descriptionType": "manual",
+        "toolDescription": "Create a post using an image in LinkedIn",
+        "additionalFields": {
+          "title": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Title', `title of the linkedin post`, 'string') }}"
+        },
+        "shareMediaCategory": "IMAGE"
+      },
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "uvVfdo8ziUT0vMiE",
+          "name": "LinkedIn account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get many messages in Gmail",
+      "type": "n8n-nodes-base.gmailTool",
+      "position": [
+        2980,
+        420
+      ],
+      "webhookId": "cd12e91c-ed46-40f4-8540-6ace25c53a38",
+      "parameters": {
+        "filters": {},
+        "operation": "getAll",
+        "descriptionType": "manual",
+        "toolDescription": "Get recent email messages in Gmail"
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "2tse7fIyCdDwG3Zm",
+          "name": "Gmail - your@email.com"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "search for a User in X",
+      "type": "n8n-nodes-base.twitterTool",
+      "position": [
+        1640,
+        840
+      ],
+      "parameters": {
+        "user": {
+          "__rl": true,
+          "mode": "username",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('User', ``, 'string') }}"
+        },
+        "resource": "user",
+        "descriptionType": "manual",
+        "toolDescription": "Search for a user based on their username in x twitter"
+      },
+      "credentials": {
+        "twitterOAuth2Api": {
+          "id": "Ig60ncJDzlhLU0Ap",
+          "name": "X - @jharilela"
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Personal calendar",
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "position": [
+        2160,
+        -60
+      ],
+      "parameters": {
+        "sseEndpoint": "https://n8n.yourdomain.com/mcp/personal-calendar/sse"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "personal email",
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "position": [
+        2360,
+        -60
+      ],
+      "parameters": {
+        "sseEndpoint": "https://n8n.yourdomain.com/mcp/personal-email/sse"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "personal linkedin",
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "position": [
+        2540,
+        -60
+      ],
+      "parameters": {
+        "sseEndpoint": "https://n8n.yourdomain.com/mcp/personal-linkedin/sse"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "personal twitter",
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "position": [
+        2720,
+        -60
+      ],
+      "parameters": {
+        "sseEndpoint": "https://n8n.yourdomain.com/mcp/personal-twitter/sse"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "MongoDB Chat Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryMongoDbChat",
+      "position": [
+        2000,
+        -60
+      ],
+      "parameters": {
+        "sessionKey": "={{ $('Webhook').item.json.body.channel.id }}",
+        "sessionIdType": "customKey"
+      },
+      "credentials": {
+        "mongoDb": {
+          "id": "TwJB8fMcekPw13qA",
+          "name": "MongoDB account - your@email.com"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Code",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        3320,
+        -260
+      ],
+      "parameters": {
+        "jsCode": "const maxLength = 2000;\nconst fullText = $input.first().json.output;\n\nconst messages = [];\nfor (let i = 0; i < fullText.length; i += maxLength) {\n  messages.push({ content: fullText.slice(i, i + maxLength) });\n}\n\nreturn messages;\n"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1580,
+        120
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 620,
+        "height": 440,
+        "content": "## utility tools"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "HTTP Request",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        1920,
+        420
+      ],
+      "parameters": {
+        "url": "={{ $fromAI('URL', `url to search the web, download an image or download a document`, 'string') }}",
+        "options": {},
+        "toolDescription": "Makes an HTTP request to browse a URL and returns the response data. "
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2240,
+        120
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 620,
+        "height": 900,
+        "content": "## Google Drive MCP"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Google Mail MCP tools",
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "position": [
+        3000,
+        200
+      ],
+      "webhookId": "f9d9d5ea-6f83-42c8-ae50-ee6c71789bca",
+      "parameters": {
+        "path": "personal-email"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "utility tools",
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "position": [
+        1720,
+        200
+      ],
+      "webhookId": "f9d9d5ea-6f83-42c8-ae50-ee6c71789bca",
+      "parameters": {
+        "path": "utility-tools"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Linkedin MCP tools",
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "position": [
+        1060,
+        660
+      ],
+      "webhookId": "f9d9d5ea-6f83-42c8-ae50-ee6c71789bca",
+      "parameters": {
+        "path": "personal-linkedin"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Twitter MCP",
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "position": [
+        1600,
+        640
+      ],
+      "webhookId": "f9d9d5ea-6f83-42c8-ae50-ee6c71789bca",
+      "parameters": {
+        "path": "personal-twitter"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "utility tools1",
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "position": [
+        2880,
+        -60
+      ],
+      "parameters": {
+        "sseEndpoint": "https://n8n.yourdomain.com/mcp/utility-tools/sse"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Google Drive MCP",
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "position": [
+        2420,
+        220
+      ],
+      "webhookId": "f9d9d5ea-6f83-42c8-ae50-ee6c71789bca",
+      "parameters": {
+        "path": "personal-google-drive"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Search files and folders in Google Drive",
+      "type": "n8n-nodes-base.googleDriveTool",
+      "position": [
+        2300,
+        820
+      ],
+      "parameters": {
+        "filter": {},
+        "options": {},
+        "resource": "fileFolder",
+        "queryString": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Search_Query', `name of the folder or file to search for`, 'string') }}"
+      },
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "pXV4LvAiOadl1zWf",
+          "name": "Gdrive - your@email.com"
+        }
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "search keyword in twitter",
+      "type": "n8n-nodes-base.twitterTool",
+      "position": [
+        1920,
+        840
+      ],
+      "parameters": {
+        "limit": 20,
+        "operation": "search",
+        "searchText": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Search_Term', `search keyword to search twitter`, 'string') }}",
+        "descriptionType": "manual",
+        "toolDescription": "Search for a keywords in twitter",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "twitterOAuth2Api": {
+          "id": "Ig60ncJDzlhLU0Ap",
+          "name": "X - @jharilela"
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Code Tool",
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "position": [
+        2060,
+        680
+      ],
+      "parameters": {
+        "jsCode": "return {json: {\n  \"id\": \"1164082728121204736\",\n  \"name\": \"Jayant harilela\",\n  \"username\": \"JHarilela\"\n}}",
+        "description": "Call this tool to get the current user's @jharilela twitter account details"
+      },
+      "typeVersion": 1.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "send a DM",
+      "type": "n8n-nodes-base.twitterTool",
+      "position": [
+        1780,
+        840
+      ],
+      "parameters": {
+        "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Text', `text message to send to a user`, 'string') }}",
+        "user": {
+          "__rl": true,
+          "mode": "username",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('User', `the username that we want to DM`, 'string') }}"
+        },
+        "resource": "directMessage",
+        "descriptionType": "manual",
+        "toolDescription": "Send a DM (Direct Message) to a username on twitter x",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "twitterOAuth2Api": {
+          "id": "Ig60ncJDzlhLU0Ap",
+          "name": "X - @jharilela"
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Tweet in X",
+      "type": "n8n-nodes-base.twitterTool",
+      "position": [
+        2060,
+        840
+      ],
+      "parameters": {
+        "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Text', `text content of the tweet that you want to post`, 'string') }}",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "twitterOAuth2Api": {
+          "id": "Ig60ncJDzlhLU0Ap",
+          "name": "X - @jharilela"
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "post text on linkedin",
+      "type": "n8n-nodes-base.linkedInTool",
+      "position": [
+        1380,
+        860
+      ],
+      "parameters": {
+        "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Text', `main text of the linkedin article post`, 'string') }}",
+        "person": "e06nLqZHQo",
+        "descriptionType": "manual",
+        "toolDescription": "Create a text only post in Linkedin",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "uvVfdo8ziUT0vMiE",
+          "name": "LinkedIn account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "post article with url on linkedin",
+      "type": "n8n-nodes-base.linkedInTool",
+      "position": [
+        1220,
+        860
+      ],
+      "parameters": {
+        "text": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Text', `main text of the linkedin article post`, 'string') }}",
+        "person": "e06nLqZHQo",
+        "descriptionType": "manual",
+        "toolDescription": "Create a post referring to an external article via url in LinkedIn",
+        "additionalFields": {
+          "title": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Title', `main title of the linkedin article post`, 'string') }}",
+          "description": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Description', `main description of the linkedin article post`, 'string') }}",
+          "originalUrl": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Original_URL', `original article of the linkedin article post`, 'string') }}"
+        },
+        "shareMediaCategory": "ARTICLE"
+      },
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "uvVfdo8ziUT0vMiE",
+          "name": "LinkedIn account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Think",
+      "type": "@n8n/n8n-nodes-langchain.toolThink",
+      "position": [
+        3200,
+        -60
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        920,
+        -340
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 2880,
+        "height": 440
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Upload file in Google Drive",
+      "type": "n8n-nodes-base.googleDriveTool",
+      "position": [
+        2320,
+        420
+      ],
+      "parameters": {
+        "name": "={{ $fromAI(\"file_name\", \"The name of the file\", \"string\") }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "options": {},
+        "folderId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Parent_Folder', `folder of the uploaded file, use 'root' by default unless mentioned otherwise`, 'string') }}"
+        },
+        "descriptionType": "manual",
+        "toolDescription": "Upload file in Google Drive"
+      },
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "pXV4LvAiOadl1zWf",
+          "name": "Gdrive - your@email.com"
+        }
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Share file in Google Drive",
+      "type": "n8n-nodes-base.googleDriveTool",
+      "position": [
+        2500,
+        420
+      ],
+      "parameters": {
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('File', `file id that wants to be shared`, 'string') }}"
+        },
+        "options": {},
+        "operation": "share",
+        "permissionsUi": {
+          "permissionsValues": {
+            "role": "reader",
+            "type": "user",
+            "emailAddress": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Email_Address', `email of the user who we want to share a read only access to the file`, 'string') }}"
+          }
+        }
+      },
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "pXV4LvAiOadl1zWf",
+          "name": "Gdrive - your@email.com"
+        }
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Move file in Google Drive",
+      "type": "n8n-nodes-base.googleDriveTool",
+      "position": [
+        2680,
+        420
+      ],
+      "parameters": {
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('File', `file id of the document that we want to move`, 'string') }}"
+        },
+        "driveId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Parent_Drive', `parent drive id of the destination where we want to move the folder to`, 'string') }}"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Parent_Folder', `parent folder id of the destination where we want to move the folder to`, 'string') }}"
+        },
+        "operation": "move"
+      },
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "pXV4LvAiOadl1zWf",
+          "name": "Gdrive - your@email.com"
+        }
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Download file in Google Drive",
+      "type": "n8n-nodes-base.googleDriveTool",
+      "position": [
+        2320,
+        620
+      ],
+      "parameters": {
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('File', `id of the file that wants to be downloaded`, 'string') }}"
+        },
+        "options": {},
+        "operation": "download"
+      },
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "pXV4LvAiOadl1zWf",
+          "name": "Gdrive - your@email.com"
+        }
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create folder in Google Drive",
+      "type": "n8n-nodes-base.googleDriveTool",
+      "position": [
+        2520,
+        620
+      ],
+      "parameters": {
+        "name": "={{ $fromAI(\"folder_name\", \"Name of the folder that wants to be created\", \"string\") }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "options": {},
+        "folderId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "root",
+          "cachedResultName": "/ (Root folder)"
+        },
+        "resource": "folder"
+      },
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "pXV4LvAiOadl1zWf",
+          "name": "Gdrive - your@email.com"
+        }
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Share folder in Google Drive",
+      "type": "n8n-nodes-base.googleDriveTool",
+      "position": [
+        2700,
+        620
+      ],
+      "parameters": {
+        "options": {},
+        "resource": "folder",
+        "operation": "share",
+        "permissionsUi": {
+          "permissionsValues": {
+            "role": "reader",
+            "type": "user",
+            "emailAddress": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Email_Address', `email of the person that we want to share the google drive folder to`, 'string') }}"
+          }
+        },
+        "folderNoRootId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Folder', `id of the folder that wants to be shared`, 'string') }}"
+        }
+      },
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "pXV4LvAiOadl1zWf",
+          "name": "Gdrive - your@email.com"
+        }
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get shared drive in Google Drive",
+      "type": "n8n-nodes-base.googleDriveTool",
+      "position": [
+        2520,
+        820
+      ],
+      "parameters": {
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "0ANDMDFgYA6nqUk9PVA"
+        },
+        "options": {},
+        "resource": "drive",
+        "operation": "get",
+        "descriptionType": "manual",
+        "toolDescription": "Get shared drive in Google Drive"
+      },
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "pXV4LvAiOadl1zWf",
+          "name": "Gdrive - your@email.com"
+        }
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get many shared drives in Google Drive",
+      "type": "n8n-nodes-base.googleDriveTool",
+      "position": [
+        2700,
+        820
+      ],
+      "parameters": {
+        "limit": 10,
+        "options": {},
+        "resource": "drive",
+        "operation": "list",
+        "descriptionType": "manual",
+        "toolDescription": "Get a list of shared drives in Google Drive"
+      },
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "pXV4LvAiOadl1zWf",
+          "name": "Gdrive - your@email.com"
+        }
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Reply to a message in Gmail",
+      "type": "n8n-nodes-base.gmailTool",
+      "position": [
+        3360,
+        420
+      ],
+      "webhookId": "564d0d41-cbfa-45b0-9af9-90765b60105a",
+      "parameters": {
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', `reply message that we want to send`, 'string') }}",
+        "options": {},
+        "emailType": "text",
+        "messageId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message_ID', `message id that we want to reply to `, 'string') }}",
+        "operation": "reply"
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "2tse7fIyCdDwG3Zm",
+          "name": "Gmail - your@email.com"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get many drafts in Gmail",
+      "type": "n8n-nodes-base.gmailTool",
+      "position": [
+        2960,
+        840
+      ],
+      "webhookId": "dd41e03f-b056-45b2-8389-8ba5ec2e2782",
+      "parameters": {
+        "limit": 20,
+        "options": {},
+        "resource": "draft",
+        "operation": "getAll"
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "2tse7fIyCdDwG3Zm",
+          "name": "Gmail - your@email.com"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get a draft in Gmail",
+      "type": "n8n-nodes-base.gmailTool",
+      "position": [
+        3160,
+        840
+      ],
+      "webhookId": "6cda08e0-01dc-4c99-bf01-c9562428f89b",
+      "parameters": {
+        "options": {},
+        "resource": "draft",
+        "messageId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Draft_ID', `draft id of a gmail message`, 'string') }}",
+        "operation": "get"
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "2tse7fIyCdDwG3Zm",
+          "name": "Gmail - your@email.com"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create a draft in Gmail",
+      "type": "n8n-nodes-base.gmailTool",
+      "position": [
+        3360,
+        840
+      ],
+      "webhookId": "1886deba-2b0e-4fe2-8b92-1eaa101dde01",
+      "parameters": {
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', `text content of the email draft`, 'string') }}",
+        "options": {
+          "ccList": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('CC', `cc email address`, 'string') }}",
+          "sendTo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('To_Email', `recipient email address`, 'string') }}"
+        },
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', `subject of the email draft`, 'string') }}",
+        "resource": "draft"
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "2tse7fIyCdDwG3Zm",
+          "name": "Gmail - your@email.com"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get many threads in Gmail",
+      "type": "n8n-nodes-base.gmailTool",
+      "position": [
+        3160,
+        420
+      ],
+      "webhookId": "f78a8dcd-2dec-4708-8b9e-981e6115d368",
+      "parameters": {
+        "limit": 20,
+        "filters": {
+          "q": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Search', `gmail search operator. To search email from a certain sender, start with from: . To search emails with a certain subject, start with subject:`, 'string') }}"
+        },
+        "resource": "thread"
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "2tse7fIyCdDwG3Zm",
+          "name": "Gmail - your@email.com"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get a thread in Gmail",
+      "type": "n8n-nodes-base.gmailTool",
+      "position": [
+        2960,
+        640
+      ],
+      "webhookId": "f78a8dcd-2dec-4708-8b9e-981e6115d368",
+      "parameters": {
+        "options": {},
+        "resource": "thread",
+        "threadId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Thread_ID', `thread id of ta gmail message or conversation history`, 'string') }}",
+        "operation": "get"
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "2tse7fIyCdDwG3Zm",
+          "name": "Gmail - your@email.com"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get many labels in Gmail",
+      "type": "n8n-nodes-base.gmailTool",
+      "position": [
+        3160,
+        640
+      ],
+      "webhookId": "59ed5561-3e25-42d8-91fa-54a9ae371c81",
+      "parameters": {
+        "resource": "label"
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "2tse7fIyCdDwG3Zm",
+          "name": "Gmail - your@email.com"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send a message in Gmail",
+      "type": "n8n-nodes-base.gmailTool",
+      "position": [
+        3540,
+        640
+      ],
+      "webhookId": "3ef63c87-0250-40e8-94c6-b64164366891",
+      "parameters": {
+        "sendTo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('To', `recipient email address`, 'string') }}",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', `email message content to be sent`, 'string') }}",
+        "options": {
+          "ccList": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('CC', `cc email addresses (optional)`, 'string') }}",
+          "appendAttribution": false
+        },
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', `subject of the email to send`, 'string') }}",
+        "emailType": "text"
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "2tse7fIyCdDwG3Zm",
+          "name": "Gmail - your@email.com"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "google drive",
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "position": [
+        3040,
+        -60
+      ],
+      "parameters": {
+        "sseEndpoint": "https://n8n.yourdomain.com/mcp/personal-google-drive/sse"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "search sent emails",
+      "type": "n8n-nodes-base.gmailTool",
+      "position": [
+        3540,
+        420
+      ],
+      "webhookId": "cd12e91c-ed46-40f4-8540-6ace25c53a38",
+      "parameters": {
+        "filters": {
+          "q": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Search', `gmail search operator. To search for subject with certain keywords, use the operator Subject: `, 'string') }}",
+          "sender": "your@email.com"
+        },
+        "operation": "getAll",
+        "descriptionType": "manual",
+        "toolDescription": "Search for emails ive sent"
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "2tse7fIyCdDwG3Zm",
+          "name": "Gmail - your@email.com"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get emails sent",
+      "type": "n8n-nodes-base.gmailTool",
+      "position": [
+        3360,
+        640
+      ],
+      "webhookId": "cd12e91c-ed46-40f4-8540-6ace25c53a38",
+      "parameters": {
+        "filters": {
+          "sender": "your@email.com"
+        },
+        "operation": "getAll",
+        "descriptionType": "manual",
+        "toolDescription": "Get recent emails ive sent"
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "2tse7fIyCdDwG3Zm",
+          "name": "Gmail - your@email.com"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "search emails received",
+      "type": "n8n-nodes-base.gmailTool",
+      "position": [
+        3540,
+        840
+      ],
+      "webhookId": "cd12e91c-ed46-40f4-8540-6ace25c53a38",
+      "parameters": {
+        "filters": {
+          "q": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Search', `keywords in the subject that we are searching for. Use google search operator. To search for keywords in the subject, start with Subject: `, 'string') }}"
+        },
+        "operation": "getAll",
+        "descriptionType": "manual",
+        "toolDescription": "Search emails received"
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "2tse7fIyCdDwG3Zm",
+          "name": "Gmail - your@email.com"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "SearchEvent",
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "position": [
+        980,
+        420
+      ],
+      "parameters": {
+        "limit": "=50",
+        "options": {},
+        "timeMax": "={{ $fromAI(\"before\", \"Search events before date, time and local timezone\", \"string\") }}",
+        "timeMin": "={{ $fromAI(\"after\", \"Search events after date, time and local timezone \", \"string\") }}",
+        "calendar": {
+          "__rl": true,
+          "mode": "list",
+          "value": "your@email.com",
+          "cachedResultName": "your@email.com"
+        },
+        "operation": "getAll"
+      },
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "2FQuIRuF9KNxhhjD",
+          "name": "Gcalendar - your@email.com"
+        }
+      },
+      "typeVersion": 1.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "CreateEvent",
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "position": [
+        1120,
+        420
+      ],
+      "parameters": {
+        "end": "={{ $fromAI(\"end\", \"Event End date, time and local timezone\", \"string\") }}",
+        "start": "={{ $fromAI(\"start\", \"Event Start date, time and local timezone\", \"string\") }}",
+        "calendar": {
+          "__rl": true,
+          "mode": "list",
+          "value": "your@email.com",
+          "cachedResultName": "your@email.com"
+        },
+        "additionalFields": {
+          "summary": "={{ $fromAI(\"event_title\", \"The event title\", \"string\") }}",
+          "attendees": [],
+          "description": "={{ $fromAI(\"event_description\", \"The event description\", \"string\") }}"
+        }
+      },
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "2FQuIRuF9KNxhhjD",
+          "name": "Gcalendar - your@email.com"
+        }
+      },
+      "typeVersion": 1.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "addAttendeesToEvent",
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "position": [
+        1400,
+        220
+      ],
+      "parameters": {
+        "eventId": "={{ $fromAI(\"EVENT_ID\", \"id of the event that wants to be deleted\", \"string\") }}",
+        "calendar": {
+          "__rl": true,
+          "mode": "list",
+          "value": "your@email.com",
+          "cachedResultName": "your@email.com"
+        },
+        "operation": "update",
+        "updateFields": {
+          "attendeesUi": {
+            "values": {
+              "attendees": [
+                "={{ $fromAI('attendees0_Attendees', 'email addresses of the people that needs to be invited to the event', 'string') }}"
+              ]
+            }
+          }
+        },
+        "descriptionType": "manual",
+        "toolDescription": "Add attendees to an event"
+      },
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "2FQuIRuF9KNxhhjD",
+          "name": "Gcalendar - your@email.com"
+        }
+      },
+      "typeVersion": 1.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Format Date Time",
+      "type": "n8n-nodes-base.dateTimeTool",
+      "position": [
+        1780,
+        420
+      ],
+      "parameters": {
+        "date": "={{ $fromAI(\"date\", \"date string that wants to be formated\", \"string\") }}",
+        "format": "custom",
+        "options": {},
+        "operation": "formatDate",
+        "customFormat": "yyyy-MM-dd'T'HH:mm:ss.SSSZZ",
+        "descriptionType": "manual",
+        "toolDescription": "Format date to yyyy-MM-dd'T'HH:mm:ss.SSSZZ"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "get current date time",
+      "type": "n8n-nodes-base.dateTimeTool",
+      "position": [
+        1620,
+        420
+      ],
+      "parameters": {
+        "options": {},
+        "descriptionType": "manual",
+        "toolDescription": "get current date and time"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "HTTP Download a file or image",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        2060,
+        420
+      ],
+      "parameters": {
+        "url": "={{ $fromAI('URL', `url to search the web, download an image or download a document`, 'string') }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        },
+        "toolDescription": "Download a file or image from a URL"
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get a message",
+      "type": "n8n-nodes-base.discord",
+      "position": [
+        1240,
+        -220
+      ],
+      "webhookId": "52302761-93ee-436b-b76c-773ebe73175f",
+      "parameters": {
+        "guildId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.body.guild.id }}"
+        },
+        "options": {},
+        "resource": "message",
+        "channelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.body.channel.id }}"
+        },
+        "messageId": "={{ $json.body.message_id }}",
+        "operation": "get",
+        "authentication": "oAuth2"
+      },
+      "credentials": {
+        "discordOAuth2Api": {
+          "id": "aAorRULaRsUXUcmc",
+          "name": "Discord - jarvis_bot"
+        }
+      },
+      "typeVersion": 2
+    }
+  ],
+  "connections": {
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "Discord - reply meow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Think": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Get a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "Twitter MCP",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "send a DM": {
+      "ai_tool": [
+        [
+          {
+            "node": "Twitter MCP",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CreateEvent": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Calendar MCP",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DeleteEvent": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Calendar MCP",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SearchEvent": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Calendar MCP",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "UpdateEvent": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Calendar MCP",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "ai_tool": [
+        [
+          {
+            "node": "utility tools",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "google drive": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a message": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "personal email": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "utility tools1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get emails sent": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Mail MCP tools",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Date Time": {
+      "ai_tool": [
+        [
+          {
+            "node": "utility tools",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "personal twitter": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Tweet in X": {
+      "ai_tool": [
+        [
+          {
+            "node": "Twitter MCP",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Personal calendar": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "personal linkedin": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "search sent emails": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Mail MCP tools",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MongoDB Chat Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "addAttendeesToEvent": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Calendar MCP",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a draft in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Mail MCP tools",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a thread in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Mail MCP tools",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get current date time": {
+      "ai_tool": [
+        [
+          {
+            "node": "utility tools",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "post text on linkedin": {
+      "ai_tool": [
+        [
+          {
+            "node": "Linkedin MCP tools",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "search emails received": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Mail MCP tools",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "search for a User in X": {
+      "ai_tool": [
+        [
+          {
+            "node": "Twitter MCP",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a draft in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Mail MCP tools",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Mail MCP tools",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many drafts in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Mail MCP tools",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many labels in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Mail MCP tools",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many threads in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Mail MCP tools",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Move file in Google Drive": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Drive MCP",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "search keyword in twitter": {
+      "ai_tool": [
+        [
+          {
+            "node": "Twitter MCP",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many messages in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Mail MCP tools",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Share file in Google Drive": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Drive MCP",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reply to a message in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Mail MCP tools",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload file in Google Drive": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Drive MCP",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Share folder in Google Drive": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Drive MCP",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create folder in Google Drive": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Drive MCP",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file in Google Drive": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Drive MCP",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Download a file or image": {
+      "ai_tool": [
+        [
+          {
+            "node": "utility tools",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "post image on personal linkedin": {
+      "ai_tool": [
+        [
+          {
+            "node": "Linkedin MCP tools",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get shared drive in Google Drive": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Drive MCP",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "post article with url on linkedin": {
+      "ai_tool": [
+        [
+          {
+            "node": "Linkedin MCP tools",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many shared drives in Google Drive": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Drive MCP",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search files and folders in Google Drive": {
+      "ai_tool": [
+        [
+          {
+            "node": "Google Drive MCP",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

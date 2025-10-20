@@ -1,0 +1,346 @@
+{
+  "meta": {
+    "instanceId": "a9f3b18652ddc96459b459de4fa8fa33252fb820a9e5a1593074f3580352864a"
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -80,
+        404
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1280,
+        900
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        658,
+        402
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Parse results page for first image",
+      "type": "n8n-nodes-base.html",
+      "position": [
+        140,
+        620
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Continue if a result exists",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        340,
+        620
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extract the Getty image_id from url",
+      "type": "n8n-nodes-base.set",
+      "notes": "getty_image_id",
+      "position": [
+        700,
+        720
+      ],
+      "parameters": {},
+      "notesInFlow": true,
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get photo details",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        700,
+        480
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "GET img src",
+      "type": "n8n-nodes-base.html",
+      "position": [
+        900,
+        480
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Embeddable iframeSnippet",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1120,
+        720
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        860,
+        900
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Request Getty Images Embed code",
+      "type": "n8n-nodes-base.httpRequest",
+      "notes": "https://embed.gettyimages.com/preview/",
+      "position": [
+        900,
+        720
+      ],
+      "parameters": {},
+      "notesInFlow": false,
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Raise error when no results",
+      "type": "n8n-nodes-base.stopAndError",
+      "position": [
+        520,
+        800
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Replace with CMS node",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        1320,
+        720
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note10",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -80,
+        820
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note11",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        658,
+        673
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Getty Images Editorial Search",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -60,
+        620
+      ],
+      "parameters": {},
+      "notesInFlow": false,
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        -460,
+        620
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Replaceable input",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -260,
+        620
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Preview image (view binary)",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1120,
+        480
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "GET img src": {
+      "main": [
+        [
+          {
+            "node": "Preview image (view binary)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get photo details": {
+      "main": [
+        [
+          {
+            "node": "GET img src",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Replaceable input": {
+      "main": [
+        [
+          {
+            "node": "Getty Images Editorial Search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Continue if a result exists": {
+      "main": [
+        [
+          {
+            "node": "Extract the Getty image_id from url",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get photo details",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Raise error when no results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Embeddable iframeSnippet": {
+      "main": [
+        [
+          {
+            "node": "Replace with CMS node",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Getty Images Editorial Search": {
+      "main": [
+        [
+          {
+            "node": "Parse results page for first image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Request Getty Images Embed code": {
+      "main": [
+        [
+          {
+            "node": "Get Embeddable iframeSnippet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Replaceable input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse results page for first image": {
+      "main": [
+        [
+          {
+            "node": "Continue if a result exists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract the Getty image_id from url": {
+      "main": [
+        [
+          {
+            "node": "Request Getty Images Embed code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

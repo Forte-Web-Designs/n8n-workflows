@@ -1,0 +1,235 @@
+{
+  "id": "lK0J8tz7PLZUwg6e",
+  "meta": {
+    "instanceId": "6d98388133fed6ffc94a735d2fbc577b6a7f07745674eec7e26c77528a1f030e"
+  },
+  "name": "My workflow",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Loop Over Items",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        672,
+        0
+      ],
+      "parameters": {
+        "options": {},
+        "batchSize": "=1"
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Out",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        448,
+        0
+      ],
+      "parameters": {
+        "options": {},
+        "fieldToSplitOut": "data"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check if person is a connection",
+      "type": "n8n-nodes-browserflow.browserflow",
+      "position": [
+        928,
+        48
+      ],
+      "parameters": {
+        "requestOptions": {}
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send Connection invite",
+      "type": "n8n-nodes-browserflow.browserflow",
+      "position": [
+        1344,
+        112
+      ],
+      "parameters": {
+        "requestOptions": {}
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Scrape profiles from a linked in search",
+      "type": "n8n-nodes-browserflow.browserflow",
+      "position": [
+        208,
+        0
+      ],
+      "parameters": {
+        "city": "Amsterdam",
+        "country": "Netherlands",
+        "operation": "scrapeProfilesFromSearch",
+        "searchTerm": "Content Marketeer",
+        "requestOptions": {}
+      },
+      "credentials": {
+        "browserflowApi": {
+          "id": "DfEhoqnEWZNQvzLo",
+          "name": "Browserflow account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check Connection Status",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1136,
+        80
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.is_connection }}",
+              "rightValue": "true"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.is_pending }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "ea5acef1-e5b2-41e5-b31e-e28a2a9ea257",
+  "connections": {
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Check if person is a connection",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Connection invite": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Connection Status": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Connection invite",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if person is a connection": {
+      "main": [
+        [
+          {
+            "node": "Check Connection Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Scrape profiles from a linked in search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scrape profiles from a linked in search": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

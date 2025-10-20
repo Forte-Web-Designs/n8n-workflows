@@ -1,0 +1,508 @@
+{
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2660,
+        340
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 288.76295784381495,
+        "height": 795.272978576365,
+        "content": "### Available source and target languages`*`:\n\n`BG` - 🇧🇬 Bulgarian\n`CS` - 🇨🇿 Czech\n`DA` - 🇩🇰 Danish\n`DE` - 🇩🇪 German\n`EL` - 🇬🇷 Greek\n`EN-GB` - 🇬🇧 English (British)\n`EN-US` - 🇺🇸 English (American)\n`ES` - 🇪🇸 Spanish\n`ET` - 🇪🇪 Estonian\n`FI` - 🇫🇮 Finnish\n`FR` - 🇫🇷 French\n`HU` - 🇭🇺 Hungarian\n`ID` - 🇮🇩 Indonesian\n`IT` - 🇮🇹 Italian\n`JA` - 🇯🇵 Japanese\n`KO` - 🇰🇷 Korean\n`LT` - 🇱🇹 Lithuanian\n`LV` - 🇱🇻 Latvian\n`NB` - 🇳🇴 Norwegian (Bokmål)\n`NL` - 🇳🇱 Dutch\n`PL` - 🇵🇱 Polish\n`PT-BR` - 🇧🇷 Portuguese (Brazilian)\n`PT-PT` - 🇵🇹 Portuguese\n`RO` - 🇷🇴 Romanian\n`RU` - 🇷🇺 Russian\n`SK` - 🇸🇰 Slovak\n`SL` - 🇸🇮 Slovenian\n`SV` - 🇸🇪 Swedish\n`TR` - 🇹🇷 Turkish\n`UK` - 🇺🇦 Ukrainian\n`ZH` - 🇨🇳 Chinese (simplified)\n\n`*` For more up-to-date list, please consult the official DeepL [API documentation](https://www.deepl.com/docs-api/documents/translate-document)"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        1100,
+        560
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get files from specified folder",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        1780,
+        560
+      ],
+      "parameters": {
+        "filter": {
+          "folderId": {
+            "__rl": true,
+            "mode": "url",
+            "value": "={{ $json.folder_url }}"
+          },
+          "whatToSearch": "files"
+        },
+        "options": {
+          "fields": [
+            "kind",
+            "id",
+            "name",
+            "mimeType"
+          ]
+        },
+        "resource": "fileFolder"
+      },
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "6q7v3i91ZDHQOKx3",
+          "name": "Google Drive account"
+        }
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Use only PDF documents",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        2000,
+        560
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "endsWith"
+              },
+              "leftValue": "={{ $json.name }}",
+              "rightValue": ".pdf"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              },
+              "leftValue": "={{ $json.name }}",
+              "rightValue": "=-{{ $('⚙️ config').first().json.target_lang }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Download files",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        2220,
+        560
+      ],
+      "parameters": {
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.id }}"
+        },
+        "options": {},
+        "operation": "download"
+      },
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "6q7v3i91ZDHQOKx3",
+          "name": "Google Drive account"
+        }
+      },
+      "executeOnce": false,
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send translate request",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        2440,
+        560
+      ],
+      "parameters": {
+        "url": "https://api.deepl.com/v2/document",
+        "method": "POST",
+        "options": {},
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "authentication": "genericCredentialType",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "target_lang",
+              "value": "={{ $('⚙️ config').first().json.target_lang }}"
+            },
+            {
+              "name": "file",
+              "parameterType": "formBinaryData",
+              "inputDataFieldName": "data"
+            },
+            {
+              "name": "source_lang",
+              "value": "={{ $('⚙️ config').first().json.source_lang }}"
+            }
+          ]
+        },
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "NcB0kuT7IJgHvWlC",
+          "name": "Deepl API Header auth"
+        }
+      },
+      "typeVersion": 4.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check translation status",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1320,
+        820
+      ],
+      "parameters": {
+        "url": "=https://api.deepl.com/v2/document/{{ $json.document_id }}",
+        "method": "POST",
+        "options": {},
+        "sendBody": true,
+        "authentication": "genericCredentialType",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "document_key",
+              "value": "={{ $('Send translate request').item.json.document_key }}"
+            }
+          ]
+        },
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "NcB0kuT7IJgHvWlC",
+          "name": "Deepl API Header auth"
+        }
+      },
+      "typeVersion": 4.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait a bit",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        1540,
+        820
+      ],
+      "webhookId": "9fd126e3-203c-4f11-ad50-d00ff55301a2",
+      "parameters": {
+        "unit": "seconds",
+        "amount": 5
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "file translated?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1760,
+        820
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "done"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait between documents",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        2000,
+        800
+      ],
+      "webhookId": "877870bc-5b29-4ce0-82d6-3202d43e89fd",
+      "parameters": {
+        "unit": "seconds",
+        "amount": 2
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get translated document from deepL",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        2240,
+        800
+      ],
+      "parameters": {
+        "url": "=https://api.deepl.com/v2/document/{{ $json.document_id }}/result",
+        "method": "POST",
+        "options": {
+          "timeout": 30000
+        },
+        "sendBody": true,
+        "authentication": "genericCredentialType",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "document_key",
+              "value": "={{ $('Send translate request').item.json.document_key }}"
+            }
+          ]
+        },
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "NcB0kuT7IJgHvWlC",
+          "name": "Deepl API Header auth"
+        }
+      },
+      "typeVersion": 4.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Uplad to original folder",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        2460,
+        800
+      ],
+      "parameters": {
+        "name": "={{ $('Download files').item.json.name.replace('.pdf', '--' + $('⚙️ config').first().json.target_lang) + '.pdf' }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "options": {},
+        "folderId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "={{ $('⚙️ config').first().json.folder_url }}"
+        }
+      },
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "6q7v3i91ZDHQOKx3",
+          "name": "Google Drive account"
+        }
+      },
+      "executeOnce": false,
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "⚙️ config",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1440,
+        560
+      ],
+      "parameters": {
+        "fields": {
+          "values": [
+            {
+              "name": "target_lang"
+            },
+            {
+              "name": "source_lang"
+            },
+            {
+              "name": "folder_url"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1280,
+        367.395398150649
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 444.71526152412946,
+        "height": 343.02803459456237,
+        "content": "### Configure your workflow here by setting these parameters:\n- `folder_url`: URL of your google drive folder\n- `target_lang`: The language into which the text should be translated\n- `source_lang`: Language of the text to be translated (optional, if not specified DeepL will try to auto-detect the source language)"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Wait a bit": {
+      "main": [
+        [
+          {
+            "node": "file translated?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "⚙️ config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "⚙️ config": {
+      "main": [
+        [
+          {
+            "node": "Get files from specified folder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download files": {
+      "main": [
+        [
+          {
+            "node": "Send translate request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "file translated?": {
+      "main": [
+        [
+          {
+            "node": "Wait between documents",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Check translation status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send translate request": {
+      "main": [
+        [
+          {
+            "node": "Check translation status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Use only PDF documents": {
+      "main": [
+        [
+          {
+            "node": "Download files",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait between documents": {
+      "main": [
+        [
+          {
+            "node": "Get translated document from deepL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check translation status": {
+      "main": [
+        [
+          {
+            "node": "Wait a bit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get files from specified folder": {
+      "main": [
+        [
+          {
+            "node": "Use only PDF documents",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get translated document from deepL": {
+      "main": [
+        [
+          {
+            "node": "Uplad to original folder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

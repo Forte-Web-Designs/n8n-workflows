@@ -1,0 +1,1376 @@
+{
+  "meta": {
+    "instanceId": "db80165df40cb07c0377167c050b3f9ab0b0fb04f0e8cae0dc53f5a8527103ca",
+    "templateCredsSetupCompleted": true
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "set credentials",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "n8n",
+              "type": "string",
+              "value": "=[your n8n instance without a trailling /]"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "username",
+              "type": "string",
+              "value": "=your n8n username"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "password",
+              "type": "string",
+              "value": "=your n8n password"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "login n8n",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        180,
+        300
+      ],
+      "parameters": {
+        "url": "={{ $json.n8n }}/rest/login",
+        "method": "POST",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true
+            }
+          }
+        },
+        "sendBody": true,
+        "sendHeaders": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "emailOrLdapLoginId",
+              "value": "={{ $json.username }}"
+            },
+            {
+              "name": "password",
+              "value": "={{ $json.password }}"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "accept",
+              "value": "application/json, text/plain, */*"
+            },
+            {
+              "name": "accept-language",
+              "value": "en-US,en;q=0.9"
+            },
+            {
+              "name": "user-agent",
+              "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "get tags",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        800,
+        300
+      ],
+      "parameters": {
+        "url": "={{ $('set credentials').first().json.n8n }}/rest/tags",
+        "options": {
+          "redirect": {
+            "redirect": {}
+          },
+          "response": {
+            "response": {
+              "neverError": true,
+              "fullResponse": true,
+              "responseFormat": "json"
+            }
+          },
+          "allowUnauthorizedCerts": false
+        },
+        "sendQuery": true,
+        "sendHeaders": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "withUsageCount",
+              "value": "false"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "accept",
+              "value": "application/json, text/plain, */*"
+            },
+            {
+              "name": "accept-language",
+              "value": "en-US,en;q=0.9"
+            },
+            {
+              "name": "user-agent",
+              "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36"
+            },
+            {
+              "name": "cookie",
+              "value": "={{ $('login n8n').first().json.headers['set-cookie'][0] }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "my-projects",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        340,
+        300
+      ],
+      "parameters": {
+        "url": "={{ $('set credentials').item.json.n8n }}/rest/projects/my-projects",
+        "options": {},
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "accept",
+              "value": "application/json, text/plain, */*"
+            },
+            {
+              "name": "accept-language",
+              "value": "en-US,en;q=0.9"
+            },
+            {
+              "name": "sec-fetch-dest",
+              "value": "empty"
+            },
+            {
+              "name": "user-agent",
+              "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36"
+            },
+            {
+              "name": "cookie",
+              "value": "={{ $json.headers['set-cookie'][0] }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Out",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        480,
+        300
+      ],
+      "parameters": {
+        "options": {},
+        "fieldToSplitOut": "data"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "filter owned projects",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        640,
+        300
+      ],
+      "parameters": {
+        "options": {
+          "ignoreCase": true
+        },
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": false,
+            "typeValidation": "loose"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              },
+              "leftValue": "={{ $json.name.extractEmail() }}",
+              "rightValue": "={{ $('set credentials').item.json.username }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.role }}",
+              "rightValue": "project:personalOwner"
+            }
+          ]
+        },
+        "looseTypeValidation": true
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get folders",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1440,
+        480
+      ],
+      "parameters": {
+        "url": "={{ $('set credentials').item.json.n8n }}/rest/projects/{{ $('filter owned projects').item.json.id }}/folders?filter={\"excludeFolderIdAndDescendants\":\"\",\"name\":\"{{ $json.name }}\"}&sortBy=updatedAt:desc",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "queryParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "accept",
+              "value": "application/json, text/plain, */*"
+            },
+            {
+              "name": "accept-language",
+              "value": "en-US,en;q=0.9"
+            },
+            {
+              "name": "user-agent",
+              "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36"
+            },
+            {
+              "name": "cookie",
+              "value": "={{ $('login n8n').item.json.headers['set-cookie'][0] }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Out2",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        1800,
+        380
+      ],
+      "parameters": {
+        "options": {},
+        "fieldToSplitOut": "data"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Remove Duplicates",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "position": [
+        2140,
+        380
+      ],
+      "parameters": {
+        "compare": "selectedFields",
+        "options": {},
+        "fieldsToCompare": "name"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Loop Over Items",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        1240,
+        320
+      ],
+      "parameters": {
+        "options": {}
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "get workflows",
+      "type": "n8n-nodes-base.n8n",
+      "position": [
+        3040,
+        720
+      ],
+      "parameters": {
+        "filters": {
+          "tags": "={{ $json.tag }}"
+        },
+        "requestOptions": {}
+      },
+      "credentials": {
+        "n8nApi": {
+          "id": "qMPcwXYtxelKJQhF",
+          "name": "n8n account✅"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Move workflow to folder",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        3240,
+        720
+      ],
+      "parameters": {
+        "url": "={{ $('set credentials').item.json.n8n }}/rest/workflows/{{ $json.id }}",
+        "method": "PATCH",
+        "options": {},
+        "sendBody": true,
+        "sendHeaders": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "parentFolderId",
+              "value": "={{ $('set global').item.json['folder id'] }}"
+            },
+            {
+              "name": "versionId",
+              "value": "={{ $json.versionId }}"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "accept",
+              "value": "application/json, text/plain, */*"
+            },
+            {
+              "name": "accept-language",
+              "value": "en-US,en;q=0.9"
+            },
+            {
+              "name": "user-agent",
+              "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36"
+            },
+            {
+              "name": "cookie",
+              "value": "={{ $('login n8n').item.json.headers['set-cookie'][0] }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Normalize names",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1980,
+        380
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "name",
+              "type": "string",
+              "value": "={{ $json.name.toLowerCase().split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ') }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "tag",
+              "type": "string",
+              "value": "={{ $('Loop Over Items').item.json.name }}"
+            }
+          ]
+        },
+        "includeOtherFields": true
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Limit1",
+      "type": "n8n-nodes-base.limit",
+      "position": [
+        2420,
+        380
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create folders",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        2260,
+        640
+      ],
+      "parameters": {
+        "url": "={{ $('set credentials').item.json.n8n }}/rest/projects/{{ $('filter owned projects').item.json.id }}/folders",
+        "method": "POST",
+        "options": {},
+        "sendBody": true,
+        "sendHeaders": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "name",
+              "value": "={{ $json.name }}"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "accept",
+              "value": "application/json, text/plain, */*"
+            },
+            {
+              "name": "accept-language",
+              "value": "en-US,en;q=0.9"
+            },
+            {
+              "name": "user-agent",
+              "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Safari/537.36"
+            },
+            {
+              "name": "cookie",
+              "value": "={{ $('login n8n').item.json.headers['set-cookie'][0] }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "set folder name + id",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        2800,
+        640
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "name",
+              "type": "string",
+              "value": "={{ $json.data.name }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "folder id",
+              "type": "string",
+              "value": "={{ $json.data.id }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "tag",
+              "type": "string",
+              "value": "={{ $('Edit Fields').first().json.tag }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "set folder name + id1",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        2780,
+        360
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "name",
+              "type": "string",
+              "value": "={{ $json.name }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "folder id",
+              "type": "string",
+              "value": "={{ $json.id }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "tag",
+              "type": "string",
+              "value": "={{ $('Normalize names').item.json.tag }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "set global",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        3020,
+        480
+      ],
+      "parameters": {
+        "options": {},
+        "includeOtherFields": true
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        2280,
+        380
+      ],
+      "parameters": {
+        "options": {
+          "ignoreCase": true
+        },
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": false,
+            "typeValidation": "loose"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.name }}",
+              "rightValue": "={{ $('Loop Over Items').first().json.name }}"
+            }
+          ]
+        },
+        "looseTypeValidation": true
+      },
+      "typeVersion": 2.2,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Edit Fields",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1820,
+        640
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "name",
+              "type": "string",
+              "value": "={{ $('Loop Over Items').item.json.name }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "tag",
+              "type": "string",
+              "value": "={{ $('Loop Over Items').item.json.name }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "On form submission",
+      "type": "n8n-nodes-base.formTrigger",
+      "position": [
+        -160,
+        300
+      ],
+      "webhookId": "d7a3218f-0b12-4966-bf07-edd8acffe5e8",
+      "parameters": {
+        "options": {
+          "buttonLabel": "Submit"
+        },
+        "formTitle": "Tags to Folders",
+        "formFields": {
+          "values": [
+            {
+              "fieldType": "html"
+            }
+          ]
+        },
+        "formDescription": "Convert all tags into folders"
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Code",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        360,
+        580
+      ],
+      "parameters": {
+        "jsCode": "function capitalizeFirstLetter(val) {\n  const str = String(val).trim();\n  return str.charAt(0).toUpperCase() + str.slice(1);\n}\n\n// Get raw comma-separated string\nconst raw = $json.name;\n\n// Step 1: Split, clean, and filter\nconst values = raw\n  .split(',')\n  .map(x => x.trim())\n  .filter(x => x.length > 0 && !/^[A-Za-z0-9]{10,}$/.test(x)) // filter junk-like tokens\n  .map(x => ({ option: capitalizeFirstLetter(x) }));\n\n// Step 2: Add [create new]\nvalues.push({ option: \"[create new]\" });\n\n// Step 3: Build form config\nconst formOptions = {\n  fieldLabel: \"Dropdown Options\",\n  fieldType: \"dropdown\",\n  requiredField: true,\n  fieldOptions: {\n    values\n  }\n};\n\n// Step 4: Return as stringified JSON\nreturn [\n  {\n    json: {\n      fieldLabel: \"Dropdown Options\",\n      fieldType: \"dropdown\",\n      requiredField: true,\n      fieldOptions: {\n        values: values\n      }\n    }\n  }\n];\n"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If no folder",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1620,
+        480
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              },
+              "leftValue": "={{ $json.count }}",
+              "rightValue": 0
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If folder exists",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        2580,
+        380
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.name }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "set name",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        2020,
+        640
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "name",
+              "type": "string",
+              "value": "={{ $json.name.toLowerCase().split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ') }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "tag",
+              "type": "string",
+              "value": "={{ $json.tag }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "end import",
+      "type": "n8n-nodes-base.form",
+      "position": [
+        1660,
+        160
+      ],
+      "webhookId": "3605aadf-17f1-4443-8950-e4d506a61415",
+      "parameters": {
+        "options": {},
+        "operation": "completion",
+        "completionTitle": "Import complete",
+        "completionMessage": "=Successfully imported {{ $('pass all items').all().length }} workflows to the folders {{ $('select tags to move').item.json['Dropdown Options'] }}"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "pass all items",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1480,
+        160
+      ],
+      "parameters": {
+        "options": {},
+        "includeOtherFields": true
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "select tags to move",
+      "type": "n8n-nodes-base.form",
+      "position": [
+        580,
+        580
+      ],
+      "webhookId": "72c3db6c-542a-4df9-a10a-d63ce8a2f33b",
+      "parameters": {
+        "options": {},
+        "defineForm": "json",
+        "jsonOutput": "=[\t{\n\t\t\"fieldLabel\": \"Dropdown Options\",\n\t\t\"fieldType\": \"dropdown\",\n\t\t\"fieldOptions\": {\n\t\t\t\"values\": {{ $json.fieldOptions.values.toJsonString() }}\n\t\t},\n\t\t\"requiredField\": true,\n        \"multiselect\": true \n\t}\n\n] "
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "extract name from form",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1020,
+        320
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "name",
+              "type": "string",
+              "value": "={{ $json['Dropdown Options'] || $json['[\\'Dropdown Options\\']'] }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Out the tags",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        780,
+        580
+      ],
+      "parameters": {
+        "options": {},
+        "fieldToSplitOut": "['Dropdown Options']"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "tags to string",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        140,
+        580
+      ],
+      "parameters": {
+        "options": {
+          "ignoreConversionErrors": true
+        },
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "name",
+              "type": "array",
+              "value": "={{ $json.body.data.map(item => item.name )}} "
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -20,
+        220
+      ],
+      "parameters": {
+        "width": 960,
+        "height": 260,
+        "content": "## Step 1\nLogin to n8n, and get the tags we have for our personal owned projects"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -20,
+        500
+      ],
+      "parameters": {
+        "width": 960,
+        "height": 280,
+        "content": "## Step 2\nExtract the tags as a json string, and format this into a suitable format for our response form for user to select the tags they want to work with"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        960,
+        240
+      ],
+      "parameters": {
+        "color": 2,
+        "width": 420,
+        "height": 260,
+        "content": "## Step 3\nExtract the form details and loop over each tag to process"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1420,
+        380
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 340,
+        "height": 240,
+        "content": "## Step 3\nWe search for the folders and filter based on the number of folders found"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1780,
+        300
+      ],
+      "parameters": {
+        "width": 940,
+        "height": 220,
+        "content": "## Step 4 a) \nIf more than 1 folder is found, we dedupe the tags and limit to one, then use that as the folder"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1780,
+        560
+      ],
+      "parameters": {
+        "width": 680,
+        "height": 220,
+        "content": "## Step 4 b) \nIf no folder is found, we create a new folder "
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2740,
+        260
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 420,
+        "height": 480,
+        "content": "## Step 5\n\nMerge the paths so we use one workflow"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note7",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2960,
+        660
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 480,
+        "height": 240,
+        "content": "## Step 6\nGet the workflows and move them to the respective folders"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note8",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1440,
+        80
+      ],
+      "parameters": {
+        "width": 380,
+        "height": 220,
+        "content": "## Step 7\nRespond with a success message"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "select tags to move",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Limit1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit1": {
+      "main": [
+        [
+          {
+            "node": "If folder exists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get tags": {
+      "main": [
+        [
+          {
+            "node": "tags to string",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "set name": {
+      "main": [
+        [
+          {
+            "node": "Create folders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "filter owned projects",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "login n8n": {
+      "main": [
+        [
+          {
+            "node": "my-projects",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out2": {
+      "main": [
+        [
+          {
+            "node": "Normalize names",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "set global": {
+      "main": [
+        [
+          {
+            "node": "get workflows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "set name",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get folders": {
+      "main": [
+        [
+          {
+            "node": "If no folder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "my-projects": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If no folder": {
+      "main": [
+        [
+          {
+            "node": "Split Out2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get workflows": {
+      "main": [
+        [
+          {
+            "node": "Move workflow to folder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create folders": {
+      "main": [
+        [
+          {
+            "node": "set folder name + id",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "pass all items": {
+      "main": [
+        [
+          {
+            "node": "end import",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "tags to string": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "pass all items",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get folders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize names": {
+      "main": [
+        [
+          {
+            "node": "Remove Duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "set credentials": {
+      "main": [
+        [
+          {
+            "node": "login n8n",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If folder exists": {
+      "main": [
+        [
+          {
+            "node": "set folder name + id1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "set name",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove Duplicates": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "set credentials",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out the tags": {
+      "main": [
+        [
+          {
+            "node": "extract name from form",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "select tags to move": {
+      "main": [
+        [
+          {
+            "node": "Split Out the tags",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "set folder name + id": {
+      "main": [
+        [
+          {
+            "node": "set global",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "filter owned projects": {
+      "main": [
+        [
+          {
+            "node": "get tags",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "set folder name + id1": {
+      "main": [
+        [
+          {
+            "node": "set global",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "extract name from form": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Move workflow to folder": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

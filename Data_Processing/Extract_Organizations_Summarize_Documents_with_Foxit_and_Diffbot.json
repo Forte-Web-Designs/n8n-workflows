@@ -1,0 +1,484 @@
+{
+  "id": "jq3ISjs9Ah5SrJEl",
+  "meta": {
+    "instanceId": "8a623c3f1a4c9388f43b80af022dca52562aec4339b44f00a07491999dffc00f",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Intelligent Document Flow",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Fire on New File in Google Drive Folder",
+      "type": "n8n-nodes-base.googleDriveTrigger",
+      "position": [
+        -480,
+        -140
+      ],
+      "parameters": {
+        "event": "fileCreated",
+        "options": {},
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "triggerOn": "specificFolder",
+        "folderToWatch": {
+          "__rl": true,
+          "mode": "url",
+          "value": "https://drive.google.com/drive/folders/1yHMr9A68V4QLtd6fIKuM7BE1U4mpN6cD"
+        }
+      },
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "yzSXRqiRtvWSu0sZ",
+          "name": "Google Drive account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Download File",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        -260,
+        -140
+      ],
+      "parameters": {
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.id }}"
+        },
+        "options": {},
+        "operation": "download"
+      },
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "yzSXRqiRtvWSu0sZ",
+          "name": "Google Drive account"
+        }
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Upload to Foxit",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -40,
+        -140
+      ],
+      "parameters": {
+        "url": "https://na1.fusion.foxit.com/pdf-services/api/documents/upload",
+        "method": "POST",
+        "options": {},
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "authentication": "genericCredentialType",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "file",
+              "parameterType": "formBinaryData",
+              "inputDataFieldName": "data"
+            }
+          ]
+        },
+        "genericAuthType": "httpCustomAuth"
+      },
+      "credentials": {
+        "httpCustomAuth": {
+          "id": "itvQ81oceu7Z42Sz",
+          "name": "Custom Auth account"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Kick off Foxit Extract",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        180,
+        -140
+      ],
+      "parameters": {
+        "url": "https://na1.fusion.foxit.com/pdf-services/api/documents/modify/pdf-extract",
+        "method": "POST",
+        "options": {},
+        "jsonBody": "={\n  \"documentId\": \"{{ $json.documentId }}\",\n  \"extractType\":\"TEXT\"\n}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpCustomAuth"
+      },
+      "credentials": {
+        "httpCustomAuth": {
+          "id": "itvQ81oceu7Z42Sz",
+          "name": "Custom Auth account"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check Task",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        620,
+        -140
+      ],
+      "parameters": {
+        "url": "=https://na1.fusion.foxit.com/pdf-services/api/tasks/{{$json.taskId}}",
+        "options": {},
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpCustomAuth"
+      },
+      "credentials": {
+        "httpCustomAuth": {
+          "id": "itvQ81oceu7Z42Sz",
+          "name": "Custom Auth account"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Is the job done?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -420,
+        140
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "COMPLETED"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        -160,
+        380
+      ],
+      "webhookId": "73c776cc-25e1-4543-8a18-48c69a7d6e82",
+      "parameters": {},
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Download Extracted Text",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -180,
+        100
+      ],
+      "parameters": {
+        "url": "=https://na1.fusion.foxit.com/pdf-services/api/documents/{{ $('Check Task').item.json.resultDocumentId }}/download",
+        "options": {},
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpCustomAuth"
+      },
+      "credentials": {
+        "httpCustomAuth": {
+          "id": "itvQ81oceu7Z42Sz",
+          "name": "Custom Auth account"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Diffbot Entities",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        80,
+        100
+      ],
+      "parameters": {
+        "url": "https://nl.diffbot.com/v1/?fields=entities,summary",
+        "method": "POST",
+        "options": {},
+        "jsonBody": "=[{\n  \"content\":{{ JSON.stringify($json.data) }},\n  \"lang\":\"en\",\n  \"format\":\"plain text\"\n}]",
+        "sendBody": true,
+        "specifyBody": "json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth"
+      },
+      "credentials": {
+        "httpQueryAuth": {
+          "id": "oTrsbmKF2Bq7Awce",
+          "name": "Query Auth account"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Shape Data",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        300,
+        100
+      ],
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\n/*\nfor (const item of $input.all()) {\n  console.log('in loop', item);\n  item.json.myNewField = 1;\n}\n*/\nconsole.log('hello ray');\n\nlet organizations = $input.all()[0].json.entities.filter(d => {\n  let hasOrg = false;\n  let isConfident = false;\n  let types = d.allTypes.reduce((names, i) => {\n    names.push(i.name);\n    return names;\n  },[]);\n  if(types.indexOf('organization') >= 0) hasOrg = true;\n  isConfident = d.confidence >= 0.85;\n  return (hasOrg && isConfident);\n});\n\nlet orgNames = organizations.reduce((names, o) => {\n  names.push(o.name);\n  return names;\n}, []);\n\nreturn { organizations:orgNames, summary:$input.all()[0].json.summary }\n"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Gmail",
+      "type": "n8n-nodes-base.gmail",
+      "position": [
+        720,
+        100
+      ],
+      "webhookId": "d2b05334-9a0c-4795-a508-85fbc49c773d",
+      "parameters": {
+        "sendTo": "raymondcamden@gmail.com",
+        "message": "={{ $json.html }}",
+        "options": {},
+        "subject": "intelligent Document Report on Upload"
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "A7SxJ0FWjVNKGOnA",
+          "name": "Gmail account"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -480,
+        -320
+      ],
+      "parameters": {
+        "width": 320,
+        "content": "## Ingestion\n\nThe workflow kicks off when a new file is added to Google Drive in a particular folder. The data is downloaded to n8n."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -40,
+        -320
+      ],
+      "parameters": {
+        "width": 760,
+        "content": "## Uploading and Extracting\nNext, the document is uploaded to Foxit and the Extraction API is fired to get the text. This is an async job so we check the status in a loop."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        40,
+        280
+      ],
+      "parameters": {
+        "content": "## Analyzing\n\nAfter the Extract result is downloaded, Diffbot is called and asked to analyze and summarize the contents."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Make Email Contents",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        520,
+        100
+      ],
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\nlet input = $input.all()[0].json;\nlet doc = $('Fire on New File in Google Drive Folder').first().json.name;\nlet link = $('Fire on New File in Google Drive Folder').first().json.webViewLink;\n\nlet html = `\n<h2>Docucument Report for <a href=\"${link}\">${doc}</a></h2>\n\n<p>\nThis document discussed the following organizations:\n<ul>\n`;\nlet orgs = input.organizations.reduce((s, o) => {\n  return s + `<li>${o}</li>`;\n},'');\n\nhtml += orgs + `\n</ul>\n\n<p>\nSummary for this document:\n</p>\n<p>\n${input.summary}\n</p>\n`;\n\nreturn { html };"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        320,
+        280
+      ],
+      "parameters": {
+        "width": 500,
+        "content": "## Shaping and Emailing\n\nFinally, we shape the result from Diffbot and create an HTML string that can be used in the email stage."
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "85760a47-a1c3-4928-8065-23bd5de0b437",
+  "connections": {
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Check Task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Task": {
+      "main": [
+        [
+          {
+            "node": "Is the job done?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Shape Data": {
+      "main": [
+        [
+          {
+            "node": "Make Email Contents",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download File": {
+      "main": [
+        [
+          {
+            "node": "Upload to Foxit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload to Foxit": {
+      "main": [
+        [
+          {
+            "node": "Kick off Foxit Extract",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is the job done?": {
+      "main": [
+        [
+          {
+            "node": "Download Extracted Text",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Make Email Contents": {
+      "main": [
+        [
+          {
+            "node": "Gmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Diffbot Entities": {
+      "main": [
+        [
+          {
+            "node": "Shape Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Kick off Foxit Extract": {
+      "main": [
+        [
+          {
+            "node": "Check Task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Extracted Text": {
+      "main": [
+        [
+          {
+            "node": "Get Diffbot Entities",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fire on New File in Google Drive Folder": {
+      "main": [
+        [
+          {
+            "node": "Download File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

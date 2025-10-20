@@ -1,0 +1,157 @@
+{
+  "name": "DEMO - Meeting Intelligence System",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger-2",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "meeting_title",
+              "value": "Acme Corp Website Redesign - Discovery Call"
+            },
+            {
+              "name": "meeting_date",
+              "value": "={{ new Date().toISOString().split('T')[0] }}"
+            },
+            {
+              "name": "attendees",
+              "value": "John Smith (Acme Corp), Sarah Johnson (Our Team)"
+            },
+            {
+              "name": "transcript",
+              "value": "Sarah: Thanks for joining today, John. Let's discuss the website redesign project.\n\nJohn: Absolutely. Our current site is really outdated. It's not mobile-friendly and we're getting complaints from customers. We need something modern that actually works on phones.\n\nSarah: I understand. What's your timeline looking like?\n\nJohn: We need this done by December 15th. We're launching a new product line in January and the website needs to be ready before then.\n\nSarah: Got it. What's the budget you're working with?\n\nJohn: We have $15,000 allocated for this project. That includes design, development, and the first year of hosting.\n\nSarah: Perfect. What pages do you need?\n\nJohn: At minimum: Home, About Us, Services, Products, Blog, and Contact. We also want an email newsletter signup form on every page.\n\nSarah: Great. I'll need your brand guidelines to match the design to your brand.\n\nJohn: I'll send those over by end of this week. We have logos, colors, fonts, all that.\n\nSarah: Excellent. I'll draft a proposal and send it your way. Can we schedule a follow-up call for October 28th at 2pm to review it?\n\nJohn: That works for me. Put it on the calendar.\n\nSarah: Will do. To summarize our action items: I'll draft the proposal, you'll send brand guidelines, and we'll meet again October 28th at 2pm.\n\nJohn: Perfect. Looking forward to working together.\n\nSarah: Same here. This is going to be a great project. Talk soon!"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-transcript",
+      "name": "Sample Meeting Transcript",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Analyze this meeting transcript and extract structured information.\n\nMeeting: {{ $json.meeting_title }}\nDate: {{ $json.meeting_date }}\nAttendees: {{ $json.attendees }}\n\nTranscript:\n{{ $json.transcript }}\n\nReturn ONLY valid JSON (no markdown, no code blocks) with this exact structure:\n{\n  \"meeting_summary\": \"2-3 sentence summary of the meeting\",\n  \"key_decisions\": [\"decision 1\", \"decision 2\", \"decision 3\"],\n  \"action_items\": [\n    {\"task\": \"task description\", \"owner\": \"who is responsible\"},\n    {\"task\": \"task description\", \"owner\": \"who is responsible\"}\n  ],\n  \"next_steps\": [\"step 1\", \"step 2\"],\n  \"follow_up_date\": \"YYYY-MM-DD if mentioned, or null\",\n  \"follow_up_time\": \"HH:MM if mentioned, or null\",\n  \"budget_mentioned\": \"amount if discussed, or null\",\n  \"timeline_mentioned\": \"deadline if discussed, or null\",\n  \"sentiment\": \"Positive\" or \"Neutral\" or \"Negative\"\n}",
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "id": "openai-meeting-analysis",
+      "name": "OpenAI Meeting Analysis",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.3,
+      "position": [680, 300],
+      "credentials": {
+        "openAiApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get the AI response\nconst aiResponse = $input.first().json.response || $input.first().json.message?.content || $input.first().json.text;\n\n// Parse the JSON response\nlet data;\ntry {\n  data = JSON.parse(aiResponse);\n} catch (error) {\n  const jsonMatch = aiResponse.match(/```json\\s*([\\s\\S]*?)```/) || aiResponse.match(/```\\s*([\\s\\S]*?)```/);\n  if (jsonMatch) {\n    data = JSON.parse(jsonMatch[1]);\n  } else {\n    throw new Error('Could not parse AI response');\n  }\n}\n\n// Format action items as bulleted list\nconst actionItemsList = data.action_items\n  .map(item => `• ${item.task} (Owner: ${item.owner})`)\n  .join('\\n');\n\n// Format key decisions\nconst decisionsList = data.key_decisions\n  .map(decision => `• ${decision}`)\n  .join('\\n');\n\n// Format next steps\nconst nextStepsList = data.next_steps\n  .map(step => `• ${step}`)\n  .join('\\n');\n\n// Get original meeting data\nconst meetingData = $('Sample Meeting Transcript').first().json;\n\n// Create formatted document content\nconst documentContent = `MEETING SUMMARY\\n${meetingData.meeting_title}\\nDate: ${meetingData.meeting_date}\\nAttendees: ${meetingData.attendees}\\n\\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\\n\\nOVERVIEW\\n${data.meeting_summary}\\n\\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\\n\\nKEY DECISIONS\\n${decisionsList}\\n\\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\\n\\nACTION ITEMS\\n${actionItemsList}\\n\\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\\n\\nNEXT STEPS\\n${nextStepsList}\\n\\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\\n\\nFOLLOW-UP\\n${data.follow_up_date ? `Scheduled for ${data.follow_up_date} at ${data.follow_up_time}` : 'Not scheduled yet'}\\n\\n${data.budget_mentioned ? `Budget Discussed: ${data.budget_mentioned}` : ''}\\n${data.timeline_mentioned ? `Timeline: ${data.timeline_mentioned}` : ''}\\n\\nMeeting Sentiment: ${data.sentiment}`;\n\nreturn [{\n  json: {\n    meeting_title: meetingData.meeting_title,\n    meeting_date: meetingData.meeting_date,\n    attendees: meetingData.attendees,\n    summary: data.meeting_summary,\n    decisions: decisionsList,\n    action_items: actionItemsList,\n    next_steps: nextStepsList,\n    follow_up_date: data.follow_up_date,\n    follow_up_time: data.follow_up_time,\n    budget: data.budget_mentioned,\n    timeline: data.timeline_mentioned,\n    sentiment: data.sentiment,\n    document_content: documentContent,\n    processed_date: new Date().toISOString()\n  }\n}];"
+      },
+      "id": "format-meeting-data",
+      "name": "Format Meeting Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [900, 300]
+    },
+    {
+      "parameters": {
+        "content": "## Meeting Intelligence System Demo\n\nThis workflow demonstrates:\n\n1. **Meeting Intake** - Sample transcript (in production: Fathom API)\n2. **AI Analysis** - Extracts summary, decisions, actions\n3. **Formatting** - Creates professional meeting notes\n4. **Document Generation** - Ready for Google Docs\n5. **Logging** - Track all meetings\n\n### For HandL Agency:\nThis maps directly to your Fathom automation:\n- Fathom sends transcript via webhook\n- AI structures everything automatically\n- Creates Google Doc\n- Adds calendar invite for follow-up\n- Emails summary to attendees\n- Saves to client's Google Drive folder",
+        "height": 400,
+        "width": 420
+      },
+      "id": "sticky-note-2",
+      "name": "Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [240, 480]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "output_summary",
+              "value": "=✅ Meeting Processed Successfully\n\nTitle: {{ $json.meeting_title }}\nDate: {{ $json.meeting_date }}\nSentiment: {{ $json.sentiment }}\n\nFollow-up: {{ $json.follow_up_date }} at {{ $json.follow_up_time }}\nBudget: {{ $json.budget }}\nTimeline: {{ $json.timeline }}\n\n📄 Document ready for Google Docs\n📧 Ready to email attendees\n📅 Ready to create calendar invite"
+            }
+          ]
+        }
+      },
+      "id": "demo-output",
+      "name": "Demo Output",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 2,
+      "position": [1120, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Sample Meeting Transcript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample Meeting Transcript": {
+      "main": [
+        [
+          {
+            "node": "OpenAI Meeting Analysis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Meeting Analysis": {
+      "main": [
+        [
+          {
+            "node": "Format Meeting Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Meeting Data": {
+      "main": [
+        [
+          {
+            "node": "Demo Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "updatedAt": "2024-10-20T00:00:00.000Z",
+  "versionId": "1"
+}

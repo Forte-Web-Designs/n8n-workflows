@@ -1,0 +1,1085 @@
+{
+  "id": "l7ydpmB41Tz1baF0",
+  "meta": {
+    "instanceId": "c2650793f644091dc80fb900fe63448ad1f4b774008de9608064d67294f8307c",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Smart Money Manager",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Convert to Base64",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1660,
+        200
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Google Vision OCR",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1880,
+        200
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check OCR Result",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        2100,
+        200
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extract OCR Text",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        2320,
+        200
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "☁️ Upload PDF to LlamaIndex",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1660,
+        540
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "⏳ Check Parsing Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1860,
+        540
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "🔁 Condition: Was Parsing Successful?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        2080,
+        540
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": " ⏱ Delay Before Recheck",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        2300,
+        660
+      ],
+      "webhookId": "4f56d89f-3e7a-4b5c-bb9f-24948839bc69",
+      "parameters": {},
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": " 📥 Get Parsed Markdown Result",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        2300,
+        420
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "OpenAI",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "position": [
+        2300,
+        880
+      ],
+      "parameters": {},
+      "typeVersion": 1.8
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Download VN",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        2080,
+        880
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "AI Categorizer",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "position": [
+        260,
+        1200
+      ],
+      "parameters": {},
+      "retryOnFail": true,
+      "typeVersion": 1.7
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "OpenRouter Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "position": [
+        300,
+        1420
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Structured Output Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        420,
+        1420
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        2540,
+        860
+      ],
+      "parameters": {},
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "price greater than 0?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1460,
+        1560
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check Start",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        340,
+        160
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Welcome Menu",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        560,
+        160
+      ],
+      "webhookId": "42fc1a76-cef8-43c3-965b-cd973e1e1cf4",
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check Income",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        340,
+        360
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check Expenses",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        340,
+        560
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Save Income to Redis",
+      "type": "n8n-nodes-base.redis",
+      "position": [
+        560,
+        360
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Save Expenses to Redis",
+      "type": "n8n-nodes-base.redis",
+      "position": [
+        560,
+        560
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check Input",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        340,
+        760
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Content Type Router",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        1000,
+        740
+      ],
+      "parameters": {},
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Telegram Trigger",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "position": [
+        120,
+        460
+      ],
+      "webhookId": "ce5bc5f7-01b4-437b-a8a1-0adcbf606062",
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Request Pemasukan",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        780,
+        360
+      ],
+      "webhookId": "49363187-4d3b-4a14-975b-e27c1684c0cc",
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Transaction Type",
+      "type": "n8n-nodes-base.redis",
+      "position": [
+        560,
+        760
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extract Transaction Type",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        780,
+        760
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Ambil Vn",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1860,
+        880
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "📥 Download PDF from Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        1460,
+        540
+      ],
+      "webhookId": "83a5bdcb-6461-4f53-82c2-d606bc5f4b9d",
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extract Text Input",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        2300,
+        1080
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "check price",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1240,
+        1500
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send Error",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        1700,
+        1680
+      ],
+      "webhookId": "786f4b9e-8362-4f45-9c60-2635c2339378",
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Delay",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        1040,
+        1200
+      ],
+      "webhookId": "80be2e06-a312-4577-85ce-2c4a61a6d177",
+      "parameters": {},
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        80
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1200,
+        80
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -20,
+        980
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Expenses?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1700,
+        1500
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send Income Summary",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        1920,
+        1600
+      ],
+      "webhookId": "4210c574-0426-4feb-9ac2-bd035615bfb0",
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1200,
+        1280
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Transform to Sheets Format",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        820,
+        1200
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send Expense Summary",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        1920,
+        1400
+      ],
+      "webhookId": "41be3e71-6ce9-46a9-a0f3-fc1fcd6f7c8c",
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2080,
+        1280
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Append Expenses",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        2220,
+        1400
+      ],
+      "parameters": {},
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Append Income",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        2220,
+        1600
+      ],
+      "parameters": {},
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Request expense",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        780,
+        560
+      ],
+      "webhookId": "0fcc7526-675a-4e57-bcd7-32c51cf381b2",
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Input Accept",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        40,
+        1200
+      ],
+      "webhookId": "993d09a2-8b14-44ac-966c-bfca908480f6",
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extract AI Result",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        600,
+        1200
+      ],
+      "webhookId": "2ed6ac4f-036f-4c93-addb-1ccd9ec27d20",
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Download Image",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        1260,
+        200
+      ],
+      "webhookId": "0f09a7a3-21c9-4a5b-a5c1-c3a506424f14",
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Notify PDf",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        1240,
+        540
+      ],
+      "webhookId": "a7909325-83cb-4de8-9eb0-8aeddab66ff0",
+      "parameters": {},
+      "typeVersion": 1.2
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "6636c119-2d2d-40b1-ba59-5fdc9f7b73ea",
+  "connections": {
+    "Delay": {
+      "main": [
+        [
+          {
+            "node": "check price",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Input Accept",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Ambil Vn": {
+      "main": [
+        [
+          {
+            "node": "Download VN",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Expenses?": {
+      "main": [
+        [
+          {
+            "node": "Send Expense Summary",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Income Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify PDf": {
+      "main": [
+        [
+          {
+            "node": "📥 Download PDF from Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Input": {
+      "main": [
+        [
+          {
+            "node": "Get Transaction Type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Start": {
+      "main": [
+        [
+          {
+            "node": "Welcome Menu",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download VN": {
+      "main": [
+        [
+          {
+            "node": "OpenAI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "check price": {
+      "main": [
+        [
+          {
+            "node": "price greater than 0?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Income": {
+      "main": [
+        [
+          {
+            "node": "Save Income to Redis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Input Accept": {
+      "main": [
+        [
+          {
+            "node": "AI Categorizer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Welcome Menu": {
+      "main": [
+        []
+      ]
+    },
+    "AI Categorizer": {
+      "main": [
+        [
+          {
+            "node": "Extract AI Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Expenses": {
+      "main": [
+        [
+          {
+            "node": "Save Expenses to Redis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Image": {
+      "main": [
+        [
+          {
+            "node": "Convert to Base64",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check OCR Result": {
+      "main": [
+        [
+          {
+            "node": "Extract OCR Text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract OCR Text": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Check Start",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Check Income",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Check Expenses",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Check Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to Base64": {
+      "main": [
+        [
+          {
+            "node": "Google Vision OCR",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract AI Result": {
+      "main": [
+        [
+          {
+            "node": "Transform to Sheets Format",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Vision OCR": {
+      "main": [
+        [
+          {
+            "node": "Check OCR Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Text Input": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Content Type Router": {
+      "main": [
+        [
+          {
+            "node": "Download Image",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Notify PDf",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ambil Vn",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Extract Text Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Income Summary": {
+      "main": [
+        [
+          {
+            "node": "Append Income",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Transaction Type": {
+      "main": [
+        [
+          {
+            "node": "Extract Transaction Type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Income to Redis": {
+      "main": [
+        [
+          {
+            "node": "Request Pemasukan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Expense Summary": {
+      "main": [
+        [
+          {
+            "node": "Append Expenses",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Categorizer",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "price greater than 0?": {
+      "main": [
+        [
+          {
+            "node": "Expenses?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Expenses to Redis": {
+      "main": [
+        [
+          {
+            "node": "Request expense",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Transaction Type": {
+      "main": [
+        [
+          {
+            "node": "Content Type Router",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Categorizer",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "⏳ Check Parsing Status": {
+      "main": [
+        [
+          {
+            "node": "🔁 Condition: Was Parsing Successful?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    " ⏱ Delay Before Recheck": {
+      "main": [
+        [
+          {
+            "node": "⏳ Check Parsing Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transform to Sheets Format": {
+      "main": [
+        [
+          {
+            "node": "Delay",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "☁️ Upload PDF to LlamaIndex": {
+      "main": [
+        [
+          {
+            "node": "⏳ Check Parsing Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📥 Download PDF from Telegram": {
+      "main": [
+        [
+          {
+            "node": "☁️ Upload PDF to LlamaIndex",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    " 📥 Get Parsed Markdown Result": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "🔁 Condition: Was Parsing Successful?": {
+      "main": [
+        [
+          {
+            "node": " 📥 Get Parsed Markdown Result",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": " ⏱ Delay Before Recheck",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

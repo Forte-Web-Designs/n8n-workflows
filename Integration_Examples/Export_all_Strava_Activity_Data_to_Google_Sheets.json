@@ -1,0 +1,513 @@
+{
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        380,
+        240
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 2
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Strava",
+      "type": "n8n-nodes-base.strava",
+      "position": [
+        380,
+        480
+      ],
+      "parameters": {
+        "limit": 10,
+        "operation": "getAll"
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Code",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        380,
+        740
+      ],
+      "parameters": {
+        "jsCode": "// Obtén los items del nodo \"Strava\"\nconst stravaItems = $('strava_last').all();\n\n// Obtén los items del nodo \"ultimas_id\"\nconst ultimasGuardadasItems = $('saved_last').all();\n\n// Extrae las referencias guardadas en un Set, asegurando el formato como cadena\nconst referenciasGuardadas = new Set(\n    ultimasGuardadasItems.map(item => String(item.json.id))\n);\n\n// Filtra los items de \"Strava\" cuyos IDs no estén en las referencias guardadas\nconst filteredItems = stravaItems.filter(item => {\n    // Convertir el ID actual de Strava a cadena para comparar correctamente\n    return !referenciasGuardadas.has(String(item.json.id));\n});\n\n// Depuración: imprime las referencias y los resultados\nconsole.log('Referencias guardadas:', [...referenciasGuardadas]);\nconsole.log('Items filtrados:', filteredItems);\n\n// Devuelve los items filtrados\nreturn filteredItems;\n\n\n"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        900,
+        740
+      ],
+      "parameters": {
+        "columns": {
+          "value": {
+            "Kms": "={{ $json.distancia }}",
+            "Ref": "={{ $json.id }}",
+            "Fecha": "={{ $json.fecha }}",
+            "Track": "=http://www.strava.com/activities/{{ $json.id }}",
+            "Tiempo": "={{ $json.tiempo }}",
+            "Desnivel": "={{ $json.elevacion }}"
+          },
+          "schema": [
+            {
+              "id": "Fecha",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "Fecha",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Kms",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "Kms",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Tiempo",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "Tiempo",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Ref",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "Ref",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Track",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "Track",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Bicicleta",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "Bicicleta",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Terreno",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "Terreno",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Desnivel",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "Desnivel",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": []
+        },
+        "options": {},
+        "operation": "append",
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": 419561402,
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/159k8cDL8hZooz-dsHE6ueWf68mBkHhxVCKnWm-lYLqs/edit#gid=419561402",
+          "cachedResultName": "n8n"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "159k8cDL8hZooz-dsHE6ueWf68mBkHhxVCKnWm-lYLqs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/159k8cDL8hZooz-dsHE6ueWf68mBkHhxVCKnWm-lYLqs/edit?usp=drivesdk",
+          "cachedResultName": "Sherlo_Bike"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "tyg7FJlIITkSazyi",
+          "name": "Nik's Google"
+        }
+      },
+      "typeVersion": 4.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "strava_last",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1420,
+        480
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "id",
+              "type": "number",
+              "value": "={{ $json.id }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "fecha",
+              "type": "string",
+              "value": "={{ DateTime.fromISO($json.start_date_local).toFormat('d/M/yyyy') }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "distancia",
+              "type": "number",
+              "value": "={{ Math.round($json.distance / 100) / 10 }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "elevacion",
+              "type": "number",
+              "value": "={{ Math.round($json.total_elevation_gain) }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "tiempo",
+              "type": "string",
+              "value": "={{ `${Math.floor($json.moving_time / 3600)}:${Math.floor(($json.moving_time % 3600) / 60).toString().padStart(2, '0')}:${($json.moving_time % 60).toString().padStart(2, '0')}` }}\n"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Remove Duplicates",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "position": [
+        900,
+        480
+      ],
+      "parameters": {
+        "compare": "selectedFields",
+        "options": {},
+        "fieldsToCompare": "id"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "activities",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        660,
+        240
+      ],
+      "parameters": {
+        "options": {},
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": 419561402,
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/159k8cDL8hZooz-dsHE6ueWf68mBkHhxVCKnWm-lYLqs/edit#gid=419561402",
+          "cachedResultName": "n8n"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "159k8cDL8hZooz-dsHE6ueWf68mBkHhxVCKnWm-lYLqs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/159k8cDL8hZooz-dsHE6ueWf68mBkHhxVCKnWm-lYLqs/edit?usp=drivesdk",
+          "cachedResultName": "Sherlo_Bike"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "tyg7FJlIITkSazyi",
+          "name": "Nik's Google"
+        }
+      },
+      "typeVersion": 4.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "sort_saved",
+      "type": "n8n-nodes-base.sort",
+      "position": [
+        900,
+        240
+      ],
+      "parameters": {
+        "options": {},
+        "sortFieldsUi": {
+          "sortField": [
+            {
+              "fieldName": "Ref"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "last_saved",
+      "type": "n8n-nodes-base.limit",
+      "position": [
+        1160,
+        240
+      ],
+      "parameters": {
+        "keep": "lastItems",
+        "maxItems": 10
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "saved_last",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1420,
+        240
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "id",
+              "type": "string",
+              "value": "={{ $json.Ref }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "sort_strava",
+      "type": "n8n-nodes-base.sort",
+      "position": [
+        660,
+        480
+      ],
+      "parameters": {
+        "options": {},
+        "sortFieldsUi": {
+          "sortField": [
+            {
+              "fieldName": "id"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "last_strava",
+      "type": "n8n-nodes-base.limit",
+      "position": [
+        1160,
+        480
+      ],
+      "parameters": {
+        "keep": "lastItems",
+        "maxItems": 10
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "sort_results",
+      "type": "n8n-nodes-base.sort",
+      "position": [
+        660,
+        740
+      ],
+      "parameters": {
+        "options": {},
+        "sortFieldsUi": {
+          "sortField": [
+            {
+              "fieldName": "id"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "sort_results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Strava": {
+      "main": [
+        [
+          {
+            "node": "sort_strava",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "activities": {
+      "main": [
+        [
+          {
+            "node": "sort_saved",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "last_saved": {
+      "main": [
+        [
+          {
+            "node": "saved_last",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "saved_last": {
+      "main": [
+        [
+          {
+            "node": "Strava",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "sort_saved": {
+      "main": [
+        [
+          {
+            "node": "last_saved",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "last_strava": {
+      "main": [
+        [
+          {
+            "node": "strava_last",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "sort_strava": {
+      "main": [
+        [
+          {
+            "node": "Remove Duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "strava_last": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "sort_results": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "activities",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove Duplicates": {
+      "main": [
+        [
+          {
+            "node": "last_strava",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

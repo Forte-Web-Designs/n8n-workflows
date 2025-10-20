@@ -1,0 +1,516 @@
+{
+  "id": "7vi7pp915Xoh9Ovu",
+  "meta": {
+    "instanceId": "6bcff5ef8a06e8086902526a05c2a4c7bf5da8101f89e582301ed78094606f40",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Automatic Unit Test Creator from Github",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "GH - Get PR",
+      "type": "n8n-nodes-base.github",
+      "position": [
+        -1820,
+        -420
+      ],
+      "parameters": {},
+      "retryOnFail": true,
+      "typeVersion": 1,
+      "alwaysOutputData": false
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "GET .diff file",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -520,
+        -100
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Splits text into array",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -300,
+        -100
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "FIlter for components",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -80,
+        -100
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extrat API URL, owner and repo",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -940,
+        40
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get File name",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -80,
+        140
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Files",
+      "type": "n8n-nodes-base.githubTool",
+      "position": [
+        -1260,
+        680
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Structured Output Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        -1020,
+        680
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge info needed",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        -300,
+        140
+      ],
+      "parameters": {},
+      "typeVersion": 3.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Test Maker",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        -1360,
+        460
+      ],
+      "parameters": {},
+      "typeVersion": 1.8
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Repo",
+      "type": "n8n-nodes-base.githubTool",
+      "position": [
+        -1140,
+        680
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Code Reviewer",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        -900,
+        460
+      ],
+      "parameters": {},
+      "typeVersion": 1.8
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "o3-mini",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        -1460,
+        680
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "gpt4.1-mini",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        -840,
+        680
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        -520,
+        460
+      ],
+      "parameters": {},
+      "typeVersion": 3.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Prepare for POST",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -300,
+        460
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "POST Comments",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -80,
+        460
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        -1240,
+        40
+      ],
+      "webhookId": "91136d34-84ba-4256-a657-31812d04cbde",
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "2nd Node for Testing",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -1560,
+        -400
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1860,
+        -520
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1380,
+        -120
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -620,
+        -180
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1880,
+        380
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Structured Output Parser1",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        -700,
+        680
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    }
+  ],
+  "active": true,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "d0882c15-ed71-40f6-acd7-5848ef4d6d72",
+  "connections": {
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Prepare for POST",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Extrat API URL, owner and repo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "o3-mini": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Test Maker",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Repo": {
+      "ai_tool": [
+        [
+          {
+            "node": "Test Maker",
+            "type": "ai_tool",
+            "index": 0
+          },
+          {
+            "node": "Code Reviewer",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Files": {
+      "ai_tool": [
+        [
+          {
+            "node": "Test Maker",
+            "type": "ai_tool",
+            "index": 0
+          },
+          {
+            "node": "Code Reviewer",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Test Maker": {
+      "main": [
+        [
+          {
+            "node": "Code Reviewer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GH - Get PR": {
+      "main": [
+        []
+      ]
+    },
+    "gpt4.1-mini": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Code Reviewer",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code Reviewer": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Get File name": {
+      "main": [
+        [
+          {
+            "node": "Test Maker",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "POST Comments": {
+      "main": [
+        []
+      ]
+    },
+    "GET .diff file": {
+      "main": [
+        [
+          {
+            "node": "Splits text into array",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare for POST": {
+      "main": [
+        [
+          {
+            "node": "POST Comments",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge info needed": {
+      "main": [
+        [
+          {
+            "node": "Get File name",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2nd Node for Testing": {
+      "main": [
+        []
+      ]
+    },
+    "FIlter for components": {
+      "main": [
+        [
+          {
+            "node": "Merge info needed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Splits text into array": {
+      "main": [
+        [
+          {
+            "node": "FIlter for components",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Test Maker",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser1": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Code Reviewer",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extrat API URL, owner and repo": {
+      "main": [
+        [
+          {
+            "node": "GET .diff file",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge info needed",
+            "type": "main",
+            "index": 1
+          },
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

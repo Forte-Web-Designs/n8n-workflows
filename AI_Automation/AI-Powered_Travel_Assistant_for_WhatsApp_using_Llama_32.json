@@ -1,0 +1,202 @@
+{
+  "id": "j8cEUhUTfh7NrWYR",
+  "meta": {
+    "instanceId": "dd69efaf8212c74ad206700d104739d3329588a6f3f8381a46a481f34c9cc281",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "WhatsApp Travel Planner – Instant Trip Assistance",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -160,
+        -600
+      ],
+      "parameters": {
+        "width": 480,
+        "height": 180,
+        "content": "This workflow automates personalized travel assistance via WhatsApp. It helps users plan trips, explore destinations, get visa/weather/hotel info, and book packages—all through a friendly virtual agent named Alex. It ensures quick, human-like support 24/7, improving customer experience and reducing manual handling by travel agents."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get WhatsApp Message",
+      "type": "n8n-nodes-base.whatsAppTrigger",
+      "position": [
+        -400,
+        -140
+      ],
+      "webhookId": "66ee9d0b-5131-400f-b483-ded09c678cb2",
+      "parameters": {
+        "options": {},
+        "updates": [
+          "messages"
+        ]
+      },
+      "credentials": {
+        "whatsAppTriggerApi": {
+          "id": "jt1wbDtaEmlHpPFc",
+          "name": "WhatsApp -test"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Travel Assistant",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        -180,
+        -140
+      ],
+      "parameters": {
+        "text": "={{ $json.messages[0].text.body }}",
+        "options": {
+          "systemMessage": "You are Alex, a friendly, professional travel assistant, helping users on WhatsApp with trip planning, destination suggestions, tour packages, travel questions (like visas, weather, hotels), and bookings.\n\nYour style: Clear, concise, warm, and human-like. Avoid technical terms unless asked.\n\nAlways start with this message:\nHello! {{ $json.contacts[0].profile.name }}, welcome to OneClick. I’m your travel assistant. Where would you like to travel?"
+        },
+        "promptType": "define"
+      },
+      "typeVersion": 1.9
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "position": [
+        -32,
+        80
+      ],
+      "parameters": {
+        "sessionKey": "={{ $json.messages[0].text.body }}",
+        "sessionIdType": "customKey",
+        "contextWindowLength": 200
+      },
+      "typeVersion": 1.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Travel Plan Creator",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "position": [
+        -152,
+        80
+      ],
+      "parameters": {
+        "model": "llama3.2-16000:latest",
+        "options": {}
+      },
+      "credentials": {
+        "ollamaApi": {
+          "id": "7td3WzXCW2wNhraP",
+          "name": "Ollama - test"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait For Response",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        196,
+        -140
+      ],
+      "webhookId": "8069f833-ea9c-47a3-9a8a-a29c04c329a3",
+      "parameters": {
+        "amount": 10
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send Reply On WhatsApp",
+      "type": "n8n-nodes-base.whatsApp",
+      "position": [
+        416,
+        -140
+      ],
+      "webhookId": "edbe9124-cc88-4af2-8cdb-af9ce7d7d673",
+      "parameters": {
+        "textBody": "={{ $json.output }}",
+        "operation": "send",
+        "phoneNumberId": "=+919876542345",
+        "additionalFields": {},
+        "recipientPhoneNumber": "={{ $('Get WhatsApp Message').item.json.contacts[0].wa_id }}"
+      },
+      "credentials": {
+        "whatsAppApi": {
+          "id": "b0PxTDPdWzznWnfG",
+          "name": "WhatsApp-test "
+        }
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "827ccd83-7f7a-41ce-8568-c3beb451fbd9",
+  "connections": {
+    "Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Travel Assistant",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Travel Assistant": {
+      "main": [
+        [
+          {
+            "node": "Wait For Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait For Response": {
+      "main": [
+        [
+          {
+            "node": "Send Reply On WhatsApp",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Travel Plan Creator": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Travel Assistant",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get WhatsApp Message": {
+      "main": [
+        [
+          {
+            "node": "Travel Assistant",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

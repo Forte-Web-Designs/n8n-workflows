@@ -1,0 +1,473 @@
+{
+  "id": "2qIFnWXdHJJs4oBk",
+  "meta": {
+    "instanceId": "6c586999cefcd4ec9b2ab69e3f6b7974d96831b39a984af15104588e20b2737a",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "DSP Certificate w/ Google Forms",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Google Sheets Trigger",
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "position": [
+        -100,
+        -20
+      ],
+      "parameters": {
+        "event": "rowAdded",
+        "options": {},
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": 1715309269,
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1WqhSc4sx6GMupZgFo7xKoegXVo3fJVhqrovCQPa1esM/edit#gid=1715309269",
+          "cachedResultName": "Form Responses 1"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1WqhSc4sx6GMupZgFo7xKoegXVo3fJVhqrovCQPa1esM"
+        }
+      },
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "LPj2gg4OdDdyokS7",
+          "name": "Google Sheets (jkp@kajonkietsuksa.ac.th)"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "No Operation, do nothing",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        620,
+        180
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -240,
+        -340
+      ],
+      "parameters": {
+        "width": 300,
+        "height": 180,
+        "content": "### 1) Start here\n* Create a Google Form and then enable quiz mode.\n* Publish it, submit 1 text data.\n* In response section, you'll see \"Link to Google Sheet\" option.\n* Press, and it will create a new sheet."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        320,
+        -140
+      ],
+      "parameters": {
+        "width": 180,
+        "content": "### 4) Passing Score\n* Adjust your passing score here"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -240,
+        -100
+      ],
+      "parameters": {
+        "height": 180,
+        "content": "### 2) Trigger Node\n* Replace your Google Sheet id's in this node."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        40,
+        -100
+      ],
+      "parameters": {
+        "width": 260,
+        "height": 180,
+        "content": "### 3) Extract Node\n* Select the data we want to use to proceed.\n* For this case, i'll select only Name, Email, Score (Because this is only what we need)"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extract essential data",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        120,
+        60
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "respondentName",
+              "type": "string",
+              "value": "={{ $json['ชื่อ (เป็นภาษาอังกฤษ)'] }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "respondentEmail",
+              "type": "string",
+              "value": "={{ $json['Email Address'] }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "respondentScore",
+              "type": "number",
+              "value": "={{ $json.Score }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Score Checker",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        360,
+        -20
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              },
+              "leftValue": "={{ $json.respondentScore }}",
+              "rightValue": 3
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        600,
+        120
+      ],
+      "parameters": {
+        "width": 260,
+        "content": "### 4.1) Score < passing criteria"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        520,
+        -340
+      ],
+      "parameters": {
+        "width": 260,
+        "height": 200,
+        "content": "### 4.2) Score > passing criteria\n* Create new Google Slide \n* Decorate it as you desired (This will be certificate's template)\n* Use [ name ] to be a placeholder for user's name\n* Replace it with your Google Slide's id"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        820,
+        -400
+      ],
+      "parameters": {
+        "width": 260,
+        "content": "### 5) Replace text\n* This node will replace [ name ] with user's input name.\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note7",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        940,
+        -80
+      ],
+      "parameters": {
+        "width": 260,
+        "content": "### 6) To PDF\n* Change file name as you desire."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Copy from your template",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        620,
+        -160
+      ],
+      "parameters": {
+        "name": "={{ $json.respondentName }}'s Certificate",
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1J8PxjjspVs7075EfIX6pnNU-TmqtzVV9ymeHoKpbwP0"
+        },
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "options": {},
+        "folderId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1xMJU-6eiXL53NDgjic2SXecTo6GeUJ-o",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1xMJU-6eiXL53NDgjic2SXecTo6GeUJ-o",
+          "cachedResultName": "KS Google Form -> Certificate System"
+        },
+        "operation": "copy",
+        "sameFolder": false
+      },
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "2k4spLmVESgxckkx",
+          "name": "jkp@kajonkietsuksa.ac.th"
+        }
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Replace text",
+      "type": "n8n-nodes-base.googleSlides",
+      "position": [
+        880,
+        -300
+      ],
+      "parameters": {
+        "textUi": {
+          "textValues": [
+            {
+              "text": "[ NAME ]",
+              "replaceText": "={{ $('Score Checker').item.json.respondentName }}",
+              "pageObjectIds": [
+                "p"
+              ]
+            }
+          ]
+        },
+        "options": {},
+        "operation": "replaceText",
+        "presentationId": "={{ $json.id }}"
+      },
+      "credentials": {
+        "googleSlidesOAuth2Api": {
+          "id": "1oyCPsdPLod92Wlp",
+          "name": "Google Slides account"
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Convert to PDF",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        960,
+        0
+      ],
+      "parameters": {
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.presentationId }}"
+        },
+        "options": {
+          "fileName": "={{ $('Score Checker').item.json.respondentName }}'s Certificate",
+          "googleFileConversion": {
+            "conversion": {
+              "slidesToFormat": "application/pdf"
+            }
+          }
+        },
+        "operation": "download"
+      },
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "2k4spLmVESgxckkx",
+          "name": "jkp@kajonkietsuksa.ac.th"
+        }
+      },
+      "typeVersion": 3,
+      "alwaysOutputData": false
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send to user's email",
+      "type": "n8n-nodes-base.gmail",
+      "position": [
+        1360,
+        0
+      ],
+      "webhookId": "f204ef80-937c-4f7b-8eb5-0699eb13c16a",
+      "parameters": {
+        "sendTo": "={{ $('Score Checker').item.json.respondentEmail }}",
+        "message": "=Congratulations on passing the quiz! Attached is your certificate.",
+        "options": {
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {}
+            ]
+          },
+          "appendAttribution": false
+        },
+        "subject": "Here's your certificate!!"
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "qogKxJFIxmrd6rcB",
+          "name": "Gmail account (jkp@kajonkietsuksa.ac.th)"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note8",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1260,
+        -100
+      ],
+      "parameters": {
+        "width": 260,
+        "content": "### 7) Send email\n* Send to user's email\n* Customize your message here.\n"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": true,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "54bf009a-3f95-446d-95a6-825496592a6f",
+  "connections": {
+    "Replace text": {
+      "main": [
+        [
+          {
+            "node": "Convert to PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Score Checker": {
+      "main": [
+        [
+          {
+            "node": "Copy from your template",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to PDF": {
+      "main": [
+        [
+          {
+            "node": "Send to user's email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Extract essential data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract essential data": {
+      "main": [
+        [
+          {
+            "node": "Score Checker",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Copy from your template": {
+      "main": [
+        [
+          {
+            "node": "Replace text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

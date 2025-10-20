@@ -1,0 +1,656 @@
+{
+  "id": "nRLCZA7NYHrfbtKp",
+  "meta": {
+    "instanceId": "28bd95de2c15632ac4fbb9a674b8e7a0156e242a724a5996b55587928eb6fb92",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Syncing Google Drive files with OpenAI vector store",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set variables",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -1560,
+        0
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Loop over files",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        200,
+        0
+      ],
+      "parameters": {},
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Upload new or updated file",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "position": [
+        1300,
+        100
+      ],
+      "parameters": {},
+      "typeVersion": 1.8
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "End loop",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        2180,
+        320
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "End workflow",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        640,
+        -100
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Search for existing file in vector store [OpenAI]",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        640,
+        320
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Add uploaded file to vector store [OpenAI]",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1520,
+        100
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "\"Test workflow\" clicked",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        -1780,
+        100
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Schedule trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        -1780,
+        -100
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Download new or updated file",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        1080,
+        100
+      ],
+      "parameters": {},
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Aggregate vector store files",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        420,
+        -100
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "List vector store files [OpenAI]",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -1340,
+        100
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split vector store files",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        -1120,
+        100
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set vector store file",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -900,
+        100
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "List files from folder",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        -1340,
+        -100
+      ],
+      "parameters": {},
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Google Drive file",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -1120,
+        -100
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Google Drive file to create in vector store",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -460,
+        -300
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Google Drive file to update in vector store",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -460,
+        100
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Google Drive file to delete from vector store",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -460,
+        300
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Google Drive file to ignore",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -460,
+        -100
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge Google Drive files",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        -240,
+        -20
+      ],
+      "parameters": {},
+      "typeVersion": 3.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Compare Google Drive files with vector store files",
+      "type": "n8n-nodes-base.compareDatasets",
+      "position": [
+        -680,
+        -20
+      ],
+      "parameters": {},
+      "typeVersion": 2.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter out files to ignore",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        -20,
+        0
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Does file need to be created in vector store?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        420,
+        220
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Delete outdated file or previous version",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1960,
+        320
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Does file need to be updated or deleted from vector store?",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        860,
+        320
+      ],
+      "parameters": {},
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Has file been created or updated?",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        1740,
+        100
+      ],
+      "parameters": {},
+      "typeVersion": 3.2
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "c5785279-3303-4e4b-8312-17872bbab6f7",
+  "connections": {
+    "End loop": {
+      "main": [
+        [
+          {
+            "node": "Loop over files",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set variables": {
+      "main": [
+        [
+          {
+            "node": "List vector store files [OpenAI]",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "List files from folder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop over files": {
+      "main": [
+        [
+          {
+            "node": "Aggregate vector store files",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Does file need to be created in vector store?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule trigger": {
+      "main": [
+        [
+          {
+            "node": "Set variables",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Google Drive file": {
+      "main": [
+        [
+          {
+            "node": "Compare Google Drive files with vector store files",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set vector store file": {
+      "main": [
+        [
+          {
+            "node": "Compare Google Drive files with vector store files",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "List files from folder": {
+      "main": [
+        [
+          {
+            "node": "Set Google Drive file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "\"Test workflow\" clicked": {
+      "main": [
+        [
+          {
+            "node": "Set variables",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Google Drive files": {
+      "main": [
+        [
+          {
+            "node": "Filter out files to ignore",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split vector store files": {
+      "main": [
+        [
+          {
+            "node": "Set vector store file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter out files to ignore": {
+      "main": [
+        [
+          {
+            "node": "Loop over files",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload new or updated file": {
+      "main": [
+        [
+          {
+            "node": "Add uploaded file to vector store [OpenAI]",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate vector store files": {
+      "main": [
+        [
+          {
+            "node": "End workflow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download new or updated file": {
+      "main": [
+        [
+          {
+            "node": "Upload new or updated file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Google Drive file to ignore": {
+      "main": [
+        [
+          {
+            "node": "Merge Google Drive files",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "List vector store files [OpenAI]": {
+      "main": [
+        [
+          {
+            "node": "Split vector store files",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has file been created or updated?": {
+      "main": [
+        [
+          {
+            "node": "End loop",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Delete outdated file or previous version",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete outdated file or previous version": {
+      "main": [
+        [
+          {
+            "node": "End loop",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add uploaded file to vector store [OpenAI]": {
+      "main": [
+        [
+          {
+            "node": "Has file been created or updated?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Does file need to be created in vector store?": {
+      "main": [
+        [
+          {
+            "node": "Download new or updated file",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Search for existing file in vector store [OpenAI]",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Google Drive file to create in vector store": {
+      "main": [
+        [
+          {
+            "node": "Merge Google Drive files",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Google Drive file to update in vector store": {
+      "main": [
+        [
+          {
+            "node": "Merge Google Drive files",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Search for existing file in vector store [OpenAI]": {
+      "main": [
+        [
+          {
+            "node": "Does file need to be updated or deleted from vector store?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Google Drive file to delete from vector store": {
+      "main": [
+        [
+          {
+            "node": "Merge Google Drive files",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "Compare Google Drive files with vector store files": {
+      "main": [
+        [
+          {
+            "node": "Set Google Drive file to create in vector store",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set Google Drive file to ignore",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set Google Drive file to update in vector store",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set Google Drive file to delete from vector store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Does file need to be updated or deleted from vector store?": {
+      "main": [
+        [
+          {
+            "node": "Download new or updated file",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Delete outdated file or previous version",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

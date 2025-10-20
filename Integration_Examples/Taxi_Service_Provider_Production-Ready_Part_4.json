@@ -1,0 +1,694 @@
+{
+  "id": "i8gsrw37GcVGRJZl",
+  "meta": {
+    "instanceId": "daae7bb90c8655b08e0b68de8a52b1178f2812f6a234efb0b0509279dbb70b3e",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "🤖 Taxi Service Provider",
+  "tags": [
+    {
+      "id": "no8Mb078mvRgw7PS",
+      "name": "DEMO",
+      "createdAt": "2025-04-30T05:34:10.330Z",
+      "updatedAt": "2025-04-30T05:34:10.330Z"
+    },
+    {
+      "id": "HkWjtKABHywZbLBH",
+      "name": "Provider",
+      "createdAt": "2025-05-01T17:04:09.852Z",
+      "updatedAt": "2025-05-01T17:04:09.852Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Flow Trigger",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "position": [
+        -3420,
+        340
+      ],
+      "parameters": {},
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Input",
+      "type": "n8n-nodes-base.set",
+      "notes": "provider_no: test",
+      "position": [
+        -3200,
+        340
+      ],
+      "parameters": {},
+      "notesInFlow": true,
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Test Trigger",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "position": [
+        -3420,
+        540
+      ],
+      "webhookId": "6d1966ae-57f4-4ed4-ac1c-5bef7d4a2a67",
+      "parameters": {},
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Test Fields",
+      "type": "n8n-nodes-base.set",
+      "notes": "service_no: test",
+      "position": [
+        -3200,
+        540
+      ],
+      "parameters": {},
+      "notesInFlow": true,
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "onError": "continueErrorOutput",
+      "position": [
+        -1520,
+        260
+      ],
+      "parameters": {},
+      "typeVersion": 1.9
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Code",
+      "type": "n8n-nodes-base.code",
+      "onError": "continueErrorOutput",
+      "position": [
+        -1140,
+        240
+      ],
+      "parameters": {},
+      "executeOnce": false,
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "xAI @grok-2-1212",
+      "type": "@n8n/n8n-nodes-langchain.lmChatXAiGrok",
+      "position": [
+        -1640,
+        520
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Booking Data",
+      "type": "n8n-nodes-base.postgresTool",
+      "position": [
+        -1340,
+        520
+      ],
+      "parameters": {},
+      "typeVersion": 2.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -3740,
+        280
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Provider Number",
+      "type": "n8n-nodes-base.redis",
+      "notes": "{session_id}:service:providers TTL 5m",
+      "position": [
+        -1720,
+        260
+      ],
+      "parameters": {},
+      "notesInFlow": true,
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Calculator",
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "position": [
+        -1180,
+        520
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2960,
+        220
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If Active",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -2280,
+        620
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Provider Cache",
+      "type": "n8n-nodes-base.redis",
+      "notes": "TTL 15m service:{channel_no}:{service_no}:data",
+      "onError": "continueRegularOutput",
+      "position": [
+        -2760,
+        340
+      ],
+      "parameters": {},
+      "notesInFlow": true,
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Load Provider Data",
+      "type": "n8n-nodes-base.postgres",
+      "onError": "continueRegularOutput",
+      "position": [
+        -2280,
+        420
+      ],
+      "parameters": {},
+      "executeOnce": true,
+      "typeVersion": 2.6,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Save Provider Cache",
+      "type": "n8n-nodes-base.redis",
+      "notes": "TTL 15m",
+      "onError": "continueRegularOutput",
+      "position": [
+        -2000,
+        600
+      ],
+      "parameters": {},
+      "notesInFlow": true,
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Parse Provider",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -2280,
+        260
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Provider",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -2000,
+        260
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1800,
+        900
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Error Output1",
+      "type": "n8n-nodes-base.set",
+      "notes": "Please retry.",
+      "position": [
+        -320,
+        1000
+      ],
+      "parameters": {},
+      "notesInFlow": true,
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If Score",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -540,
+        180
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Output w/ Score",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -240,
+        120
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Output w/o Score",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -240,
+        300
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -620,
+        40
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If Valid?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -880,
+        200
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -960,
+        40
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Test Output",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -320,
+        640
+      ],
+      "parameters": {},
+      "notesInFlow": false,
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -480,
+        540
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Call Back",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "notes": "Demo Call Back",
+      "position": [
+        140,
+        120
+      ],
+      "parameters": {},
+      "notesInFlow": true,
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Provider Cache Switch",
+      "type": "n8n-nodes-base.switch",
+      "notes": "NO CACHE FOR demo",
+      "position": [
+        -2560,
+        340
+      ],
+      "parameters": {},
+      "notesInFlow": true,
+      "typeVersion": 3.2
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "timezone": "Etc/UTC",
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "vuso7W8t402BPcT2",
+    "executionOrder": "v1"
+  },
+  "versionId": "28fad365-85a7-4c8e-ae98-fb93f1a91d60",
+  "connections": {
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "If Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error Output1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Input": {
+      "main": [
+        [
+          {
+            "node": "Provider Cache",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error Output1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Score": {
+      "main": [
+        [
+          {
+            "node": "Output w/ Score",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Output w/o Score",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Provider": {
+      "main": [
+        [
+          {
+            "node": "Provider Number",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Active": {
+      "main": [
+        [
+          {
+            "node": "Save Provider Cache",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Test Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Valid?": {
+      "main": [
+        [
+          {
+            "node": "If Score",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Test Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Test Fields": {
+      "main": [
+        [
+          {
+            "node": "Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Flow Trigger": {
+      "main": [
+        [
+          {
+            "node": "Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Test Trigger": {
+      "main": [
+        [
+          {
+            "node": "Test Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Error Output1": {
+      "main": [
+        [
+          {
+            "node": "Call Back",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Provider": {
+      "main": [
+        [
+          {
+            "node": "Provider",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Provider Cache": {
+      "main": [
+        [
+          {
+            "node": "Provider Cache Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Output w/ Score": {
+      "main": [
+        [
+          {
+            "node": "Call Back",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Provider Number": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Output w/o Score": {
+      "main": [
+        [
+          {
+            "node": "Call Back",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "xAI @grok-2-1212": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load Provider Data": {
+      "main": [
+        [
+          {
+            "node": "If Active",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Booking Data": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Provider Cache": {
+      "main": [
+        [
+          {
+            "node": "Provider",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Provider Cache Switch": {
+      "main": [
+        [
+          {
+            "node": "Parse Provider",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Parse Provider",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Load Provider Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

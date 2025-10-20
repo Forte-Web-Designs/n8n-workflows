@@ -1,0 +1,598 @@
+{
+  "id": "2S5igjYpOufVq1JG",
+  "meta": {
+    "instanceId": "0c91cd2a3133931f13781d4dcd6db321515413596b36e6bddb494176726841a7"
+  },
+  "name": "n8n-vapi-lead-verifier-final V140525.8",
+  "tags": [
+    {
+      "id": "a6b41kNUtX65uzIo",
+      "name": "tuguidragos.com",
+      "createdAt": "2025-05-14T18:52:56.055Z",
+      "updatedAt": "2025-05-14T18:52:56.055Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Step 1 - Create Customer",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -480,
+        380
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Step 2 - Initiate Call",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -300,
+        180
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Step 3 - Get Call Data",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        120,
+        620
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Step 4 - Set (Parse Call Result)",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        320,
+        620
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Step 5 - If (Call Answered?)",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        500,
+        620
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Step 5.2 - Notify Slack (No Answer)",
+      "type": "n8n-nodes-base.slack",
+      "position": [
+        1080,
+        460
+      ],
+      "webhookId": "8f9d1ea8-de8c-42c0-92cd-da4b356c27bb",
+      "parameters": {},
+      "typeVersion": 2.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Step 5.1.1- Extract Email (Regex)",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        860,
+        780
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Step 5.1.3 - Notify Slack (Lead Success)",
+      "type": "n8n-nodes-base.slack",
+      "position": [
+        1300,
+        780
+      ],
+      "webhookId": "cd2bc6c7-3f50-47fb-9c84-e2743a355877",
+      "parameters": {},
+      "notesInFlow": false,
+      "typeVersion": 2.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Attempt Count + Init Status",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        120,
+        180
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Call Status from VAPI",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        360,
+        180
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check Final Status + shouldContinue Logic",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        560,
+        180
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Prepare Loop Payload",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1240,
+        160
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Should Continue Loop?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        760,
+        180
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait Before Retry",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        1060,
+        160
+      ],
+      "webhookId": "25a8962b-38d1-4283-be7d-c7e6240e78e3",
+      "parameters": {},
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Clean Phone Number",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -640,
+        180
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Step 5.1 - Update Lead (No Answer)",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        860,
+        460
+      ],
+      "parameters": {},
+      "typeVersion": 4.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Step 5.1.2 - Update Lead (Completed)",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        1080,
+        780
+      ],
+      "parameters": {},
+      "typeVersion": 4.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter Valid Leads",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -1060,
+        400
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Has Leads to Process?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -860,
+        400
+      ],
+      "parameters": {},
+      "executeOnce": false,
+      "typeVersion": 2.2,
+      "alwaysOutputData": false
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Slack - All Done",
+      "type": "n8n-nodes-base.slack",
+      "position": [
+        -640,
+        620
+      ],
+      "webhookId": "ea864253-cffd-4a16-8c58-8f6a79f20f84",
+      "parameters": {},
+      "notesInFlow": false,
+      "typeVersion": 2.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sync Updated Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        800,
+        1040
+      ],
+      "parameters": {},
+      "typeVersion": 4.5,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Load Lead Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        -1240,
+        600
+      ],
+      "parameters": {},
+      "typeVersion": 4.5,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        -1420,
+        600
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Loop Setup Variables",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -140,
+        400
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait Before Sheet Refresh",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        580,
+        1040
+      ],
+      "webhookId": "3371d280-de4b-4c6f-b272-ff54f061ab27",
+      "parameters": {},
+      "executeOnce": false,
+      "typeVersion": 1.1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "252425b9-6480-4af9-9a96-2d52e07f7101",
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Load Lead Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load Lead Sheet": {
+      "main": [
+        [
+          {
+            "node": "Filter Valid Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait Before Retry": {
+      "main": [
+        [
+          {
+            "node": "Prepare Loop Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean Phone Number": {
+      "main": [
+        [
+          {
+            "node": "Step 1 - Create Customer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Valid Leads": {
+      "main": [
+        [
+          {
+            "node": "Has Leads to Process?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sync Updated Sheet": {
+      "main": [
+        [
+          {
+            "node": "Load Lead Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Setup Variables": {
+      "main": [
+        [
+          {
+            "node": "Set Attempt Count + Init Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Loop Payload": {
+      "main": [
+        [
+          {
+            "node": "Set Attempt Count + Init Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Leads to Process?": {
+      "main": [
+        [
+          {
+            "node": "Clean Phone Number",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Slack - All Done",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Should Continue Loop?": {
+      "main": [
+        [
+          {
+            "node": "Wait Before Retry",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Step 3 - Get Call Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step 2 - Initiate Call": {
+      "main": [
+        [
+          {
+            "node": "Loop Setup Variables",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step 3 - Get Call Data": {
+      "main": [
+        [
+          {
+            "node": "Step 4 - Set (Parse Call Result)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step 1 - Create Customer": {
+      "main": [
+        [
+          {
+            "node": "Step 2 - Initiate Call",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Call Status from VAPI": {
+      "main": [
+        [
+          {
+            "node": "Check Final Status + shouldContinue Logic",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait Before Sheet Refresh": {
+      "main": [
+        [
+          {
+            "node": "Sync Updated Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step 5 - If (Call Answered?)": {
+      "main": [
+        [
+          {
+            "node": "Wait Before Sheet Refresh",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Step 5.1 - Update Lead (No Answer)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Step 5.1.1- Extract Email (Regex)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Attempt Count + Init Status": {
+      "main": [
+        [
+          {
+            "node": "Get Call Status from VAPI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step 4 - Set (Parse Call Result)": {
+      "main": [
+        [
+          {
+            "node": "Step 5 - If (Call Answered?)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step 5.1.1- Extract Email (Regex)": {
+      "main": [
+        [
+          {
+            "node": "Step 5.1.2 - Update Lead (Completed)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step 5.1 - Update Lead (No Answer)": {
+      "main": [
+        [
+          {
+            "node": "Step 5.2 - Notify Slack (No Answer)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Step 5.1.2 - Update Lead (Completed)": {
+      "main": [
+        [
+          {
+            "node": "Wait Before Sheet Refresh",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Step 5.1.3 - Notify Slack (Lead Success)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Final Status + shouldContinue Logic": {
+      "main": [
+        [
+          {
+            "node": "Should Continue Loop?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

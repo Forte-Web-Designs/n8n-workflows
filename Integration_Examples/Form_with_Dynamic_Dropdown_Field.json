@@ -1,0 +1,450 @@
+{
+  "id": "RKbQHfblpcvMGZ4w",
+  "meta": {
+    "instanceId": "d47f3738b860eed937a1b18d7345fa2c65cf4b4957554e29477cb064a7039870"
+  },
+  "name": "Form with Dynamic Dropdown Field",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "n8n | get wf",
+      "type": "n8n-nodes-base.n8n",
+      "position": [
+        540,
+        -180
+      ],
+      "parameters": {
+        "operation": "get",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $workflow.id }}"
+        },
+        "requestOptions": {}
+      },
+      "credentials": {
+        "n8nApi": {
+          "id": "us0k8UE7R2MZPFBK",
+          "name": "n8n account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "n8n | update",
+      "type": "n8n-nodes-base.n8n",
+      "position": [
+        1060,
+        -180
+      ],
+      "parameters": {
+        "operation": "update",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.id }}"
+        },
+        "requestOptions": {},
+        "workflowObject": "={{ JSON.stringify($json) }}"
+      },
+      "credentials": {
+        "n8nApi": {
+          "id": "us0k8UE7R2MZPFBK",
+          "name": "n8n account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "On form submission",
+      "type": "n8n-nodes-base.formTrigger",
+      "position": [
+        40,
+        -620
+      ],
+      "webhookId": "3e975d29-df26-49fb-8dcf-abe8fe8bc4e6",
+      "parameters": {
+        "options": {},
+        "formTitle": "Example Title",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Example text field"
+            },
+            {
+              "fieldType": "dropdown",
+              "fieldLabel": "Example dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "test publieke ruimtes"
+                  },
+                  {
+                    "option": "Demonstraties"
+                  },
+                  {
+                    "option": "Demonstraties"
+                  },
+                  {
+                    "option": "Juridisch medewerker IE-recht  Streetlife"
+                  },
+                  {
+                    "option": "Bamboe"
+                  },
+                  {
+                    "option": "Klaar?"
+                  },
+                  {
+                    "option": "Dannu?"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Google Sheets Trigger",
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "position": [
+        -460,
+        -180
+      ],
+      "parameters": {
+        "options": {},
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1F73a7uuzLAq916w2JFndumv0JhnCAvOTN-Cn_OOP3uA/edit#gid=0",
+          "cachedResultName": "Blad1"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1F73a7uuzLAq916w2JFndumv0JhnCAvOTN-Cn_OOP3uA",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1F73a7uuzLAq916w2JFndumv0JhnCAvOTN-Cn_OOP3uA/edit?usp=drivesdk",
+          "cachedResultName": "obsidian-n8n"
+        },
+        "includeInOutput": "both"
+      },
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "FV58wiwivBMosfix",
+          "name": "Google Sheets Trigger account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Execute Workflow",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "position": [
+        240,
+        -620
+      ],
+      "parameters": {
+        "options": {},
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $workflow.id }}"
+        }
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -520,
+        -660
+      ],
+      "parameters": {
+        "width": 960,
+        "height": 240,
+        "content": "## Form setup\n\n- Customize your form fields. \n- The dropdown field will auto-update with values from your data source. \n- Other form fields can be added as needed (limited to one dropdown field).\n- Connect to your workflow that processes the submitted form data.\n\n### Form requires production mode for testing"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -520,
+        -400
+      ],
+      "parameters": {
+        "width": 440,
+        "height": 400,
+        "content": "## Data source setup\n\n- Connect to your Google Sheet containing dropdown values\n- Node can be replaced with any other data source (API, database)\n- Set timing trigger"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -60,
+        -400
+      ],
+      "parameters": {
+        "width": 260,
+        "height": 400,
+        "content": "## Data formatting\n\n- Extracts needed data from source\n- Renames field to 'value' (do not change this name)"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        220,
+        -400
+      ],
+      "parameters": {
+        "height": 400,
+        "content": "## Nested properties\n\n- Transforms the data to the desired format"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        480,
+        -400
+      ],
+      "parameters": {
+        "height": 400,
+        "content": "## Get Workflow \n\n- Gets the current workflow data"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        740,
+        -400
+      ],
+      "parameters": {
+        "height": 400,
+        "content": "## Add Dropdown Values \n- Replaces the nested parameters of the Dropdown Form Field with the nested properties sourced from the data."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1000,
+        -400
+      ],
+      "parameters": {
+        "height": 400,
+        "content": "## Update Form \n\n- Replaces the current workflow’s JSON with the updated JSON containing the new Dropdown values."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Write JSON",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        280,
+        -180
+      ],
+      "parameters": {
+        "jsCode": "const inputArray = items.map(item => item.json);\n\nconst output = [\n  {\n    nodes: [\n      {\n        parameters: {\n          formFields: {\n            values: [\n              {\n                fieldOptions: {\n                  values: inputArray.map(entry => ({ option: entry.value }))\n                }\n              }\n            ]\n          }\n        }\n      }\n    ]\n  }\n];\n\n// Return the transformed output\nreturn output.map(item => ({ json: item }));"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Replace values",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        820,
+        -180
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "={{ \n   (() => {\n      const nodeIndex = $json.nodes.findIndex(\n         node => node.parameters?.formFields?.values.some(\n            value => value.fieldType === 'dropdown' && value.fieldOptions?.values\n         )\n      );\n\n      if (nodeIndex === -1) return 'No matching node found';\n\n      const valueIndex = $json.nodes[nodeIndex].parameters.formFields.values.findIndex(\n         value => value.fieldType === 'dropdown' && value.fieldOptions?.values\n      );\n\n      if (valueIndex === -1) return `nodes[${nodeIndex}].parameters.formFields.values - No matching dropdown value found`;\n\n      return `nodes[${nodeIndex}].parameters.formFields.values[${valueIndex}].fieldOptions.values`;\n   })()\n}}",
+              "type": "array",
+              "value": "={{ $('Write JSON').item.json.nodes[0].parameters.formFields.values[0].fieldOptions.values }}"
+            }
+          ]
+        },
+        "includeOtherFields": true
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get all values",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        -240,
+        -180
+      ],
+      "parameters": {
+        "options": {},
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1F73a7uuzLAq916w2JFndumv0JhnCAvOTN-Cn_OOP3uA/edit#gid=0",
+          "cachedResultName": "Blad1"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1F73a7uuzLAq916w2JFndumv0JhnCAvOTN-Cn_OOP3uA",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1F73a7uuzLAq916w2JFndumv0JhnCAvOTN-Cn_OOP3uA/edit?usp=drivesdk",
+          "cachedResultName": "obsidian-n8n"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3Pu0wlfxgNYzVqY6",
+          "name": "Google Sheets account"
+        }
+      },
+      "typeVersion": 4.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Format to 'values'",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        20,
+        -180
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "value",
+              "type": "string",
+              "value": "={{ $json.title }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    }
+  ],
+  "active": true,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "d69a3011-97a6-44e9-9b7e-c8e9a248964a",
+  "connections": {
+    "Write JSON": {
+      "main": [
+        [
+          {
+            "node": "n8n | get wf",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "n8n | get wf": {
+      "main": [
+        [
+          {
+            "node": "Replace values",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get all values": {
+      "main": [
+        [
+          {
+            "node": "Format to 'values'",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Replace values": {
+      "main": [
+        [
+          {
+            "node": "n8n | update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format to 'values'": {
+      "main": [
+        [
+          {
+            "node": "Write JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Execute Workflow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get all values",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

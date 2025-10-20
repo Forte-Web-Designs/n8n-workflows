@@ -1,0 +1,312 @@
+{
+  "id": "8647Dl470mxxSj2Q",
+  "meta": {
+    "instanceId": "c92a0c76586da37fb3ac600956b62e842bfa4bd5f52acc7feb4e8a6e75ca1381",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "MS_GOLD_PRICING",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        -360,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 15
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Report: Prepare",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        840,
+        20
+      ],
+      "parameters": {
+        "jsCode": "/*\n  n8n Code Node – Gold Table v2 (Fixed Alignment + Thousand Separators)\n  IN  : same JSON payload\n  OUT : { telegram_text : \"<Markdown V2>\" }\n*/\n\nconst data = $json;\nconst meta = data.items[0];\nconst gPerOz = 31.1034768;\nconst usdGram = meta.xauPrice / gPerOz;\nconst rates = data.rates;\n\n// Fixed formatting function with correct column widths and thousand separators\nfunction fmt(n, w) {\n  const rounded = Math.round(n);\n  const formatted = rounded.toLocaleString('en-US'); // Adds thousand separators\n  return formatted.padStart(w, ' ');\n}\n\nfunction esc(txt) {\n  return txt.replace(/([_*[\\]()~`>#+\\-=|{}.!])/g, '\\\\$1');\n}\n\nconst targets = [\n  { flag: '🇪🇬', code: $('Set Currency').first().json.currency },\n  { flag: '🇺🇸', code: 'USD' },\n];\n\nlet rows = '';\nfor (const t of targets) {\n  const fx = rates[t.code] || 1;\n  const g24 = usdGram * fx;\n  \n  // Format each column with the exact width from the table structure\n  const currency = `${t.flag} ${t.code}`.padEnd(9, ' ');  // \"Cur\" column is 8 chars wide (updated)\n  const col24k = fmt(g24, 6);          // \"24k g\" column is 6 chars wide  \n  const col21k = fmt(g24 * 0.875, 6);  // \"21k g\" column is 6 chars wide\n  const col18k = fmt(g24 * 0.75, 6);   // \"18k g\" column is 6 chars wide\n  const col24oz = fmt(g24 * gPerOz, 8); // \"24k oz\" column is 8 chars wide\n  \n  rows += `│ ${currency} │ ${col24k} │ ${col21k} │ ${col18k} │ ${col24oz} │\\n`;\n}\n\nconst arrow = meta.pcXau >= 0 ? '🔺' : '🔻';\nconst pct = meta.pcXau.toFixed(2).replace('-', '');\n\nconst text = `🪙 *Gold per gram / oz*\n\\`\\`\\`\n┌──────────┬────────┬────────┬────────┬──────────┐\n│ Cur      │  24k g │  21k g │  18k g │  24k oz  │\n├──────────┼────────┼────────┼────────┼──────────┤\n${rows}└──────────┴────────┴────────┴────────┴──────────┘\n\\`\\`\\`\n${arrow} *${esc(pct)}\\\\%* _exrate\\\\-api_`;\n\nreturn [{ json: { telegram_text: text } }];"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send a text message",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        1160,
+        20
+      ],
+      "webhookId": "6cad3897-95a7-4b25-8fcb-d1c6aac04aa2",
+      "parameters": {
+        "text": "={{ $json.telegram_text }}",
+        "chatId": "={{ $('Set Currency').item.json.telegram_chat_id }}",
+        "additionalFields": {
+          "parse_mode": "Markdown",
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "OymlVCuTPYhVa2B9",
+          "name": "Telegram account"
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -140,
+        -80
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 220,
+        "height": 240,
+        "content": "## Set inputs \n- currency"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        780,
+        -60
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 220,
+        "height": 240,
+        "content": "## Report"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1100,
+        -60
+      ],
+      "parameters": {
+        "color": 6,
+        "width": 220,
+        "height": 240,
+        "content": "## Send"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Convert Currency",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        240,
+        180
+      ],
+      "parameters": {
+        "url": "https://open.er-api.com/v6/latest/USD",
+        "options": {}
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Fetch Price",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        240,
+        -160
+      ],
+      "parameters": {
+        "url": "https://data-asg.goldprice.org/dbXRates/USD",
+        "options": {
+          "timeout": 5000
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1"
+            }
+          ]
+        }
+      },
+      "retryOnFail": true,
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        180,
+        -240
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 220,
+        "height": 240,
+        "content": "## Pricing"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        180,
+        100
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 220,
+        "height": 240,
+        "content": "## Currrency"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Currency",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -80,
+        0
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "currency",
+              "type": "string",
+              "value": "={{ $env.currency }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "telegram_chat_id",
+              "type": "string",
+              "value": "={{ $env.telegram_chat_id }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        560,
+        20
+      ],
+      "parameters": {
+        "mode": "combine",
+        "options": {},
+        "combineBy": "combineByPosition"
+      },
+      "typeVersion": 3.2
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "a0a28bf8-c7c2-4b00-aef6-799c08e5301f",
+  "connections": {
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Report: Prepare",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Price": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Currency": {
+      "main": [
+        [
+          {
+            "node": "Fetch Price",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Convert Currency",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Report: Prepare": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert Currency": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set Currency",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

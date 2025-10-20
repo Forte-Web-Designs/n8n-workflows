@@ -1,0 +1,264 @@
+{
+  "id": "IxJT4VqwE8KfCHzD",
+  "meta": {
+    "instanceId": "a287613f1596da776459594685fbf4e2b4a12124f80ab8c8772f5e37bff103ae",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Smart Client Relationship & Appointment Automation",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Google Calendar Trigger",
+      "type": "n8n-nodes-base.googleCalendarTrigger",
+      "position": [
+        -16,
+        -48
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Client Data from CRM",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        208,
+        -48
+      ],
+      "parameters": {},
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If (New vs. Returning Customer)",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        432,
+        -48
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "New Customer Welcome & Reminder",
+      "type": "n8n-nodes-base.twilio",
+      "position": [
+        656,
+        -144
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Returning Customer Reminder",
+      "type": "n8n-nodes-base.twilio",
+      "position": [
+        656,
+        48
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait (After Appointment)",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        880,
+        -48
+      ],
+      "webhookId": "b2d7215a-ee18-4368-9459-126c027f30e5",
+      "parameters": {},
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send Survey/Review Request",
+      "type": "n8n-nodes-base.twilio",
+      "position": [
+        1104,
+        -48
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Re-engagement Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        -16,
+        400
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Find Clients Needing Re-engagement",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        208,
+        400
+      ],
+      "parameters": {},
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Re-engagement Offer",
+      "type": "n8n-nodes-base.twilio",
+      "position": [
+        432,
+        400
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -80,
+        -176
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -80,
+        320
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -880,
+        -176
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "e4cc379f-df88-40ed-b3a4-49243b33f1db",
+  "connections": {
+    "Re-engagement Trigger": {
+      "main": [
+        [
+          {
+            "node": "Find Clients Needing Re-engagement",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Calendar Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get Client Data from CRM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Client Data from CRM": {
+      "main": [
+        [
+          {
+            "node": "If (New vs. Returning Customer)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait (After Appointment)": {
+      "main": [
+        [
+          {
+            "node": "Send Survey/Review Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Returning Customer Reminder": {
+      "main": [
+        [
+          {
+            "node": "Wait (After Appointment)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If (New vs. Returning Customer)": {
+      "main": [
+        [
+          {
+            "node": "New Customer Welcome & Reminder",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Returning Customer Reminder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "New Customer Welcome & Reminder": {
+      "main": [
+        [
+          {
+            "node": "Wait (After Appointment)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Clients Needing Re-engagement": {
+      "main": [
+        [
+          {
+            "node": "Re-engagement Offer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

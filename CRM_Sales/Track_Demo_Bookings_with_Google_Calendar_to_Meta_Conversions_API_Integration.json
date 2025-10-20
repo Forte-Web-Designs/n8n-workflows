@@ -1,0 +1,335 @@
+{
+  "name": "[Template] Meta Conversion API",
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Google Calendar Trigger",
+      "type": "n8n-nodes-base.googleCalendarTrigger",
+      "position": [
+        140,
+        0
+      ],
+      "parameters": {
+        "options": {},
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "triggerOn": "eventCreated",
+        "calendarId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "your-email@email-domain.com",
+          "cachedResultName": "your-email@email-domain.com"
+        }
+      },
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "FYaXEXCuzrj6vHQ6",
+          "name": "Google account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        560,
+        0
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "or",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              },
+              "leftValue": "={{ $json.summary }}",
+              "rightValue": "={{ $json.event_name_filter }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "No Operation, do nothing",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        820,
+        200
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "HTTP Request - Meta Conversion API",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1220,
+        -100
+      ],
+      "parameters": {
+        "url": "=https://graph.facebook.com/{{$('Config').item.json.FB_API_VERSION}}/{{$('Config').item.json.FB_PIXEL_ID}}/events",
+        "method": "POST",
+        "options": {},
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "sendHeaders": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "data",
+              "value": "=[\n    {\n      event_name: \"Schedule\",\n      event_time: {{ $json.event_time }},\n      action_source: \"website\",\n      event_source_url: \"{{$('Config').item.json.source_url}}\",\n      user_data: {\n        em: [\"{{ $json.em }}\"],\n        client_ip_address: \"{{ $json.client_ip_address }}\",\n        client_user_agent: \"{{ $json.client_user_agent }}\"\n      },\n      attribution_data: {\n        attribution_share: \"1.0\"\n      },\n      original_event_data: {\n        event_name: \"Schedule\",\n        event_time: {{ $json.event_time }}\n      }\n    }\n]"
+            },
+            {
+              "name": "access_token",
+              "value": "={{$('Config').item.json.FB_ACCESS_TOKEN}}"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Crypto",
+      "type": "n8n-nodes-base.crypto",
+      "position": [
+        780,
+        -100
+      ],
+      "parameters": {
+        "type": "SHA256",
+        "value": "={{ $json.attendees[1].email }}",
+        "dataPropertyName": "hashedEmail"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Params",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1000,
+        -100
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "em",
+              "type": "string",
+              "value": "={{ $json.hashedEmail }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "client_ip_address",
+              "type": "string",
+              "value": "={{$json.clientIp || '0.0.0.0'}}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "client_user_agent",
+              "type": "string",
+              "value": "={{$json.userAgent || 'n8n/MetaCAPI'}}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "event_time",
+              "type": "string",
+              "value": "={{Math.floor(Date.now() / 1000)}}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -400,
+        -220
+      ],
+      "parameters": {
+        "width": 460,
+        "height": 520,
+        "content": "# Welcome to Meta Conversion API  Workflow!\n\nIf you want to send a conversion event to Meta Conversion API every time a new lead schedules a demo meeting with you, this workflow is for you! 😉\n\n**This workflow has the following sequence:**\n1. Google Calendar Trigger (New Event Created)\n2. Filter only the \"Demo\" event by name\n3. Format information from the created event\n4. Send a \"Schedule\" conversion event to Meta Conversion API\n\n\n**The following accesses are required for the workflow:**\n- Google Oauth2 (via Google Console API): [Documentation](https://docs.n8n.io/integrations/builtin/credentials/google/oauth-single-service/)\n- Meta Conversion API Parameters (Pixel, Access Token): [Documentation](https://developers.facebook.com/docs/marketing-api/conversions-api/get-started)\n\n\nYou can contact me via LinkedIn, if you have any questions: https://www.linkedin.com/in/marceloamiranda"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        360,
+        0
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "FB_PIXEL_ID",
+              "type": "string",
+              "value": "your-pixel-id-here"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "FB_ACCESS_TOKEN",
+              "type": "string",
+              "value": "your-access-token-here"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "FB_API_VERSION",
+              "type": "string",
+              "value": "v22.0"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "source_url",
+              "type": "string",
+              "value": "https://your-landing-page-url-here.com"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "event_name_filter",
+              "type": "string",
+              "value": "your-demo-event-name-here"
+            }
+          ]
+        },
+        "includeOtherFields": true
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        300,
+        -220
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 220,
+        "height": 400,
+        "content": "**Here you'll configure:**\n- Facebook Pixel ID\n- Facebook Access Token\n- Facebook API Version (default: v22.0)\n- Source URL (your landing page URL)\n- Event Name Filter (Your demo event name)"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1080,
+        -280
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 360,
+        "height": 140,
+        "content": "## Sending additional properties\nIf you want to send additional properties to the Meta Conversion API, use this link to help you build your payload: [Meta Payload Helper](https://developers.facebook.com/docs/marketing-api/conversions-api/payload-helper/)\n"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "connections": {
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Crypto",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Crypto": {
+      "main": [
+        [
+          {
+            "node": "Params",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Params": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request - Meta Conversion API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Calendar Trigger": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

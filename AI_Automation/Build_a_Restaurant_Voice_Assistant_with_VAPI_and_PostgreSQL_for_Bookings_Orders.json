@@ -1,0 +1,274 @@
+{
+  "id": "FBguDlbJmbBGngKf",
+  "meta": {
+    "instanceId": "dd69efaf8212c74ad206700d104739d3329588a6f3f8381a46a481f34c9cc281",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Voice Assistant – Restaurant Booking, Orders & Info System",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Trigger: Voice Request (VAPI)",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        -20,
+        -380
+      ],
+      "webhookId": "9f6b9125-0b75-41c2-87a9-1b6746c89e2e",
+      "parameters": {
+        "path": "9f6b9125-0b75-41c2-87a9-1b6746c89e2e",
+        "options": {},
+        "httpMethod": "POST",
+        "responseMode": "responseNode"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Update Data (Table Booking / Orders)",
+      "type": "n8n-nodes-base.postgres",
+      "position": [
+        420,
+        -380
+      ],
+      "parameters": {
+        "table": {
+          "__rl": true,
+          "mode": "name",
+          "value": "id"
+        },
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "columns": {
+          "value": {},
+          "schema": [],
+          "mappingMode": "autoMapInputData",
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {},
+        "operation": "upsert"
+      },
+      "credentials": {
+        "postgres": {
+          "id": "4Y4qEFGqF2krfRHZ",
+          "name": "Postgres-test"
+        }
+      },
+      "typeVersion": 2.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Respond: Booking/Order Confirmation (VAPI)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "position": [
+        640,
+        -380
+      ],
+      "parameters": {
+        "options": {},
+        "respondWith": "json",
+        "responseBody": "={\n    \"results\": [\n        {\n            \"toolCallId\": \"{{ $('Trigger: Voice Request (VAPI)').item.json.body.message.toolCalls[0].id }}\",\n            \"result\": \"{{ $json.status }}\"\n        }\n    ]\n}"
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait For Response",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        200,
+        -380
+      ],
+      "webhookId": "70ef62ba-b15e-48d6-b6ea-031f1ad02176",
+      "parameters": {},
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait For Response1",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        420,
+        -120
+      ],
+      "webhookId": "5282819f-e54d-415e-a2a2-384df4b9f71d",
+      "parameters": {},
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Trigger: Info Request (VAPI)",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        -20,
+        -120
+      ],
+      "webhookId": "efe2c13f-1ba5-46e1-9996-57bdc6041973",
+      "parameters": {
+        "path": "efe2c13f-1ba5-46e1-9996-57bdc6041973",
+        "options": {},
+        "httpMethod": "POST",
+        "responseMode": "responseNode"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": " Get Restaurant Info (Postgres)",
+      "type": "n8n-nodes-base.postgres",
+      "position": [
+        200,
+        -120
+      ],
+      "parameters": {
+        "table": {
+          "__rl": true,
+          "mode": "name",
+          "value": "id"
+        },
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "options": {},
+        "operation": "select"
+      },
+      "credentials": {
+        "postgres": {
+          "id": "4Y4qEFGqF2krfRHZ",
+          "name": "Postgres-test"
+        }
+      },
+      "typeVersion": 2.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Respond: Restaurant Details (VAPI)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "position": [
+        640,
+        -120
+      ],
+      "parameters": {
+        "options": {},
+        "respondWith": "json",
+        "responseBody": "={\n    \"results\": [\n        {\n            \"toolCallId\": \"{{ $('Trigger: Info Request (VAPI)').item.json.body.message.toolCalls[0].id }}\",\n            \"result\":  \"{{ $json.available }}\"\n        }\n    ]\n}"
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -480,
+        -620
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 440,
+        "height": 340,
+        "content": "## Table Booking & Order Handling\n\n- Use this workflow to let the voice assistant take table reservations and food orders from customers.\n\n- It saves booking and order details into the database and confirms them back to the customer instantly.\n\n\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -500,
+        -220
+      ],
+      "parameters": {
+        "width": 480,
+        "height": 340,
+        "content": "## Restaurant Info Provider\n\n- Use this workflow to let the voice assistant take table reservations and food orders from customers.\n\n- It saves booking and order details into the database and confirms them back to the customer instantly.\n\n\n"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "timezone": "Asia/Kolkata",
+    "callerPolicy": "workflowsFromSameOwner",
+    "executionOrder": "v1"
+  },
+  "versionId": "01e81376-112a-42ae-bb2f-5037a2d5da94",
+  "connections": {
+    "Wait For Response": {
+      "main": [
+        [
+          {
+            "node": "Update Data (Table Booking / Orders)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait For Response1": {
+      "main": [
+        [
+          {
+            "node": "Respond: Restaurant Details (VAPI)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Trigger: Info Request (VAPI)": {
+      "main": [
+        [
+          {
+            "node": " Get Restaurant Info (Postgres)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Trigger: Voice Request (VAPI)": {
+      "main": [
+        [
+          {
+            "node": "Wait For Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    " Get Restaurant Info (Postgres)": {
+      "main": [
+        [
+          {
+            "node": "Wait For Response1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Data (Table Booking / Orders)": {
+      "main": [
+        [
+          {
+            "node": "Respond: Booking/Order Confirmation (VAPI)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,278 @@
+{
+  "meta": {
+    "instanceId": "e0353a254d65bb2bf600af5dfe7bdac3ba3c2749a7116d36eca79da571f830ec",
+    "templateCredsSetupCompleted": true
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Batch_Airtable",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "position": [
+        -20,
+        0
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "upsert_airtable",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        700,
+        80
+      ],
+      "parameters": {},
+      "notesInFlow": true,
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        580,
+        300
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "mode",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        160,
+        0
+      ],
+      "parameters": {},
+      "notesInFlow": true,
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "insert_airtable",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        700,
+        -120
+      ],
+      "parameters": {},
+      "notesInFlow": true,
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Airtable_Batch_Processor",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "position": [
+        680,
+        420
+      ],
+      "parameters": {},
+      "notesInFlow": true,
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "set_Batching_vars",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        340,
+        420
+      ],
+      "parameters": {},
+      "notesInFlow": true,
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -80,
+        -180
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "compile_records",
+      "type": "n8n-nodes-base.summarize",
+      "position": [
+        540,
+        -120
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "compile_records1",
+      "type": "n8n-nodes-base.summarize",
+      "position": [
+        540,
+        80
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Each_10_items1",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        380,
+        80
+      ],
+      "parameters": {},
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Each_10_items",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        380,
+        -120
+      ],
+      "parameters": {},
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -80,
+        300
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "mode": {
+      "main": [
+        [
+          {
+            "node": "Each_10_items",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Each_10_items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Each_10_items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "compile_records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Batch_Airtable": {
+      "main": [
+        [
+          {
+            "node": "mode",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Each_10_items1": {
+      "main": [
+        [],
+        [
+          {
+            "node": "compile_records1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "compile_records": {
+      "main": [
+        [
+          {
+            "node": "insert_airtable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "insert_airtable": {
+      "main": [
+        [
+          {
+            "node": "Each_10_items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "upsert_airtable": {
+      "main": [
+        [
+          {
+            "node": "Each_10_items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "compile_records1": {
+      "main": [
+        [
+          {
+            "node": "upsert_airtable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "set_Batching_vars": {
+      "main": [
+        [
+          {
+            "node": "Airtable_Batch_Processor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

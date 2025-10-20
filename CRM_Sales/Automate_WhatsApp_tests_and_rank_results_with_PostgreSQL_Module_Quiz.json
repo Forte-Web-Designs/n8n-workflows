@@ -1,0 +1,813 @@
+{
+  "id": "QTuJfyY6vm7iEIH6",
+  "meta": {
+    "instanceId": "888b5b52ac2aa3f8f1bab6800cae8fce6f3d7947e840e64245b5198449908655",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "WA-Bot-Module-Quiz-v1-db-sell-full",
+  "tags": [
+    {
+      "id": "XPad0ERjSdqfxG52",
+      "name": "module",
+      "createdAt": "2025-03-31T08:11:00.151Z",
+      "updatedAt": "2025-03-31T08:11:00.151Z"
+    },
+    {
+      "id": "NeRMkUNq0sRVlL99",
+      "name": "whatsapp",
+      "createdAt": "2025-03-10T18:20:40.864Z",
+      "updatedAt": "2025-03-10T18:20:40.864Z"
+    },
+    {
+      "id": "2ocrWSzdKoCOU2AC",
+      "name": "sell",
+      "createdAt": "2025-04-19T15:39:51.859Z",
+      "updatedAt": "2025-04-19T15:39:51.859Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        420,
+        520
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        20,
+        520
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Starts",
+      "type": "n8n-nodes-base.whatsApp",
+      "position": [
+        480,
+        560
+      ],
+      "webhookId": "c9e66b18-77be-4d85-94f5-11824c2ce53c",
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Bot Status",
+      "type": "n8n-nodes-base.postgres",
+      "position": [
+        480,
+        760
+      ],
+      "parameters": {},
+      "executeOnce": true,
+      "typeVersion": 2.5,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        20,
+        1400
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Commands",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        980,
+        760
+      ],
+      "parameters": {},
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Main Menu",
+      "type": "n8n-nodes-base.whatsApp",
+      "position": [
+        1260,
+        560
+      ],
+      "webhookId": "4ab7201b-786d-4004-96ec-e0a4c7105ed1",
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2960,
+        940
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Define Flow",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        700,
+        760
+      ],
+      "parameters": {},
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1220,
+        740
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Upsert Bot Status on START",
+      "type": "n8n-nodes-base.postgres",
+      "position": [
+        700,
+        560
+      ],
+      "parameters": {},
+      "typeVersion": 2.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Initialization",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        240,
+        760
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Update Bot Status on START ",
+      "type": "n8n-nodes-base.postgres",
+      "position": [
+        1480,
+        560
+      ],
+      "parameters": {},
+      "typeVersion": 2.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Update Bot Status on TEST",
+      "type": "n8n-nodes-base.postgres",
+      "position": [
+        3020,
+        960
+      ],
+      "parameters": {},
+      "typeVersion": 2.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Randomize questions",
+      "type": "n8n-nodes-base.sort",
+      "position": [
+        2360,
+        960
+      ],
+      "parameters": {},
+      "executeOnce": false,
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Any questions?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        2140,
+        1160
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Update Answer",
+      "type": "n8n-nodes-base.postgres",
+      "position": [
+        1700,
+        1160
+      ],
+      "parameters": {},
+      "executeOnce": true,
+      "typeVersion": 2.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Non-Answered Questions",
+      "type": "n8n-nodes-base.postgres",
+      "position": [
+        1920,
+        1160
+      ],
+      "parameters": {},
+      "typeVersion": 2.5,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Tests",
+      "type": "n8n-nodes-base.postgres",
+      "position": [
+        1480,
+        760
+      ],
+      "parameters": {},
+      "typeVersion": 2.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Union Number with Question",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1700,
+        760
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Union list",
+      "type": "n8n-nodes-base.summarize",
+      "position": [
+        1920,
+        760
+      ],
+      "parameters": {},
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Calculate answers",
+      "type": "n8n-nodes-base.postgres",
+      "position": [
+        2360,
+        1160
+      ],
+      "parameters": {},
+      "typeVersion": 2.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "WhatsApp Trigger",
+      "type": "n8n-nodes-base.whatsAppTrigger",
+      "position": [
+        20,
+        760
+      ],
+      "webhookId": "314e7a55-d4ca-4514-9d28-0b41c7d64945",
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "List Tests",
+      "type": "n8n-nodes-base.whatsApp",
+      "position": [
+        2140,
+        760
+      ],
+      "webhookId": "d7d17714-5fe6-4d42-82a0-23590e4cf957",
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "List?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1260,
+        760
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Test",
+      "type": "n8n-nodes-base.postgres",
+      "position": [
+        1700,
+        960
+      ],
+      "parameters": {},
+      "executeOnce": true,
+      "typeVersion": 2.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Tests ",
+      "type": "n8n-nodes-base.postgres",
+      "position": [
+        1480,
+        960
+      ],
+      "parameters": {},
+      "executeOnce": true,
+      "typeVersion": 2.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Test",
+      "type": "n8n-nodes-base.whatsApp",
+      "position": [
+        1920,
+        960
+      ],
+      "webhookId": "0e07e27a-bce0-4c89-8b7a-afad148361ca",
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Questions AND Answers",
+      "type": "n8n-nodes-base.postgres",
+      "position": [
+        2140,
+        960
+      ],
+      "parameters": {},
+      "executeOnce": true,
+      "typeVersion": 2.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Upsert pred Answer",
+      "type": "n8n-nodes-base.postgres",
+      "position": [
+        2580,
+        960
+      ],
+      "parameters": {},
+      "executeOnce": true,
+      "typeVersion": 2.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Request Answer",
+      "type": "n8n-nodes-base.whatsApp",
+      "position": [
+        2800,
+        960
+      ],
+      "webhookId": "4e533cdd-57de-43b6-8b24-36b93013fb01",
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Answer",
+      "type": "n8n-nodes-base.postgres",
+      "position": [
+        1260,
+        1160
+      ],
+      "parameters": {},
+      "executeOnce": true,
+      "typeVersion": 2.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Result",
+      "type": "n8n-nodes-base.whatsApp",
+      "position": [
+        2580,
+        1160
+      ],
+      "webhookId": "5869922e-9e0e-4482-9637-21e753689c22",
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Question variants",
+      "type": "n8n-nodes-base.postgres",
+      "position": [
+        1480,
+        1160
+      ],
+      "parameters": {},
+      "executeOnce": true,
+      "typeVersion": 2.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Update Bot Status on START",
+      "type": "n8n-nodes-base.postgres",
+      "position": [
+        2800,
+        1160
+      ],
+      "parameters": {},
+      "typeVersion": 2.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note7",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -420,
+        760
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note8",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -420,
+        520
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note9",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        20,
+        1080
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -420,
+        1080
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "ddae069a-aa64-4421-9090-01171c60d0d0",
+  "connections": {
+    "Test": {
+      "main": [
+        [
+          {
+            "node": "Get Questions AND Answers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List?": {
+      "main": [
+        [
+          {
+            "node": "Get Tests",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get Tests ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Result": {
+      "main": [
+        [
+          {
+            "node": "Update Bot Status on START",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Starts": {
+      "main": [
+        [
+          {
+            "node": "Upsert Bot Status on START",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Commands": {
+      "main": [
+        [
+          {
+            "node": "Main Menu",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "List?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Test": {
+      "main": [
+        [
+          {
+            "node": "Test",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Tests": {
+      "main": [
+        [
+          {
+            "node": "Union Number with Question",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Main Menu": {
+      "main": [
+        [
+          {
+            "node": "Update Bot Status on START ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Answer": {
+      "main": [
+        [
+          {
+            "node": "Get Question variants",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Tests ": {
+      "main": [
+        [
+          {
+            "node": "Get Test",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Union list": {
+      "main": [
+        [
+          {
+            "node": "List Tests",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Define Flow": {
+      "main": [
+        [
+          {
+            "node": "Starts",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Commands",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get Answer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Answer": {
+      "main": [
+        [
+          {
+            "node": "Get Non-Answered Questions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any questions?": {
+      "main": [
+        [
+          {
+            "node": "Randomize questions",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Calculate answers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Bot Status": {
+      "main": [
+        [
+          {
+            "node": "Define Flow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Initialization": {
+      "main": [
+        [
+          {
+            "node": "Get Bot Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Request Answer": {
+      "main": [
+        [
+          {
+            "node": "Update Bot Status on TEST",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp Trigger": {
+      "main": [
+        [
+          {
+            "node": "Initialization",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate answers": {
+      "main": [
+        [
+          {
+            "node": "Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upsert pred Answer": {
+      "main": [
+        [
+          {
+            "node": "Request Answer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Randomize questions": {
+      "main": [
+        [
+          {
+            "node": "Upsert pred Answer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Question variants": {
+      "main": [
+        [
+          {
+            "node": "Update Answer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Questions AND Answers": {
+      "main": [
+        [
+          {
+            "node": "Randomize questions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Non-Answered Questions": {
+      "main": [
+        [
+          {
+            "node": "Any questions?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Union Number with Question": {
+      "main": [
+        [
+          {
+            "node": "Union list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

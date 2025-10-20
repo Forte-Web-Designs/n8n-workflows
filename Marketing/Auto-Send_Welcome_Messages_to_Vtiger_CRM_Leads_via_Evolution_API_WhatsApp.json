@@ -1,0 +1,212 @@
+{
+  "id": "ykXuNTlTy4GTDjOE",
+  "meta": {
+    "instanceId": "ea2b41532677d34614d95d13d7d2ccb694657be482144baf71e7140df3b2a853",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Auto-Send Welcome WhatsApp Message to new Vtiger Leads",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Schedule Trigger Every n Minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        -816,
+        -208
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If there's a data returned",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -368,
+        -208
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.result[0].id }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "No Operation, do nothing",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        -80,
+        -16
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Enviar texto",
+      "type": "n8n-nodes-evolution-api.evolutionApi",
+      "position": [
+        128,
+        -352
+      ],
+      "parameters": {
+        "resource": "messages-api",
+        "remoteJid": "={{ $json.result[0].phone }}",
+        "messageText": "=Hi {{ $json.result[0].firstname }} {{ $json.result[0].lastname }} 😊,\n\nWe have received your interest with our services and we well contact you soon.\n\nHave a nice day 🙏💐",
+        "instanceName": "Ahmed560",
+        "options_message": {}
+      },
+      "credentials": {
+        "evolutionApi": {
+          "id": "OfCJPxnswdkJBefM",
+          "name": "Evolution account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "VtigerCRM get Latest Lead",
+      "type": "n8n-nodes-vtiger-crm.vtigerNode",
+      "position": [
+        -592,
+        -208
+      ],
+      "parameters": {
+        "query_field": "select * from Leads where cf_1090!=1 order by id desc limit 1;"
+      },
+      "credentials": {
+        "vtigerApi": {
+          "id": "GDVMGSZb4YFb0cMz",
+          "name": "SaadeddinTestCRM"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "VtigerCRM Update Lead to  Mark as Whatsapp Sent",
+      "type": "n8n-nodes-vtiger-crm.vtigerNode",
+      "position": [
+        128,
+        -176
+      ],
+      "parameters": {
+        "operation": "update",
+        "element_field": "={\n  \"cf_1090\": \"1\"\n}",
+        "webservice_id_field": "={{ $json.result[0].id }}"
+      },
+      "credentials": {
+        "vtigerApi": {
+          "id": "GDVMGSZb4YFb0cMz",
+          "name": "SaadeddinTestCRM"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -784,
+        -528
+      ],
+      "parameters": {
+        "width": 592,
+        "height": 304,
+        "content": "### 🤖 Auto-Send Welcome WhatsApp Message to New Vtiger Leads  \n**(Vtiger CRM + Evolution API)**\nThis workflow runs **every 1 minute** to:\n- 📥 Get the latest lead from Vtiger CRM (not yet marked as contacted)\n- 💬 Send a **personalized welcome WhatsApp message** using Evolution API\n- ✅ Update the lead record with a custom field to mark that the message was sent\n\n> 💡 Requires:\n> - Evolution API (self-hosted or cloud)\n> - Community vtiger-crm and evolution-api nodes (install via Community Nodes)\n\n> 📲 Ideal for sales or support teams who want to automatically greet new leads on WhatsApp and avoid duplicates."
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": true,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "24911a81-1f5f-4358-af02-d6a399d9a5e0",
+  "connections": {
+    "VtigerCRM get Latest Lead": {
+      "main": [
+        [
+          {
+            "node": "If there's a data returned",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If there's a data returned": {
+      "main": [
+        [
+          {
+            "node": "VtigerCRM Update Lead to  Mark as Whatsapp Sent",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Enviar texto",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger Every n Minutes": {
+      "main": [
+        [
+          {
+            "node": "VtigerCRM get Latest Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "VtigerCRM Update Lead to  Mark as Whatsapp Sent": {
+      "main": [
+        []
+      ]
+    }
+  }
+}

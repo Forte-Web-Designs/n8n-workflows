@@ -1,0 +1,287 @@
+{
+  "id": "L5czNbprkux2nxA7",
+  "meta": {
+    "instanceId": "a287613f1596da776459594685fbf4e2b4a12124f80ab8c8772f5e37bff103ae",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "🚀 Crypto Sentinel: Alert, Discover & Log Automation Pack",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "1. Cron (Price Monitor Trigger)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "2. HTTP Request (Check BTC Price)",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        224,
+        0
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "3. If (Price > $50k)",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        448,
+        0
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "4. Telegram (Send Alert)",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        672,
+        0
+      ],
+      "webhookId": "acf273d3-fadd-4696-9ef5-11af69fabe5f",
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "1. RSS Feed (New Listing Trigger)",
+      "type": "n8n-nodes-base.rssFeedReadTrigger",
+      "notes": "(Replace the URL with another exchange's RSS feed if needed)",
+      "position": [
+        0,
+        256
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "2. Telegram (Listing Notif)",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        208,
+        256
+      ],
+      "webhookId": "ebf60d59-f808-4073-9155-acccdd3c174a",
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "1. Cron (Transaction Logger Trigger)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        0,
+        512
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "2. HTTP Request (Get Binance Trades)",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        208,
+        512
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "3. Function (Format Data)",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        416,
+        512
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "4. Google Sheets (Log Transactions)",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        624,
+        512
+      ],
+      "parameters": {},
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -64,
+        -48
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -64,
+        208
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -64,
+        464
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -496,
+        736
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        240,
+        736
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        976,
+        736
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b289f4d5-1607-4eff-ac51-fbec3075168c",
+  "connections": {
+    "3. If (Price > $50k)": {
+      "main": [
+        [
+          {
+            "node": "4. Telegram (Send Alert)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3. Function (Format Data)": {
+      "main": [
+        [
+          {
+            "node": "4. Google Sheets (Log Transactions)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1. Cron (Price Monitor Trigger)": {
+      "main": [
+        [
+          {
+            "node": "2. HTTP Request (Check BTC Price)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1. RSS Feed (New Listing Trigger)": {
+      "main": [
+        [
+          {
+            "node": "2. Telegram (Listing Notif)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2. HTTP Request (Check BTC Price)": {
+      "main": [
+        [
+          {
+            "node": "3. If (Price > $50k)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1. Cron (Transaction Logger Trigger)": {
+      "main": [
+        [
+          {
+            "node": "2. HTTP Request (Get Binance Trades)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2. HTTP Request (Get Binance Trades)": {
+      "main": [
+        [
+          {
+            "node": "3. Function (Format Data)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

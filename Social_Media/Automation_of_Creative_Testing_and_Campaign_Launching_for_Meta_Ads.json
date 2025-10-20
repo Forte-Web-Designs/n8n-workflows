@@ -1,0 +1,1015 @@
+{
+  "id": "LJCKFHgFJQhaPgcA",
+  "meta": {
+    "instanceId": "d5e1aee00419f7d76c99b6815681c983a5e0b4d87bfcf461d2e125e2786ef532",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "AutoTest_of_Creatives_v4(final)",
+  "tags": [
+    {
+      "id": "8ZOxg8cY0fPL8g0s",
+      "name": "ReadyToUse",
+      "createdAt": "2025-07-10T04:08:19.089Z",
+      "updatedAt": "2025-07-10T04:08:19.089Z"
+    },
+    {
+      "id": "tITAFvUSOpVVIBvI",
+      "name": "MetaAds",
+      "createdAt": "2025-07-05T02:24:26.705Z",
+      "updatedAt": "2025-07-05T02:24:26.705Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        -624,
+        112
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 15
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Files search",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        -176,
+        112
+      ],
+      "parameters": {
+        "filter": {},
+        "options": {
+          "fields": [
+            "id",
+            "name",
+            "mimeType",
+            "webViewLink",
+            "thumbnailLink"
+          ]
+        },
+        "resource": "fileFolder",
+        "returnAll": true,
+        "queryString": "(mimeType='image/jpeg' or mimeType='image/png' or mimeType='video/mp4') and '13WeDNsMdihc79WNZYOGxZvXU9ea7N4X_' in parents and trashed=false",
+        "searchMethod": "query"
+      },
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "CnU44UbBjK0GdP6C",
+          "name": "Google Drive account"
+        }
+      },
+      "typeVersion": 3,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Download Files",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        48,
+        112
+      ],
+      "parameters": {
+        "fileId": "={{ $json.id }}",
+        "options": {},
+        "operation": "download"
+      },
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "CnU44UbBjK0GdP6C",
+          "name": "Google Drive account"
+        }
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Upload Video to FB",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "url": "=https://graph-video.facebook.com/v23.0/act_{{ $('Configuration Meta Ads').item.json.ad_account_id }}/advideos",
+        "method": "POST",
+        "options": {},
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "authentication": "predefinedCredentialType",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "source",
+              "parameterType": "formBinaryData",
+              "inputDataFieldName": "data"
+            }
+          ]
+        },
+        "nodeCredentialType": "facebookGraphApi"
+      },
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "jF7Lc9HyK76Jr9Xm",
+          "name": "KH | Facebook Graph"
+        }
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Video Creative",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        928,
+        0
+      ],
+      "parameters": {
+        "url": "=https://graph.facebook.com/v23.0/act_{{ $('Configuration Meta Ads').item.json.ad_account_id }}/adcreatives",
+        "method": "POST",
+        "options": {},
+        "jsonBody": "= {\n    \"name\": \"{{ $json.original_file_name }}\",\n    \"object_story_spec\": {\n      \"page_id\": \"{{ $('Configuration Meta Ads').item.json.facebook_page_id }}\",\n      \"video_data\": {\n        \"video_id\": {{ $json.id }},\n        \"image_url\": \"{{ $json.gdrive_thumbnail }}\",\n        \"call_to_action\": {\n          \"type\": \"LEARN_MORE\",\n          \"value\": {\n            \"link\": \"{{ $('Configuration Meta Ads').item.json.website_link }}\" \n          }\n        }\n      }\n    }\n  }",
+        "sendBody": true,
+        "specifyBody": "json",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "facebookGraphApi"
+      },
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "jF7Lc9HyK76Jr9Xm",
+          "name": "KH | Facebook Graph"
+        }
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Is it a Video?",
+      "type": "n8n-nodes-base.if",
+      "onError": "continueRegularOutput",
+      "position": [
+        272,
+        112
+      ],
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{$json.mimeType}}",
+              "value2": "video",
+              "operation": "contains"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Upload Image to FB",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        480,
+        208
+      ],
+      "parameters": {
+        "url": "=https://graph.facebook.com/v23.0/act_{{ $('Configuration Meta Ads').item.json.ad_account_id }}/adimages",
+        "method": "POST",
+        "options": {},
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "authentication": "predefinedCredentialType",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "source",
+              "parameterType": "formBinaryData",
+              "inputDataFieldName": "data"
+            }
+          ]
+        },
+        "nodeCredentialType": "facebookGraphApi"
+      },
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "jF7Lc9HyK76Jr9Xm",
+          "name": "KH | Facebook Graph"
+        }
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Image Creative",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        928,
+        208
+      ],
+      "parameters": {
+        "url": "=https://graph.facebook.com/v23.0/act_{{ $('Configuration Meta Ads').item.json.ad_account_id }}/adcreatives",
+        "method": "POST",
+        "options": {},
+        "jsonBody": "={\n  \"name\": \"{{ $json.original_file_name }}\",\n  \"object_story_spec\": {\n    \"page_id\": \"{{ $('Configuration Meta Ads').item.json.facebook_page_id }}\",\n    \"link_data\": {\n      \"image_hash\": \"{{ $json.image_hash }}\",\n      \"link\": \"{{ $('Configuration Meta Ads').item.json.website_link }}\",\n      \"message\": \"{{ $('Configuration Meta Ads').item.json.primary_text }}\"\n    }\n  }\n}\n",
+        "sendBody": true,
+        "specifyBody": "json",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "facebookGraphApi"
+      },
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "jF7Lc9HyK76Jr9Xm",
+          "name": "KH | Facebook Graph"
+        }
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge Creatives",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        1360,
+        112
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Campaign",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        2000,
+        192
+      ],
+      "parameters": {
+        "url": "=https://graph.facebook.com/v23.0/act_{{ $('Configuration Meta Ads').item.json.ad_account_id }}/campaigns",
+        "method": "POST",
+        "options": {},
+        "jsonBody": "={\n  \"name\": \"{{ $('Configuration Meta Ads').item.json.campaign_name }}_{{ $now.toFormat('ddMMyyyy') }} \",\n  \"objective\": \"OUTCOME_SALES\",\n  \"status\": \"PAUSED\",\n  \"special_ad_categories\": [\"NONE\"]\n} ",
+        "sendBody": true,
+        "specifyBody": "json",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "facebookGraphApi"
+      },
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "jF7Lc9HyK76Jr9Xm",
+          "name": "KH | Facebook Graph"
+        }
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Run Once",
+      "type": "n8n-nodes-base.function",
+      "position": [
+        1808,
+        192
+      ],
+      "parameters": {
+        "functionCode": "return [items[0]];"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Ad Set",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        2240,
+        192
+      ],
+      "parameters": {
+        "url": "=https://graph.facebook.com/v23.0/act_{{ $('Configuration Meta Ads').item.json.ad_account_id }}/adsets",
+        "method": "POST",
+        "options": {},
+        "jsonBody": "={\n    \"name\": \"{{ $('Configuration Meta Ads').item.json.campaign_name }}_{{ $now.toFormat('ddMMyyyy') }}\",\n    \"campaign_id\": \"{{ $('Create Campaign').item.json.id }}\",\n    \"status\": \"PAUSED\",\n    \"daily_budget\": \"500\",\n    \"billing_event\": \"IMPRESSIONS\",\n    \"optimization_goal\": \"OFFSITE_CONVERSIONS\",\n    \"bid_strategy\": \"LOWEST_COST_WITHOUT_CAP\",\n    \"promoted_object\": {\n      \"pixel_id\": \"{{ $('Configuration Meta Ads').item.json.pixel_id }}\",\n      \"custom_event_type\": \"{{ $('Configuration Meta Ads').item.json.custom_event_type }}\"\n    },\n    \"targeting\": {\n      \"geo_locations\": {\n        \"countries\": [\"US\"]\n      }\n    }\n}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "facebookGraphApi"
+      },
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "jF7Lc9HyK76Jr9Xm",
+          "name": "KH | Facebook Graph"
+        }
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Ad",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        2912,
+        128
+      ],
+      "parameters": {
+        "url": "=https://graph.facebook.com/v23.0/act_{{ $('Configuration Meta Ads').item.json.ad_account_id }}/ads",
+        "method": "POST",
+        "options": {},
+        "jsonBody": "={\n  \"name\": \"{{ $json.original_file_name }}\",\n  \"adset_id\": \"{{ $json.adset_id }}\",\n  \"creative\": {\n    \"creative_id\": \"{{ $json.creative_id }}\"\n  },\n  \"status\": \"PAUSED\"\n}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "facebookGraphApi"
+      },
+      "credentials": {
+        "facebookGraphApi": {
+          "id": "jF7Lc9HyK76Jr9Xm",
+          "name": "KH | Facebook Graph"
+        }
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Video ID",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        704,
+        0
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "video_id",
+              "type": "string",
+              "value": "={{ $json.id }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "original_file_name",
+              "type": "string",
+              "value": "={{ $('Download Files').item.json.name }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "gdrive_thumbnail",
+              "type": "string",
+              "value": "={{ $('Files search').item.json.thumbnailLink }}"
+            }
+          ]
+        },
+        "includeOtherFields": true
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Image Hash",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        704,
+        208
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "image_hash",
+              "type": "string",
+              "value": "={{ $json.images[Object.keys($json.images)[0]].hash }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "original_file_name",
+              "type": "string",
+              "value": "={{ $('Download Files').item.json.name }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "mimeType",
+              "type": "string",
+              "value": "={{ $('Download Files').item.json.mimeType }}"
+            }
+          ]
+        },
+        "includeOtherFields": true
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Image Packet",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1152,
+        208
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "creative_id",
+              "type": "string",
+              "value": "={{ $json.id }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "original_file_name",
+              "type": "string",
+              "value": "={{ $('Download Files').item.json.name }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "mimeType",
+              "type": "string",
+              "value": "={{ $('Download Files').item.json.mimeType }}"
+            }
+          ]
+        },
+        "includeOtherFields": true
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Video Packet",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1152,
+        0
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "creative_id",
+              "type": "string",
+              "value": "={{ $json.id }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "original_file_name",
+              "type": "string",
+              "value": "={{ $('Download Files').item.json.name }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "mimeType",
+              "type": "string",
+              "value": "={{ $('Download Files').item.json.mimeType }}"
+            }
+          ]
+        },
+        "includeOtherFields": true
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        2688,
+        128
+      ],
+      "parameters": {
+        "mode": "combine",
+        "options": {},
+        "combineBy": "combineAll"
+      },
+      "typeVersion": 3.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Save Adset Id",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        2464,
+        192
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "adset_id",
+              "type": "string",
+              "value": "={{ $json.id }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Save Full Report to Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        3120,
+        128
+      ],
+      "parameters": {
+        "columns": {
+          "value": {
+            "AdID": "={{ $json.id }}",
+            "Type": "={{ $('Merge').item.json.mimeType }}",
+            "AdsetID": "={{ $('Create Ad Set').item.json.id }}",
+            "FileName": "={{ $('Merge').item.json.original_file_name }}",
+            "Timestamp": "={{$now.toFormat('ddMMyyyy')}}",
+            "CampaignID": "={{ $('Create Campaign').item.json.id }}",
+            "CreativeID": "={{ $('Merge').item.json.creative_id }}"
+          },
+          "schema": [
+            {
+              "id": "FileName",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "FileName",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CreativeID",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "CreativeID",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Type",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "Type",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Timestamp",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "Timestamp",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CampaignID",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "CampaignID",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "AdsetID",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "AdsetID",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "AdID",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "AdID",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [
+            "CreativeID"
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {},
+        "operation": "appendOrUpdate",
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gwBOLHpez5fFX9C2m6PoZcsw5LLcjjbR7448jn6cimw/edit#gid=0",
+          "cachedResultName": "Creatives"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1gwBOLHpez5fFX9C2m6PoZcsw5LLcjjbR7448jn6cimw",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gwBOLHpez5fFX9C2m6PoZcsw5LLcjjbR7448jn6cimw/edit?usp=drivesdk",
+          "cachedResultName": "AutoTest_of_Creatives_v2"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "0drwHzGo1eKmiTc6",
+          "name": "KH | Google Sheets "
+        }
+      },
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1088,
+        -144
+      ],
+      "parameters": {
+        "width": 820,
+        "height": 460,
+        "content": "## Weekly CPA Creative Testing\n\n**Objective:** To automate the process of testing new ad creatives with a focus on conversion performance.\n\n- **Trigger:** Runs every Monday at 3:00 PM.\n- **Configuration:** All key IDs (Ad Account, Page, Pixel, GDrive Folder) are defined here for easy management and scalability."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -128,
+        -368
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 780,
+        "height": 400,
+        "content": "## Block 2: Creative Processing Pipeline\n\n1.  **Fetch:** Scans a dedicated Google Drive folder for new image (.jpg, .png) and video (.mp4) files.\n2.  **Branch:** An \"IF\" node routes files based on their MIME type (video or image).\n3.  **Upload:** Each file is uploaded to the Meta Ads library, creating a raw `advideo` or `adimage` asset.\n4.  **Build:** A full-fledged **Ad Creative** is built from the asset, embedding the destination URL directly into the `object_story_spec`.\n5.  **Format:** The final creative object is structured with a clean data packet (`creative_id`, `name`, etc.) for the next stage."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1632,
+        368
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 900,
+        "height": 340,
+        "content": "## Block 3: Campaign Assembly\n\nThis block runs two parallel streams that converge at the end:\n\n**Stream A (Creatives):**\n- The `Merge Creatives` node gathers all processed creatives into a single, iterable list.\n\n**Stream B (Campaign Structure):**\n- `Run Once` ensures that the Campaign and Ad Set are created only once per workflow execution.\n- A new Campaign is created with the `OUTCOME_SALES` objective.\n- An Ad Set is created, configured for `OFFSITE_CONVERSIONS` (optimizing for the \"Add to Cart\" pixel event).\n\n**Final Merge:** Using `Combine (All Possible Combinations)`, the single Ad Set ID is intelligently joined with every creative from Stream A."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2800,
+        320
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 660,
+        "height": 280,
+        "content": "## Block 4: Ad Creation & Reporting\n\n1.  **Create Ads:** The workflow iterates through the combined data stream, creating a unique **Ad** for each creative within the newly established Ad Set.\n2.  **Log to Sheets:** Upon the successful creation of each ad, a complete record is appended to a Google Sheet. This log contains all relevant IDs (`Campaign`, `Ad Set`, `Ad`, and `Creative`), creating an invaluable dataset for future performance analysis."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Configuration Meta Ads",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -400,
+        112
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "ad_account_id",
+              "type": "string",
+              "value": "put_your_ad_account_id_here"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "facebook_page_id",
+              "type": "string",
+              "value": "put_your_facebook_page_id_here"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "campaign_name",
+              "type": "string",
+              "value": "put_your_campaign_name_here"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "custom_event_type",
+              "type": "string",
+              "value": "ADD_TO_CART"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "website_link",
+              "type": "string",
+              "value": "https://www.put_your__websitelink_here.com"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "pixel_id",
+              "type": "string",
+              "value": "put_your_pixel_id_here"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "primary_text",
+              "type": "string",
+              "value": "put your primary text here"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "headline",
+              "type": "string",
+              "value": "put your headline here"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "5f066785-00fc-4416-9df2-23f9ec6a3a9a",
+  "connections": {
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Create Ad",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Once": {
+      "main": [
+        [
+          {
+            "node": "Create Campaign",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Ad": {
+      "main": [
+        [
+          {
+            "node": "Save Full Report to Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Files search": {
+      "main": [
+        [
+          {
+            "node": "Download Files",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Video ID": {
+      "main": [
+        [
+          {
+            "node": "Create Video Creative",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Ad Set": {
+      "main": [
+        [
+          {
+            "node": "Save Adset Id",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Adset Id": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Download Files": {
+      "main": [
+        [
+          {
+            "node": "Is it a Video?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is it a Video?": {
+      "main": [
+        [
+          {
+            "node": "Upload Video to FB",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Upload Image to FB",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Image Hash": {
+      "main": [
+        [
+          {
+            "node": "Create Image Creative",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Campaign": {
+      "main": [
+        [
+          {
+            "node": "Create Ad Set",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Creatives": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Run Once",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Configuration Meta Ads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Image Packet": {
+      "main": [
+        [
+          {
+            "node": "Merge Creatives",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Set Video Packet": {
+      "main": [
+        [
+          {
+            "node": "Merge Creatives",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Image to FB": {
+      "main": [
+        [
+          {
+            "node": "Set Image Hash",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Video to FB": {
+      "main": [
+        [
+          {
+            "node": "Set Video ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Image Creative": {
+      "main": [
+        [
+          {
+            "node": "Set Image Packet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Video Creative": {
+      "main": [
+        [
+          {
+            "node": "Set Video Packet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configuration Meta Ads": {
+      "main": [
+        [
+          {
+            "node": "Files search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

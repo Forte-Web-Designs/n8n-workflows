@@ -1,0 +1,289 @@
+{
+  "id": "SbVXheL5FQYR7epV",
+  "meta": {
+    "instanceId": "f0b70f753f0fa9a221dc8e213a8f7110b66c73b1e3c790b522fe19817e037899",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "[Trello (Free) + Google Calendar] Move Card -> Create Meeting",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get List ID",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        460,
+        -380
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -520,
+        -180
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        60,
+        -620
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Trigger Move Card in Trello",
+      "type": "n8n-nodes-base.trelloTrigger",
+      "position": [
+        0,
+        240
+      ],
+      "webhookId": "d8e8ced6-d2a7-4178-9bb7-fc25b7e06881",
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -60,
+        -180
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter Action",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        240,
+        240
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        180,
+        -180
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Trello: Get Card Info",
+      "type": "n8n-nodes-base.trello",
+      "position": [
+        480,
+        240
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Email",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        700,
+        240
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Separates Emails",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        860,
+        240
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Trello: Add Meeting Link",
+      "type": "n8n-nodes-base.trello",
+      "position": [
+        1440,
+        240
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        420,
+        -180
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        660,
+        -180
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1040,
+        -180
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Organization ID",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        200,
+        -380
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note7",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1400,
+        -180
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Calendar: Create Meeting",
+      "type": "n8n-nodes-base.googleCalendar",
+      "position": [
+        1120,
+        240
+      ],
+      "parameters": {},
+      "typeVersion": 1.3
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "c69ef41e-8a18-48a5-ad3c-90d77c6b22dd",
+  "connections": {
+    "Get Email": {
+      "main": [
+        [
+          {
+            "node": "Separates Emails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Action": {
+      "main": [
+        [
+          {
+            "node": "Trello: Get Card Info",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Separates Emails": {
+      "main": [
+        [
+          {
+            "node": "Calendar: Create Meeting",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Trello: Get Card Info": {
+      "main": [
+        [
+          {
+            "node": "Get Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calendar: Create Meeting": {
+      "main": [
+        [
+          {
+            "node": "Trello: Add Meeting Link",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Trigger Move Card in Trello": {
+      "main": [
+        [
+          {
+            "node": "Filter Action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,1505 @@
+{
+  "id": "orfFmTSduPuXzA9M",
+  "meta": {
+    "instanceId": "06b3271522ae4bedcb94de9dac3219d19e1a4e5fcd0a448a4abc68198b391077",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "SAP SetCurrencyRate publicar",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        -400,
+        200
+      ],
+      "webhookId": "b81a1fa5-2138-4b70-80ee-945fa44e69ce",
+      "parameters": {
+        "path": "b81a1fa5-2138-4b70-80ee-945fa44e69ce",
+        "options": {},
+        "httpMethod": "POST"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Switch",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        120,
+        160
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "outputKey": "JSON",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $('Webhook').item.json.body.origen }}",
+                    "rightValue": "JSON"
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "SQL",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "name": "filter.operator.equals",
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $('Webhook').item.json.body.origen }}",
+                    "rightValue": "SQL"
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "SHEETS",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "name": "filter.operator.equals",
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $('Webhook').item.json.body.origen }}",
+                    "rightValue": "GoogleSheets"
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "MANUAL",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "name": "filter.operator.equals",
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $('Webhook').item.json.body.origen }}",
+                    "rightValue": "Manual"
+                  }
+                ]
+              },
+              "renameOutput": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "typeVersion": 3.2,
+      "alwaysOutputData": false
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Enviar SAP (JSON)",
+      "type": "n8n-nodes-base.httpRequest",
+      "onError": "continueErrorOutput",
+      "position": [
+        1140,
+        -180
+      ],
+      "parameters": {
+        "url": "={{ $vars.url_sap }}SBOBobService_SetCurrencyRate",
+        "body": "={\n    \"Currency\": \"{{ $json.Currency }}\",\n    \"Rate\": \"{{ $json.Rate }}\",\n    \"RateDate\": \"{{ $json.RateDate }}\"\n}\n",
+        "method": "POST",
+        "options": {
+          "allowUnauthorizedCerts": true
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "sendHeaders": true,
+        "rawContentType": "application/json",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Cookie",
+              "value": "=B1SESSION={{ $('Conectar SAP').item.json.SessionId }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2,
+      "alwaysOutputData": false
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Conectar SAP",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -160,
+        200
+      ],
+      "parameters": {
+        "url": "={{ $vars.url_sap }}Login",
+        "method": "POST",
+        "options": {
+          "allowUnauthorizedCerts": true
+        },
+        "jsonBody": "={\n       \"UserName\": \"{{ $vars.user_sap }}\",\n       \"Password\": \"{{ $vars.password_sap }}\",\n       \"CompanyDB\": \"{{ $vars.company_db }}\"\n}",
+        "sendBody": true,
+        "specifyBody": "json"
+      },
+      "typeVersion": 4.2,
+      "alwaysOutputData": false
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Microsoft SQL",
+      "type": "n8n-nodes-base.microsoftSql",
+      "position": [
+        660,
+        40
+      ],
+      "parameters": {
+        "query": "{{ $json.select_sql }}",
+        "operation": "executeQuery"
+      },
+      "credentials": {
+        "microsoftSql": {
+          "id": "m9hMdVOqOAfRvsja",
+          "name": "Microsoft SQL account"
+        }
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extraer Query",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        420,
+        40
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "select_sql",
+              "type": "string",
+              "value": "={{ $('Webhook').item.json.body.sql }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Enviar SAP (SQL)",
+      "type": "n8n-nodes-base.httpRequest",
+      "onError": "continueErrorOutput",
+      "position": [
+        1600,
+        40
+      ],
+      "parameters": {
+        "url": "={{ $vars.url_sap }}SBOBobService_SetCurrencyRate",
+        "body": "={\n    \"Currency\": \"{{ $json.message.content.Currency }}\",\n    \"Rate\": \"{{ $json.message.content.Rate }}\",\n    \"RateDate\": \"{{ $json.message.content.RateDate }}\"\n}",
+        "method": "POST",
+        "options": {
+          "allowUnauthorizedCerts": true
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "sendHeaders": true,
+        "rawContentType": "application/json",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Cookie",
+              "value": "=B1SESSION={{ $('Conectar SAP').item.json.SessionId }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2,
+      "alwaysOutputData": false
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Limit",
+      "type": "n8n-nodes-base.limit",
+      "position": [
+        880,
+        40
+      ],
+      "parameters": {
+        "maxItems": 10
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Enviar SAP (MANUAL)",
+      "type": "n8n-nodes-base.httpRequest",
+      "onError": "continueErrorOutput",
+      "position": [
+        440,
+        700
+      ],
+      "parameters": {
+        "url": "={{ $vars.url_sap }}SBOBobService_SetCurrencyRate",
+        "body": "={\n    \"Currency\": \"{{ $('Webhook').item.json.body.currency }}\",\n    \"Rate\": \"{{ $('Webhook').item.json.body.rate }}\",\n    \"RateDate\": \"{{ $('Webhook').item.json.body.rateDate }}\"\n}",
+        "method": "POST",
+        "options": {
+          "allowUnauthorizedCerts": true
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "sendHeaders": true,
+        "rawContentType": "application/json",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Cookie",
+              "value": "=B1SESSION={{ $json.SessionId }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2,
+      "alwaysOutputData": false
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "OpenAI",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "position": [
+        420,
+        -180
+      ],
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini",
+          "cachedResultName": "GPT-4O-MINI"
+        },
+        "options": {},
+        "messages": {
+          "values": [
+            {
+              "content": "=Tengo un JSON con estructura variable. Quiero que lo transformes en un JSON uniforme que tenga un solo array llamado `rate`, donde cada objeto del array represente una entrada individual.\n\nNo importa si los datos vienen en:\n- Un objeto con una clave como `data`, `results`, `rows`, etc.\n- Un objeto único que contiene arrays anidados.\n- Un array de objetos directamente.\n\nDevuélveme un JSON así:\n\n{\n  \"rate\": [\n    { ... },\n    { ... },\n    ...\n  ]\n}\n\nEste formato es para procesar fácilmente cada objeto por separado en n8n usando `Item Lists → Split Out Items`.\n\nSolo quiero que me devuelvas el JSON transformado. No expliques nada ni incluyas comentarios.\n\nEste es el json que tienes que arreglar:\n{{ $('Webhook').item.json.body.json }}"
+            }
+          ]
+        },
+        "jsonOutput": true
+      },
+      "credentials": {
+        "openAiApi": {
+          "id": "bzsMy0qoZwAw3BhM",
+          "name": "OpenAi account"
+        }
+      },
+      "typeVersion": 1.8
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Out",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        880,
+        -180
+      ],
+      "parameters": {
+        "options": {},
+        "fieldToSplitOut": "message.content.rate"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        420,
+        340
+      ],
+      "parameters": {
+        "options": {},
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xFcJSzQyhPOaC-zeX2dJ7LaUxpg-vxiN3EAOBxLTQ4g/edit#gid=0",
+          "cachedResultName": "Hoja 1"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1xFcJSzQyhPOaC-zeX2dJ7LaUxpg-vxiN3EAOBxLTQ4g",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xFcJSzQyhPOaC-zeX2dJ7LaUxpg-vxiN3EAOBxLTQ4g/edit?usp=drivesdk",
+          "cachedResultName": "RATE"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "5UMhhnm7ZoIEGIE4",
+          "name": "Google Sheets account"
+        }
+      },
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Enviar SAP (SHEET)",
+      "type": "n8n-nodes-base.httpRequest",
+      "onError": "continueErrorOutput",
+      "position": [
+        660,
+        340
+      ],
+      "parameters": {
+        "url": "={{ $vars.url_sap }}SBOBobService_SetCurrencyRate",
+        "body": "={\n    \"Currency\": \"{{ $json.Currency }}\",\n    \"Rate\": \"{{ $json.Rate }}\",\n    \"RateDate\": \"{{ $json.RateDate }}\"\n}",
+        "method": "POST",
+        "options": {
+          "allowUnauthorizedCerts": true
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "sendHeaders": true,
+        "rawContentType": "application/json",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Cookie",
+              "value": "=B1SESSION={{ $('Conectar SAP').item.json.SessionId }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2,
+      "alwaysOutputData": false
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Success",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        1420,
+        -380
+      ],
+      "parameters": {
+        "columns": {
+          "value": {
+            "url": "={{ $vars.url_sap }}SBOBobService_SetCurrencyRate",
+            "json": "={\n    \"Currency\": \"{{ $('Split Out').item.json.Currency }}\",\n    \"Rate\": \"{{ $('Split Out').item.json.Rate }}\",\n    \"RateDate\": \"{{ $('Split Out').item.json.RateDate }}\"\n}",
+            "method": "POST",
+            "message": "=Enviado correctamente a SAP, pero sin contenido",
+            "workflow": "SAPB1-1SBOBobService_SetCurrencyRate",
+            "status_code": "=204"
+          },
+          "schema": [
+            {
+              "id": "workflow",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "workflow",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "method",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "method",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "url",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "url",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "json",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "json",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status_code",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "status_code",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "message",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "message",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {},
+        "operation": "append",
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1D0qRdFRf8EHH4gAf9JD3tLDofOf8lqcBBXzMl7cmpDM/edit#gid=0",
+          "cachedResultName": "Hoja 1"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1D0qRdFRf8EHH4gAf9JD3tLDofOf8lqcBBXzMl7cmpDM",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1D0qRdFRf8EHH4gAf9JD3tLDofOf8lqcBBXzMl7cmpDM/edit?usp=drivesdk",
+          "cachedResultName": "LOGS_N8N"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "5UMhhnm7ZoIEGIE4",
+          "name": "Google Sheets account"
+        }
+      },
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Fallo",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        1420,
+        -200
+      ],
+      "parameters": {
+        "columns": {
+          "value": {
+            "url": "={{ $vars.url_sap }}SBOBobService_SetCurrencyRate",
+            "json": "={\n    \"Currency\": \"{{ $json.Currency }}\",\n    \"Rate\": \"{{ $json.Rate }}\",\n    \"RateDate\": \"{{ $json.RateDate }}\"\n}",
+            "method": "POST",
+            "message": "={{ $json.error.message }}",
+            "workflow": "SAPB1-1SBOBobService_SetCurrencyRate",
+            "status_code": "={{ $json.error.status }}"
+          },
+          "schema": [
+            {
+              "id": "workflow",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "workflow",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "method",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "method",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "url",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "url",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "json",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "json",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status_code",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "status_code",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "message",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "message",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {},
+        "operation": "append",
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1D0qRdFRf8EHH4gAf9JD3tLDofOf8lqcBBXzMl7cmpDM/edit#gid=0",
+          "cachedResultName": "Hoja 1"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1D0qRdFRf8EHH4gAf9JD3tLDofOf8lqcBBXzMl7cmpDM",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1D0qRdFRf8EHH4gAf9JD3tLDofOf8lqcBBXzMl7cmpDM/edit?usp=drivesdk",
+          "cachedResultName": "LOGS_N8N"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "5UMhhnm7ZoIEGIE4",
+          "name": "Google Sheets account"
+        }
+      },
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Success1",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        1860,
+        -100
+      ],
+      "parameters": {
+        "columns": {
+          "value": {
+            "url": "={{ $vars.url_sap }}SBOBobService_SetCurrencyRate",
+            "json": "={\n    \"Currency\": \"{{ $('Comprobar Fecha').item.json.message.content.Currency }}\",\n    \"Rate\": \"{{ $('Comprobar Fecha').item.json.message.content.Rate }}\",\n    \"RateDate\": \"{{ $('Comprobar Fecha').item.json.message.content.RateDate }}\"\n}",
+            "method": "POST",
+            "message": "=Enviado correctamente a SAP, pero sin contenido",
+            "workflow": "SAPB1-1SBOBobService_SetCurrencyRate",
+            "status_code": "=204"
+          },
+          "schema": [
+            {
+              "id": "workflow",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "workflow",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "method",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "method",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "url",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "url",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "json",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "json",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status_code",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "status_code",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "message",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "message",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {},
+        "operation": "append",
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1D0qRdFRf8EHH4gAf9JD3tLDofOf8lqcBBXzMl7cmpDM/edit#gid=0",
+          "cachedResultName": "Hoja 1"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1D0qRdFRf8EHH4gAf9JD3tLDofOf8lqcBBXzMl7cmpDM",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1D0qRdFRf8EHH4gAf9JD3tLDofOf8lqcBBXzMl7cmpDM/edit?usp=drivesdk",
+          "cachedResultName": "LOGS_N8N"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "5UMhhnm7ZoIEGIE4",
+          "name": "Google Sheets account"
+        }
+      },
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Comprobar Fecha",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "position": [
+        1120,
+        40
+      ],
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini",
+          "cachedResultName": "GPT-4O-MINI"
+        },
+        "options": {},
+        "messages": {
+          "values": [
+            {
+              "content": "=Quiero que verifiques y transformes el campo `RateDate` en un JSON.\n\nToma cualquier JSON que te pase y asegúrate de que:\n- El campo `RateDate` esté en formato `yyyyMMdd` (por ejemplo, `20250612`).\n- Si `RateDate` viene como:\n  - `YYYY-MM-DD` (ejemplo: `2025-06-12`)\n  - `YYYY-MM-DDTHH:mm:ss.sssZ` (ejemplo: `2025-06-12T00:00:00.000Z`)\n  - Timestamp (ejemplo: `1686528000000`)\n  - O cualquier otra variante\n  Entonces debes **convertirlo al formato exacto `yyyyMMdd` como string**.\n\n⚠️ Si el campo `RateDate` ya está en formato `yyyyMMdd`, déjalo igual.\n\nDevuélveme el JSON transformado **con el campo `RateDate` corregido**. No incluyas explicaciones ni comentarios, solo el nuevo JSON.\n\nJSON a comprobar:\n{\n    \"Currency\": \"{{ $json.Currency }}\",\n    \"Rate\": \"{{ $json.Rate }}\",\n    \"RateDate\": \"{{ $json.RateDate }}\"\n}"
+            }
+          ]
+        },
+        "jsonOutput": true
+      },
+      "credentials": {
+        "openAiApi": {
+          "id": "bzsMy0qoZwAw3BhM",
+          "name": "OpenAi account"
+        }
+      },
+      "typeVersion": 1.8
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Fallo1",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        1860,
+        120
+      ],
+      "parameters": {
+        "columns": {
+          "value": {
+            "url": "={{ $vars.url_sap }}SBOBobService_SetCurrencyRate",
+            "json": "={\n    \"Currency\": \"{{ $json.Currency }}\",\n    \"Rate\": \"{{ $json.Rate }}\",\n    \"RateDate\": \"{{ $json.RateDate }}\"\n}",
+            "method": "POST",
+            "message": "={{ $json.error.message }}",
+            "workflow": "SAPB1-1SBOBobService_SetCurrencyRate",
+            "status_code": "={{ $json.error.status }}"
+          },
+          "schema": [
+            {
+              "id": "workflow",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "workflow",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "method",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "method",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "url",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "url",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "json",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "json",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status_code",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "status_code",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "message",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "message",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {},
+        "operation": "append",
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1D0qRdFRf8EHH4gAf9JD3tLDofOf8lqcBBXzMl7cmpDM/edit#gid=0",
+          "cachedResultName": "Hoja 1"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1D0qRdFRf8EHH4gAf9JD3tLDofOf8lqcBBXzMl7cmpDM",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1D0qRdFRf8EHH4gAf9JD3tLDofOf8lqcBBXzMl7cmpDM/edit?usp=drivesdk",
+          "cachedResultName": "LOGS_N8N"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "5UMhhnm7ZoIEGIE4",
+          "name": "Google Sheets account"
+        }
+      },
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Success2",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        900,
+        220
+      ],
+      "parameters": {
+        "columns": {
+          "value": {
+            "url": "={{ $vars.url_sap }}SBOBobService_SetCurrencyRate",
+            "json": "={\n    \"Currency\": \"{{ $('Google Sheets').item.json.Currency }}\",\n    \"Rate\": \"{{ $('Google Sheets').item.json.Rate }}\",\n    \"RateDate\": \"{{ $('Google Sheets').item.json.RateDate }}\"\n}",
+            "method": "POST",
+            "message": "=Enviado correctamente a SAP, pero sin contenido",
+            "workflow": "SAPB1-1SBOBobService_SetCurrencyRate",
+            "status_code": "=204"
+          },
+          "schema": [
+            {
+              "id": "workflow",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "workflow",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "method",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "method",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "url",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "url",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "json",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "json",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status_code",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "status_code",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "message",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "message",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {},
+        "operation": "append",
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1D0qRdFRf8EHH4gAf9JD3tLDofOf8lqcBBXzMl7cmpDM/edit#gid=0",
+          "cachedResultName": "Hoja 1"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1D0qRdFRf8EHH4gAf9JD3tLDofOf8lqcBBXzMl7cmpDM",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1D0qRdFRf8EHH4gAf9JD3tLDofOf8lqcBBXzMl7cmpDM/edit?usp=drivesdk",
+          "cachedResultName": "LOGS_N8N"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "5UMhhnm7ZoIEGIE4",
+          "name": "Google Sheets account"
+        }
+      },
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Fallo2",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        900,
+        440
+      ],
+      "parameters": {
+        "columns": {
+          "value": {
+            "url": "={{ $vars.url_sap }}SBOBobService_SetCurrencyRate",
+            "json": "={\n    \"Currency\": \"{{ $json.Currency }}\",\n    \"Rate\": \"{{ $json.Rate }}\",\n    \"RateDate\": \"{{ $json.RateDate }}\"\n}",
+            "method": "POST",
+            "message": "={{ $json.error.message }}",
+            "workflow": "SAPB1-1SBOBobService_SetCurrencyRate",
+            "status_code": "={{ $json.error.status }}"
+          },
+          "schema": [
+            {
+              "id": "workflow",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "workflow",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "method",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "method",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "url",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "url",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "json",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "json",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status_code",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "status_code",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "message",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "message",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {},
+        "operation": "append",
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1D0qRdFRf8EHH4gAf9JD3tLDofOf8lqcBBXzMl7cmpDM/edit#gid=0",
+          "cachedResultName": "Hoja 1"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1D0qRdFRf8EHH4gAf9JD3tLDofOf8lqcBBXzMl7cmpDM",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1D0qRdFRf8EHH4gAf9JD3tLDofOf8lqcBBXzMl7cmpDM/edit?usp=drivesdk",
+          "cachedResultName": "LOGS_N8N"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "5UMhhnm7ZoIEGIE4",
+          "name": "Google Sheets account"
+        }
+      },
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Success3",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        660,
+        580
+      ],
+      "parameters": {
+        "columns": {
+          "value": {
+            "url": "={{ $vars.url_sap }}SBOBobService_SetCurrencyRate",
+            "json": "={\n    \"Currency\": \"{{ $('Webhook').item.json.body.currency }}\",\n    \"Rate\": \"{{ $('Webhook').item.json.body.rate }}\",\n    \"RateDate\": \"{{ $('Webhook').item.json.body.rateDate }}\"\n}",
+            "method": "POST",
+            "message": "=Enviado correctamente a SAP, pero sin contenido",
+            "workflow": "SAPB1-1SBOBobService_SetCurrencyRate",
+            "status_code": "=204"
+          },
+          "schema": [
+            {
+              "id": "workflow",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "workflow",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "method",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "method",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "url",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "url",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "json",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "json",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status_code",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "status_code",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "message",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "message",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {},
+        "operation": "append",
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1D0qRdFRf8EHH4gAf9JD3tLDofOf8lqcBBXzMl7cmpDM/edit#gid=0",
+          "cachedResultName": "Hoja 1"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1D0qRdFRf8EHH4gAf9JD3tLDofOf8lqcBBXzMl7cmpDM",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1D0qRdFRf8EHH4gAf9JD3tLDofOf8lqcBBXzMl7cmpDM/edit?usp=drivesdk",
+          "cachedResultName": "LOGS_N8N"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "5UMhhnm7ZoIEGIE4",
+          "name": "Google Sheets account"
+        }
+      },
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Fallo3",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        660,
+        780
+      ],
+      "parameters": {
+        "columns": {
+          "value": {
+            "url": "={{ $vars.url_sap }}SBOBobService_SetCurrencyRate",
+            "json": "={\n    \"Currency\": \"{{ $('Webhook').item.json.body.currency }}\",\n    \"Rate\": \"{{ $('Webhook').item.json.body.rate }}\",\n    \"RateDate\": \"{{ $('Webhook').item.json.body.rateDate }}\"\n}",
+            "method": "POST",
+            "message": "={{ $json.error.message }}",
+            "workflow": "SAPB1-1SBOBobService_SetCurrencyRate",
+            "status_code": "={{ $json.error.status }}"
+          },
+          "schema": [
+            {
+              "id": "workflow",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "workflow",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "method",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "method",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "url",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "url",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "json",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "json",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status_code",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "status_code",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "message",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "message",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {},
+        "operation": "append",
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1D0qRdFRf8EHH4gAf9JD3tLDofOf8lqcBBXzMl7cmpDM/edit#gid=0",
+          "cachedResultName": "Hoja 1"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1D0qRdFRf8EHH4gAf9JD3tLDofOf8lqcBBXzMl7cmpDM",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1D0qRdFRf8EHH4gAf9JD3tLDofOf8lqcBBXzMl7cmpDM/edit?usp=drivesdk",
+          "cachedResultName": "LOGS_N8N"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "5UMhhnm7ZoIEGIE4",
+          "name": "Google Sheets account"
+        }
+      },
+      "typeVersion": 4.6
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "79345188-a7cb-4dc1-beaf-e020fe859782",
+  "connections": {
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Comprobar Fecha",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "OpenAI",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Extraer Query",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Enviar SAP (MANUAL)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Conectar SAP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Enviar SAP (JSON)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conectar SAP": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extraer Query": {
+      "main": [
+        [
+          {
+            "node": "Microsoft SQL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "Enviar SAP (SHEET)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Microsoft SQL": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Comprobar Fecha": {
+      "main": [
+        [
+          {
+            "node": "Enviar SAP (SQL)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enviar SAP (SQL)": {
+      "main": [
+        [
+          {
+            "node": "Success1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fallo1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enviar SAP (JSON)": {
+      "main": [
+        [
+          {
+            "node": "Success",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fallo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enviar SAP (SHEET)": {
+      "main": [
+        [
+          {
+            "node": "Success2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fallo2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enviar SAP (MANUAL)": {
+      "main": [
+        [
+          {
+            "node": "Success3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fallo3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

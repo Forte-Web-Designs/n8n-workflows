@@ -1,0 +1,992 @@
+{
+  "id": "Rp64ykElPQZ1J9L8",
+  "meta": {
+    "instanceId": "7aff71fd69feb5070397c156c8849f33a22c92a58c89ad8935111d92acdc904d",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Light Web Scraper",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Limit",
+      "type": "n8n-nodes-base.limit",
+      "position": [
+        520,
+        180
+      ],
+      "parameters": {
+        "maxItems": 30
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "On form submission",
+      "type": "n8n-nodes-base.formTrigger",
+      "position": [
+        -360,
+        180
+      ],
+      "webhookId": "2800ca7a-990c-4ce5-a7cd-b40d50f69158",
+      "parameters": {
+        "options": {},
+        "formTitle": "Web Scraper",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Keyword",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Location",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "No. Of Leads",
+              "placeholder": "10"
+            }
+          ]
+        },
+        "formDescription": "This scrapes website urls from Google Maps to get company information."
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Run an Actor",
+      "type": "@apify/n8n-nodes-apify.apify",
+      "position": [
+        -140,
+        180
+      ],
+      "parameters": {
+        "actorId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "nwua9Gu5YrADL7ZDj",
+          "cachedResultUrl": "https://console.apify.com/actors/nwua9Gu5YrADL7ZDj/input",
+          "cachedResultName": "Google Maps Scraper"
+        },
+        "timeout": 120,
+        "operation": "Run actor",
+        "customBody": "={\n    \"language\": \"en\",\n    \"locationQuery\": \"{{ $json.Location }}\",\n    \"maxCrawledPlacesPerSearch\": {{ $json['No. Of Leads'] ? Number($json['No. Of Leads']) : 10 }},\n    \"searchStringsArray\": [\n        \"{{ $json.Keyword }}\"\n    ],\n    \"skipClosedPlaces\": false,\n    \"website\": \"withWebsite\"\n}",
+        "waitForFinish": 20
+      },
+      "credentials": {
+        "apifyApi": {
+          "id": "ykVYTlJ99a6TZf2C",
+          "name": "Apify account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get dataset items",
+      "type": "@apify/n8n-nodes-apify.apify",
+      "position": [
+        80,
+        180
+      ],
+      "parameters": {
+        "offset": {},
+        "resource": "Datasets",
+        "datasetId": "={{ $json.defaultDatasetId }}",
+        "operation": "Get items"
+      },
+      "credentials": {
+        "apifyApi": {
+          "id": "ykVYTlJ99a6TZf2C",
+          "name": "Apify account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grab Desired Fields",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        300,
+        180
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Company Name",
+              "type": "string",
+              "value": "={{ $json.title }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Company Category",
+              "type": "string",
+              "value": "={{ $json.categoryName }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Address",
+              "type": "string",
+              "value": "={{ $json.address }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Website",
+              "type": "string",
+              "value": "={{ $json.website }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Phone Number",
+              "type": "string",
+              "value": "={{ $json.phoneUnformatted }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Rating",
+              "type": "string",
+              "value": "={{ $json.totalScore }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Other Categories",
+              "type": "array",
+              "value": "={{ $json.categories }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Loop Over Items",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        740,
+        180
+      ],
+      "parameters": {
+        "options": {}
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Markdown",
+      "type": "n8n-nodes-base.markdown",
+      "onError": "continueRegularOutput",
+      "position": [
+        1840,
+        105
+      ],
+      "parameters": {
+        "html": "={{ $json.data }}",
+        "options": {}
+      },
+      "typeVersion": 1,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Loop Over Items1",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        960,
+        -245
+      ],
+      "parameters": {
+        "options": {}
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait1",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        1400,
+        -320
+      ],
+      "webhookId": "f0d05b18-eeb4-471d-8abc-55b1d39f33bb",
+      "parameters": {
+        "amount": 1
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        2280,
+        255
+      ],
+      "parameters": {
+        "mode": "combine",
+        "options": {},
+        "combineBy": "combineByPosition"
+      },
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Grab Desired Fields1",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1400,
+        -520
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Company Name",
+              "type": "string",
+              "value": "={{ $json['Company Name'] }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Company Category",
+              "type": "string",
+              "value": "={{ $json['Company Category'] }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Address",
+              "type": "string",
+              "value": "={{ $json.Address }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Website",
+              "type": "string",
+              "value": "={{ $json.Website }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Phone Number",
+              "type": "string",
+              "value": "={{ $json['Phone Number'] }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Rating",
+              "type": "string",
+              "value": "={{ $json.Rating }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Email",
+              "type": "string",
+              "value": "={{ $json.email }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Other Categories",
+              "type": "array",
+              "value": "={{ $json['Other Categories'] }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge1",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        1620,
+        -170
+      ],
+      "parameters": {
+        "mode": "combine",
+        "options": {},
+        "combineBy": "combineByPosition"
+      },
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Parse url/website",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        960,
+        105
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "website",
+              "type": "string",
+              "value": "={{ $json.Website }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Remove Query Parameters & Fragments",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1180,
+        105
+      ],
+      "parameters": {
+        "jsCode": "return items.map(item => {\n  const rawUrl = item.json.website?.trim() || '';\n\n    // If no scheme (http/https), prepend https://\n  if (!/^https?:\\/\\//i.test(rawUrl)) {\n    rawUrl = 'https://' + rawUrl;\n  }\n\n  try {\n    const parsed = new URL(rawUrl);\n\n    // Remove query parameters and fragments\n    parsed.search = '';\n    parsed.hash = '';\n\n    item.json.cleanedWebsite = parsed.toString();\n    item.json.websiteType = 'cleaned';  // optional tag\n  } catch (err) {\n    item.json.cleanedWebsite = null;\n    item.json.websiteType = 'invalid';\n    item.json.error = 'Invalid or missing URL';\n  }\n\n  return item;\n});"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "User-Agents",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1400,
+        105
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "website",
+              "type": "string",
+              "value": "={{ $json.website }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "User-Agent",
+              "type": "string",
+              "value": "={{ [\n  \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/115.0.0.0 Safari/537.36\",\n  \"Mozilla/5.0 (Macintosh; Intel Mac OS X 13_0) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.0 Safari/605.1.15\",\n  \"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36\",\n  \"Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.0 Mobile/15E148 Safari/604.1\",\n  \"Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:118.0) Gecko/20100101 Firefox/118.0\"\n][Math.floor(Math.random() * 5)] }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Accept",
+              "type": "string",
+              "value": "=text/html,*/*;q=0.8"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Accept-Language",
+              "type": "string",
+              "value": "en-US,en;q=0.9"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Referer",
+              "type": "string",
+              "value": "https://google.com/"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Website Scraping",
+      "type": "n8n-nodes-base.httpRequest",
+      "onError": "continueRegularOutput",
+      "position": [
+        1620,
+        105
+      ],
+      "parameters": {
+        "url": "={{ $json.website }}",
+        "options": {},
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "={{ $json['User-Agent'] }}"
+            },
+            {
+              "name": "Accept-Language",
+              "value": "={{ $json['Accept-Language'] }}"
+            },
+            {
+              "name": "Referer",
+              "value": "={{ $json.Referer }}"
+            },
+            {
+              "name": "Accept",
+              "value": "={{ $json.Accept }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Random Wait",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        2060,
+        105
+      ],
+      "webhookId": "cb8b9ecd-52e5-4e9a-b21f-34a0a859376f",
+      "parameters": {
+        "amount": "={{ Math.floor(Math.random() * 6 + 2) }}"
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extract Email Address",
+      "type": "n8n-nodes-base.code",
+      "onError": "continueRegularOutput",
+      "position": [
+        1180,
+        -320
+      ],
+      "parameters": {
+        "jsCode": "// Regex to match emails (basic form)\nconst emailRegex = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-z]{2,}/gi;\n\n// Step 1: Collect all matches from all markdowns\nlet allEmails = [];\n\nfor (const item of items) {\n  const markdown = item.json.data || '';\n  const matches = markdown.match(emailRegex);\n\n  if (matches && matches.length) {\n    allEmails.push(...matches);\n  }\n}\n\n// ✅ Step 2: Filter out fake emails that end with file extensions\nconst filteredEmails = allEmails.filter(email => \n  !email.toLowerCase().match(/\\.(png|jpg|jpeg|gif|css|js)$/)\n);\n\n// Step 3: Remove duplicates\nconst uniqueEmails = [...new Set(filteredEmails)];\n\n// Step 4: Return first email or \"N/A\"\nreturn [\n  {\n    json: {\n      email: uniqueEmails[0] || \"N/A\",\n      allEmails: uniqueEmails.length ? uniqueEmails : [\"N/A\"]\n    }\n  }\n];\n"
+      },
+      "typeVersion": 2,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter Leads with Email only",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        1180,
+        -520
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              },
+              "leftValue": "={{ $json.email }}",
+              "rightValue": "N/A"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Database",
+      "type": "n8n-nodes-base.airtable",
+      "position": [
+        1620,
+        -520
+      ],
+      "parameters": {
+        "base": {
+          "__rl": true,
+          "mode": "list",
+          "value": "appBnug5XIRAWl5sK",
+          "cachedResultUrl": "https://airtable.com/appBnug5XIRAWl5sK",
+          "cachedResultName": "N8n"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "list",
+          "value": "tblP5rgq3s76pYsCf",
+          "cachedResultUrl": "https://airtable.com/appBnug5XIRAWl5sK/tblP5rgq3s76pYsCf",
+          "cachedResultName": "Web Scraper"
+        },
+        "columns": {
+          "value": {
+            "Email": "={{ $json.Email }}",
+            "Rating": "={{ $json.Rating }}",
+            "Website": "={{ $json.Website }}",
+            "Category": "={{ $json['Company Category'] }}",
+            "Location": "={{ $json.Address }}",
+            "Phone Number": "={{ $json['Phone Number'] }}",
+            "Business Name": "={{ $json['Company Name'] }}",
+            "Other Categories": "={{ $json['Other Categories'].join() }}"
+          },
+          "schema": [
+            {
+              "id": "id",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "readOnly": true,
+              "required": false,
+              "displayName": "id",
+              "defaultMatch": true
+            },
+            {
+              "id": "Website",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "readOnly": false,
+              "required": false,
+              "displayName": "Website",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Business Name",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "readOnly": false,
+              "required": false,
+              "displayName": "Business Name",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Category",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "readOnly": false,
+              "required": false,
+              "displayName": "Category",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Location",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "readOnly": false,
+              "required": false,
+              "displayName": "Location",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "readOnly": false,
+              "required": false,
+              "displayName": "Email",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone Number",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "readOnly": false,
+              "required": false,
+              "displayName": "Phone Number",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Rating",
+              "type": "number",
+              "display": true,
+              "removed": false,
+              "readOnly": false,
+              "required": false,
+              "displayName": "Rating",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Other Categories",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "readOnly": false,
+              "required": false,
+              "displayName": "Other Categories",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [
+            "Email"
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {},
+        "operation": "upsert"
+      },
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "62mW0dwxFBT7jfcZ",
+          "name": "Airtable Personal Access Token account"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -460,
+        80
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 260,
+        "height": 260,
+        "content": "  ## Form Submission\n  **(Lead Input)**"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -160,
+        80
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 800,
+        "height": 260,
+        "content": "   ## Scrape Business Info (via Apify) and Grab desired fields"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        680,
+        40
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 1780,
+        "height": 400,
+        "content": "\n   ## Scrape Websites and return markdown"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        680,
+        -340
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 1140,
+        "height": 360,
+        "content": "\n## Extract Emails"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1080,
+        -620
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 660,
+        "height": 260,
+        "content": "## Filter, Clean, and Store"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -500,
+        -520
+      ],
+      "parameters": {
+        "width": 580,
+        "height": 420,
+        "content": "## 🛠 How to Set It Up\n1. **Open n8n** (Cloud or Self-Hosted).\n2. **Import the provided .json** file into your n8n editor.\n3. **Set up the required credentials:**\n   - **🔑 Apify API Key** used for Google Maps scraping)\n   - **🔑 Airtable API Key** (or connect **Google Sheets** instead)\n\n4. ### Recommended:\n   - Prepare your **Airtable** base or **Google Sheets** with fields like: Email, Website, Phone, Company Name.\n   - Review the **Grab Desired Fields** node if you'd like to collect more fields from Apify (e.g., Ratings, Categories, etc.). "
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "6eac21e5-60c7-401b-a761-88a8778b3c59",
+  "connections": {
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait1": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Database": {
+      "main": [
+        []
+      ]
+    },
+    "Markdown": {
+      "main": [
+        [
+          {
+            "node": "Random Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Random Wait": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "User-Agents": {
+      "main": [
+        [
+          {
+            "node": "Website Scraping",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run an Actor": {
+      "main": [
+        [
+          {
+            "node": "Get dataset items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Parse url/website",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Loop Over Items1": {
+      "main": [
+        [
+          {
+            "node": "Filter Leads with Email only",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Extract Email Address",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Website Scraping": {
+      "main": [
+        [
+          {
+            "node": "Markdown",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get dataset items": {
+      "main": [
+        [
+          {
+            "node": "Grab Desired Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse url/website": {
+      "main": [
+        [
+          {
+            "node": "Remove Query Parameters & Fragments",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Run an Actor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Grab Desired Fields": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Grab Desired Fields1": {
+      "main": [
+        [
+          {
+            "node": "Database",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Email Address": {
+      "main": [
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Leads with Email only": {
+      "main": [
+        [
+          {
+            "node": "Grab Desired Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove Query Parameters & Fragments": {
+      "main": [
+        [
+          {
+            "node": "User-Agents",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

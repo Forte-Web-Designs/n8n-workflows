@@ -1,0 +1,1116 @@
+{
+  "id": "keolDNOyCgI0lx9d",
+  "meta": {
+    "instanceId": "bdce9ec27bbe2b742054f01d034b8b468d2e7758edd716403ad5bd4583a8f649",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Virtual Scrum Master using Slack and Asana",
+  "tags": [
+    {
+      "id": "vfJ7DxaB1BnsVQhe",
+      "name": "Public",
+      "createdAt": "2025-06-23T09:52:14.318Z",
+      "updatedAt": "2025-06-23T09:52:14.318Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        -360,
+        160
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Channel Details",
+      "type": "n8n-nodes-base.slack",
+      "position": [
+        120,
+        660
+      ],
+      "webhookId": "b9872fb3-4ad5-4d49-980c-e5a7a7ae607d",
+      "parameters": {
+        "resource": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.slack_channel_id }}"
+        },
+        "operation": "member",
+        "authentication": "oAuth2"
+      },
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "B0jUtT53pVAEPaQM",
+          "name": "Slack Oauth"
+        }
+      },
+      "typeVersion": 2.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -280,
+        -80
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 320,
+        "height": 220,
+        "content": "## Slack app permissions\n- channels:history\n- chat:write\n- groups:history\n- im:history\n- mpim:history\n- users.profile:write\n- users:write"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Asana Project Sections",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        120,
+        -20
+      ],
+      "parameters": {
+        "url": "=https://app.asana.com/api/1.0/projects/{{ $json.asana_project_id }}/sections",
+        "options": {},
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "asanaOAuth2Api"
+      },
+      "credentials": {
+        "asanaOAuth2Api": {
+          "id": "WvyigffSCgaTaw2B",
+          "name": "Asana account 2"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Channel History",
+      "type": "n8n-nodes-base.slack",
+      "position": [
+        120,
+        400
+      ],
+      "webhookId": "c0044b4e-a4af-46fa-9cf6-d3127f7b3262",
+      "parameters": {
+        "filters": {
+          "latest": "={{ $now.minus(1,'days') }}"
+        },
+        "resource": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.slack_channel_id }}"
+        },
+        "operation": "history",
+        "authentication": "oAuth2"
+      },
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "B0jUtT53pVAEPaQM",
+          "name": "Slack Oauth"
+        }
+      },
+      "typeVersion": 2.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Tasks Modified Since Yesterday",
+      "type": "n8n-nodes-base.asana",
+      "position": [
+        120,
+        140
+      ],
+      "parameters": {
+        "filters": {
+          "project": "={{ $json.asana_project_id }}",
+          "modified_since": "={{ $now.minus(1, 'day') }}"
+        },
+        "operation": "getAll",
+        "authentication": "oAuth2"
+      },
+      "credentials": {
+        "asanaOAuth2Api": {
+          "id": "WvyigffSCgaTaw2B",
+          "name": "Asana account 2"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Tasks Details",
+      "type": "n8n-nodes-base.asana",
+      "position": [
+        360,
+        140
+      ],
+      "parameters": {
+        "id": "={{ $json.gid }}",
+        "operation": "get",
+        "authentication": "oAuth2"
+      },
+      "credentials": {
+        "asanaOAuth2Api": {
+          "id": "WvyigffSCgaTaw2B",
+          "name": "Asana account 2"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Only Content For Analysis",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        740,
+        400
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "user",
+              "type": "string",
+              "value": "={{ $json.user }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "text",
+              "type": "string",
+              "value": "={{ $json.text }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Keep Details for Analysis",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        740,
+        140
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "assignee",
+              "type": "string",
+              "value": "={{ $json.assignee.name }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "completed",
+              "type": "string",
+              "value": "={{ $json.completed }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "name",
+              "type": "string",
+              "value": "={{ $json.name }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "completed",
+              "type": "boolean",
+              "value": "={{ $json.completed }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "due_at",
+              "type": "string",
+              "value": "={{ $json.due_at }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        60,
+        -80
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 600,
+        "height": 400,
+        "content": "## Get Asana content for analysis"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "All Users on Channel",
+      "type": "n8n-nodes-base.slack",
+      "position": [
+        320,
+        660
+      ],
+      "webhookId": "5c8e1595-2e84-416c-8fd8-337579947c3f",
+      "parameters": {
+        "user": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.member }}"
+        },
+        "resource": "user",
+        "authentication": "oAuth2"
+      },
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "B0jUtT53pVAEPaQM",
+          "name": "Slack Oauth"
+        }
+      },
+      "typeVersion": 2.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Loop Over Channel Users",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        120,
+        900
+      ],
+      "parameters": {
+        "options": {}
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Scrum Master Answers",
+      "type": "n8n-nodes-base.slack",
+      "position": [
+        780,
+        960
+      ],
+      "webhookId": "cc6c8801-5502-406c-9f98-44e5eb1b0cc3",
+      "parameters": {
+        "select": "channel",
+        "message": "=As Scrum Master I would like to ask you about today and sprint.  {{ $json.real_name }} your form is here.",
+        "options": {
+          "limitWaitTime": {
+            "values": {
+              "resumeUnit": "minutes"
+            }
+          }
+        },
+        "channelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Asana Project and Slack Channel').item.json.slack_channel_id }}"
+        },
+        "operation": "sendAndWait",
+        "formFields": {
+          "values": [
+            {
+              "fieldType": "dropdown",
+              "fieldLabel": "Are you on track to deliver sprint goal?",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Yes"
+                  },
+                  {
+                    "option": "No"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Are there any blockers that you need to be resolved?",
+              "requiredField": true
+            }
+          ]
+        },
+        "responseType": "customForm",
+        "authentication": "oAuth2"
+      },
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "B0jUtT53pVAEPaQM",
+          "name": "Slack Oauth"
+        }
+      },
+      "typeVersion": 2.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge Users with Answers",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        520,
+        820
+      ],
+      "parameters": {
+        "mode": "combine",
+        "options": {},
+        "combineBy": "combineByPosition"
+      },
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Only Users and their Answers",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        740,
+        620
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "id",
+              "type": "string",
+              "value": "={{ $json.id }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "name",
+              "type": "string",
+              "value": "={{ $json.real_name }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "answers",
+              "type": "string",
+              "value": "={{ $json.data.toJsonString() }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        60,
+        580
+      ],
+      "parameters": {
+        "width": 600,
+        "height": 580,
+        "content": "## Ask Users Daily ScrumMaster Questions"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        60,
+        340
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 600,
+        "height": 220,
+        "content": "## Get Slack Channel Discussions"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Asana Project and Slack Channel",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -120,
+        260
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "slack_channel_id",
+              "type": "string",
+              "value": "slack channel ID here"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "asana_project_id",
+              "type": "string",
+              "value": "Asana integer project ID"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        680,
+        -80
+      ],
+      "parameters": {
+        "color": 2,
+        "width": 700,
+        "height": 900,
+        "content": "## Select, prepare and parse Data"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "HTML Asana Sections",
+      "type": "n8n-nodes-base.html",
+      "position": [
+        960,
+        -20
+      ],
+      "parameters": {
+        "options": {},
+        "operation": "convertToHtmlTable"
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "HTML Tasks Modified",
+      "type": "n8n-nodes-base.html",
+      "position": [
+        960,
+        140
+      ],
+      "parameters": {
+        "options": {},
+        "operation": "convertToHtmlTable"
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "HTML User Answers",
+      "type": "n8n-nodes-base.html",
+      "position": [
+        960,
+        620
+      ],
+      "parameters": {
+        "options": {},
+        "operation": "convertToHtmlTable"
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "HTML Channel History",
+      "type": "n8n-nodes-base.html",
+      "position": [
+        960,
+        400
+      ],
+      "parameters": {
+        "options": {},
+        "operation": "convertToHtmlTable"
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Virtual Scrum Master",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        1700,
+        280
+      ],
+      "parameters": {
+        "text": "=You are a Professional Scrum Master attending daily scrum meeting. Your task is to analyze current project status and report it. Analyze throughtly whole input and process it as real Scrum Master would. Your output should contain spotted problems and proposal of solutions to them.\n\nEspecially consider:\n- if there are any known blockers to sprint or project\n- if there are any bottlenecks that can be solved\n- if there are any cooperations between developers which should be done\n- if there are any tasks that are over due or problematic in any way\n\nPropose solutions to any issues blockers, bottlencks, improvements, tasks or anything else you see that can be improved.\n\n---------------\nProject Table Columns:\n{{ $json.asana_sections }}\n\n---------------\nTasks Changed since Yesterday:\n{{ $json.tasks_modified }}\n\n---------------\nRecent Slack channel history:\n{{ $json.channel_history }}\n\n---------------\nDeveloper notes on meeting:\n{{ $json.developer_answears }}",
+        "options": {},
+        "promptType": "define"
+      },
+      "typeVersion": 1.8
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Suggested Model: o4-mini",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        1660,
+        500
+      ],
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "o4-mini",
+          "cachedResultName": "o4-mini"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "openAiApi": {
+          "id": "zjIZQuuuZMJpiUny",
+          "name": "OpenAi account"
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send Summary to Slack",
+      "type": "n8n-nodes-base.slack",
+      "position": [
+        2060,
+        280
+      ],
+      "webhookId": "e4189df3-96e5-4e3a-b669-f5dd07f5769e",
+      "parameters": {
+        "text": "={{ $json.output }}",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Asana Project and Slack Channel').item.json.slack_channel_id }}"
+        },
+        "otherOptions": {},
+        "authentication": "oAuth2"
+      },
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "B0jUtT53pVAEPaQM",
+          "name": "Slack Oauth"
+        }
+      },
+      "typeVersion": 2.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge All Sources of Information",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        1500,
+        260
+      ],
+      "parameters": {
+        "mode": "combine",
+        "options": {
+          "includeUnpaired": true
+        },
+        "combineBy": "combineByPosition",
+        "numberInputs": 4
+      },
+      "typeVersion": 3.1,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Asana Sections column name",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1200,
+        -20
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "asana_sections",
+              "type": "string",
+              "value": "={{ $json.table }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Tasks Modified column name",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1200,
+        140
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "tasks_modified",
+              "type": "string",
+              "value": "={{ $json.table }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Channel History column name",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1200,
+        400
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "channel_history",
+              "type": "string",
+              "value": "={{ $json.table }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Developer Answers column name",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1200,
+        620
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "developer_answears",
+              "type": "string",
+              "value": "={{ $json.table }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Every Workday Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        -360,
+        340
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 0 9 * * 1-5"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1400,
+        120
+      ],
+      "parameters": {
+        "width": 860,
+        "height": 540,
+        "content": "## Virtual Scrum Master section"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Columns Manually",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        360,
+        -20
+      ],
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\nvar outitem = [];\nfor (var item of $input.all()) {\n  for (const subitem of item.json.data) {\n    outitem.push({\n      \"gid\": subitem.gid,\n      \"name\": subitem.name\n    });\n  }\n}\n\nreturn outitem;"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        680,
+        860
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 300,
+        "height": 300,
+        "content": "## Use this node to change Scrum Master questions"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "84a06fb0-39cd-4062-94fb-b03a7a7501cd",
+  "connections": {
+    "Tasks Details": {
+      "main": [
+        [
+          {
+            "node": "Keep Details for Analysis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Channel History": {
+      "main": [
+        [
+          {
+            "node": "Only Content For Analysis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTML User Answers": {
+      "main": [
+        [
+          {
+            "node": "Developer Answers column name",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Channel Details": {
+      "main": [
+        [
+          {
+            "node": "All Users on Channel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTML Asana Sections": {
+      "main": [
+        [
+          {
+            "node": "Asana Sections column name",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTML Tasks Modified": {
+      "main": [
+        [
+          {
+            "node": "Tasks Modified column name",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "All Users on Channel": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Channel Users",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge Users with Answers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTML Channel History": {
+      "main": [
+        [
+          {
+            "node": "Channel History column name",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Virtual Scrum Master": {
+      "main": [
+        [
+          {
+            "node": "Send Summary to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every Workday Trigger": {
+      "main": [
+        [
+          {
+            "node": "Asana Project and Slack Channel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Columns Manually": {
+      "main": [
+        [
+          {
+            "node": "HTML Asana Sections",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Channel Users": {
+      "main": [
+        [
+          {
+            "node": "Merge Users with Answers",
+            "type": "main",
+            "index": 1
+          }
+        ],
+        [
+          {
+            "node": "Get Scrum Master Answers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Scrum Master Answers": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Channel Users",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Users with Answers": {
+      "main": [
+        [
+          {
+            "node": "Only Users and their Answers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Suggested Model: o4-mini": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Virtual Scrum Master",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep Details for Analysis": {
+      "main": [
+        [
+          {
+            "node": "HTML Tasks Modified",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Only Content For Analysis": {
+      "main": [
+        [
+          {
+            "node": "HTML Channel History",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Asana Sections column name": {
+      "main": [
+        [
+          {
+            "node": "Merge All Sources of Information",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Asana Project Sections": {
+      "main": [
+        [
+          {
+            "node": "Split Columns Manually",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tasks Modified column name": {
+      "main": [
+        [
+          {
+            "node": "Merge All Sources of Information",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Channel History column name": {
+      "main": [
+        [
+          {
+            "node": "Merge All Sources of Information",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Only Users and their Answers": {
+      "main": [
+        [
+          {
+            "node": "HTML User Answers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Developer Answers column name": {
+      "main": [
+        [
+          {
+            "node": "Merge All Sources of Information",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "Tasks Modified Since Yesterday": {
+      "main": [
+        [
+          {
+            "node": "Tasks Details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Asana Project and Slack Channel": {
+      "main": [
+        [
+          {
+            "node": "Get Asana Project Sections",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Tasks Modified Since Yesterday",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Channel History",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get Channel Details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge All Sources of Information": {
+      "main": [
+        [
+          {
+            "node": "Virtual Scrum Master",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Asana Project and Slack Channel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

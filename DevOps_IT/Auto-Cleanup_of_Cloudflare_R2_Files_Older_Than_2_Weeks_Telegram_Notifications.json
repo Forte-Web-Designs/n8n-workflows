@@ -1,0 +1,237 @@
+{
+  "meta": {
+    "instanceId": "651cb210bfbe30e7e5b06f0378c3cb8d15e18849a4b48e0d63ab0d98c4f6e232",
+    "templateCredsSetupCompleted": true
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "S3",
+      "type": "n8n-nodes-base.s3",
+      "position": [
+        -140,
+        -80
+      ],
+      "parameters": {
+        "options": {
+          "folderKey": "Folder/",
+          "fetchOwner": false
+        },
+        "operation": "getAll",
+        "returnAll": true,
+        "bucketName": "bucketName"
+      },
+      "credentials": {
+        "s3": {
+          "id": "KvkwePsDzvVha9Gs",
+          "name": "Cloudflare S3 account"
+        }
+      },
+      "notesInFlow": false,
+      "typeVersion": 1,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Code",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        140,
+        -80
+      ],
+      "parameters": {
+        "jsCode": "const TWO_WEEKS = 14 * 24 * 60 * 60 * 1000;\nconst now = Date.now();\nconst today = new Date().toISOString().split(\"T\")[0]; // YYYY-MM-DD\n\nconst items = $items(\"S3\", 0); // ดึงไฟล์ทั้งหมดจาก AWS S3 Node\n\nreturn items.filter(item => {\n   const lastModified = new Date(item.json.LastModified).getTime();\n  const age = now - lastModified;\n  return age > TWO_WEEKS;\n  // const fileDate = new Date(item.json.LastModified).toISOString().split(\"T\")[0];\n  // return fileDate === today;\n});\n\n"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "S31",
+      "type": "n8n-nodes-base.s3",
+      "position": [
+        420,
+        -80
+      ],
+      "parameters": {
+        "fileKey": "={{ $json.Key }}",
+        "options": {},
+        "operation": "delete",
+        "bucketName": "bucketName"
+      },
+      "credentials": {
+        "s3": {
+          "id": "KvkwePsDzvVha9Gs",
+          "name": "Cloudflare S3 account"
+        }
+      },
+      "executeOnce": false,
+      "typeVersion": 1,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        680,
+        -80
+      ],
+      "webhookId": "1062fade-271c-4f43-a88b-ae6b18bb0153",
+      "parameters": {
+        "text": "=✅ Remove R2 backup complete  \n👌*{{ $('Code').item.json.Key }}*",
+        "chatId": "TELEGRAM_CHAT_ID",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "LZCmAP9hvCTi7vQo",
+          "name": "Telegram account name"
+        }
+      },
+      "executeOnce": false,
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        -400,
+        -80
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -460,
+        -240
+      ],
+      "parameters": {
+        "height": 340,
+        "content": "## Schedul\nRun from setup schedule time"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -200,
+        -240
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 220,
+        "height": 340,
+        "content": "## R2 Object (S3)\nGet file from Cloudflare R2 Object (S3)"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        60,
+        -240
+      ],
+      "parameters": {
+        "color": 6,
+        "width": 260,
+        "height": 340,
+        "content": "## Filter File\nFilter file for remove"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        340,
+        -240
+      ],
+      "parameters": {
+        "color": 5,
+        "height": 340,
+        "content": "## Delete File\nRemove file from cloud"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        620,
+        -240
+      ],
+      "parameters": {
+        "color": 5,
+        "height": 340,
+        "content": "## Telegram Notify\nNotify remove file success"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "S3": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "S31": {
+      "main": [
+        [
+          {
+            "node": "Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "S31",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "S3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

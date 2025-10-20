@@ -1,0 +1,199 @@
+{
+  "id": "TXzwSeIj2lNw8Pr7",
+  "meta": {
+    "instanceId": "dd69efaf8212c74ad206700d104739d3329588a6f3f8381a46a481f34c9cc281",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Smart Email Draft Generator",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        840,
+        -20
+      ],
+      "parameters": {
+        "content": "This workflow triggers from Mail (IMAP), processes text with Basic LLM or Ollama Model, sets up an email field, and saves it as a draft."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check New Email (IMAP)",
+      "type": "n8n-nodes-base.emailReadImap",
+      "position": [
+        500,
+        220
+      ],
+      "parameters": {
+        "options": {}
+      },
+      "credentials": {
+        "imap": {
+          "id": "D3nLrSlP1dHWcIDE",
+          "name": "IMAP account"
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Process Email with AI",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "position": [
+        700,
+        220
+      ],
+      "parameters": {
+        "text": "={{ $json.textPlain }}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=this is email\n\n{{ $json.textPlain }}\n\ni need reply of this "
+            }
+          ]
+        },
+        "promptType": "define"
+      },
+      "typeVersion": 1.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Custom AI Model",
+      "type": "@n8n/n8n-nodes-langchain.lmOllama",
+      "position": [
+        700,
+        420
+      ],
+      "parameters": {
+        "model": "llama3.2-16000:latest",
+        "options": {}
+      },
+      "credentials": {
+        "ollamaApi": {
+          "id": "h9CEBFmYALm3FvZf",
+          "name": "Ollama account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Prepare Email Content",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1100,
+        220
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "from",
+              "type": "string",
+              "value": "={{ $('Check New Email (IMAP)').first().json.from }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "subject",
+              "type": "string",
+              "value": "=Re: {{ $('Check New Email (IMAP)').first().json.subject }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "text",
+              "type": "string",
+              "value": "={{ $json.text }} "
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Save as Gmail Draft",
+      "type": "n8n-nodes-base.gmail",
+      "position": [
+        1320,
+        220
+      ],
+      "webhookId": "18c29d10-9bf5-4678-b6ba-c93ed6865317",
+      "parameters": {
+        "message": "={{ $json.text }}",
+        "options": {},
+        "subject": "={{ $json.subject }}",
+        "resource": "draft"
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "by23DyfIoJ8iWfSI",
+          "name": "Gmail account"
+        }
+      },
+      "typeVersion": 2.1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "66359f5c-1ada-4470-bc27-4796360c2fe8",
+  "connections": {
+    "Custom AI Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Process Email with AI",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save as Gmail Draft": {
+      "main": [
+        []
+      ]
+    },
+    "Prepare Email Content": {
+      "main": [
+        [
+          {
+            "node": "Save as Gmail Draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process Email with AI": {
+      "main": [
+        [
+          {
+            "node": "Prepare Email Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check New Email (IMAP)": {
+      "main": [
+        [
+          {
+            "node": "Process Email with AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

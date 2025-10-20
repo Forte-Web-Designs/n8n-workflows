@@ -1,0 +1,425 @@
+{
+  "id": "Wsw6HdSAFk8y7jxh",
+  "meta": {
+    "instanceId": "1fc85153dfc4ea22a8172f0d7347fa9f591f71e2064dc331f7bdc1d7ee422e7a",
+    "templateId": "3631",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Build your own PostgreSQL MCP server(No visuals)",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "GetTableSchema",
+      "type": "n8n-nodes-base.postgresTool",
+      "position": [
+        -40,
+        920
+      ],
+      "parameters": {},
+      "typeVersion": 2.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "ListTables",
+      "type": "n8n-nodes-base.postgresTool",
+      "position": [
+        60,
+        1020
+      ],
+      "parameters": {},
+      "typeVersion": 2.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "position": [
+        760,
+        880
+      ],
+      "parameters": {},
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "CreateTableRecords",
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "position": [
+        180,
+        1020
+      ],
+      "parameters": {},
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "ReadTableRecord",
+      "type": "n8n-nodes-base.postgres",
+      "position": [
+        1260,
+        720
+      ],
+      "parameters": {},
+      "typeVersion": 2.6,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Operation",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        920,
+        880
+      ],
+      "parameters": {},
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "UpdateTableRecord",
+      "type": "n8n-nodes-base.postgres",
+      "position": [
+        1260,
+        1040
+      ],
+      "parameters": {},
+      "typeVersion": 2.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "UpdateTableRecords",
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "position": [
+        300,
+        1040
+      ],
+      "parameters": {},
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "CreateTableRecord",
+      "type": "n8n-nodes-base.postgres",
+      "position": [
+        1260,
+        880
+      ],
+      "parameters": {},
+      "typeVersion": 2.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -120,
+        500
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "PostgreSQL MCP Server",
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "position": [
+        120,
+        580
+      ],
+      "webhookId": "9007e426-56a9-489f-a131-28b63d76ddfa",
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        720,
+        500
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "position": [
+        300,
+        1440
+      ],
+      "webhookId": "5c88c23d-5544-46f9-867c-4ea03b41ed62",
+      "parameters": {},
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        540,
+        1400
+      ],
+      "parameters": {},
+      "typeVersion": 1.8
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Simple Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "position": [
+        540,
+        1760
+      ],
+      "parameters": {},
+      "typeVersion": 1.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "MCP Client",
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "position": [
+        700,
+        1760
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Anthropic Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "position": [
+        360,
+        1740
+      ],
+      "parameters": {},
+      "typeVersion": 1.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Think",
+      "type": "@n8n/n8n-nodes-langchain.toolThink",
+      "position": [
+        1000,
+        1720
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "get table details",
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "position": [
+        540,
+        860
+      ],
+      "parameters": {},
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "ReadTableRows",
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "position": [
+        480,
+        1020
+      ],
+      "parameters": {},
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -80,
+        1320
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": true,
+  "pinData": {},
+  "settings": {},
+  "versionId": "ab18f1aa-d451-4aa8-b682-e8d3ab6697b7",
+  "connections": {
+    "Think": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        []
+      ]
+    },
+    "Operation": {
+      "main": [
+        [
+          {
+            "node": "ReadTableRecord",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "CreateTableRecord",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "UpdateTableRecord",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ListTables": {
+      "ai_tool": [
+        [
+          {
+            "node": "PostgreSQL MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP Client": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ReadTableRows": {
+      "ai_tool": [
+        [
+          {
+            "node": "PostgreSQL MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GetTableSchema": {
+      "ai_tool": [
+        [
+          {
+            "node": "PostgreSQL MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ReadTableRecord": {
+      "main": [
+        []
+      ]
+    },
+    "get table details": {
+      "ai_tool": [
+        [
+          {
+            "node": "PostgreSQL MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CreateTableRecords": {
+      "ai_tool": [
+        [
+          {
+            "node": "PostgreSQL MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "UpdateTableRecords": {
+      "ai_tool": [
+        [
+          {
+            "node": "PostgreSQL MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Operation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

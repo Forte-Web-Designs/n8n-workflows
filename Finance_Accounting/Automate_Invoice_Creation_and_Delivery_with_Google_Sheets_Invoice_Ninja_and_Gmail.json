@@ -1,0 +1,126 @@
+{
+  "id": "qclESQ5SPXlYdUS1",
+  "meta": {
+    "instanceId": "a287613f1596da776459594685fbf4e2b4a12124f80ab8c8772f5e37bff103ae",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Invoice Automation Workflow with Invoice NINJA",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "0. Google Sheets (Invoice Trigger)",
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "position": [
+        -112,
+        64
+      ],
+      "parameters": {},
+      "description": "Triggers when a project's status is changed to 'Ready for Invoice'.",
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "1. HTTP Request (Create Invoice)",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        144,
+        64
+      ],
+      "parameters": {},
+      "description": "Sends data to the invoicing service API to create a new invoice.",
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "2. Gmail (Send Invoice)",
+      "type": "n8n-nodes-base.gmail",
+      "position": [
+        400,
+        64
+      ],
+      "parameters": {},
+      "description": "Emails the newly created invoice to the client.",
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "3. Google Sheets (Update Status)",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        640,
+        64
+      ],
+      "parameters": {},
+      "description": "Updates the project status to 'Invoiced' in Google Sheets.",
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -192,
+        0
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -192,
+        304
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "0b42dd37-a3f4-4948-a9ae-1ec2550585a7",
+  "connections": {
+    "2. Gmail (Send Invoice)": {
+      "main": [
+        [
+          {
+            "node": "3. Google Sheets (Update Status)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1. HTTP Request (Create Invoice)": {
+      "main": [
+        [
+          {
+            "node": "2. Gmail (Send Invoice)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "0. Google Sheets (Invoice Trigger)": {
+      "main": [
+        [
+          {
+            "node": "1. HTTP Request (Create Invoice)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,1127 @@
+{
+  "meta": {
+    "instanceId": "916ac1062ab9498cb176046f06d28d55b1a694b26c6d9e9270c694bdbe01997d"
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        960,
+        740
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "disabled": true,
+      "position": [
+        960,
+        540
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "No Operation, do nothing",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        1300,
+        620
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Load Calendar of Scrum Master",
+      "type": "n8n-nodes-base.googleCalendar",
+      "position": [
+        1440,
+        620
+      ],
+      "parameters": {},
+      "retryOnFail": true,
+      "typeVersion": 1.3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        920,
+        360
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note7",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1760,
+        360
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        6480,
+        740
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Read DoR criteria",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        4580,
+        780
+      ],
+      "parameters": {},
+      "retryOnFail": true,
+      "typeVersion": 4.5,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Loop Over Items for DoR check",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        4380,
+        660
+      ],
+      "parameters": {},
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Compare User Story to DoR Criterium",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        4800,
+        640
+      ],
+      "parameters": {},
+      "retryOnFail": true,
+      "typeVersion": 1.9,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If no event do nothing",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        1780,
+        620
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Take backlog link for further referral",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        2200,
+        620
+      ],
+      "parameters": {},
+      "retryOnFail": true,
+      "typeVersion": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Update Scrum feedback in Backlog",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        5780,
+        800
+      ],
+      "parameters": {},
+      "retryOnFail": true,
+      "typeVersion": 4.5,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "OpenAI Scrum Master Emailer",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        6640,
+        1180
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "OpenAI Scrum Master Story Feedback",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        5440,
+        840
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "OpenAI Scrum Master DoR Check",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        4800,
+        820
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        6480,
+        40
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Aggregate DoR check to User Story Level",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        5100,
+        640
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Add DoR feedback to User Story",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        5280,
+        740
+      ],
+      "parameters": {},
+      "typeVersion": 3.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Provide Scrum Master Feedback on the story",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        5460,
+        640
+      ],
+      "parameters": {},
+      "retryOnFail": true,
+      "typeVersion": 1.9,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Combine stories into one list",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        6140,
+        480
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        920,
+        140
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "position": [
+        1260,
+        180
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note9",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        7160,
+        740
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Ask Approval to Scrum Master",
+      "type": "n8n-nodes-base.gmail",
+      "position": [
+        7300,
+        1000
+      ],
+      "webhookId": "094525b3-6943-4384-8177-77b745894cd5",
+      "parameters": {},
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send Email to Attendees",
+      "type": "n8n-nodes-base.gmail",
+      "position": [
+        7680,
+        940
+      ],
+      "webhookId": "48e5bb87-20e3-4a7a-950a-cc253b36ba07",
+      "parameters": {},
+      "retryOnFail": true,
+      "typeVersion": 2.1,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Draft in Scrum Master Email",
+      "type": "n8n-nodes-base.gmail",
+      "position": [
+        7680,
+        1100
+      ],
+      "webhookId": "00f7b5c0-8645-4995-bf62-9ae0cdb5458d",
+      "parameters": {},
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Make aware the draft is ready to be adjusted manually",
+      "type": "n8n-nodes-base.gmail",
+      "position": [
+        7900,
+        1100
+      ],
+      "webhookId": "43d07e42-3339-4e34-9421-308df087f59c",
+      "parameters": {},
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If Email content is Approved",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        7480,
+        1000
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Start Here: Set Environment Variables",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1140,
+        620
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Take DoR link for further referral",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        2000,
+        620
+      ],
+      "parameters": {},
+      "retryOnFail": true,
+      "typeVersion": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send Error Email",
+      "type": "n8n-nodes-base.gmail",
+      "maxTries": 5,
+      "position": [
+        1500,
+        180
+      ],
+      "webhookId": "3b95ad1e-14e5-47b3-977d-f088b00949c6",
+      "parameters": {},
+      "retryOnFail": true,
+      "typeVersion": 2.1,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check for Upcoming Sprint Planning Project A",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        1600,
+        620
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Select Stories Ready for Sprint Planning from Backlog",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        3960,
+        820
+      ],
+      "parameters": {},
+      "executeOnce": true,
+      "retryOnFail": true,
+      "typeVersion": 4.5,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check Open Stories in Current Sprint",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        2420,
+        620
+      ],
+      "parameters": {},
+      "retryOnFail": true,
+      "typeVersion": 4.5,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Draft Email for Sprint Planning",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        6660,
+        960
+      ],
+      "parameters": {},
+      "retryOnFail": true,
+      "typeVersion": 1.8,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Aggregate Stories for Form Creation",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        2680,
+        800
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Dynamic Form",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        2860,
+        800
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Ask Scrum Master for Current Sprint Stories Check",
+      "type": "n8n-nodes-base.gmail",
+      "position": [
+        3060,
+        800
+      ],
+      "webhookId": "32d12003-809f-4323-8b9c-20511ce0ccf2",
+      "parameters": {},
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Process Feedback on Index",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        3220,
+        620
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Append Feedback to Story",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        3400,
+        440
+      ],
+      "parameters": {},
+      "typeVersion": 3.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note14",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        7160,
+        40
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Draft Email for Sprint Goal Suggestions",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        6660,
+        260
+      ],
+      "parameters": {},
+      "retryOnFail": true,
+      "typeVersion": 1.9,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Keep stories that were not committed",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        3560,
+        440
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Combine Sprint Spill over with Ready for Sprint Planning",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        4160,
+        600
+      ],
+      "parameters": {},
+      "typeVersion": 3.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Append Stories with DoR feedback",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        5060,
+        460
+      ],
+      "parameters": {},
+      "typeVersion": 3.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "OpenAI Sprint Goal Email Agent",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        6660,
+        460
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send Email to PO",
+      "type": "n8n-nodes-base.gmail",
+      "position": [
+        7680,
+        260
+      ],
+      "webhookId": "48e5bb87-20e3-4a7a-950a-cc253b36ba07",
+      "parameters": {},
+      "retryOnFail": true,
+      "typeVersion": 2.1,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2380,
+        360
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note10",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3720,
+        360
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait until X days before the Sprint Planning1",
+      "type": "n8n-nodes-base.wait",
+      "disabled": true,
+      "position": [
+        3760,
+        520
+      ],
+      "webhookId": "49884cf4-213a-4975-a438-cb179080163a",
+      "parameters": {},
+      "typeVersion": 1.1
+    }
+  ],
+  "pinData": {
+    "Wait until X days before the Sprint Planning1": [
+      {
+        "data": "No",
+        "Epic ID": "EP-104",
+        "Issue ID": "IT-113",
+        "Epic Name": "Training & Documentation",
+        "Issue Type": "Bug",
+        "Item Notes": "Note 14",
+        "Item Owner": "Tom Müller",
+        "Item Title": "Bug #14 - Training & Documentation",
+        "row_number": 15,
+        "Item Labels": "training, security",
+        "Item Status": "Done",
+        "Item Created": "2025-04-22",
+        "Item Owner ID": "TM04",
+        "Item Priority": "Low",
+        "In Active Sprint": "Yes",
+        "Item Description": "Description for bug #14 - training & documentation.",
+        "Item Owner Email": "lmarvis0000+TM04@gmail.com",
+        "Item Last Updated": "2025-04-27",
+        "AI Business Feedback": "",
+        "AI Development Feedback": "",
+        "AI Scrum Master Feedback": "It seems that the user story is not ready for inclusion in the Sprint Planning. \n\n- The Acceptance Criteria are unclear, making it difficult for the team to understand the scope of the work. \n- There are missing dependencies that need identification and clarification to avoid potential blockers during the Sprint.\n- Additional details about user roles and scenarios are needed to ensure the story meets user needs effectively.",
+        "Item Acceptance Criteria": "Acceptance criteria for bug #14 - training & documentation.",
+        "Item Story Points Estimate": 4
+      }
+    ]
+  },
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send Error Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Start Here: Set Environment Variables",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read DoR criteria": {
+      "main": [
+        [
+          {
+            "node": "Compare User Story to DoR Criterium",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Dynamic Form": {
+      "main": [
+        [
+          {
+            "node": "Ask Scrum Master for Current Sprint Stories Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If no event do nothing": {
+      "main": [
+        [
+          {
+            "node": "Take DoR link for further referral",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append Feedback to Story": {
+      "main": [
+        [
+          {
+            "node": "Keep stories that were not committed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "No Operation, do nothing": {
+      "main": [
+        [
+          {
+            "node": "Load Calendar of Scrum Master",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process Feedback on Index": {
+      "main": [
+        [
+          {
+            "node": "Append Feedback to Story",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "OpenAI Scrum Master Emailer": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Draft Email for Sprint Planning",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask Approval to Scrum Master": {
+      "main": [
+        [
+          {
+            "node": "If Email content is Approved",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Email content is Approved": {
+      "main": [
+        [
+          {
+            "node": "Send Email to Attendees",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create Draft in Scrum Master Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Combine stories into one list": {
+      "main": [
+        [
+          {
+            "node": "Draft Email for Sprint Planning",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Draft Email for Sprint Goal Suggestions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load Calendar of Scrum Master": {
+      "main": [
+        [
+          {
+            "node": "Check for Upcoming Sprint Planning Project A",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items for DoR check": {
+      "main": [
+        [
+          {
+            "node": "Append Stories with DoR feedback",
+            "type": "main",
+            "index": 1
+          }
+        ],
+        [
+          {
+            "node": "Read DoR criteria",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Add DoR feedback to User Story",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "OpenAI Scrum Master DoR Check": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Compare User Story to DoR Criterium",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add DoR feedback to User Story": {
+      "main": [
+        [
+          {
+            "node": "Provide Scrum Master Feedback on the story",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Sprint Goal Email Agent": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Draft Email for Sprint Goal Suggestions",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Draft Email for Sprint Planning": {
+      "main": [
+        [
+          {
+            "node": "Ask Approval to Scrum Master",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append Stories with DoR feedback": {
+      "main": [
+        [
+          {
+            "node": "Combine stories into one list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Scrum feedback in Backlog": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items for DoR check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Start Here: Set Environment Variables",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Draft in Scrum Master Email": {
+      "main": [
+        [
+          {
+            "node": "Make aware the draft is ready to be adjusted manually",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Scrum Master Story Feedback": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Provide Scrum Master Feedback on the story",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Take DoR link for further referral": {
+      "main": [
+        [
+          {
+            "node": "Take backlog link for further referral",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate Stories for Form Creation": {
+      "main": [
+        [
+          {
+            "node": "Create Dynamic Form",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compare User Story to DoR Criterium": {
+      "main": [
+        [
+          {
+            "node": "Aggregate DoR check to User Story Level",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Open Stories in Current Sprint": {
+      "main": [
+        [
+          {
+            "node": "Aggregate Stories for Form Creation",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Append Feedback to Story",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep stories that were not committed": {
+      "main": [
+        [
+          {
+            "node": "Wait until X days before the Sprint Planning1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start Here: Set Environment Variables": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Take backlog link for further referral": {
+      "main": [
+        [
+          {
+            "node": "Check Open Stories in Current Sprint",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate DoR check to User Story Level": {
+      "main": [
+        [
+          {
+            "node": "Add DoR feedback to User Story",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Draft Email for Sprint Goal Suggestions": {
+      "main": [
+        [
+          {
+            "node": "Send Email to PO",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Provide Scrum Master Feedback on the story": {
+      "main": [
+        [
+          {
+            "node": "Update Scrum feedback in Backlog",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check for Upcoming Sprint Planning Project A": {
+      "main": [
+        [
+          {
+            "node": "If no event do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait until X days before the Sprint Planning1": {
+      "main": [
+        [
+          {
+            "node": "Combine Sprint Spill over with Ready for Sprint Planning",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Select Stories Ready for Sprint Planning from Backlog",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask Scrum Master for Current Sprint Stories Check": {
+      "main": [
+        [
+          {
+            "node": "Process Feedback on Index",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select Stories Ready for Sprint Planning from Backlog": {
+      "main": [
+        [
+          {
+            "node": "Combine Sprint Spill over with Ready for Sprint Planning",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Combine Sprint Spill over with Ready for Sprint Planning": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items for DoR check",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Append Stories with DoR feedback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

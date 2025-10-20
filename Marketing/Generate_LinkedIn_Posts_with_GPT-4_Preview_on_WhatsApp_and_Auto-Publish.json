@@ -1,0 +1,427 @@
+{
+  "meta": {
+    "instanceId": "658ff8888937f16076b65bffb1ecf888701b332233b5694e6de40082045a989c",
+    "templateCredsSetupCompleted": true
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "📋 Workflow Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2400,
+        -440
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "🕐 Stage 1: Scheduling",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1560,
+        260
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "notes": "🕐 Runs every 6 hours - adjust timing as needed for your posting schedule",
+      "position": [
+        -1600,
+        140
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Prepare Search Topics",
+      "type": "n8n-nodes-base.function",
+      "notes": "🎯 Selects random AI topics for content generation. Modify searchTerms array for your niche.",
+      "position": [
+        -1380,
+        140
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "🧠 Stage 2: AI Generation",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1200,
+        -420
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "AI Content Generator",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "notes": "🤖 GPT-4 generates unique LinkedIn content based on trending AI topics. Customize the prompt for your industry/niche.",
+      "position": [
+        -1160,
+        -20
+      ],
+      "parameters": {},
+      "typeVersion": 1.9
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "OpenAI GPT-4 Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "notes": "🧠 GPT-4 language model for content generation. Requires OpenAI API key.",
+      "position": [
+        -1060,
+        220
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "⚙️ Stage 3: Processing",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -860,
+        80
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Process AI Content",
+      "type": "n8n-nodes-base.function",
+      "notes": "⚙️ Parses AI response and formats content for LinkedIn posting",
+      "position": [
+        -780,
+        -20
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "📲 Stage 4: Approval System",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -560,
+        -460
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send Content Preview",
+      "type": "n8n-nodes-base.whatsApp",
+      "notes": "📱 Sends generated content to your phone for preview before publishing",
+      "position": [
+        -560,
+        -20
+      ],
+      "webhookId": "b921d0d8-085a-4708-b82d-bab64f71d138",
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "WhatsApp Approval Gateway",
+      "type": "n8n-nodes-base.whatsApp",
+      "notes": "⏳ Waits for your approval via WhatsApp before proceeding",
+      "position": [
+        -340,
+        -20
+      ],
+      "webhookId": "e88c9356-4d00-40d5-9e60-7ab17fd945cf",
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check Approval Status",
+      "type": "n8n-nodes-base.if",
+      "notes": "✅ Routes workflow based on your approval decision",
+      "position": [
+        -120,
+        -20
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "🎯 Stage 5: Publishing",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        340,
+        -620
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Format LinkedIn Post",
+      "type": "n8n-nodes-base.function",
+      "notes": "✨ Final formatting of approved content for LinkedIn posting",
+      "position": [
+        120,
+        -120
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Publish to LinkedIn",
+      "type": "n8n-nodes-base.linkedIn",
+      "notes": "🔗 Auto-posts approved content to your LinkedIn profile",
+      "position": [
+        340,
+        -120
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send Success Notification",
+      "type": "n8n-nodes-base.whatsApp",
+      "notes": "🎉 Confirms successful LinkedIn posting",
+      "position": [
+        560,
+        -120
+      ],
+      "webhookId": "0e02fd70-b6f6-4b6d-8aef-9f6ded20c4b0",
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "♻️ Stage 6: Smart Restart",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        260,
+        340
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send Decline Notification",
+      "type": "n8n-nodes-base.whatsApp",
+      "notes": "❌ Notifies that content was declined and workflow will restart",
+      "position": [
+        120,
+        100
+      ],
+      "webhookId": "de42344b-faa7-4d6d-8329-135c60d1c8ab",
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Restart Content Generation",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "notes": "🔄 Restarts workflow to generate new content after decline",
+      "position": [
+        340,
+        240
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "⚙️ Setup Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1880,
+        -440
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "💎 Value Proposition",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        920,
+        -200
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Prepare Search Topics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI GPT-4 Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Content Generator",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process AI Content": {
+      "main": [
+        [
+          {
+            "node": "Send Content Preview",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publish to LinkedIn": {
+      "main": [
+        [
+          {
+            "node": "Send Success Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Content Generator": {
+      "main": [
+        [
+          {
+            "node": "Process AI Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format LinkedIn Post": {
+      "main": [
+        [
+          {
+            "node": "Publish to LinkedIn",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Content Preview": {
+      "main": [
+        [
+          {
+            "node": "WhatsApp Approval Gateway",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Approval Status": {
+      "main": [
+        [
+          {
+            "node": "Format LinkedIn Post",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Decline Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Search Topics": {
+      "main": [
+        [
+          {
+            "node": "AI Content Generator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Decline Notification": {
+      "main": [
+        [
+          {
+            "node": "Restart Content Generation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp Approval Gateway": {
+      "main": [
+        [
+          {
+            "node": "Check Approval Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Restart Content Generation": {
+      "main": [
+        [
+          {
+            "node": "Prepare Search Topics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,521 @@
+{
+  "id": "59YfV0tNnKG7OHDN",
+  "meta": {
+    "instanceId": "a9f3b18652ddc96459b459de4fa8fa33252fb820a9e5a1593074f3580352864a",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Page2Image: Convert PDF to PNG Workflow (Multi-Page Support)",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Pass through binary",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        880,
+        340
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Presigned Upload URL (PDF.co)",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        880,
+        580
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Combine binary and json data",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        1080,
+        460
+      ],
+      "parameters": {},
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Upload PDF to Presigned URL",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1280,
+        580
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Strip binary data",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1280,
+        340
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Combine data",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        1480,
+        460
+      ],
+      "parameters": {},
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Convert PDF to PNG (PDF.co)",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        2300,
+        580
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Download PNG from PDF.co",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        2540,
+        580
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        -340,
+        480
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split multipage PDF files",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1700,
+        460
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Compress into zip file",
+      "type": "n8n-nodes-base.compression",
+      "position": [
+        2100,
+        360
+      ],
+      "parameters": {},
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Combine binaries",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        2760,
+        580
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -180,
+        120
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "GET example PDF files",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -140,
+        480
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extract PDF links",
+      "type": "n8n-nodes-base.html",
+      "position": [
+        60,
+        480
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split links into items",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        260,
+        480
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Use two relevant PDF examples",
+      "type": "n8n-nodes-base.limit",
+      "position": [
+        460,
+        480
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Download example PDF Files",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        660,
+        480
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        780,
+        780
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1620,
+        220
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1860,
+        780
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        120,
+        780
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        700,
+        -40
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split out urls",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        2100,
+        580
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Loop over pdf files",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        1920,
+        460
+      ],
+      "parameters": {},
+      "typeVersion": 3
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "822977c6-1c42-4db5-832e-fa39ba3d3571",
+  "connections": {
+    "Combine data": {
+      "main": [
+        [
+          {
+            "node": "Split multipage PDF files",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split out urls": {
+      "main": [
+        [
+          {
+            "node": "Convert PDF to PNG (PDF.co)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Combine binaries": {
+      "main": [
+        [
+          {
+            "node": "Loop over pdf files",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract PDF links": {
+      "main": [
+        [
+          {
+            "node": "Split links into items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Strip binary data": {
+      "main": [
+        [
+          {
+            "node": "Combine data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop over pdf files": {
+      "main": [
+        [
+          {
+            "node": "Compress into zip file",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Split out urls",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pass through binary": {
+      "main": [
+        [
+          {
+            "node": "Combine binary and json data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET example PDF files": {
+      "main": [
+        [
+          {
+            "node": "Extract PDF links",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split links into items": {
+      "main": [
+        [
+          {
+            "node": "Use two relevant PDF examples",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download PNG from PDF.co": {
+      "main": [
+        [
+          {
+            "node": "Combine binaries",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split multipage PDF files": {
+      "main": [
+        [
+          {
+            "node": "Loop over pdf files",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download example PDF Files": {
+      "main": [
+        [
+          {
+            "node": "Pass through binary",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get Presigned Upload URL (PDF.co)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert PDF to PNG (PDF.co)": {
+      "main": [
+        [
+          {
+            "node": "Download PNG from PDF.co",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload PDF to Presigned URL": {
+      "main": [
+        [
+          {
+            "node": "Combine data",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Combine binary and json data": {
+      "main": [
+        [
+          {
+            "node": "Upload PDF to Presigned URL",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Strip binary data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Use two relevant PDF examples": {
+      "main": [
+        [
+          {
+            "node": "Download example PDF Files",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Presigned Upload URL (PDF.co)": {
+      "main": [
+        [
+          {
+            "node": "Combine binary and json data",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "GET example PDF files",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

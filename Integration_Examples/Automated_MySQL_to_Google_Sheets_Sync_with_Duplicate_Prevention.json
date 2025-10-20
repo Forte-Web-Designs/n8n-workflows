@@ -1,0 +1,366 @@
+{
+  "id": "TmP9EhlzHlU4r1wS",
+  "meta": {
+    "instanceId": "ea2b41532677d34614d95d13d7d2ccb694657be482144baf71e7140df3b2a853",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Sync MySQL Rows to Google Sheet",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Select rows from a table",
+      "type": "n8n-nodes-base.mySql",
+      "position": [
+        -288,
+        -112
+      ],
+      "parameters": {
+        "table": {
+          "value": "fifa25_customers"
+        },
+        "where": {
+          "values": [
+            {
+              "value": "=0",
+              "column": "sync"
+            }
+          ]
+        },
+        "options": {},
+        "operation": "select"
+      },
+      "credentials": {
+        "mySql": {
+          "id": "HiSdj9EQPLInFlnQ",
+          "name": "MySQL-SaadeddinPastry"
+        }
+      },
+      "typeVersion": 2.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Append row in sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        352,
+        -304
+      ],
+      "parameters": {
+        "columns": {
+          "value": {
+            "id": "={{ $json.id }}",
+            "name": "={{ $json.name }}",
+            "email": "={{ $json.email }}",
+            "phone": "={{ $json.phone }}",
+            "gender": "={{ $json.gender }}",
+            "region": "={{ $json.region }}",
+            "datatime": "={{ $json.datatime }}",
+            "birthdate": "={{ $json.birthdate }}"
+          },
+          "schema": [
+            {
+              "id": "id",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "id",
+              "defaultMatch": true,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "name",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "phone",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "birthdate",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "birthdate",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "email",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "region",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "region",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "gender",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "gender",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "datatime",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "datatime",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [
+            "id"
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {},
+        "operation": "append",
+        "sheetName": {
+          "value": "gid=0"
+        },
+        "documentId": {
+          "value": "1b86B_7Hcusp7ehDNjJZtCa8Rlmljf2av7Hs-gaSluoc"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "KJ3WD4ZJZo6YMqm3",
+          "name": "Google Sheets account"
+        }
+      },
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Update rows in a table",
+      "type": "n8n-nodes-base.mySql",
+      "position": [
+        352,
+        -128
+      ],
+      "parameters": {
+        "table": {
+          "value": "fifa25_customers"
+        },
+        "options": {},
+        "dataMode": "defineBelow",
+        "operation": "update",
+        "valuesToSend": {
+          "values": [
+            {
+              "value": "1",
+              "column": "sync"
+            }
+          ]
+        },
+        "valueToMatchOn": "={{ $json.id }}",
+        "columnToMatchOn": "id"
+      },
+      "credentials": {
+        "mySql": {
+          "id": "HiSdj9EQPLInFlnQ",
+          "name": "MySQL-SaadeddinPastry"
+        }
+      },
+      "typeVersion": 2.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -336,
+        48
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 208,
+        "height": 80,
+        "content": "Get 50 records from mysql table from not synced data"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Schedule Trigger Every n Mins",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        -528,
+        -112
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 15
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        304,
+        16
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 208,
+        "height": 80,
+        "content": "Update all the got data with column sync = 1 to prevent duplication in next run"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "No Operation, do nothing",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        352,
+        160
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check if new record returned",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -80,
+        -112
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              },
+              "leftValue": "={{ $jmespath($input.all(), '[].json').length }}",
+              "rightValue": 0
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        176,
+        -352
+      ],
+      "parameters": {
+        "width": 400,
+        "height": 656,
+        "content": "## Output"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": true,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "75f1c88c-35cb-4762-ba78-e19a2ca167bd",
+  "connections": {
+    "Select rows from a table": {
+      "main": [
+        [
+          {
+            "node": "Check if new record returned",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if new record returned": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Update rows in a table",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger Every n Mins": {
+      "main": [
+        [
+          {
+            "node": "Select rows from a table",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,292 @@
+{
+  "id": "K7FXvO0Gr7Bx5xZ6",
+  "meta": {
+    "instanceId": "d6b502dfa4d9dd072cdc5c2bb763558661053f651289291352a84403e01b3d1b",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Template | Stripe notifications for new purchases",
+  "tags": [
+    {
+      "id": "61A98AUNFwWZWAfC",
+      "name": "template",
+      "createdAt": "2024-07-24T22:02:20.533Z",
+      "updatedAt": "2024-07-24T22:02:20.533Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Stripe Trigger",
+      "type": "n8n-nodes-base.stripeTrigger",
+      "position": [
+        720,
+        -220
+      ],
+      "webhookId": "5c5c7e27-2b87-4034-939f-b73045659428",
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Stripe | Get checkout line items",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1160,
+        -220
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "split templates",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        1380,
+        -220
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Aggregate",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        1820,
+        -220
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Stripe | Get product info",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1600,
+        -220
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Fields",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        2040,
+        -220
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        2340,
+        -220
+      ],
+      "webhookId": "2468ec1b-d26d-41fc-ae74-8176c5822eab",
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        240,
+        -320
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1100,
+        -440
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1540,
+        -440
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1980,
+        -440
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2220,
+        -480
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "WhatsApp Business Cloud",
+      "type": "n8n-nodes-base.whatsApp",
+      "position": [
+        2340,
+        180
+      ],
+      "webhookId": "1ae05470-5f7a-40e7-b458-f5a563b705b0",
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Email with HTML design",
+      "type": "n8n-nodes-base.gmail",
+      "position": [
+        2340,
+        -20
+      ],
+      "webhookId": "74206a90-fea2-410b-b46a-65f7f9757162",
+      "parameters": {},
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter by paid only",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        940,
+        -220
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "f86be57d-f225-4cd5-99de-20fbd991791c",
+  "connections": {
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Set Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Fields": {
+      "main": [
+        [
+          {
+            "node": "Telegram",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Email with HTML design",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "WhatsApp Business Cloud",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stripe Trigger": {
+      "main": [
+        [
+          {
+            "node": "Filter by paid only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "split templates": {
+      "main": [
+        [
+          {
+            "node": "Stripe | Get product info",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter by paid only": {
+      "main": [
+        [
+          {
+            "node": "Stripe | Get checkout line items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stripe | Get product info": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stripe | Get checkout line items": {
+      "main": [
+        [
+          {
+            "node": "split templates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "meta": {
+    "instanceId": "257476b1ef58bf3cb6a46e65fac7ee34a53a5e1a8492d5c6e4da5f87c9b82833",
+    "templateId": "2112"
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send outreach email",
+      "type": "n8n-nodes-base.gmail",
+      "position": [
+        1420,
+        320
+      ],
+      "parameters": {
+        "sendTo": "={{ $json.properties.email }}",
+        "message": "={{ $json.html }}",
+        "options": {
+          "senderName": "Mutasem from n8n",
+          "appendAttribution": false
+        },
+        "subject": "={{ $json.subject }}"
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get uncontacted HubSpot contacts",
+      "type": "n8n-nodes-base.hubspot",
+      "position": [
+        960,
+        540
+      ],
+      "parameters": {
+        "operation": "search",
+        "authentication": "oAuth2",
+        "filterGroupsUi": {
+          "filterGroupsValues": [
+            {
+              "filtersUi": {
+                "filterValues": [
+                  {
+                    "operator": "NOT_HAS_PROPERTY",
+                    "propertyName": "notes_last_contacted|datetime"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {}
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Every day at 9 am",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        460,
+        540
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        820,
+        240
+      ],
+      "parameters": {
+        "width": 348.2877732355713,
+        "height": 526.4585335073351,
+        "content": "## Search for all contacts that last contact date for is unknown\n\n1. Setup Oauth2 creds using n8n docs\nhttps://docs.n8n.io/integrations/builtin/trigger-nodes/n8n-nodes-base.hubspottrigger/\n\n### Be careful with scopes. Scopes must be exactly as defined in the n8n docs"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1380,
+        560
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 289.74216745960825,
+        "height": 402.1775107197669,
+        "content": "## Record outreach in Hubspot\n\nOnce outreach is added, last contact date is updated and won't be contacted again\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set keys",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1200,
+        540
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "html",
+              "type": "string",
+              "value": "=Hey {{ $json.properties.firstname }},\n\nI'm with n8n, and we work with organizations like yours to empower you to automate away boring and difficult tasks with ease.\n\nCan you point me towards the right person on your team to chat with about this?\n\nCheers,\n\nMutasem"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "subject",
+              "type": "string",
+              "value": "Why n8n?"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "to",
+              "type": "string",
+              "value": "={{ $json.properties.email }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "id",
+              "type": "string",
+              "value": "={{ $json.id }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        380,
+        240
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 407.25356360335365,
+        "height": 242.51175804432177,
+        "content": "## Send outreach/cold email using Gmail to new Hubspot contacts\n\nThis workflow uses Gmail to send outreach emails to Hubspot contacts that have yet to contacted (usually unknown contacts), and records the engagement in Hubspot. "
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Record engagement in HubSpot",
+      "type": "n8n-nodes-base.hubspot",
+      "position": [
+        1460,
+        760
+      ],
+      "parameters": {
+        "type": "email",
+        "metadata": {
+          "html": "={{ $json.html }}",
+          "subject": "={{ $json.subject }}",
+          "toEmail": [
+            "={{ $json.to }}"
+          ],
+          "firstName": "Mutasem",
+          "fromEmail": "mutasem@n8n.io"
+        },
+        "resource": "engagement",
+        "authentication": "oAuth2",
+        "additionalFields": {
+          "associations": {
+            "contactIds": "={{ $json.id }}"
+          }
+        }
+      },
+      "typeVersion": 2
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Set keys": {
+      "main": [
+        [
+          {
+            "node": "Send outreach email",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Record engagement in HubSpot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every day at 9 am": {
+      "main": [
+        [
+          {
+            "node": "Get uncontacted HubSpot contacts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get uncontacted HubSpot contacts": {
+      "main": [
+        [
+          {
+            "node": "Set keys",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

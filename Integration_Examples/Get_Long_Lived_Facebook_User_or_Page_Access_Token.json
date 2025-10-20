@@ -1,0 +1,190 @@
+{
+  "id": "iA0rm7IWi7xmY5sQ",
+  "meta": {
+    "instanceId": "08daa2aa5b6032ff63690600b74f68f5b0f34a3b100102e019b35c4419168977",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Get Long Lived Facebook User or Page Access Token",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        480,
+        280
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Long Lived FB User Token",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1000,
+        280
+      ],
+      "parameters": {
+        "url": "https://graph.facebook.com/v20.0/oauth/access_token",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true
+            }
+          }
+        },
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": " grant_type",
+              "value": "fb_exchange_token"
+            },
+            {
+              "name": " client_id",
+              "value": "={{ $json[' client_id'] }}"
+            },
+            {
+              "name": " client_secret",
+              "value": "={{ $json[' client_secret'] }}"
+            },
+            {
+              "name": " fb_exchange_token",
+              "value": "={{ $json.user_access_token }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Long Lived FB Page Token",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1280,
+        280
+      ],
+      "parameters": {
+        "url": "=https://graph.facebook.com/v20.0/{{ $('Set Parameter').item.json.app_scoped_user_id }}/accounts",
+        "method": "=GET",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true
+            }
+          }
+        },
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": " access_token",
+              "value": "={{ $json.body.access_token }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        640,
+        -87.08653868552273
+      ],
+      "parameters": {
+        "width": 260.14166686078653,
+        "height": 552.0076928452548,
+        "content": "## Set Required Facebook Parameter \n- client_id\n- client_secret\n- user_access_token\n- app-scoped-user-id (optional)\n\n## according to this doc\n https://developers.facebook.com/docs/facebook-login/guides/access-tokens/get-long-lived/"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Parameter",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        700,
+        280
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": " client_id",
+              "type": "string",
+              "value": "xxxx"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": " client_secret",
+              "type": "string",
+              "value": "yyyy"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "user_access_token",
+              "type": "string",
+              "value": "zzzzz"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "app_scoped_user_id",
+              "type": "string",
+              "value": "uuuuuu"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "390c37ce-2c9a-4341-bcb4-2f669f65e209",
+  "connections": {
+    "Set Parameter": {
+      "main": [
+        [
+          {
+            "node": "Get Long Lived FB User Token",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Long Lived FB User Token": {
+      "main": [
+        [
+          {
+            "node": "Get Long Lived FB Page Token",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Set Parameter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

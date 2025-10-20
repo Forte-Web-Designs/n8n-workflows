@@ -1,0 +1,252 @@
+{
+  "id": "xwbgdKk31b9826ei",
+  "meta": {
+    "instanceId": "6feff41aadeb8409737e26476f9d0a45f95eec6a9c16afff8ef87a662455b6df",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "🔴 RedOps Module 1 – PhishForge",
+  "tags": [
+    {
+      "id": "uNqHAlvBtMsP4gFd",
+      "name": "Pro",
+      "createdAt": "2025-07-07T09:34:20.437Z",
+      "updatedAt": "2025-07-07T09:34:20.437Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When clicking ‘Execute workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        -3160,
+        -220
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1300,
+        -480
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "🤖 Generate Phishing Email",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        -2720,
+        -220
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        -2700,
+        20
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "✉️ Format Email for Sending",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -2360,
+        -220
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Gmail",
+      "type": "n8n-nodes-base.gmail",
+      "position": [
+        -2140,
+        -220
+      ],
+      "webhookId": "7e1ad903-f281-413c-81ac-79a95bf232dd",
+      "parameters": {},
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "🧾 Log Sent Email",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        -1920,
+        -220
+      ],
+      "parameters": {},
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "🎯 Click Tracker",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        -2160,
+        200
+      ],
+      "webhookId": "6737861e-9dd2-4ecf-acc1-635051e290ce",
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "🗂️ Record Click",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -1920,
+        200
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "🧾 Record Click",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        -1700,
+        200
+      ],
+      "parameters": {},
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1340,
+        -20
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "GetTargetList",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        -2940,
+        -220
+      ],
+      "parameters": {},
+      "typeVersion": 4.6
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "00fb96a8-2185-4293-925c-3633506baab7",
+  "connections": {
+    "Gmail": {
+      "main": [
+        [
+          {
+            "node": "🧾 Log Sent Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GetTargetList": {
+      "main": [
+        [
+          {
+            "node": "🤖 Generate Phishing Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "🤖 Generate Phishing Email",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🎯 Click Tracker": {
+      "main": [
+        [
+          {
+            "node": "🗂️ Record Click",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🗂️ Record Click": {
+      "main": [
+        [
+          {
+            "node": "🧾 Record Click",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🤖 Generate Phishing Email": {
+      "main": [
+        [
+          {
+            "node": "✉️ Format Email for Sending",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "✉️ Format Email for Sending": {
+      "main": [
+        [
+          {
+            "node": "Gmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "GetTargetList",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

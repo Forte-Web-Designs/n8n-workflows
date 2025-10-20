@@ -1,0 +1,543 @@
+{
+  "meta": {
+    "instanceId": "894b3446666dc2807d20dfad165e2f6f3696905c2f8c352081f4fd666cdd7b1c"
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When clicking ‘Execute workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        -1780,
+        820
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Loop over groups",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        -840,
+        680
+      ],
+      "parameters": {
+        "options": {
+          "reset": false
+        }
+      },
+      "typeVersion": 3,
+      "alwaysOutputData": false
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get group members",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -640,
+        660
+      ],
+      "parameters": {
+        "url": "=https://{{ $('Jamf Server').item.json.server }}.jamfcloud.com/api/v2/computer-groups/smart-group-membership/{{ $json.value }}",
+        "options": {},
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api"
+      },
+      "credentials": {
+        "oAuth2Api": {
+          "id": "SRjYS4PQ8cCMgZLK",
+          "name": "Unnamed credential"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Out members",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        -440,
+        660
+      ],
+      "parameters": {
+        "include": "selectedOtherFields",
+        "options": {},
+        "fieldToSplitOut": "members",
+        "fieldsToInclude": "={{ $('Split groups').item.json.key }}"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split groups",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -1080,
+        740
+      ],
+      "parameters": {
+        "jsCode": "const input = items[0].json;\nconst result = [];\n\nfor (const key in input) {\n  result.push({\n    json: {\n      key,\n      value: input[key]\n    }\n  });\n}\n\nreturn result;\n"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        -1780,
+        620
+      ],
+      "webhookId": "d0baf32a-ccec-43dc-9d68-5ffd536b8a1c",
+      "parameters": {
+        "path": "d0baf32a-ccec-43dc-9d68-5ffd536b8a1c",
+        "options": {}
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Convert to csv",
+      "type": "n8n-nodes-base.convertToFile",
+      "position": [
+        160,
+        660
+      ],
+      "parameters": {
+        "options": {
+          "fileName": "=_",
+          "headerRow": true
+        },
+        "binaryPropertyName": "=data"
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Jamf Server",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -1540,
+        740
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "server",
+              "type": "string",
+              "value": "yourSercer"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "CSV headers",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -40,
+        660
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Device Name",
+              "type": "string",
+              "value": "={{ $json.general.name }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Last contact",
+              "type": "string",
+              "value": "={{ $json.general.lastContactTime.substring(0,10) }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "S/N",
+              "type": "string",
+              "value": "={{ $json.hardware.serialNumber }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1620,
+        520
+      ],
+      "parameters": {
+        "width": 480,
+        "height": 420,
+        "content": "## Set\n**Node: Jamf Server**\nSet your jamf BaseURL from your jamf URL\nhttps://yourServer.jamfcloud.com\n\n**Node: IDs**\nSet the smart group IDs "
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "IDs",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -1300,
+        740
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Smart Group 1",
+              "type": "string",
+              "value": "70"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Smart Group 2",
+              "type": "string",
+              "value": "166"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Smart Group 3",
+              "type": "string",
+              "value": "208"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1120,
+        520
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 220,
+        "height": 420,
+        "content": "## Split  \nSplit previous node array into items"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -880,
+        240
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 1430,
+        "height": 700,
+        "content": "## Loop\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -680,
+        460
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 180,
+        "height": 400,
+        "content": "## Get  \nGet group members IDs"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -480,
+        460
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 180,
+        "height": 400,
+        "content": "## Split  \nSplit members array into individual members"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -280,
+        460
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 180,
+        "height": 400,
+        "content": "## 2nd Loop\n\nNested loops don't work very well so using a sub workflow is the cleanest solution\n-Loop over members and get their details"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Members Loop",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "position": [
+        -240,
+        660
+      ],
+      "parameters": {
+        "options": {
+          "waitForSubWorkflow": "={{ true }}"
+        },
+        "workflowId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "UYr3yGHbhA6RFyND",
+          "cachedResultName": "get members"
+        },
+        "workflowInputs": {
+          "value": {},
+          "schema": [],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -80,
+        460
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 180,
+        "height": 400,
+        "content": "## Select\nSet the CSV header"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note7",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        120,
+        460
+      ],
+      "parameters": {
+        "color": 2,
+        "width": 180,
+        "height": 400,
+        "content": "## Convert\nConvert JSON ouput to CSV for each group"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note8",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        320,
+        460
+      ],
+      "parameters": {
+        "width": 200,
+        "height": 400,
+        "content": "## Post\nPost the group and members summary into a Slack channel"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Slack Channel",
+      "type": "n8n-nodes-base.slack",
+      "position": [
+        380,
+        720
+      ],
+      "webhookId": "b21eb82b-589d-469d-8181-7e5c002cc20a",
+      "parameters": {
+        "options": {
+          "fileName": "data.csv",
+          "channelId": "C07PQP5J1BJ",
+          "initialComment": "=🚨<https://{{ $('Jamf Server').item.json.server }}.jamfcloud.com/smartComputerGroups.html?id={{ $('Split groups').item.json.value }}|{{ $('Split groups').item.json.key }} Group>🚨\n"
+        },
+        "resource": "file"
+      },
+      "credentials": {
+        "slackApi": {
+          "id": "8kwaKSXWJHzDApmZ",
+          "name": "Slack"
+        }
+      },
+      "executeOnce": true,
+      "typeVersion": 2.3
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "IDs": {
+      "main": [
+        [
+          {
+            "node": "Split groups",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Jamf Server",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CSV headers": {
+      "main": [
+        [
+          {
+            "node": "Convert to csv",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Jamf Server": {
+      "main": [
+        [
+          {
+            "node": "IDs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Members Loop": {
+      "main": [
+        [
+          {
+            "node": "CSV headers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split groups": {
+      "main": [
+        [
+          {
+            "node": "Loop over groups",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slack Channel": {
+      "main": [
+        [
+          {
+            "node": "Loop over groups",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to csv": {
+      "main": [
+        [
+          {
+            "node": "Slack Channel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop over groups": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Get group members",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get group members": {
+      "main": [
+        [
+          {
+            "node": "Split Out members",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out members": {
+      "main": [
+        [
+          {
+            "node": "Members Loop",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Jamf Server",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

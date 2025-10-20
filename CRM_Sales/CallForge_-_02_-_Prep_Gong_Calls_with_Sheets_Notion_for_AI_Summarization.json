@@ -1,0 +1,737 @@
+{
+  "meta": {
+    "instanceId": "cb484ba7b742928a2048bf8829668bed5b5ad9787579adea888f05980292a4a7",
+    "templateCredsSetupCompleted": true
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "disabled": true,
+      "position": [
+        -860,
+        380
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Gong",
+      "type": "n8n-nodes-base.gong",
+      "disabled": true,
+      "position": [
+        -440,
+        120
+      ],
+      "parameters": {
+        "filters": {
+          "toDateTime": "={{ $now.toISO() }}",
+          "fromDateTime": "={{ $now.minus({ days: 2 }).toISO() }}"
+        },
+        "options": {},
+        "returnAll": true,
+        "requestOptions": {}
+      },
+      "credentials": {
+        "gongApi": {
+          "id": "EchfvOC4rjw8MUkr",
+          "name": "Liam Gong Cred"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -700,
+        -60
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 1080,
+        "height": 920,
+        "content": "## Get Gong Calls and Supporting Data\nBesides the phone calls, integration and competitor data is extracted to supplement the AI prompt with accurate data to compare against mispronunciations. "
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        400,
+        -60
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 880,
+        "height": 920,
+        "content": "## Remove Duplicates from Queue\nChecks notion for already processed calls and removes them from the processing queue ensuring data is not duplicated. "
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Transcript Processor",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "position": [
+        2200,
+        640
+      ],
+      "parameters": {
+        "options": {},
+        "workflowId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "7BAQDjnHQVYO1SWG",
+          "cachedResultName": "Transcript Processor Demo"
+        }
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1820,
+        420
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 700,
+        "height": 440,
+        "content": "## Generate Clean Transcript \nAllows for reduced prompting in the OpenAI node. "
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1820,
+        -40
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 700,
+        "height": 440,
+        "content": "## Pass Call Transcripts to Call Processor\nThe OpenAI node handles this process and outputs in structured JSON."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1300,
+        -60
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 500,
+        "height": 920,
+        "content": "## Loop through all calls to get enrichment\nAllows for easier processing due to complexity "
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1080,
+        -340
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 360,
+        "height": 1200,
+        "content": "![Callforge](https://uploads.n8n.io/templates/callforgeshadow.png)\n## CallForge - The AI Gong Sales Call Processor\nCallForge allows you to extract important information for different departments from your Sales Gong Calls. \n\n### Call PreProcessor\nThis workflow preps the calls to pass into the call processor. It also pulls data from the product in order to enrich the AI Prompt to catch typos in the Gong call transcript. It then cleans up the transcript into a single string and then sends it to the call processor."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Execute Workflow Trigger",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "position": [
+        -860,
+        580
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Call Aggregator",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        -100,
+        120
+      ],
+      "parameters": {
+        "options": {},
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "calls"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Integration Aggregator",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        -240,
+        380
+      ],
+      "parameters": {
+        "options": {},
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "Google Sheets"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Integrations",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        -460,
+        380
+      ],
+      "parameters": {
+        "options": {},
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": 1859794756,
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DKrLntdoNScMey5Bb4ggSpS8NFHlYN3kuTJQbrbJU7I/edit#gid=1859794756",
+          "cachedResultName": "Sheet1"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1DKrLntdoNScMey5Bb4ggSpS8NFHlYN3kuTJQbrbJU7I",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1DKrLntdoNScMey5Bb4ggSpS8NFHlYN3kuTJQbrbJU7I/edit?usp=drivesdk",
+          "cachedResultName": "Most Popular Node Combos"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "4ZBfVX71VUd6pRy3",
+          "name": "Google Sheets Angel Access"
+        }
+      },
+      "executeOnce": true,
+      "typeVersion": 4.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Comma Separate Integrations",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -20,
+        380
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "integrations",
+              "type": "string",
+              "value": "={{ $json[\"Google Sheets\"].join() }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Comma separate competitors",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -20,
+        580
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "competitors",
+              "type": "string",
+              "value": "={{ $jmespath($json.properties['Competitor vs.'].select.options, '[].name').join() }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get list of Competitors",
+      "type": "n8n-nodes-base.notion",
+      "position": [
+        -460,
+        580
+      ],
+      "parameters": {
+        "simple": false,
+        "resource": "database",
+        "databaseId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "2cb8596f-2029-4d15-bf56-7001652f6fcf",
+          "cachedResultUrl": "https://www.notion.so/2cb8596f20294d15bf567001652f6fcf",
+          "cachedResultName": "n8n vs."
+        }
+      },
+      "credentials": {
+        "notionApi": {
+          "id": "80",
+          "name": "Notion david-internal"
+        }
+      },
+      "retryOnFail": true,
+      "typeVersion": 2.2,
+      "waitBetweenTries": 3000
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge 3 objects into one",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        260,
+        380
+      ],
+      "parameters": {
+        "numberInputs": 3
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Aggregate Call Data",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        560,
+        240
+      ],
+      "parameters": {
+        "options": {},
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "calldata"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Out Call Data and Competitors",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        760,
+        240
+      ],
+      "parameters": {
+        "include": "selectedOtherFields",
+        "options": {},
+        "fieldToSplitOut": "calldata[0].calls",
+        "fieldsToInclude": "calldata[1].integrations, , calldata[2].competitors"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Reduce down to 1 object",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        480,
+        580
+      ],
+      "parameters": {
+        "options": {},
+        "aggregate": "aggregateAllItemData"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Previous Phone Calls",
+      "type": "n8n-nodes-base.notion",
+      "position": [
+        700,
+        580
+      ],
+      "parameters": {
+        "options": {},
+        "resource": "databasePage",
+        "operation": "getAll",
+        "returnAll": true,
+        "databaseId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1a85b6e0-c94f-81a3-aa21-e3ccf8296d72",
+          "cachedResultUrl": "https://www.notion.so/1a85b6e0c94f81a3aa21e3ccf8296d72",
+          "cachedResultName": "Sales Call Summaries Demo"
+        }
+      },
+      "credentials": {
+        "notionApi": {
+          "id": "2B3YIiD4FMsF9Rjn",
+          "name": "Angelbot Notion"
+        }
+      },
+      "retryOnFail": true,
+      "typeVersion": 2.2,
+      "waitBetweenTries": 3000
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Isolate Only Call IDs",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        900,
+        580
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Call ID",
+              "type": "string",
+              "value": "={{ $json.property_gong_call_id ? $json.property_gong_call_id : \"none\" }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Only Process New Calls",
+      "type": "n8n-nodes-base.compareDatasets",
+      "position": [
+        1120,
+        420
+      ],
+      "parameters": {
+        "options": {},
+        "resolve": "preferInput1",
+        "mergeByFields": {
+          "values": [
+            {
+              "field1": "['calldata[0].calls'].id",
+              "field2": "Call ID"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Loop Over Calls",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        1500,
+        400
+      ],
+      "parameters": {
+        "options": {}
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Process All Call Transcripts",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "position": [
+        2200,
+        140
+      ],
+      "parameters": {
+        "options": {},
+        "workflowId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "cg4Eo7yZlhWkqHCB",
+          "cachedResultName": "Call Processor Demo"
+        }
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Receive all Transcripts",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        1920,
+        140
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Gong": {
+      "main": [
+        [
+          {
+            "node": "Call Aggregator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Aggregator": {
+      "main": [
+        [
+          {
+            "node": "Merge 3 objects into one",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Calls": {
+      "main": [
+        [
+          {
+            "node": "Receive all Transcripts",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Transcript Processor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Integrations": {
+      "main": [
+        [
+          {
+            "node": "Integration Aggregator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate Call Data": {
+      "main": [
+        [
+          {
+            "node": "Split Out Call Data and Competitors",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcript Processor": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Calls",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Isolate Only Call IDs": {
+      "main": [
+        [
+          {
+            "node": "Only Process New Calls",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Integration Aggregator": {
+      "main": [
+        [
+          {
+            "node": "Comma Separate Integrations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Only Process New Calls": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Calls",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get list of Competitors": {
+      "main": [
+        [
+          {
+            "node": "Comma separate competitors",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Receive all Transcripts": {
+      "main": [
+        [
+          {
+            "node": "Process All Call Transcripts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reduce down to 1 object": {
+      "main": [
+        [
+          {
+            "node": "Get Previous Phone Calls",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute Workflow Trigger": {
+      "main": [
+        [
+          {
+            "node": "Gong",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get list of Competitors",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get Integrations",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Previous Phone Calls": {
+      "main": [
+        [
+          {
+            "node": "Isolate Only Call IDs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge 3 objects into one": {
+      "main": [
+        [
+          {
+            "node": "Aggregate Call Data",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Reduce down to 1 object",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Comma separate competitors": {
+      "main": [
+        [
+          {
+            "node": "Merge 3 objects into one",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Comma Separate Integrations": {
+      "main": [
+        [
+          {
+            "node": "Merge 3 objects into one",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Gong",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get Integrations",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get list of Competitors",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out Call Data and Competitors": {
+      "main": [
+        [
+          {
+            "node": "Only Process New Calls",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

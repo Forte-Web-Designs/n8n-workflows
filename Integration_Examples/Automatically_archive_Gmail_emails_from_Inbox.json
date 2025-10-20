@@ -1,0 +1,261 @@
+{
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        320,
+        220
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 379,
+        "height": 80,
+        "content": "### 👨‍🎤 Setup\n1. Add your Gmail creds"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "At midnight every work day",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        400,
+        340
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 0 * * 1-5"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        380,
+        520
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 202,
+        "height": 100,
+        "content": "👆 Set your schedule. I use this for work emails. For personal emails, I run this daily."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get all emails in the last day",
+      "type": "n8n-nodes-base.gmail",
+      "position": [
+        620,
+        340
+      ],
+      "parameters": {
+        "filters": {
+          "q": "label:inbox",
+          "receivedBefore": "={{ $now.minus({days: 1}) }}"
+        },
+        "resource": "thread",
+        "returnAll": true
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "8",
+          "name": "Work Gmail account"
+        }
+      },
+      "retryOnFail": true,
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get the thread of each email",
+      "type": "n8n-nodes-base.gmail",
+      "position": [
+        840,
+        340
+      ],
+      "parameters": {
+        "options": {},
+        "resource": "thread",
+        "threadId": "={{ $json.id }}",
+        "operation": "get"
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "8",
+          "name": "Work Gmail account"
+        }
+      },
+      "retryOnFail": true,
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Keep only starred emails in inbox",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        1060,
+        340
+      ],
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ JSON.stringify($json.messages).includes('STARRED') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "for each message in the thread",
+      "type": "n8n-nodes-base.itemLists",
+      "position": [
+        1480,
+        520
+      ],
+      "parameters": {
+        "options": {},
+        "fieldToSplitOut": "messages"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Archive message (remove from inbox)",
+      "type": "n8n-nodes-base.gmail",
+      "position": [
+        1700,
+        520
+      ],
+      "parameters": {
+        "labelIds": "=INBOX",
+        "messageId": "={{ $json.id }}",
+        "operation": "removeLabels"
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "8",
+          "name": "Work Gmail account"
+        }
+      },
+      "retryOnFail": true,
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Archive thread  (remove from inbox)",
+      "type": "n8n-nodes-base.gmail",
+      "position": [
+        1340,
+        300
+      ],
+      "parameters": {
+        "labelIds": "=INBOX",
+        "resource": "thread",
+        "threadId": "={{ $json.id }}",
+        "operation": "removeLabels"
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "8",
+          "name": "Work Gmail account"
+        }
+      },
+      "retryOnFail": true,
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1060,
+        520
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 202,
+        "height": 100,
+        "content": "⭐ Keep starred emails in inbox.. Archive everything else!"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "At midnight every work day": {
+      "main": [
+        [
+          {
+            "node": "Get all emails in the last day",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get the thread of each email": {
+      "main": [
+        [
+          {
+            "node": "Keep only starred emails in inbox",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get all emails in the last day": {
+      "main": [
+        [
+          {
+            "node": "Get the thread of each email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "for each message in the thread": {
+      "main": [
+        [
+          {
+            "node": "Archive message (remove from inbox)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep only starred emails in inbox": {
+      "main": [
+        [
+          {
+            "node": "Archive thread  (remove from inbox)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "for each message in the thread",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

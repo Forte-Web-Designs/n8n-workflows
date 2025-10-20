@@ -1,0 +1,138 @@
+{
+  "id": "I0kBHahzGYqCjGVg",
+  "meta": {
+    "instanceId": "29dccb3f636e984cab758d231ae358f0228fd43880fb6292144b674668680e5a"
+  },
+  "name": "Use OpenRouter.ai Chat API Workflow in n8n",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When clicking ‘Execute workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        -200,
+        0
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "OpenRouter.ai",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        280,
+        0
+      ],
+      "parameters": {
+        "url": "https://openrouter.ai/api/v1/chat/completions",
+        "method": "POST",
+        "options": {},
+        "jsonBody": "={\n  \"model\": \"{{ $json.Model }}\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"{{ $json.Message }}\"\n    }\n  ]\n}\n",
+        "sendBody": true,
+        "specifyBody": "json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth"
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Model & Prompt",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        40,
+        0
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Model",
+              "type": "string",
+              "value": "mistralai/mistral-small-3.2-24b-instruct:free"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Message",
+              "type": "string",
+              "value": "What is the meaning of life?"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Summarize",
+      "type": "n8n-nodes-base.summarize",
+      "position": [
+        500,
+        0
+      ],
+      "parameters": {
+        "options": {},
+        "fieldsToSummarize": {
+          "values": [
+            {
+              "field": "choices[0].message.content",
+              "aggregation": "min"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "771a55ac-ff58-4b56-9137-b1871465b185",
+  "connections": {
+    "OpenRouter.ai": {
+      "main": [
+        [
+          {
+            "node": "Summarize",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Model & Prompt": {
+      "main": [
+        [
+          {
+            "node": "OpenRouter.ai",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Set Model & Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

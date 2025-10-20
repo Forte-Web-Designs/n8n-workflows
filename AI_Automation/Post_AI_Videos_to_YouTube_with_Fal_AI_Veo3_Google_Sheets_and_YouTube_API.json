@@ -1,0 +1,339 @@
+{
+  "id": "LhLjl99uI0KRBmce",
+  "meta": {
+    "instanceId": "5b9aff0ecdeb17791c04b93eac72e39e69151cfa63708980e5d936abe9308b8c",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Automatic YT post Veo 3 Video",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Store Data",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        200,
+        -80
+      ],
+      "parameters": {},
+      "typeVersion": 4.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Type Prompt",
+      "type": "n8n-nodes-base.formTrigger",
+      "position": [
+        -20,
+        -380
+      ],
+      "webhookId": "0a2fd6c9-41d2-417b-b127-6ee76b8bf9f9",
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait 5 mins",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        400,
+        -80
+      ],
+      "webhookId": "b9936e8b-f3bc-4286-8dc6-6824561bc026",
+      "parameters": {},
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Structured Output",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        180,
+        340
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "AI Brain",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "position": [
+        -20,
+        340
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Keywords",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        400,
+        180
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "YT Video SEO",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "maxTries": 2,
+      "position": [
+        -20,
+        180
+      ],
+      "parameters": {},
+      "retryOnFail": true,
+      "typeVersion": 1.9,
+      "waitBetweenTries": 3000
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "AI_Brain",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "position": [
+        360,
+        -220
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Post on YouTube",
+      "type": "n8n-nodes-base.youTube",
+      "position": [
+        400,
+        520
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -640,
+        -300
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Fetch Video Credentials",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -20,
+        520
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Specific Prompt",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        200,
+        -380
+      ],
+      "parameters": {},
+      "typeVersion": 4.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Videography",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "position": [
+        400,
+        -380
+      ],
+      "parameters": {},
+      "typeVersion": 1.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Download Video",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        160,
+        520
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Make FAL.AI Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -20,
+        -80
+      ],
+      "parameters": {},
+      "typeVersion": 4
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "ceb92dd5-4f85-456a-a770-e22db9285a0b",
+  "connections": {
+    "AI Brain": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "YT Video SEO",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI_Brain": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Videography",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Store Data": {
+      "main": [
+        [
+          {
+            "node": "Wait 5 mins",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Type Prompt": {
+      "main": [
+        [
+          {
+            "node": "Get Specific Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Videography": {
+      "main": [
+        [
+          {
+            "node": "Make FAL.AI Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 5 mins": {
+      "main": [
+        [
+          {
+            "node": "YT Video SEO",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Keywords": {
+      "main": [
+        [
+          {
+            "node": "Fetch Video Credentials",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "YT Video SEO": {
+      "main": [
+        [
+          {
+            "node": "Get Keywords",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Video": {
+      "main": [
+        [
+          {
+            "node": "Post on YouTube",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post on YouTube": {
+      "main": [
+        []
+      ]
+    },
+    "Structured Output": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "YT Video SEO",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Specific Prompt": {
+      "main": [
+        [
+          {
+            "node": "Videography",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Make FAL.AI Request": {
+      "main": [
+        [
+          {
+            "node": "Store Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Video Credentials": {
+      "main": [
+        [
+          {
+            "node": "Download Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

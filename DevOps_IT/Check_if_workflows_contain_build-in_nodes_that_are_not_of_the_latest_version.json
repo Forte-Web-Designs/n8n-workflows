@@ -1,0 +1,460 @@
+{
+  "meta": {
+    "instanceId": "1dd912a1610cd0376bae7bb8f1b5838d2b601f42ac66a48e012166bb954fed5a",
+    "templateId": "2301"
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "get node types",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        820,
+        240
+      ],
+      "parameters": {
+        "url": "={{ $json.instanceBaseUrl }}/types/nodes.json",
+        "options": {},
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "n8nApi"
+      },
+      "credentials": {
+        "n8nApi": {
+          "id": "xhyxmtPC3UwZ7HmL",
+          "name": "n8n account"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        380,
+        240
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Out",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        1040,
+        480
+      ],
+      "parameters": {
+        "include": "selectedOtherFields",
+        "options": {
+          "destinationFieldName": "node"
+        },
+        "fieldToSplitOut": "nodes",
+        "fieldsToInclude": "name, id"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1240,
+        480
+      ],
+      "parameters": {
+        "options": {
+          "looseTypeValidation": true
+        },
+        "conditions": {
+          "options": {
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "loose"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "boolean",
+                "operation": "notEquals"
+              },
+              "leftValue": "={{ !!$('Aggregate').first().json.data.find(n => n.name === $json.node.type) }}",
+              "rightValue": false
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              },
+              "leftValue": "={{ $json.node.typeVersion }}",
+              "rightValue": "={{ $('Aggregate').first().json.data.find(n => n.name === $json.node.type).version }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Aggregate",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        1240,
+        240
+      ],
+      "parameters": {
+        "options": {},
+        "aggregate": "aggregateAllItemData"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "extract name and latest version",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1040,
+        240
+      ],
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\nfor (const item of $input.all()) {\n  item.json.myNewField = 1;\n}\n\nreturn $input.all().map(({json}) => {\n  const typeVersion = Array.isArray(json.version) ? Math.max(...json.version) : json.version;\n  return {\n    name: json.name,\n    version: typeVersion\n  }\n})"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Summarize",
+      "type": "n8n-nodes-base.summarize",
+      "position": [
+        820,
+        720
+      ],
+      "parameters": {
+        "options": {},
+        "fieldsToSplitBy": "workflowName, workflowId",
+        "fieldsToSummarize": {
+          "values": [
+            {
+              "field": "info",
+              "aggregation": "append"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "get all workflows",
+      "type": "n8n-nodes-base.n8n",
+      "position": [
+        600,
+        480
+      ],
+      "parameters": {
+        "filters": {},
+        "requestOptions": {}
+      },
+      "credentials": {
+        "n8nApi": {
+          "id": "xhyxmtPC3UwZ7HmL",
+          "name": "n8n account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        553.7882961480204,
+        420
+      ],
+      "parameters": {
+        "width": 433.34242668485376,
+        "height": 205.3908222102156,
+        "content": "Check information for all workflows or a single workflow, activate corresponding node"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "prettify output",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1040,
+        720
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "workflow",
+              "type": "string",
+              "value": "={{ $json.workflowName }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Id",
+              "type": "string",
+              "value": "={{ $json.workflowId }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "outdated_nodes",
+              "type": "array",
+              "value": "={{ $json.appended_info }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "instance base url",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        600,
+        240
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "instanceBaseUrl",
+              "type": "string",
+              "value": "http://localhost:5432"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        548.1243191057811,
+        152.6859339432964
+      ],
+      "parameters": {
+        "width": 228.883554909967,
+        "height": 240.99660770750089,
+        "content": "Set your instance URL here, it should not include API and version"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        800,
+        159.81134247982766
+      ],
+      "parameters": {
+        "width": 192.26610453220889,
+        "height": 238.64272871402878,
+        "content": "Get n8n API key in settings > n8n API"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "get single workflow",
+      "type": "n8n-nodes-base.n8n",
+      "disabled": true,
+      "position": [
+        820,
+        480
+      ],
+      "parameters": {
+        "operation": "get",
+        "workflowId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "03L3B0pAuGRa8cfx",
+          "cachedResultName": "My workflow 40 (#03L3B0pAuGRa8cfx)"
+        },
+        "requestOptions": {}
+      },
+      "credentials": {
+        "n8nApi": {
+          "id": "xhyxmtPC3UwZ7HmL",
+          "name": "n8n account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "node names that needs update",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        600,
+        720
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "workflowName",
+              "type": "string",
+              "value": "={{ $json.name }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "info",
+              "type": "object",
+              "value": "=\n{\n\"name\": \"{{ $json.node.name }}\",\n\"type\": \"{{ $json.node.type }}\",\n\"version\": {{ $json.node.typeVersion }},\n\"latestVersion\": {{ $('Aggregate').first().json.data.find(n => n.name === $json.node.type).version }}\n}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "workflowId",
+              "type": "string",
+              "value": "={{ $json.id }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "If": {
+      "main": [
+        [
+          {
+            "node": "node names that needs update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "get all workflows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Summarize": {
+      "main": [
+        [
+          {
+            "node": "prettify output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get node types": {
+      "main": [
+        [
+          {
+            "node": "extract name and latest version",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get all workflows": {
+      "main": [
+        [
+          {
+            "node": "get single workflow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "instance base url": {
+      "main": [
+        [
+          {
+            "node": "get node types",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get single workflow": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "node names that needs update": {
+      "main": [
+        [
+          {
+            "node": "Summarize",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "extract name and latest version": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "instance base url",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

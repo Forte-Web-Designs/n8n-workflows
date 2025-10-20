@@ -1,0 +1,234 @@
+{
+  "id": "8647Dl470mxxSj2Q",
+  "meta": {
+    "instanceId": "c92a0c76586da37fb3ac600956b62e842bfa4bd5f52acc7feb4e8a6e75ca1381",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "MS_CURRENCY",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        -360,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 15
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Report: Prepare",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        560,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// Input: JSON from exchangerate-api.com\nconst data = $json;\nconst baseCode = data.base_code; // e.g., 'EGP'\nconst rates = data.rates;\nconst lastUpdate = new Date(data.time_last_update_utc).toLocaleDateString('en-US', {\n  month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true\n});\n\n// 🎯 Choose which currencies you want to see in the report!\nconst targets = [\n  { code: 'USD', emoji: '🇺🇸' },\n  { code: 'EUR', emoji: '🇪🇺' },\n  { code: 'GBP', emoji: '🇬🇧' },\n  { code: 'SAR', emoji: '🇸🇦' },\n  { code: 'AED', emoji: '🇦🇪' },\n];\n\n// ✍️ Build the report message for Telegram\nlet report = `<b>💱 Currency Exchange Rates</b>\\n\\n`;\n\nfor (const target of targets) {\n  const rate = rates[target.code];\n  if (rate) {\n    // Calculate 1 of the target currency = ? of the base currency\n    const inverseRate = (1 / rate).toFixed(2);\n    report += `${target.emoji} 1 ${target.code} = <b>${inverseRate} ${baseCode}</b>\\n`;\n  }\n}\n\nreport += `\\n<i>Last updated: ${lastUpdate}</i>`;\n\n// ✅ Return the text for the next node\nreturn [{\n  json: {\n    telegram_text: report\n  }\n}];"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send a text message",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        880,
+        0
+      ],
+      "webhookId": "6cad3897-95a7-4b25-8fcb-d1c6aac04aa2",
+      "parameters": {
+        "text": "={{ $json.telegram_text }}",
+        "chatId": "={{ $('Set Currency').item.json.telegram_chat_id }}",
+        "additionalFields": {
+          "parse_mode": "HTML",
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "OymlVCuTPYhVa2B9",
+          "name": "Telegram account"
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -140,
+        -80
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 220,
+        "height": 240,
+        "content": "## Set inputs \n- currency"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        500,
+        -80
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 220,
+        "height": 240,
+        "content": "## Report"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        820,
+        -80
+      ],
+      "parameters": {
+        "color": 6,
+        "width": 220,
+        "height": 240,
+        "content": "## Send"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Convert Currency",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "url": "=https://open.er-api.com/v6/latest/{{ $json.currency }}",
+        "options": {}
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        180,
+        -80
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 220,
+        "height": 240,
+        "content": "## Currrency"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Currency",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -80,
+        0
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "currency",
+              "type": "string",
+              "value": "=EGP"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "to_currencies",
+              "type": "string",
+              "value": "=USD,AED,SAR"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "telegram_chat_id",
+              "type": "string",
+              "value": "={{ $env.telegram_chat_id }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "ad78b7b5-198f-4eb5-a835-939461b99d94",
+  "connections": {
+    "Set Currency": {
+      "main": [
+        [
+          {
+            "node": "Convert Currency",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Report: Prepare": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert Currency": {
+      "main": [
+        [
+          {
+            "node": "Report: Prepare",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set Currency",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

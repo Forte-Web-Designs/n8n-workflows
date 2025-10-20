@@ -1,0 +1,916 @@
+{
+  "meta": {
+    "instanceId": "84ba6d895254e080ac2b4916d987aa66b000f88d4d919a6b9c76848f9b8a7616",
+    "templateId": "2403"
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set snapshot attributes",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        3460,
+        840
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "data[0].snapshotId",
+              "type": "string",
+              "value": "={{ $json.data[0].snapshotId }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "displayName",
+              "type": "string",
+              "value": "={{ $json.displayName }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "instanceId",
+              "type": "number",
+              "value": "={{ $json.instanceId }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        540,
+        660
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        540,
+        880
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Credential",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1260,
+        780
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "CLIENT_ID",
+              "type": "string",
+              "value": ""
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "CLIENT_SECRET",
+              "type": "string",
+              "value": ""
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "API_USER",
+              "type": "string",
+              "value": ""
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "API_PASSWORD",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1200,
+        480
+      ],
+      "parameters": {
+        "width": 427,
+        "height": 519,
+        "content": "## Credential\n\nInformation required to access Contabo API\n\n- CLIENT_ID\n- CLIENT_SECRET\n- API_USER\n- API_PASSWORD\n\n[Contabo Credential](https://my.contabo.com/api/details)\n\n[Contabo API Doc](https://api.contabo.com/)"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Authorization",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1460,
+        780
+      ],
+      "parameters": {
+        "url": "https://auth.contabo.com/auth/realms/contabo/protocol/openid-connect/token",
+        "method": "POST",
+        "options": {},
+        "sendBody": true,
+        "sendHeaders": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "client_id",
+              "value": "={{ $json.CLIENT_ID }}"
+            },
+            {
+              "name": "client_secret",
+              "value": "={{ $json.CLIENT_SECRET }}"
+            },
+            {
+              "name": "username",
+              "value": "={{ $json.API_USER }}"
+            },
+            {
+              "name": "password",
+              "value": "={{ $json.API_PASSWORD }}"
+            },
+            {
+              "name": "grant_type",
+              "value": "password"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/x-www-form-urlencoded"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "List instances",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        2240,
+        780
+      ],
+      "parameters": {
+        "url": "https://api.contabo.com/v1/compute/instances",
+        "options": {},
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "={{ $('Authorization').item.json['token_type'] }} {{ $('Authorization').item.json['access_token'] }}"
+            },
+            {
+              "name": "x-request-id",
+              "value": "={{ $('UUID').item.json['data'] }}"
+            },
+            {
+              "name": "x-trace-id",
+              "value": "={{ $('TRACE ID').item.json['data'] }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Out",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        2440,
+        780
+      ],
+      "parameters": {
+        "options": {},
+        "fieldToSplitOut": "data"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "UUID",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1740,
+        780
+      ],
+      "parameters": {
+        "url": "https://www.uuidgenerator.net/api/version4",
+        "options": {}
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "TRACE ID",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1960,
+        780
+      ],
+      "parameters": {
+        "url": "https://www.uuidgenerator.net/api/version4",
+        "options": {}
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1720,
+        477.28137513294257
+      ],
+      "parameters": {
+        "width": 411.2199570815453,
+        "height": 521.9218381008977,
+        "content": "## get UUID\n\nGenerates the UUIDs that will be used in the 'x-request-id' and 'x-trace-id'\n\n[uuidgenerator](https://www.uuidgenerator.net/api)"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "List snapshots",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        2860,
+        680
+      ],
+      "parameters": {
+        "url": "=https://api.contabo.com/v1/compute/instances/{{ $('Split Out').item.json['instanceId'] }}/snapshots",
+        "options": {},
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "={{ $('Authorization').item.json['token_type'] }} {{ $('Authorization').item.json['access_token'] }}"
+            },
+            {
+              "name": "x-request-id",
+              "value": "={{ $('UUID1').item.json['data'] }}"
+            },
+            {
+              "name": "x-trace-id",
+              "value": "={{ $('TRACE ID').item.json['data'] }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "UUID1",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        2680,
+        680
+      ],
+      "parameters": {
+        "url": "https://www.uuidgenerator.net/api/version4",
+        "options": {}
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2200,
+        480
+      ],
+      "parameters": {
+        "width": 384,
+        "height": 279,
+        "content": "## List your instances     "
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2640,
+        480
+      ],
+      "parameters": {
+        "width": 733.0237288135586,
+        "height": 467.2593220338978,
+        "content": "## List existing Snapshots\n\n- Generates a new UUID for the request\n\n- Checks if the instance already has a Snapshot"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        3040,
+        820
+      ],
+      "parameters": {
+        "mode": "combine",
+        "options": {},
+        "combineBy": "combineByPosition"
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "get Date & Time",
+      "type": "n8n-nodes-base.dateTime",
+      "position": [
+        840,
+        780
+      ],
+      "parameters": {
+        "options": {
+          "timezone": "America/Sao_Paulo"
+        }
+      },
+      "retryOnFail": true,
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Delete existing snapshot",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        3780,
+        840
+      ],
+      "parameters": {
+        "url": "=https://api.contabo.com/v1/compute/instances/{{ $('Set snapshot attributes').item.json['instanceId'] }}/snapshots/{{ $('Set snapshot attributes').item.json['data'][0].snapshotId }}",
+        "method": "DELETE",
+        "options": {},
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "={{ $('Authorization').item.json['token_type'] }} {{ $('Authorization').item.json['access_token'] }}"
+            },
+            {
+              "name": "x-request-id",
+              "value": "={{ $('UUID3').item.json['data'] }}"
+            },
+            {
+              "name": "x-trace-id",
+              "value": "={{ $('TRACE ID').item.json['data'] }}"
+            }
+          ]
+        }
+      },
+      "retryOnFail": true,
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create a new snapshot",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        4360,
+        660
+      ],
+      "parameters": {
+        "url": "=https://api.contabo.com/v1/compute/instances/{{ $('set snapshot attributes').item.json['instanceId'] }}/snapshots",
+        "method": "POST",
+        "options": {},
+        "sendBody": true,
+        "sendHeaders": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "name",
+              "value": "={{ $('Formatted Date').item.json['formattedDate'] }}"
+            },
+            {
+              "name": "description",
+              "value": "={{ $('set snapshot attributes').item.json['displayName'] }} {{ $('Formatted Date').item.json['formattedDate'] }}"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "={{ $('Authorization').item.json['token_type'] }} {{ $('Authorization').item.json['access_token'] }}"
+            },
+            {
+              "name": "x-request-id",
+              "value": "={{ $('UUID2').item.json['data'] }}"
+            },
+            {
+              "name": "x-trace-id",
+              "value": "={{ $('TRACE ID').item.json['data'] }}"
+            }
+          ]
+        }
+      },
+      "retryOnFail": true,
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create a new snapshot1",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        4200,
+        840
+      ],
+      "parameters": {
+        "url": "=https://api.contabo.com/v1/compute/instances/{{ $('Set snapshot attributes').item.json['instanceId'] }}/snapshots",
+        "method": "POST",
+        "options": {},
+        "sendBody": true,
+        "sendHeaders": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "name",
+              "value": "={{ $('Formatted Date').item.json['formattedDate'] }}"
+            },
+            {
+              "name": "description",
+              "value": "={{ $('Set snapshot attributes').item.json['displayName'] }} {{ $('Formatted Date').item.json['formattedDate'] }}"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "={{ $('Authorization').item.json['token_type'] }} {{ $('Authorization').item.json['access_token'] }}"
+            },
+            {
+              "name": "x-request-id",
+              "value": "={{ $('UUID4').item.json['data'] }}"
+            },
+            {
+              "name": "x-trace-id",
+              "value": "={{ $('TRACE ID').item.json['data'] }}"
+            }
+          ]
+        }
+      },
+      "retryOnFail": true,
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "UUID2",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        4200,
+        660
+      ],
+      "parameters": {
+        "url": "https://www.uuidgenerator.net/api/version4",
+        "options": {}
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "UUID3",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        3620,
+        840
+      ],
+      "parameters": {
+        "url": "https://www.uuidgenerator.net/api/version4",
+        "options": {}
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "UUID4",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        4020,
+        840
+      ],
+      "parameters": {
+        "url": "https://www.uuidgenerator.net/api/version4",
+        "options": {}
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3440,
+        480
+      ],
+      "parameters": {
+        "width": 486.8901611698841,
+        "height": 467.87473554386463,
+        "content": "## Delete existing snapshot by id\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3980,
+        480
+      ],
+      "parameters": {
+        "width": 576.6684015952959,
+        "height": 468.61270146235483,
+        "content": "## Create a new snapshot"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        380,
+        240
+      ],
+      "parameters": {
+        "width": 769.2098244001793,
+        "height": 415.52346358766624,
+        "content": "## Contabo Backups Workflow\nThis workflow will automatically backup (snapshot) your VPS's hosted on Contabo every day at midnight.\n\n### Setup\nOpen **Credential** and update the values ​​below\n\n- **CLIENT_ID**\n- **CLIENT_SECRET**\n- **API_USER**\n- **API_PASSWORD**\n\nYou will find this information in the [Customer Control Panel.](https://my.contabo.com/api/details)\n\nWorkflow created by [Marcos Antonio](https://www.linkedin.com/in/compromitto/)\n[Linkedin](https://www.linkedin.com/in/compromitto/)\n[GitHub](https://github.com/dubcom) 🇧🇷"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Formatted Date",
+      "type": "n8n-nodes-base.dateTime",
+      "position": [
+        1020,
+        780
+      ],
+      "parameters": {
+        "date": "={{ $json.currentDate }}",
+        "format": "custom",
+        "options": {},
+        "operation": "formatDate",
+        "customFormat": "dd-MM-yyyy"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Whether snapshot there is no snapshot",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        3220,
+        820
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "array",
+                "operation": "empty",
+                "singleValue": true
+              },
+              "leftValue": "={{ $('List snapshots').item.json['data'] }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "set snapshot attributes",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        4020,
+        660
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "instanceId",
+              "type": "string",
+              "value": "={{ $json.instanceId }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "displayName",
+              "type": "string",
+              "value": "={{ $json.displayName }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "UUID": {
+      "main": [
+        [
+          {
+            "node": "TRACE ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Whether snapshot there is no snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "UUID1": {
+      "main": [
+        [
+          {
+            "node": "List snapshots",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "UUID2": {
+      "main": [
+        [
+          {
+            "node": "Create a new snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "UUID3": {
+      "main": [
+        [
+          {
+            "node": "Delete existing snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "UUID4": {
+      "main": [
+        [
+          {
+            "node": "Create a new snapshot1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "TRACE ID": {
+      "main": [
+        [
+          {
+            "node": "List instances",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "UUID1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Credential": {
+      "main": [
+        [
+          {
+            "node": "Authorization",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Authorization": {
+      "main": [
+        [
+          {
+            "node": "UUID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Formatted Date": {
+      "main": [
+        [
+          {
+            "node": "Credential",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List instances": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List snapshots": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get Date & Time": {
+      "main": [
+        [
+          {
+            "node": "Formatted Date",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "get Date & Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set snapshot attributes": {
+      "main": [
+        [
+          {
+            "node": "UUID3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "set snapshot attributes": {
+      "main": [
+        [
+          {
+            "node": "UUID2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete existing snapshot": {
+      "main": [
+        [
+          {
+            "node": "UUID4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "get Date & Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Whether snapshot there is no snapshot": {
+      "main": [
+        [
+          {
+            "node": "set snapshot attributes",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set snapshot attributes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

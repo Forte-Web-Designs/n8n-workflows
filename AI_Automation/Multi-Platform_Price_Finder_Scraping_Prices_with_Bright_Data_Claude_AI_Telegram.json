@@ -1,0 +1,3902 @@
+{
+  "id": "jEzXWXBlK6er9cmO",
+  "meta": {
+    "instanceId": "bc8ca75c203589705ae2e446cad7181d6f2a7cc1766f958ef9f34810e53b8cb2",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Multi-Platform Price Finder: Scraping Prices with Bright Data & Telegram",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "On form submission",
+      "type": "n8n-nodes-base.formTrigger",
+      "position": [
+        -2176,
+        1568
+      ],
+      "webhookId": "35f008d4-f628-4582-aa8d-97b87943a7d8",
+      "parameters": {
+        "options": {},
+        "formTitle": "Keywords",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "SearchHere"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        1264,
+        928
+      ],
+      "parameters": {
+        "columns": {
+          "value": {
+            "URL": "={{ $json.url }}",
+            "Title": "={{ $json.title }}",
+            "price": "={{ $json.price }}"
+          },
+          "schema": [
+            {
+              "id": "URL",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "URL",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Title",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "Title",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "price",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "price",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {},
+        "operation": "append",
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=0",
+          "cachedResultName": "Sheet1"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk",
+          "cachedResultName": "eBay Feedback Monitor & Auto-Responder"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GOOGLE_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets-demo@example.com"
+        }
+      },
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extracting Data from snapshort",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        464,
+        944
+      ],
+      "parameters": {
+        "url": "=https://api.brightdata.com/datasets/v3/snapshot/{{ $json.snapshot_id }}",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "format",
+              "value": "json"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer BRIGHT_DATA_API_KEY"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        2640,
+        1712
+      ],
+      "parameters": {
+        "text": "=Using the product details below — title, price, and URL — write a short and engaging promotional message. The message should make it sound like a great deal and encourage the user to click the link. Keep the tone exciting and a little urgent, but not overhyped.\n\nProduct details:\n- Title: {{ $json.title }}\n- Price: ${{ $json.price }}\n- URL: {{ $json.url }}\n\nThe message should be 1-2 sentences long and sound natural. End with \"Check it out:\" followed by the URL.\n",
+        "options": {},
+        "promptType": "define"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Anthropic Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "position": [
+        2688,
+        1904
+      ],
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-4-20250514",
+          "cachedResultName": "Claude 4 Sonnet"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "anthropicApi": {
+          "id": "ipIAoB1BlqWHYhi2",
+          "name": "Anthropic account 5"
+        }
+      },
+      "typeVersion": 1.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        3488,
+        1712
+      ],
+      "webhookId": "d7190374-fdad-4ccd-ab58-77794a247fb1",
+      "parameters": {
+        "text": "={{ $json.body }}",
+        "chatId": "telegramChatId",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "XooOmRiZf5caiIzY",
+          "name": "demo@example.com"
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Clean AI Output",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        3104,
+        1712
+      ],
+      "parameters": {
+        "jsCode": "const raw = $json.output || '';\n\nconst cleaned = raw\n  .replace(/\\*\\*/g, '')           // Remove bold (**)\n  .replace(/\\\\n/g, '<br>')        // Convert \\n to <br>\n  .replace(/</g, '<')          // Escape <\n  .replace(/>/g, '>');         // Escape >\n\nreturn [\n  {\n    json: {\n      body: cleaned\n    }\n  }\n];\n"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -496,
+        688
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "ready"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If1",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -576,
+        992
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "ready"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Code1",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        2352,
+        1712
+      ],
+      "parameters": {
+        "jsCode": "// Flexible Lowest Price Product Finder with Debugging\ntry {\n  // STEP 1: Basic validation\n  if (!items || !Array.isArray(items) || items.length === 0) {\n    return [{\n      json: {\n        title: \"No Input Data\",\n        price: 0,\n        url: \"\",\n        message: \"❌ No items array provided or items is empty\",\n        debug_info: `Items type: ${typeof items}, Length: ${items ? items.length : 'N/A'}`\n      }\n    }];\n  }\n\n  // STEP 2: Debug - let's see what data structure we're getting\n  console.log(\"Total items received:\", items.length);\n  console.log(\"First item structure:\", JSON.stringify(items[0], null, 2));\n\n  // STEP 3: Try multiple ways to extract products\n  const products = [];\n  \n  for (let i = 0; i < items.length; i++) {\n    const item = items[i];\n    let productData = null;\n    \n    // Method 1: Check if item.json exists\n    if (item && item.json) {\n      productData = item.json;\n    }\n    // Method 2: Check if item itself is the product\n    else if (item) {\n      productData = item;\n    }\n    \n    if (productData) {\n      // Try different field name variations\n      const title = productData.title || productData.Title || productData.name || productData.Name || productData.product_name || \"\";\n      const url = productData.url || productData.URL || productData.link || productData.Link || \"\";\n      \n      // Try different price field variations\n      let price = productData.price || productData.Price || productData.cost || productData.Cost || productData.amount || 0;\n      \n      // Clean and convert price\n      if (typeof price === 'string') {\n        // Remove currency symbols and convert to number\n        price = parseFloat(price.replace(/[₹$,\\s]/g, '')) || 0;\n      }\n      \n      // Check if we have valid data\n      if (title && url && price > 0) {\n        products.push({\n          title: title.toString().trim(),\n          price: parseFloat(price),\n          url: url.toString().trim(),\n          original_index: i\n        });\n      }\n    }\n  }\n\n  // STEP 4: If no products found, return debug information\n  if (products.length === 0) {\n    // Let's create debug info about what we found\n    const debugInfo = items.slice(0, 3).map((item, index) => {\n      if (item && item.json) {\n        return `Item ${index}: ${JSON.stringify(Object.keys(item.json))}`;\n      } else if (item) {\n        return `Item ${index}: ${JSON.stringify(Object.keys(item))}`;\n      }\n      return `Item ${index}: null/undefined`;\n    }).join(', ');\n\n    return [{\n      json: {\n        title: \"No Valid Products Found\",\n        price: 0,\n        url: \"\",\n        message: `❌ Could not find products with title, price, and URL\\n\\n🔍 Debug Info:\\n- Total items: ${items.length}\\n- Sample structures: ${debugInfo}\\n\\n💡 Make sure your data has 'title', 'price', and 'url' fields`,\n        debug_items_count: items.length,\n        debug_sample_keys: debugInfo\n      }\n    }];\n  }\n\n  // STEP 5: Find the cheapest product\n  let cheapestProduct = products[0];\n  \n  for (let i = 1; i < products.length; i++) {\n    if (products[i].price < cheapestProduct.price) {\n      cheapestProduct = products[i];\n    }\n  }\n\n  // STEP 6: Return the result\n  return [{\n    json: {\n      title: cheapestProduct.title,\n      price: cheapestProduct.price,\n      url: cheapestProduct.url,\n      message: `🏆 Lowest Price Product!\\n\\n🛍️ ${cheapestProduct.title}\\n💰 ₹${cheapestProduct.price}\\n🔗 ${cheapestProduct.url}\\n\\n📊 Found from ${products.length} valid products`\n    }\n  }];\n\n} catch (error) {\n  return [{\n    json: {\n      title: \"Error Occurred\",\n      price: 0,\n      url: \"\",\n      message: `❌ Error: ${error.message}\\n\\n🔧 Stack: ${error.stack}`,\n      error_type: error.name\n    }\n  }];\n}"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Google Sheets1",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        1264,
+        624
+      ],
+      "parameters": {
+        "columns": {
+          "value": {
+            "URL": "={{ $json.url }}",
+            "Title": "={{ $json.title }}",
+            "price": "={{ $json.initial_price }}"
+          },
+          "schema": [
+            {
+              "id": "URL",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "URL",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Title",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "Title",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "price",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "price",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {},
+        "operation": "append",
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=0",
+          "cachedResultName": "Sheet1"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk",
+          "cachedResultName": "eBay Feedback Monitor & Auto-Responder"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GOOGLE_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets-demo@example.com"
+        }
+      },
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        1968,
+        1600
+      ],
+      "parameters": {
+        "numberInputs": 8
+      },
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter1",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        720,
+        640
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              },
+              "leftValue": "={{ $json.title.toLowerCase().replace(/[^\\w\\s]/g, '').replace(/\\s+/g, ' ').trim() }}",
+              "rightValue": "={{ $('On form submission').item.json.SearchHere.toLowerCase().replace(/[^\\w\\s]/g, '').replace(/\\s+/g, ' ').trim() }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If3",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -480,
+        1248
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "ready"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Google Sheets2",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        1248,
+        1184
+      ],
+      "parameters": {
+        "columns": {
+          "value": {
+            "URL": "={{ $json.url }}",
+            "Title": "={{ $json.title }}",
+            "price": "={{ $json.price }}"
+          },
+          "schema": [
+            {
+              "id": "URL",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "URL",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Title",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "Title",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "price",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "price",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {},
+        "operation": "appendOrUpdate",
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=0",
+          "cachedResultName": "Sheet1"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk",
+          "cachedResultName": "eBay Feedback Monitor & Auto-Responder"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GOOGLE_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets-demo@example.com"
+        }
+      },
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If4",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -480,
+        1504
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "ready"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Google Sheets3",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        1232,
+        1440
+      ],
+      "parameters": {
+        "columns": {
+          "value": {
+            "URL": "={{ $json.url }}",
+            "Title": "={{ $json.title }}",
+            "price": "={{ $json.price }}"
+          },
+          "schema": [
+            {
+              "id": "URL",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "URL",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Title",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "Title",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "price",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "price",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {},
+        "operation": "append",
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=0",
+          "cachedResultName": "Sheet1"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk",
+          "cachedResultName": "eBay Feedback Monitor & Auto-Responder"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GOOGLE_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets-demo@example.com"
+        }
+      },
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If5",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -464,
+        1792
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "ready"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Google Sheets4",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        1200,
+        1728
+      ],
+      "parameters": {
+        "columns": {
+          "value": {
+            "URL": "={{ $json.url }}",
+            "Title": "={{ $json.title }}",
+            "price": "={{ $json.price }}"
+          },
+          "schema": [
+            {
+              "id": "URL",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "URL",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Title",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "Title",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "price",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "price",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {},
+        "operation": "append",
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=0",
+          "cachedResultName": "Sheet1"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk",
+          "cachedResultName": "eBay Feedback Monitor & Auto-Responder"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GOOGLE_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets-demo@example.com"
+        }
+      },
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If6",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -464,
+        2064
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "ready"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Google Sheets5",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        1232,
+        2000
+      ],
+      "parameters": {
+        "columns": {
+          "value": {
+            "URL": "={{ $json.url }}",
+            "Title": "={{ $json.title }}",
+            "price": "={{ $json.price }}"
+          },
+          "schema": [
+            {
+              "id": "URL",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "URL",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Title",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "Title",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "price",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "price",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {},
+        "operation": "append",
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=0",
+          "cachedResultName": "Sheet1"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk",
+          "cachedResultName": "eBay Feedback Monitor & Auto-Responder"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GOOGLE_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets-demo@example.com"
+        }
+      },
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "HTTP Request14",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -896,
+        2384
+      ],
+      "parameters": {
+        "url": "=https://api.brightdata.com/datasets/v3/progress/{{ $json.snapshot_id }}",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "format",
+              "value": "json"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer BRIGHT_DATA_API_KEY"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If7",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -448,
+        2384
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "ready"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "HTTP Request15",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        400,
+        2352
+      ],
+      "parameters": {
+        "url": "=https://api.brightdata.com/datasets/v3/snapshot/{{ $json.snapshot_id }}",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "format",
+              "value": "json"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer BRIGHT_DATA_API_KEY"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Google Sheets6",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        1232,
+        2320
+      ],
+      "parameters": {
+        "columns": {
+          "value": {
+            "URL": "={{ $json.url }}",
+            "Title": "={{ $json.title }}",
+            "price": "={{ $json.price }}"
+          },
+          "schema": [
+            {
+              "id": "URL",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "URL",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Title",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "Title",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "price",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "price",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {},
+        "operation": "append",
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=0",
+          "cachedResultName": "Sheet1"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk",
+          "cachedResultName": "eBay Feedback Monitor & Auto-Responder"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GOOGLE_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets-demo@example.com"
+        }
+      },
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "HTTP Request16",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -928,
+        2720
+      ],
+      "parameters": {
+        "url": "=https://api.brightdata.com/datasets/v3/progress/{{ $json.snapshot_id }}",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "format",
+              "value": "json"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer BRIGHT_DATA_API_KEY"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If8",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -416,
+        2720
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "ready"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "HTTP Request17",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        400,
+        2688
+      ],
+      "parameters": {
+        "url": "=https://api.brightdata.com/datasets/v3/snapshot/{{ $json.snapshot_id }}",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "format",
+              "value": "json"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer BRIGHT_DATA_API_KEY"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Google Sheets7",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        1248,
+        2672
+      ],
+      "parameters": {
+        "columns": {
+          "value": {
+            "URL": "={{ $json.url }}",
+            "Title": "={{ $json.title }}",
+            "price": "={{ $json.price }}"
+          },
+          "schema": [
+            {
+              "id": "URL",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "URL",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Title",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "Title",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "price",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "price",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {},
+        "operation": "append",
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=0",
+          "cachedResultName": "Sheet1"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk",
+          "cachedResultName": "eBay Feedback Monitor & Auto-Responder"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GOOGLE_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets-demo@example.com"
+        }
+      },
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "lowes",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -1168,
+        2720
+      ],
+      "parameters": {
+        "url": "https://api.brightdata.com/datasets/v3/trigger",
+        "method": "POST",
+        "options": {},
+        "jsonBody": "{\n  \"input\": [\n   \n    {\n      \"keywords\": \"{{ $json.SearchHere }}\"\n    }\n  ],\n  \"custom_output_fields\": [\n    \"url\",\n    \"domain\",\n    \"marketplace_pn\",\n    \"sku\",\n    \"other_pn\",\n    \"model_number\",\n    \"gtin_ean_pn\",\n    \"product_name\",\n    \"brand\",\n    \"description\",\n    \"date_first_available\",\n    \"badges\",\n    \"initial_price\",\n    \"final_price\",\n    \"discount\",\n    \"currency\",\n    \"delivery_offers\",\n    \"in_stock\",\n    \"availability\",\n    \"delivery\",\n    \"seller_name\",\n    \"seller_id\",\n    \"seller_url\",\n    \"root_category\",\n    \"breadcrumbs \",\n    \"main_image\",\n    \"image_urls\",\n    \"videos\",\n    \"rating\",\n    \"reviews_count\",\n    \"top_reviews\",\n    \"color\",\n    \"other_attribute\",\n    \"features\",\n    \"dimensions\",\n    \"weight\",\n    \"category_tree\",\n    \"variations\",\n    \"related_searches\",\n    \"Specifications\",\n    \"customers_also_viewed\",\n    \"better_together\",\n    \"available_to_delivery\",\n    \"location\",\n    \"store_name\",\n    \"timestamp\",\n    \"input\",\n    \"discovery_input\",\n    \"error\",\n    \"error_code\",\n    \"warning\",\n    \"warning_code\"\n  ]\n}",
+        "sendBody": true,
+        "sendQuery": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "dataset_id",
+              "value": "gd_lnvl79pfftqh18u2o"
+            },
+            {
+              "name": "include_errors",
+              "value": "true"
+            },
+            {
+              "name": "type",
+              "value": "discover_new"
+            },
+            {
+              "name": "discover_by",
+              "value": "keywords"
+            },
+            {
+              "name": "limit_per_input",
+              "value": "4"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer BRIGHT_DATA_API_KEY"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "wayfair",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -1168,
+        2384
+      ],
+      "parameters": {
+        "url": "https://api.brightdata.com/datasets/v3/trigger",
+        "method": "POST",
+        "options": {},
+        "jsonBody": "{\n  \"input\": [\n    {\n      \"keywords\": \"{{ $json.SearchHere }}\"\n    }\n  ],\n  \"custom_output_fields\": [\n    \"url\",\n    \"product_id\",\n    \"title\",\n    \"rating\",\n    \"reviews_count\",\n    \"initial_price\",\n    \"discount\",\n    \"final_price\",\n    \"currency\",\n    \"shipping\",\n    \"breadcrumbs\",\n    \"product_specifications\",\n    \"images\",\n    \"seller_offer\",\n    \"product_details\",\n    \"variations\",\n    \"description\",\n    \"features\",\n    \"features_detailes\",\n    \"assembly\",\n    \"warranty\",\n    \"most_relevant_reviews\",\n    \"piid\",\n    \"manufacturer_name\",\n    \"at_a_glance\",\n    \"other_dimensions\",\n    \"other_dimensions_array\",\n    \"brand\",\n    \"description_full\",\n    \"description_short\",\n    \"extras\",\n    \"primary_image\",\n    \"is_price_discounted\",\n    \"is_out_of_stock\",\n    \"timestamp\",\n    \"input\",\n    \"discovery_input\",\n    \"error\",\n    \"error_code\",\n    \"warning\",\n    \"warning_code\"\n  ]\n}",
+        "sendBody": true,
+        "sendQuery": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "dataset_id",
+              "value": "gd_ltr9ne3p24zrhrbu28"
+            },
+            {
+              "name": "include_errors",
+              "value": "true"
+            },
+            {
+              "name": "type",
+              "value": "discover_new"
+            },
+            {
+              "name": "discover_by",
+              "value": "keywords"
+            },
+            {
+              "name": "limit_per_input",
+              "value": "4"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer BRIGHT_DATA_API_KEY"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If9",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        960,
+        640
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              },
+              "leftValue": "={{ $items.length }}",
+              "rightValue": 0
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If10",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        944,
+        944
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              },
+              "leftValue": "={{ $items.length }}",
+              "rightValue": 0
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If11",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        928,
+        1200
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              },
+              "leftValue": "={{ $items.length }}",
+              "rightValue": 0
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If12",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        912,
+        1472
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              },
+              "leftValue": "={{ $items.length }}",
+              "rightValue": 0
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If13",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        880,
+        1744
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              },
+              "leftValue": "={{ $items.length }}",
+              "rightValue": 0
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If14",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        912,
+        2032
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              },
+              "leftValue": "={{ $items.length }}",
+              "rightValue": 0
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If15",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        944,
+        2688
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              },
+              "leftValue": "={{ $items.length }}",
+              "rightValue": 0
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If16",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        928,
+        2352
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              },
+              "leftValue": "={{ $items.length }}",
+              "rightValue": 0
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If18",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        80,
+        1488
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "notEquals"
+              },
+              "leftValue": "={{ $json.records }}",
+              "rightValue": 0
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If19",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        80,
+        1760
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "notEquals"
+              },
+              "leftValue": "={{ $json.records }}",
+              "rightValue": 0
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If20",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        80,
+        2048
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "notEquals"
+              },
+              "leftValue": "={{ $json.records }}",
+              "rightValue": 0
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If21",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        80,
+        2368
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "notEquals"
+              },
+              "leftValue": "={{ $json.records }}",
+              "rightValue": 0
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If22",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        80,
+        2704
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "notEquals"
+              },
+              "leftValue": "={{ $json.records }}",
+              "rightValue": 0
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If24",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        80,
+        1232
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "notEquals"
+              },
+              "leftValue": "={{ $json.records }}",
+              "rightValue": 0
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If25",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        80,
+        960
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "notEquals"
+              },
+              "leftValue": "={{ $json.records }}",
+              "rightValue": 0
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If26",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        80,
+        672
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "notEquals"
+              },
+              "leftValue": "={{ $json.records }}",
+              "rightValue": 0
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter8",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        720,
+        944
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              },
+              "leftValue": "={{ $json.title.toLowerCase().replace(/[^\\w\\s]/g, '').replace(/\\s+/g, ' ').trim() }}",
+              "rightValue": "={{ $('On form submission').item.json.SearchHere.toLowerCase().replace(/[^\\w\\s]/g, '').replace(/\\s+/g, ' ').trim() }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        704,
+        1200
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              },
+              "leftValue": "={{ $json.title.toLowerCase().replace(/[^\\w\\s]/g, '').replace(/\\s+/g, ' ').trim() }}",
+              "rightValue": "={{ $('On form submission').item.json.SearchHere.toLowerCase().replace(/[^\\w\\s]/g, '').replace(/\\s+/g, ' ').trim() }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter2",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        688,
+        1472
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              },
+              "leftValue": "={{ $json.title.toLowerCase().replace(/[^\\w\\s]/g, '').replace(/\\s+/g, ' ').trim() }}",
+              "rightValue": "={{ $('On form submission').item.json.SearchHere.toLowerCase().replace(/[^\\w\\s]/g, '').replace(/\\s+/g, ' ').trim() }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter3",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        672,
+        1744
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              },
+              "leftValue": "={{ $json.title.toLowerCase().replace(/[^\\w\\s]/g, '').replace(/\\s+/g, ' ').trim() }}",
+              "rightValue": "={{ $('On form submission').item.json.SearchHere.toLowerCase().replace(/[^\\w\\s]/g, '').replace(/\\s+/g, ' ').trim() }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter4",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        672,
+        2032
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              },
+              "leftValue": "={{ $json.title.toLowerCase().replace(/[^\\w\\s]/g, '').replace(/\\s+/g, ' ').trim() }}",
+              "rightValue": "={{ $('On form submission').item.json.SearchHere.toLowerCase().replace(/[^\\w\\s]/g, '').replace(/\\s+/g, ' ').trim() }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter5",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        688,
+        2352
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              },
+              "leftValue": "={{ $json.title.toLowerCase().replace(/[^\\w\\s]/g, '').replace(/\\s+/g, ' ').trim() }}",
+              "rightValue": "={{ $('On form submission').item.json.SearchHere.toLowerCase().replace(/[^\\w\\s]/g, '').replace(/\\s+/g, ' ').trim() }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter6",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        688,
+        2688
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              },
+              "leftValue": "={{ $json.title.toLowerCase().replace(/[^\\w\\s]/g, '').replace(/\\s+/g, ' ').trim() }}",
+              "rightValue": "={{ $('On form submission').item.json.SearchHere.toLowerCase().replace(/[^\\w\\s]/g, '').replace(/\\s+/g, ' ').trim() }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        -176,
+        720
+      ],
+      "webhookId": "9fb830b0-40a1-4039-9c79-5e673c0d1fed",
+      "parameters": {
+        "unit": "minutes",
+        "amount": 1
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait1",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        -208,
+        1024
+      ],
+      "webhookId": "79839ed0-2898-46ea-b1d0-ee5283a6624d",
+      "parameters": {
+        "unit": "minutes",
+        "amount": 1
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait2",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        -160,
+        1312
+      ],
+      "webhookId": "aac4a517-3244-4bfb-aea1-a21a78f01f00",
+      "parameters": {
+        "unit": "minutes",
+        "amount": 1
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait3",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        -160,
+        1568
+      ],
+      "webhookId": "11a960bf-9d43-4cf6-b34f-28c37ffba846",
+      "parameters": {
+        "unit": "minutes",
+        "amount": 1
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait4",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        -160,
+        1840
+      ],
+      "webhookId": "df97a2aa-973b-45fd-a1a0-ae1870b66afe",
+      "parameters": {
+        "unit": "minutes",
+        "amount": 1
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait5",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        -144,
+        2144
+      ],
+      "webhookId": "81acb770-e4bc-40a6-a587-177905a95c78",
+      "parameters": {
+        "unit": "minutes",
+        "amount": 1
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait6",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        -144,
+        2448
+      ],
+      "webhookId": "db583ab5-6458-444e-80a7-c20102cd973f",
+      "parameters": {
+        "unit": "minutes",
+        "amount": 1
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait7",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        -144,
+        2784
+      ],
+      "webhookId": "a8afc44a-06c5-46b5-b640-3df19f77211f",
+      "parameters": {
+        "unit": "minutes",
+        "amount": 1
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1280,
+        320
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 2940,
+        "height": 2740,
+        "content": "🔎 Multi-Platform Product Price Scraper (Amazon, eBay, Etsy, Target, BestBuy, Home Depot)\n\nIn this section, the workflow performs keyword-based product scraping across multiple e-commerce platforms using Bright Data. Each row follows the same structure:\n\nTrigger Bright Data scrape via API\n\nCheck progress until snapshot is ready\n\nRetrieve structured product data\n\nUpdate Google Sheet with URL, Title & Price\n\n⚙️ Platforms handled: Amazon, eBay, Etsy, Target, BestBuy, Home Depot"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1872,
+        1520
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 320,
+        "height": 460,
+        "content": "Combines all results from different platforms into one stream for further processing."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2272,
+        1520
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 260,
+        "height": 460,
+        "content": "Scans all merged product data and identifies the product with the lowest price. Returns title, price, and URL with a formatted message.\n\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2560,
+        1520
+      ],
+      "parameters": {
+        "color": 6,
+        "width": 420,
+        "height": 500,
+        "content": "Uses Anthropic Chat Model to write a short promotional message based on the lowest price product. Keeps the tone exciting and urgent."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3024,
+        1520
+      ],
+      "parameters": {
+        "color": 2,
+        "width": 320,
+        "height": 500,
+        "content": "Cleans Claude’s response: removes formatting like **bold**, fixes < >, and adds HTML line breaks."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3408,
+        1520
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 300,
+        "height": 480,
+        "content": "Sends the promotional message (lowest price product) to your Telegram channel or contact."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Triggers Bright Data scraping for Amazon using keyword",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -1168,
+        688
+      ],
+      "parameters": {
+        "url": "https://api.brightdata.com/datasets/v3/trigger",
+        "method": "POST",
+        "options": {},
+        "jsonBody": "={\n  \"input\": [\n    {\n      \"keyword\": \"{{ $json.SearchHere }}\"\n    }\n  ],\n  \"custom_output_fields\": [\n    \"title\",\n    \"seller_name\",\n    \"brand\",\n    \"description\",\n    \"initial_price\",\n    \"currency\",\n    \"availability\",\n    \"reviews_count\",\n    \"categories\",\n    \"parent_asin\",\n    \"asin\",\n    \"buybox_seller\",\n    \"number_of_sellers\",\n    \"root_bs_rank\",\n    \n    \"answered_questions\",\n    \"domain\",\n    \"images_count\",\n    \"url\",\n    \"video_count\",\n    \"image_url\",\n    \"item_weight\",\n    \"rating\",\n    \"product_dimensions\",\n    \"seller_id\",\n    \n    \"date_first_available\",\n    \"discount\",\n    \"model_number\",\n    \"manufacturer\",\n    \"department\",\n    \"plus_content\",\n  \n    \"video\",\n    \"top_review\",\n    \"final_price_high\",\n    \"final_price\",\n    \"variations\",\n    \"delivery\",\n    \"features\",\n    \"format\",\n    \"buybox_prices\",\n    \"input_asin\",\n    \"ingredients\",\n    \"origin_url\",\n    \"bought_past_month\",\n    \"is_available\",\n    \"root_bs_category\",\n    \"bs_category\",\n    \"bs_rank\",\n    \"badge\",\n    \"subcategory_rank\",\n    \"amazon_choice\",\n    \"images\",\n    \"product_details\",\n    \"prices_breakdown\",\n    \"country_of_origin\",\n    \"from_the_brand\",\n    \"product_description\",\n    \"seller_url\",\n    \"customer_says\",\n    \"sustainability_features\",\n    \"climate_pledge_friendly\",\n    \"videos\",\n    \"other_sellers_prices\",\n    \"downloadable_videos\",\n    \"editorial_reviews\",\n    \"about_the_author\",\n    \"zipcode\",\n    \"sponsered\",\n    \"store_url\",\n    \"ships_from\",\n    \"customers_say\",\n    \"max_quantity_available\"\n  ]\n}",
+        "sendBody": true,
+        "sendQuery": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "dataset_id",
+              "value": "gd_l7q7dkf244hwjntr0"
+            },
+            {
+              "name": "include_errors",
+              "value": "true"
+            },
+            {
+              "name": "type",
+              "value": "discover_new"
+            },
+            {
+              "name": "discover_by",
+              "value": "keyword"
+            },
+            {
+              "name": "limit_per_input",
+              "value": "4"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer BRIGHT_DATA_API_KEY"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Checks scrape status for Amazon (status: ready)",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -896,
+        688
+      ],
+      "parameters": {
+        "url": "=https://api.brightdata.com/datasets/v3/progress/{{ $json.snapshot_id }}",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "format",
+              "value": "json"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer BRIGHT_DATA_API_KEY"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Fetches final scraped data from Amazon snapshot",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        480,
+        640
+      ],
+      "parameters": {
+        "url": "=https://api.brightdata.com/datasets/v3/snapshot/{{ $json.snapshot_id }}",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "format",
+              "value": "json"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer BRIGHT_DATA_API_KEY"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Triggers Bright Data scraping for eBay",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -1168,
+        992
+      ],
+      "parameters": {
+        "url": "https://api.brightdata.com/datasets/v3/trigger",
+        "method": "POST",
+        "options": {},
+        "jsonBody": "={\n  \"input\": [\n    {\n      \"keywords\": \"{{ $json.SearchHere }}\"\n    }\n  ],\n  \"custom_output_fields\": [\n    \"url\",\n    \"product_id\",\n    \"title\",\n    \"seller_name\",\n    \"seller_rating\",\n    \"seller_reviews\",\n    \"breadcrumbs\",\n    \"root_category\",\n    \"images\",\n    \"price\",\n    \"currency\",\n    \"condition\",\n    \"available_count\",\n    \"sold_count\",\n    \"item_location\",\n    \"ships_to\",\n    \"excludes_shipping\",\n    \"shipping\",\n    \"service_shipping\",\n    \"return_policy\",\n    \"payment_details\",\n    \"related_items\",\n    \"product_specifications\",\n    \"seller_total_reviews\",\n    \"item_reviews\",\n    \"seller_ratings\",\n    \"popular_categories\",\n    \"product_ratings\",\n    \"amount_of_stars\",\n    \"what_customers_said\",\n    \"reviews_count\",\n    \"most_relevant_reviews\",\n    \"you_may_also_like\",\n    \"related_sponsored_items\",\n    \"tags\",\n    \"description_from_the_seller\",\n    \"description_from_the_seller_parsed\",\n    \"compatibility\",\n    \"timestamp\",\n    \"input\",\n    \"discovery_input\",\n    \"error\",\n    \"error_code\"\n  ]\n}",
+        "sendBody": true,
+        "sendQuery": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "dataset_id",
+              "value": "gd_ltr9mjt81n0zzdk1fb"
+            },
+            {
+              "name": "include_errors",
+              "value": "true"
+            },
+            {
+              "name": "type",
+              "value": "discover_new"
+            },
+            {
+              "name": "discover_by",
+              "value": "keywords"
+            },
+            {
+              "name": "limit_per_input",
+              "value": "4"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer BRIGHT_DATA_API_KEY"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Checks scrape status for eBay",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -896,
+        992
+      ],
+      "parameters": {
+        "url": "=https://api.brightdata.com/datasets/v3/progress/{{ $json.snapshot_id }}",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "format",
+              "value": "json"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer BRIGHT_DATA_API_KEY"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Triggers Bright Data scraping for Etsy",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -1168,
+        1248
+      ],
+      "parameters": {
+        "url": "https://api.brightdata.com/datasets/v3/trigger",
+        "method": "POST",
+        "options": {},
+        "jsonBody": "{\n  \"input\": [\n    {\n      \"keywords\": \"{{$json.SearchHere }}\"\n    }\n   \n  ],\n  \"custom_output_fields\": [\n    \"url\",\n    \"product_id\",\n    \"listing_inventory_id\",\n    \"title\",\n    \"rating\",\n    \"reviews_count_shop\",\n    \"reviews_count_item\",\n    \"initial_price\",\n    \"discount_percentage\",\n    \"final_price\",\n    \"currency\",\n    \"images\",\n    \"breadcrumbs\",\n    \"root_category\",\n    \"seller_name\",\n    \"seller_shop_name\",\n    \"seller_response\",\n    \"item_details\",\n    \"shipping_return_policies\",\n    \"product_specifications\",\n    \"related_searches\",\n    \"faqs\",\n    \"category_tree\",\n    \"top_reviews\",\n    \"photos_from_reviews\",\n    \"liisted_date\",\n    \"seller_shop_url\",\n    \"variation\",\n    \"variations\",\n    \n   \n    \"highlights\",\n    \"item_details_html\",\n    \"highlights_lines\",\n    \n    \"timestamp\",\n    \"input\",\n    \"discovery_input\",\n    \"error\",\n    \"error_code\",\n    \"warning\",\n    \"warning_code\"\n  ]\n}",
+        "sendBody": true,
+        "sendQuery": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "dataset_id",
+              "value": "gd_ltppk0jdv1jqz25mz"
+            },
+            {
+              "name": "include_errors",
+              "value": "true"
+            },
+            {
+              "name": "type",
+              "value": "discover_new"
+            },
+            {
+              "name": "discover_by",
+              "value": "keywords"
+            },
+            {
+              "name": "limit_per_input",
+              "value": "4"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer BRIGHT_DATA_API_KEY"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Checks scrape status for Etsy",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -896,
+        1248
+      ],
+      "parameters": {
+        "url": "=https://api.brightdata.com/datasets/v3/progress/{{ $json.snapshot_id }}",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "format",
+              "value": "json"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer BRIGHT_DATA_API_KEY"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Fetches final scraped data from Etsy snapshot",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        448,
+        1200
+      ],
+      "parameters": {
+        "url": "=https://api.brightdata.com/datasets/v3/snapshot/{{ $json.snapshot_id }}",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "format",
+              "value": "json"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer BRIGHT_DATA_API_KEY"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Triggers Bright Data scraping for BestBuy",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -1168,
+        1504
+      ],
+      "parameters": {
+        "url": "https://api.brightdata.com/datasets/v3/trigger",
+        "method": "POST",
+        "options": {},
+        "jsonBody": "{\n  \"input\": [\n    {\n      \"keywords\": \"{{ $json.SearchHere }}\"\n    }\n  ],\n  \"custom_output_fields\": [\n    \"url\",\n    \"product_id\",\n    \"title\",\n    \"images\",\n    \"final_price\",\n    \"currency\",\n    \"discount\",\n    \"initial_price\",\n    \"offer_price\",\n    \"root_category\",\n    \"breadcrumbs\",\n    \"release_date\",\n    \"esrb_rating\",\n    \"rating\",\n    \"reviews_count\",\n    \"questions_count\",\n    \"hot_offer\",\n    \"open_box\",\n    \"availability\",\n    \"you_maight_also_need\",\n    \"variations\",\n    \"highlights\",\n    \"product_description\",\n    \"features_summary\",\n    \"features\",\n    \"whats_included\",\n    \"q_a\",\n    \"product_specifications\",\n    \"amount_of_stars\",\n    \"customer_images\",\n    \"customers_ultimately_bought\",\n    \"deals_on_realated_items\",\n    \"frequently_bought_with\",\n    \"recommend_percentage\",\n    \"model\",\n    \"sku\",\n    \"upc\",\n    \"timestamp\",\n    \"input\",\n    \"discovery_input\",\n    \"error\",\n    \"error_code\",\n    \"warning\",\n    \"warning_code\"\n  ]\n}",
+        "sendBody": true,
+        "sendQuery": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "dataset_id",
+              "value": "gd_ltre1jqe1jfr7cccf"
+            },
+            {
+              "name": "include_errors",
+              "value": "true"
+            },
+            {
+              "name": "type",
+              "value": "discover_new"
+            },
+            {
+              "name": "discover_by",
+              "value": "keywords"
+            },
+            {
+              "name": "limit_per_input",
+              "value": "4"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer BRIGHT_DATA_API_KEY"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Checks scrape status for BestBuy",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -896,
+        1504
+      ],
+      "parameters": {
+        "url": "=https://api.brightdata.com/datasets/v3/progress/{{ $json.snapshot_id }}",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "format",
+              "value": "json"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer BRIGHT_DATA_API_KEY"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Fetches final scraped data from BestBuy snapshot",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        432,
+        1472
+      ],
+      "parameters": {
+        "url": "=https://api.brightdata.com/datasets/v3/snapshot/{{ $json.snapshot_id }}",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "format",
+              "value": "json"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer BRIGHT_DATA_API_KEY"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Triggers Bright Data scraping for Target",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -1168,
+        1792
+      ],
+      "parameters": {
+        "url": "https://api.brightdata.com/datasets/v3/trigger",
+        "method": "POST",
+        "options": {},
+        "jsonBody": "{\n  \"input\": [\n    {\n      \"keywords\": \"{{ $json.SearchHere }}\"\n    }\n  ],\n  \"custom_output_fields\": [\n    \"url\",\n    \"product_id\",\n    \"title\",\n    \"product_description\",\n    \"rating\",\n    \"reviews_count\",\n    \"initial_price\",\n    \"discount\",\n    \"final_price\",\n    \"currency\",\n    \"images\",\n    \"breadcrumbs\",\n    \"seller_name\",\n    \"find_alternative\",\n    \"fit_and_sytle\",\n    \"offers\",\n    \"product_specifications\",\n    \"shipping_returns_policy\",\n    \"q&a\",\n    \"related_categories\",\n    \"amount_of_stars\",\n    \"recommendations\",\n    \"variations\",\n    \"what_customers_said\",\n    \"summary_of_reviews\",\n    \"review_images\",\n    \"reviews_related\",\n    \"upc\",\n    \"product_brand\",\n    \"item_number\",\n    \"retailer\",\n    \"price_range\",\n    \"is_available\",\n    \"availability_text\",\n    \"promotion_fulltext\",\n   \n    \n  \n    \"tcin_id\",\n    \"timestamp\",\n    \"input\",\n    \"discovery_input\",\n    \"error\",\n    \"error_code\",\n    \"warning\",\n    \"warning_code\"\n  ]\n}",
+        "sendBody": true,
+        "sendQuery": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "dataset_id",
+              "value": "gd_ltppk5mx2lp0v1k0vo"
+            },
+            {
+              "name": "include_errors",
+              "value": "true"
+            },
+            {
+              "name": "type",
+              "value": "discover_new"
+            },
+            {
+              "name": "discover_by",
+              "value": "keywords"
+            },
+            {
+              "name": "limit_per_input",
+              "value": "4"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer BRIGHT_DATA_API_KEY"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Checks scrape status for Target",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -896,
+        1792
+      ],
+      "parameters": {
+        "url": "=https://api.brightdata.com/datasets/v3/progress/{{ $json.snapshot_id }}",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "format",
+              "value": "json"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer BRIGHT_DATA_API_KEY"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Fetches final scraped data from Target snapshot",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        400,
+        1744
+      ],
+      "parameters": {
+        "url": "=https://api.brightdata.com/datasets/v3/snapshot/{{ $json.snapshot_id }}",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "format",
+              "value": "json"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer BRIGHT_DATA_API_KEY"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Triggers Bright Data scraping for Home Depot",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -1168,
+        2064
+      ],
+      "parameters": {
+        "url": "https://api.brightdata.com/datasets/v3/trigger",
+        "method": "POST",
+        "options": {},
+        "jsonBody": "{\n  \"input\": [\n    {\n      \"keyword\": \"{{ $json.SearchHere }}\"\n    }\n  ],\n  \"custom_output_fields\": [\n    \"url\",\n    \"domain\",\n    \"country_code\",\n    \"model_number\",\n    \"sku\",\n    \"product_id\",\n    \"product_name\",\n    \"manufacturer\",\n    \"final_price\",\n    \"initial_price\",\n    \"currency\",\n    \"in_stock\",\n    \"root_category\",\n    \"category\",\n    \"category_tree\",\n    \"rating\",\n    \"reviews_count\",\n    \"answered_questions_count\",\n    \"main_image\",\n    \"image_urls\",\n    \"features\",\n    \"dimensions\",\n    \"weight\",\n    \"details\",\n    \"warranty\",\n    \"related_documents\",\n    \"top_reviews\",\n    \"answered_questions\",\n    \"upc\",\n    \"upcgtin13\",\n    \"price_range\",\n    \"availability_text\",\n    \"promotion_fulltext\",\n    \"available_to_delivery\",\n    \"zipcode\",\n    \"store_name\",\n    \"timestamp\",\n    \"input\",\n    \"discovery_input\",\n    \"error\",\n    \"error_code\",\n    \"warning\",\n    \"warning_code\"\n  ]\n}",
+        "sendBody": true,
+        "sendQuery": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "dataset_id",
+              "value": "gd_lmusivh019i7g97q2n"
+            },
+            {
+              "name": "include_errors",
+              "value": "true"
+            },
+            {
+              "name": "type",
+              "value": "discover_new"
+            },
+            {
+              "name": "discover_by",
+              "value": "keyword"
+            },
+            {
+              "name": "limit_per_input",
+              "value": "4"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer BRIGHT_DATA_API_KEY"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Checks scrape status for Home Depot",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -896,
+        2064
+      ],
+      "parameters": {
+        "url": "=https://api.brightdata.com/datasets/v3/progress/{{ $json.snapshot_id }}",
+        "options": {},
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer BRIGHT_DATA_API_KEY"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Fetches final scraped data from Target snapshot1",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        400,
+        2032
+      ],
+      "parameters": {
+        "url": "=https://api.brightdata.com/datasets/v3/snapshot/{{ $json.snapshot_id }}",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "format",
+              "value": "json"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer BRIGHT_DATA_API_KEY"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "42f2cfa0-354c-4321-847b-24426aea9ac0",
+  "connections": {
+    "If": {
+      "main": [
+        [
+          {
+            "node": "If26",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "If25",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If3": {
+      "main": [
+        [
+          {
+            "node": "If24",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If4": {
+      "main": [
+        [
+          {
+            "node": "If18",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If5": {
+      "main": [
+        [
+          {
+            "node": "If19",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If6": {
+      "main": [
+        [
+          {
+            "node": "If20",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If7": {
+      "main": [
+        [
+          {
+            "node": "If21",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If8": {
+      "main": [
+        [
+          {
+            "node": "If22",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If9": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "If10": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "If11": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "If12": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "If13": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "If14": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets5",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "If15": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets7",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "If16": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets6",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "If18": {
+      "main": [
+        [
+          {
+            "node": "Fetches final scraped data from BestBuy snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "If19": {
+      "main": [
+        [
+          {
+            "node": "Fetches final scraped data from Target snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If20": {
+      "main": [
+        [
+          {
+            "node": "Fetches final scraped data from Target snapshot1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If21": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request15",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If22": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request17",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If24": {
+      "main": [
+        [
+          {
+            "node": "Fetches final scraped data from Etsy snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If25": {
+      "main": [
+        [
+          {
+            "node": "Extracting Data from snapshort",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If26": {
+      "main": [
+        [
+          {
+            "node": "Fetches final scraped data from Amazon snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Checks scrape status for Amazon (status: ready)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code1": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Code1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait1": {
+      "main": [
+        [
+          {
+            "node": "Checks scrape status for eBay",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait2": {
+      "main": [
+        [
+          {
+            "node": "Checks scrape status for Etsy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait3": {
+      "main": [
+        [
+          {
+            "node": "Checks scrape status for BestBuy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait4": {
+      "main": [
+        [
+          {
+            "node": "Checks scrape status for Target",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait5": {
+      "main": [
+        [
+          {
+            "node": "Checks scrape status for Home Depot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait6": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request14",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait7": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request16",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "lowes": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request16",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "If11",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter1": {
+      "main": [
+        [
+          {
+            "node": "If9",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter2": {
+      "main": [
+        [
+          {
+            "node": "If12",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter3": {
+      "main": [
+        [
+          {
+            "node": "If13",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter4": {
+      "main": [
+        [
+          {
+            "node": "If14",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter5": {
+      "main": [
+        [
+          {
+            "node": "If16",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter6": {
+      "main": [
+        [
+          {
+            "node": "If15",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter8": {
+      "main": [
+        [
+          {
+            "node": "If10",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "wayfair": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request14",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Clean AI Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Google Sheets1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets2": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Google Sheets3": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "Google Sheets4": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 4
+          }
+        ]
+      ]
+    },
+    "Google Sheets5": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 5
+          }
+        ]
+      ]
+    },
+    "Google Sheets6": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 6
+          }
+        ]
+      ]
+    },
+    "Google Sheets7": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 7
+          }
+        ]
+      ]
+    },
+    "HTTP Request14": {
+      "main": [
+        [
+          {
+            "node": "If7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request15": {
+      "main": [
+        [
+          {
+            "node": "Filter5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request16": {
+      "main": [
+        [
+          {
+            "node": "If8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request17": {
+      "main": [
+        [
+          {
+            "node": "Filter6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean AI Output": {
+      "main": [
+        [
+          {
+            "node": "Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Triggers Bright Data scraping for Amazon using keyword",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Triggers Bright Data scraping for eBay",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Triggers Bright Data scraping for Etsy",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Triggers Bright Data scraping for BestBuy",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Triggers Bright Data scraping for Target",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Triggers Bright Data scraping for Home Depot",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "wayfair",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "lowes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Checks scrape status for Etsy": {
+      "main": [
+        [
+          {
+            "node": "If3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Checks scrape status for eBay": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extracting Data from snapshort": {
+      "main": [
+        [
+          {
+            "node": "Filter8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Checks scrape status for Target": {
+      "main": [
+        [
+          {
+            "node": "If5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Checks scrape status for BestBuy": {
+      "main": [
+        [
+          {
+            "node": "If4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Checks scrape status for Home Depot": {
+      "main": [
+        [
+          {
+            "node": "If6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Triggers Bright Data scraping for Etsy": {
+      "main": [
+        [
+          {
+            "node": "Checks scrape status for Etsy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Triggers Bright Data scraping for eBay": {
+      "main": [
+        [
+          {
+            "node": "Checks scrape status for eBay",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Triggers Bright Data scraping for Target": {
+      "main": [
+        [
+          {
+            "node": "Checks scrape status for Target",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Triggers Bright Data scraping for BestBuy": {
+      "main": [
+        [
+          {
+            "node": "Checks scrape status for BestBuy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Triggers Bright Data scraping for Home Depot": {
+      "main": [
+        [
+          {
+            "node": "Checks scrape status for Home Depot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetches final scraped data from Etsy snapshot": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Checks scrape status for Amazon (status: ready)": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetches final scraped data from Amazon snapshot": {
+      "main": [
+        [
+          {
+            "node": "Filter1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetches final scraped data from Target snapshot": {
+      "main": [
+        [
+          {
+            "node": "Filter3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetches final scraped data from BestBuy snapshot": {
+      "main": [
+        [
+          {
+            "node": "Filter2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetches final scraped data from Target snapshot1": {
+      "main": [
+        [
+          {
+            "node": "Filter4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Triggers Bright Data scraping for Amazon using keyword": {
+      "main": [
+        [
+          {
+            "node": "Checks scrape status for Amazon (status: ready)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

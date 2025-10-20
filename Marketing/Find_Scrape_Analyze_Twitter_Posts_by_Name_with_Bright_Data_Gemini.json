@@ -1,0 +1,851 @@
+{
+  "id": "AbtPK2RrW116HBH3",
+  "meta": {
+    "instanceId": "71eb5622cf8abac565805540c0900dbae437dddbda45bf1b87bf3bfeea26393c",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Find Twitter Profile by Name, Scrape Posts & Analyze Content with AI, save in Google Sheets.",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extract Body and Title from Website",
+      "type": "n8n-nodes-base.html",
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "options": {
+          "trimValues": true
+        },
+        "operation": "extractHtmlContent",
+        "dataPropertyName": "body",
+        "extractionValues": {
+          "values": [
+            {
+              "key": "title",
+              "cssSelector": "title"
+            },
+            {
+              "key": "body",
+              "cssSelector": "body"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When User Completes Form",
+      "type": "n8n-nodes-base.formTrigger",
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "41d0bffa-f5ca-4df7-b757-ca5a1e472b8a",
+      "parameters": {
+        "options": {
+          "path": "search-user",
+          "ignoreBots": true,
+          "buttonLabel": "Get References"
+        },
+        "formTitle": "Twitter (X) posts analyzer",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Person Fullname",
+              "placeholder": "Complete the fullname",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Analyze Posts From Date",
+              "placeholder": "2025-05-01"
+            },
+            {
+              "fieldLabel": "Analyze Posts To Date",
+              "placeholder": "2025-05-20"
+            }
+          ]
+        },
+        "responseMode": "lastNode",
+        "formDescription": "Complete the data of the person you want to analyze.\n\nA personalized follow-up email with insights and suggested outreach steps will be sent to you:"
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Edit Url Google Search",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "google_search",
+              "type": "string",
+              "value": "=https://www.google.com/search?q=site%3Ax.com+{{ encodeURIComponent($json[\"Person Fullname\"].trim()) }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "position": [
+        900,
+        180
+      ],
+      "parameters": {
+        "options": {},
+        "modelName": "models/gemini-2.0-flash"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Structured Output Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        1040,
+        180
+      ],
+      "parameters": {
+        "jsonSchemaExample": "[{\n  \"username\": \"string\",\n  \"name\": \"string\",\n  \"url\": \"string\",\n  \"description\": \"string\"\n}]\n"
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Form Not Found",
+      "type": "n8n-nodes-base.form",
+      "position": [
+        1260,
+        160
+      ],
+      "webhookId": "a509f577-231f-435f-b3c2-0fed718f0cc8",
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "showText",
+        "responseText": "=We didn't found X Profile for \"{{ $('When User Completes Form').item.json[\"Person Fullname\"] }} \""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "X Profile is Found?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1260,
+        0
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.output[0]['url'] }}",
+              "rightValue": 1
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check for errors",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1320,
+        440
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notExists",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.error }}",
+              "rightValue": 1
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Google Gemini Chat Model1",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "position": [
+        1780,
+        660
+      ],
+      "parameters": {
+        "options": {},
+        "modelName": "models/gemini-2.0-flash"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Form Error",
+      "type": "n8n-nodes-base.form",
+      "position": [
+        1320,
+        680
+      ],
+      "webhookId": "a509f577-231f-435f-b3c2-0fed718f0cc8",
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "showText",
+        "responseText": "=Bright Data error for \"{{ $('When User Completes Form').item.json[\"Person Fullname\"] }} \""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Google Sheets - Adding Posts and Summary",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        2140,
+        440
+      ],
+      "parameters": {
+        "columns": {
+          "value": {
+            "name": "={{ $('When User Completes Form').item.json['Person Fullname'] }}",
+            "posts": "={{ $('Code').item.json.posts }}",
+            "x_url": "={{ $('Parse X Url').item.json.output[0]['url'] }}",
+            "end_date": "={{ $('When User Completes Form').item.json['Analyze Posts To Date'] }}",
+            "ai_summary": "={{ $json.text }}",
+            "start_date": "={{ $('When User Completes Form').item.json['Analyze Posts From Date'] }}"
+          },
+          "schema": [
+            {
+              "id": "name",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "name",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "start_date",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "start_date",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "end_date",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "end_date",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "x_url",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "x_url",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "posts",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "posts",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ai_summary",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "ai_summary",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {},
+        "operation": "append",
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1V1J7E5EKofN9Uhjg_kItpK0Wjh3Ga_To2k_QYj7hcPA/edit#gid=0",
+          "cachedResultName": "results"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1V1J7E5EKofN9Uhjg_kItpK0Wjh3Ga_To2k_QYj7hcPA",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1V1J7E5EKofN9Uhjg_kItpK0Wjh3Ga_To2k_QYj7hcPA/edit?usp=drivesdk",
+          "cachedResultName": "X parsed posts"
+        }
+      },
+      "typeVersion": 4.3,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Analyze Posts",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "position": [
+        1760,
+        440
+      ],
+      "parameters": {
+        "text": "={{$json}}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=Analyze these twitter posts - Detect interests, tone, sentiments, common topics, popularity and return summary"
+            }
+          ]
+        },
+        "promptType": "define"
+      },
+      "typeVersion": 1.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Parse X Url",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "text": "={{$('Extract Body and Title from Website').item.json[\"body\"]}}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=Extract x.com (Twitter) profile from google results. Return a result property with unique parsed result in JSON including a property \"match\" if user matches the data entry values \"{{ $('When User Completes Form').item.json[\"Person Fullname\"].trim() }}\""
+            }
+          ]
+        },
+        "promptType": "define",
+        "hasOutputParser": true
+      },
+      "typeVersion": 1.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Snapshot Content",
+      "type": "n8n-nodes-brightdata.brightData",
+      "position": [
+        880,
+        440
+      ],
+      "parameters": {
+        "resource": "marketplaceDataset",
+        "operation": "getSnapshotContent",
+        "snapshot_id": "={{ $('Snapshot Request').item.json.snapshot_id }}"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Code",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1540,
+        440
+      ],
+      "parameters": {
+        "jsCode": "const input = items[0].json;\nconst posts = input.items || [];\n\nconst extracted = posts.map(post => {\n  const quoted = post.quoted_post || {};\n  const taggedUsers = post.tagged_users || [];\n\n  return {\n    date_posted: post.date_posted || null,\n    description: post.description || null,\n    hashtags: post.hashtags || [],\n    likes: post.likes || null,\n\n    quoted_date_posted: quoted.date_posted || null,\n    quoted_description: quoted.description || null,\n\n    quotes: post.quotes || 0,\n    replies: post.replies || 0,\n    reposts: post.reposts || 0,\n\n    profile_names: taggedUsers.map(user => user.profile_name || null),\n\n    views: post.views || 0,\n  };\n});\n\nreturn [\n  {\n    json: {\n      posts: extracted\n    }\n  }\n];\n"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait 30s - Polling Bright Data",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        220,
+        440
+      ],
+      "webhookId": "8005a2b3-2195-479e-badb-d90e4240e699",
+      "parameters": {
+        "amount": 30
+      },
+      "executeOnce": false,
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If - Checking status of Snapshot - if data is ready or not",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        660,
+        440
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "ready"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Snapshot Request",
+      "type": "n8n-nodes-brightdata.brightData",
+      "position": [
+        0,
+        440
+      ],
+      "parameters": {
+        "resource": "marketplaceDataset",
+        "operation": "filterDataset",
+        "dataset_id": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gd_lwxkxvnf1cynvib9co",
+          "cachedResultName": "X (formerly Twitter) - Posts"
+        },
+        "filter_type": "filters_group",
+        "filters_group": "={\"operator\":\"and\",\"filters\":[{\"name\":\"url\",\"operator\":\"includes\",\"value\":\"{{ $json[\"output\"][0]['url'] }}\"},\n{\"name\":\"date_posted\",\"operator\":\">=\",\"value\":\"{{ $('When User Completes Form').item.json[\"Analyze Posts From Date\"] }}\"},\n{\"name\":\"date_posted\",\"operator\":\"<=\",\"value\":\"{{ $('When User Completes Form').item.json[\"Analyze Posts To Date\"] }}\"}]}"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Snapshot Progress",
+      "type": "n8n-nodes-brightdata.brightData",
+      "position": [
+        440,
+        440
+      ],
+      "parameters": {
+        "resource": "marketplaceDataset",
+        "operation": "getSnapshotMetadata",
+        "snapshot_id": "={{ $json.snapshot_id }}"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "BrightData",
+      "type": "n8n-nodes-brightdata.brightData",
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "url": "={{ $json.google_search }}",
+        "zone": {
+          "__rl": true,
+          "mode": "list",
+          "value": "web_unlocker1"
+        },
+        "format": "json",
+        "country": {
+          "__rl": true,
+          "mode": "list",
+          "value": "us"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check for errors1",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1100,
+        440
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "array",
+                "operation": "notExists",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.items}}",
+              "rightValue": "Snapshot is building."
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait 30s - Check if the snapshot is ready",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        880,
+        680
+      ],
+      "webhookId": "8005a2b3-2195-479e-badb-d90e4240e699",
+      "parameters": {
+        "amount": 30
+      },
+      "executeOnce": false,
+      "typeVersion": 1.1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "a93d240e-59b4-49a9-84ce-60fdffc2b48f",
+  "connections": {
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "Analyze Posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "BrightData": {
+      "main": [
+        [
+          {
+            "node": "Extract Body and Title from Website",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse X Url": {
+      "main": [
+        [
+          {
+            "node": "X Profile is Found?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze Posts": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets - Adding Posts and Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Form Not Found": {
+      "main": [
+        []
+      ]
+    },
+    "Check for errors": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Form Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Snapshot Content": {
+      "main": [
+        [
+          {
+            "node": "Check for errors1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Snapshot Request": {
+      "main": [
+        [
+          {
+            "node": "Wait 30s - Polling Bright Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check for errors1": {
+      "main": [
+        [
+          {
+            "node": "Wait 30s - Check if the snapshot is ready",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Check for errors",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Snapshot Progress": {
+      "main": [
+        [
+          {
+            "node": "If - Checking status of Snapshot - if data is ready or not",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "X Profile is Found?": {
+      "main": [
+        [
+          {
+            "node": "Snapshot Request",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Form Not Found",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Url Google Search": {
+      "main": [
+        [
+          {
+            "node": "BrightData",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Parse X Url",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Parse X Url",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When User Completes Form": {
+      "main": [
+        [
+          {
+            "node": "Edit Url Google Search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Analyze Posts",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 30s - Polling Bright Data": {
+      "main": [
+        [
+          {
+            "node": "Snapshot Progress",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Body and Title from Website": {
+      "main": [
+        [
+          {
+            "node": "Parse X Url",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 30s - Check if the snapshot is ready": {
+      "main": [
+        [
+          {
+            "node": "Snapshot Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If - Checking status of Snapshot - if data is ready or not": {
+      "main": [
+        [
+          {
+            "node": "Snapshot Content",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait 30s - Polling Bright Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

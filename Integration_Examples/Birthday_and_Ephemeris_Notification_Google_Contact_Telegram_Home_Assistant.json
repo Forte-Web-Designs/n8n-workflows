@@ -1,0 +1,876 @@
+{
+  "id": "y76cTME4BEhw95mU",
+  "meta": {
+    "instanceId": "89af474e60c70a1e45bf242e266e9ca1446dd974ab86f6d185b8ccded3effed2",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Birthday and Ephemeris Notification (Google Contact, Telegram & Home Assistant)",
+  "tags": [
+    {
+      "id": "TwicI38nhopsenFM",
+      "name": "tutorial",
+      "createdAt": "2025-05-01T16:25:25.881Z",
+      "updatedAt": "2025-05-01T16:25:25.881Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Google Contacts",
+      "type": "n8n-nodes-base.googleContacts",
+      "position": [
+        500,
+        -420
+      ],
+      "parameters": {
+        "fields": [
+          "birthdays",
+          "names"
+        ],
+        "options": {},
+        "rawData": true,
+        "operation": "getAll",
+        "returnAll": true
+      },
+      "credentials": {
+        "googleContactsOAuth2Api": {
+          "id": "lGaPwXvxmFj4DUSB",
+          "name": "Google Contacts account (TF)"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get One first name list",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        940,
+        -220
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "prénoms",
+              "type": "string",
+              "value": "={{ Array.from(new Set([...( $json.name || [] ), ...( $json.givenName || [] )])) }}\n"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "First names",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        720,
+        -220
+      ],
+      "parameters": {
+        "options": {},
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "names[0].givenName"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Nominis - Saints du jour",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        720,
+        40
+      ],
+      "parameters": {
+        "url": "={{ $json.URL }}",
+        "options": {}
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Combine Firstname & Saints",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        1160,
+        -220
+      ],
+      "parameters": {
+        "mode": "combine",
+        "options": {},
+        "combineBy": "combineAll"
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "No Saint Today ?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1600,
+        -220
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.hasMatch }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Compose Message",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        2620,
+        -400
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "message",
+              "type": "string",
+              "value": "=Nous sommes le {{ $('Set Date Offset').item.json.date.toDateTime().setLocale('fr').format('dd LLL yyyy') }}:\n{{ $json.Birthday }}{{ $json.fete }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Single list Birthday",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1160,
+        -620
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "anniversary",
+              "type": "array",
+              "value": "={{ [].concat($json.displayName || [], $json.name || []) }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Nominis URL",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        500,
+        40
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "URL",
+              "type": "string",
+              "value": "=https://nominis.cef.fr/json/nominis.php?jour={{ $json.date.slice(8,10) }}&mois={{ $json.date.slice(5,7) }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sent Telegram Message",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        2840,
+        -300
+      ],
+      "webhookId": "eeda1f74-6e01-4507-895d-eb4448cf97c3",
+      "parameters": {
+        "text": "={{ $json.message }}",
+        "chatId": "Enter ID here",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "CXhPqEQYE959f1rf",
+          "name": "Telegram account"
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Birthday Today?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        720,
+        -520
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.birthdays[0].date.month }}",
+              "rightValue": "={{ $('Set Date Offset').item.json.date.toDateTime().month }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.birthdays[0].date.day }}",
+              "rightValue": "={{ $('Set Date Offset').item.json.date.toDateTime().day }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Date Offset",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        180,
+        -200
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "date",
+              "type": "string",
+              "value": "={{ $today.plus({days:3}) }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Everyday at 7am",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        -40,
+        -200
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "30 7 * * *"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "List of Saints of the day",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        940,
+        40
+      ],
+      "parameters": {
+        "options": {
+          "ignoreConversionErrors": true
+        },
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Saints",
+              "type": "array",
+              "value": "={{ Array.from(new Set([...Object.keys($json.response.prenoms.majeurs), ...Object.keys($json.response.prenoms.derives)])) }}\n"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check if any firstname match a Saints of the day",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1380,
+        -220
+      ],
+      "parameters": {
+        "jsCode": "// Helper function to remove accents and convert to lowercase\nfunction normalizeString(str) {\n  str\n    .normalize(\"NFD\")                  // Decompose accented characters\n    .replace(/[\\u0300-\\u036f]/g, \"\")   // Remove diacritics\n    .toLowerCase();                    // Convert to lowercase\n  return str.charAt(0).toUpperCase() + str.slice(1)\n}\n\nconst saints = $json[\"Saints\"]\n  .split(',')\n  .map(s => normalizeString(s.trim()))\n  .filter(s => s.length > 0);\n\nconst givenNames = $json[\"prénoms\"]\n  .split(',')\n  .map(s => normalizeString(s.trim()))\n  .filter(s => s.length > 0);\n\nconst matches = saints.filter(name => givenNames.includes(name));\nreturn [{ json: { matches, hasMatch: matches.length > 0 } }];\n"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Aggregate Birthdays",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        940,
+        -620
+      ],
+      "parameters": {
+        "options": {},
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "names[0].displayName"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Aggregate No Birthday",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        940,
+        -420
+      ],
+      "parameters": {
+        "options": {},
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "name"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "\"Bonne fête\" celebration message",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1960,
+        -300
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "fete",
+              "type": "string",
+              "value": "=\nBonne fête {{ $json.matches.join(', ') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Birthday celebration message",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1960,
+        -500
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Birthday",
+              "type": "string",
+              "value": "=\nAujourd'hui, c'est l'anniversaire de {{ $json.anniversary.join(', ') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge Birthday + Fête Messages",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        2180,
+        -400
+      ],
+      "parameters": {
+        "mode": "combine",
+        "options": {},
+        "combineBy": "combineAll"
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check if any celebration to make",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        2400,
+        -400
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "or",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.Birthday }}",
+              "rightValue": ""
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.fete }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send to Google Home Speaker",
+      "type": "n8n-nodes-base.homeAssistant",
+      "position": [
+        2840,
+        -500
+      ],
+      "parameters": {
+        "domain": "tts",
+        "service": "speak",
+        "resource": "service",
+        "operation": "call",
+        "serviceAttributes": {
+          "attributes": [
+            {
+              "name": "entity_id",
+              "value": "tts.google_translate_fr_fr"
+            },
+            {
+              "name": "message",
+              "value": "={{ $json.message }}"
+            },
+            {
+              "name": "media_player_entity_id",
+              "value": "media_player.google_cuisine"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "homeAssistantApi": {
+          "id": "VurjB0xfUjis4pXd",
+          "name": "Home Assistant account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -80,
+        -340
+      ],
+      "parameters": {
+        "width": 400,
+        "height": 300,
+        "content": "## Scheduling & Offset\nIf you need to put some time interval between now and the time of trigger"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "width": 620,
+        "height": 340,
+        "content": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n## Call Nominis API\nAPI to get information from the Saint of the day\n[More Info](https://nominis.cef.fr/contenus/integrations.html)"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        480,
+        -720
+      ],
+      "parameters": {
+        "width": 1260,
+        "height": 680,
+        "content": "## Birthday & First name Operations\nManipulation fo find first name & birthday dates and see if there are some matches"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1880,
+        -620
+      ],
+      "parameters": {
+        "width": 860,
+        "height": 520,
+        "content": "## Celebration message composition"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "f1eb642f-f198-4d75-86ee-c4967d4f8791",
+  "connections": {
+    "First names": {
+      "main": [
+        [
+          {
+            "node": "Get One first name list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Birthday Today?": {
+      "main": [
+        [
+          {
+            "node": "Aggregate Birthdays",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Aggregate No Birthday",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compose Message": {
+      "main": [
+        [
+          {
+            "node": "Sent Telegram Message",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send to Google Home Speaker",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Everyday at 7am": {
+      "main": [
+        [
+          {
+            "node": "Set Date Offset",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Nominis URL": {
+      "main": [
+        [
+          {
+            "node": "Nominis - Saints du jour",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Contacts": {
+      "main": [
+        [
+          {
+            "node": "First names",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Birthday Today?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Date Offset": {
+      "main": [
+        [
+          {
+            "node": "Google Contacts",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get Nominis URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "No Saint Today ?": {
+      "main": [
+        [
+          {
+            "node": "Merge Birthday + Fête Messages",
+            "type": "main",
+            "index": 1
+          }
+        ],
+        [
+          {
+            "node": "\"Bonne fête\" celebration message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate Birthdays": {
+      "main": [
+        [
+          {
+            "node": "Single list Birthday",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Single list Birthday": {
+      "main": [
+        [
+          {
+            "node": "Birthday celebration message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate No Birthday": {
+      "main": [
+        [
+          {
+            "node": "Merge Birthday + Fête Messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get One first name list": {
+      "main": [
+        [
+          {
+            "node": "Combine Firstname & Saints",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Nominis - Saints du jour": {
+      "main": [
+        [
+          {
+            "node": "List of Saints of the day",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List of Saints of the day": {
+      "main": [
+        [
+          {
+            "node": "Combine Firstname & Saints",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Combine Firstname & Saints": {
+      "main": [
+        [
+          {
+            "node": "Check if any firstname match a Saints of the day",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Birthday celebration message": {
+      "main": [
+        [
+          {
+            "node": "Merge Birthday + Fête Messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Birthday + Fête Messages": {
+      "main": [
+        [
+          {
+            "node": "Check if any celebration to make",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if any celebration to make": {
+      "main": [
+        [
+          {
+            "node": "Compose Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "\"Bonne fête\" celebration message": {
+      "main": [
+        [
+          {
+            "node": "Merge Birthday + Fête Messages",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Check if any firstname match a Saints of the day": {
+      "main": [
+        [
+          {
+            "node": "No Saint Today ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

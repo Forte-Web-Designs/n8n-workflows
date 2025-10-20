@@ -1,0 +1,404 @@
+{
+  "id": "n5I2z5PXIENtW9ri",
+  "meta": {
+    "instanceId": "78cd535d8c280c9f391d1c1efae71bb3b005620d19729d7bf9cd5c4e1509eeb2",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Fine Tune GPT",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        1560,
+        0
+      ],
+      "webhookId": "441a25bb-a01c-4a27-a18b-3e242ea1c1b2",
+      "parameters": {},
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        -180,
+        0
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set GPT Model",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1020,
+        0
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Begin Fine-tune Job",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1300,
+        0
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Upload JSONL File",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "position": [
+        740,
+        0
+      ],
+      "parameters": {},
+      "typeVersion": 1.8
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create JSONL File",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check Fine-Tune Job",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1740,
+        0
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If Succeeded",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1920,
+        0
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If Failed",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        2120,
+        100
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Error: FAILED",
+      "type": "n8n-nodes-base.stopAndError",
+      "position": [
+        2300,
+        100
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Add Fine-Tuned Model to Airtable",
+      "type": "n8n-nodes-base.airtable",
+      "disabled": true,
+      "position": [
+        2620,
+        80
+      ],
+      "parameters": {},
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Add  Fine-Tuned Model to Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        2620,
+        -120
+      ],
+      "parameters": {},
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Examples from Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        120,
+        -100
+      ],
+      "parameters": {},
+      "typeVersion": 4.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Examples from Airtable",
+      "type": "n8n-nodes-base.airtable",
+      "disabled": true,
+      "position": [
+        120,
+        120
+      ],
+      "parameters": {},
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -220,
+        -280
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        360,
+        -280
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        940,
+        -280
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1500,
+        -280
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2480,
+        -280
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {
+    "Schedule Trigger": [
+      {
+        "json": {
+          "Hour": "04",
+          "Year": "2025",
+          "Month": "June",
+          "Minute": "10",
+          "Second": "35",
+          "Timezone": "America/Los_Angeles (UTC-07:00)",
+          "timestamp": "2025-06-10T04:10:35.192-07:00",
+          "Day of week": "Tuesday",
+          "Day of month": "10",
+          "Readable date": "June 10th 2025, 4:10:35 am",
+          "Readable time": "4:10:35 am"
+        }
+      }
+    ]
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "6bd0a799-f4a7-4907-8a14-204d023f4ae6",
+  "connections": {
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Check Fine-Tune Job",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Failed": {
+      "main": [
+        [
+          {
+            "node": "Error: FAILED",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Succeeded": {
+      "main": [
+        [
+          {
+            "node": "Add Fine-Tuned Model to Airtable",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Add  Fine-Tuned Model to Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set GPT Model": {
+      "main": [
+        [
+          {
+            "node": "Begin Fine-tune Job",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get Examples from Sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get Examples from Airtable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create JSONL File": {
+      "main": [
+        [
+          {
+            "node": "Upload JSONL File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload JSONL File": {
+      "main": [
+        [
+          {
+            "node": "Set GPT Model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Begin Fine-tune Job": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Fine-Tune Job": {
+      "main": [
+        [
+          {
+            "node": "If Succeeded",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Examples from Sheet": {
+      "main": [
+        [
+          {
+            "node": "Create JSONL File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Examples from Airtable": {
+      "main": [
+        [
+          {
+            "node": "Create JSONL File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

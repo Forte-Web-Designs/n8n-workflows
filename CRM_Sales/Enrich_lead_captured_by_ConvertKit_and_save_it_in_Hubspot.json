@@ -1,0 +1,526 @@
+{
+  "meta": {
+    "instanceId": "257476b1ef58bf3cb6a46e65fac7ee34a53a5e1a8492d5c6e4da5f87c9b82833",
+    "templateId": "2130"
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "if company does not exist on CRM",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        2120,
+        140
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "object",
+                "operation": "empty",
+                "singleValue": true
+              },
+              "leftValue": "={{ $input.item.json }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        240,
+        240
+      ],
+      "parameters": {
+        "width": 257.64008049230523,
+        "height": 255.97404402400312,
+        "content": "## Setup\n1. Add `Clearbit`, `Hubspot`, and `ConvertKit` credentials\n2. Click on `Test workflow`\n3. Subscribe user to form/list so the event starts the workflow"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2340,
+        40
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 219.1588560076235,
+        "height": 260.45841271216835,
+        "content": "Map all data found about the company that you interested in"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        920,
+        240
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 233.74765680228705,
+        "height": 260.45841271216835,
+        "content": "Make sure to map the email field from the data your email automation tool provides"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Enrich company",
+      "type": "n8n-nodes-base.clearbit",
+      "notes": "Enrich company",
+      "position": [
+        1560,
+        140
+      ],
+      "parameters": {
+        "domain": "={{ $json.employment.domain }}",
+        "additionalFields": {}
+      },
+      "notesInFlow": false,
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Search company",
+      "type": "n8n-nodes-base.hubspot",
+      "position": [
+        1860,
+        140
+      ],
+      "parameters": {
+        "limit": 1,
+        "domain": "={{ $json.domain }}",
+        "options": {},
+        "resource": "company",
+        "operation": "searchByDomain",
+        "authentication": "oAuth2"
+      },
+      "typeVersion": 2,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Upsert lead",
+      "type": "n8n-nodes-base.hubspot",
+      "position": [
+        1560,
+        440
+      ],
+      "parameters": {
+        "email": "={{ $('Enrich email').item.json.email }}",
+        "options": {},
+        "authentication": "oAuth2",
+        "additionalFields": {
+          "lastName": "={{ $('Enrich email').item.json.name.familyName }}",
+          "firstName": "={{ $('Enrich email').item.json.name.fullName }}"
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create company",
+      "type": "n8n-nodes-base.hubspot",
+      "position": [
+        2400,
+        120
+      ],
+      "parameters": {
+        "name": "={{ $('Enrich company').item.json.name }}",
+        "resource": "company",
+        "authentication": "oAuth2",
+        "additionalFields": {
+          "twitterBio": "={{ $('Enrich company').item.json.twitter.bio }}",
+          "description": "={{ $('Enrich company').item.json.description }}",
+          "yearFounded": "={{ $('Enrich company').item.json.foundedYear }}",
+          "countryRegion": "={{ $('Enrich company').item.json.geo.country }}",
+          "twitterHandle": "={{ $('Enrich company').item.json.twitter.handle }}",
+          "totalMoneyRaised": "={{ $('Enrich company').item.json.metrics.raised }}",
+          "twitterFollowers": "={{ $('Enrich company').item.json.twitter.followers }}",
+          "companyDomainName": "={{ $('Enrich company').item.json.domain }}",
+          "numberOfEmployees": "={{ $('Enrich company').item.json.metrics.employees }}"
+        }
+      },
+      "typeVersion": 2,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Upsert contact",
+      "type": "n8n-nodes-base.hubspot",
+      "position": [
+        2660,
+        120
+      ],
+      "parameters": {
+        "email": "={{ $('Enrich email').item.json.email }}",
+        "options": {
+          "resolveData": true
+        },
+        "authentication": "oAuth2",
+        "additionalFields": {
+          "associatedCompanyId": "={{ $json.companyId }}"
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Update company",
+      "type": "n8n-nodes-base.hubspot",
+      "position": [
+        2400,
+        420
+      ],
+      "parameters": {
+        "resource": "company",
+        "companyId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.companyId }}"
+        },
+        "operation": "update",
+        "updateFields": {
+          "twitterBio": "={{ $('Enrich company').item.json.twitter.bio }}",
+          "description": "={{ $('Enrich company').item.json.description }}",
+          "countryRegion": "={{ $('Enrich company').item.json.geo.country }}",
+          "twitterHandle": "={{ $('Enrich company').item.json.twitter.handle }}",
+          "totalMoneyRaised": "={{ $('Enrich company').item.json.metrics.raised }}",
+          "twitterFollowers": "={{ $('Enrich company').item.json.twitter.followers }}",
+          "numberOfEmployees": "={{ $('Enrich company').item.json.metrics.employees }}"
+        },
+        "authentication": "oAuth2"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "ConvertKit Trigger",
+      "type": "n8n-nodes-base.convertKitTrigger",
+      "position": [
+        580,
+        340
+      ],
+      "webhookId": "f0a3fa8a-a364-47c3-a261-ed71ba7abb8c",
+      "parameters": {
+        "event": "formSubscribe",
+        "formId": 6242124
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        520,
+        240
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 225.41119920533646,
+        "height": 260.45841271216835,
+        "content": "Replace this node with your email automation tool of choice"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter out personal emails1",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        780,
+        340
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              },
+              "leftValue": "={{ $json.subscriber.email_address }}",
+              "rightValue": "@gmail.com"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              },
+              "leftValue": "={{ $json.subscriber.email_address }}",
+              "rightValue": "@yahoo.com"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              },
+              "leftValue": "={{ $json.subscriber.email_address }}",
+              "rightValue": "@outlook.com"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              },
+              "leftValue": "={{ $json.subscriber.email_address }}",
+              "rightValue": "@hotmail.com"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              },
+              "leftValue": "={{ $json.subscriber.email_address }}",
+              "rightValue": "@icloud.com"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              },
+              "leftValue": "={{ $json.subscriber.email_address }}",
+              "rightValue": "@mail.com"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              },
+              "leftValue": "={{ $json.subscriber.email_address }}",
+              "rightValue": "@aol.com"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              },
+              "leftValue": "={{ $json.subscriber.email_address }}",
+              "rightValue": "@zoho.com"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              },
+              "leftValue": "={{ $json.subscriber.email_address }}",
+              "rightValue": "@gmx"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Contact not found, do nothing1",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        1260,
+        540
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Enrich email",
+      "type": "n8n-nodes-base.clearbit",
+      "notes": "Enrich email",
+      "onError": "continueErrorOutput",
+      "position": [
+        980,
+        340
+      ],
+      "parameters": {
+        "email": "={{ $json.subscriber.email_address }}",
+        "resource": "person",
+        "additionalFields": {}
+      },
+      "notesInFlow": false,
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If person has company",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1260,
+        340
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              },
+              "leftValue": "={{ $json.employment.domain }}",
+              "rightValue": "={{ null }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Enrich email": {
+      "main": [
+        [
+          {
+            "node": "If person has company",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Contact not found, do nothing1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create company": {
+      "main": [
+        [
+          {
+            "node": "Upsert contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enrich company": {
+      "main": [
+        [
+          {
+            "node": "Search company",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search company": {
+      "main": [
+        [
+          {
+            "node": "if company does not exist on CRM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ConvertKit Trigger": {
+      "main": [
+        [
+          {
+            "node": "Filter out personal emails1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If person has company": {
+      "main": [
+        [
+          {
+            "node": "Enrich company",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Upsert lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter out personal emails1": {
+      "main": [
+        [
+          {
+            "node": "Enrich email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "if company does not exist on CRM": {
+      "main": [
+        [
+          {
+            "node": "Create company",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update company",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

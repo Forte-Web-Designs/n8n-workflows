@@ -1,0 +1,2651 @@
+{
+  "id": "oPfjCB6LU7nwNRiu",
+  "meta": {
+    "instanceId": "7e84375f1a5a2398bff60c3e83bb370423dae55c261ed7c48ca02f15548655a7",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Telegram-n8n-Commander",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Telegram Trigger",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "position": [
+        40,
+        -180
+      ],
+      "webhookId": "0eea20d1-fab3-416e-8f22-6f975f79650b",
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {
+          "chatIds": "123456789",
+          "userIds": "123456789"
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "9DBsP3DHmG78wJKe",
+          "name": "Telegram account n8ncrashbot"
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Cmd Parse",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        260,
+        -180
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "command",
+              "type": "string",
+              "value": "={{\n  $json.message.text\n    .toLowerCase()\n    .replace(/^\\//, '')\n    .split(/ (.+)/)[0]\n  || ''\n}}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "arg1",
+              "type": "string",
+              "value": "={{\n  $json.message.text\n    .toLowerCase()\n    .replace(/^\\//, '')\n    .split(/ (.+)/)[1]\n  || ''\n}}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Cmd Switch",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        480,
+        -320
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "outputKey": "start",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": false,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "name": "filter.operator.equals",
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $('Cmd Parse').item.json.command }}",
+                    "rightValue": "start"
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "help",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": false,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "name": "filter.operator.equals",
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $('Cmd Parse').item.json.command }}",
+                    "rightValue": "help"
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "backup",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": false,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "name": "filter.operator.equals",
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $('Cmd Parse').item.json.command }}",
+                    "rightValue": "backup"
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "cleanup",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": false,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "name": "filter.operator.equals",
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $('Cmd Parse').item.json.command }}",
+                    "rightValue": "cleanup"
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "workflows",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": false,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "name": "filter.operator.equals",
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $('Cmd Parse').item.json.command }}",
+                    "rightValue": "workflows"
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "execute",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": false,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $('Cmd Parse').item.json.command }}",
+                    "rightValue": "execute"
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "activate",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": false,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "name": "filter.operator.equals",
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $('Cmd Parse').item.json.command }}",
+                    "rightValue": "activate"
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "deactivate",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": false,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "name": "filter.operator.equals",
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $('Cmd Parse').item.json.command }}",
+                    "rightValue": "deactivate"
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "executions",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": false,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "name": "filter.operator.equals",
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $('Cmd Parse').item.json.command }}",
+                    "rightValue": "executions"
+                  }
+                ]
+              },
+              "renameOutput": true
+            }
+          ]
+        },
+        "options": {
+          "ignoreCase": true,
+          "fallbackOutput": "extra",
+          "renameFallbackOutput": "Error"
+        }
+      },
+      "executeOnce": false,
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Execute Arg",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        840,
+        -160
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              },
+              "leftValue": "={{ $('Cmd Parse').item.json.arg1 }}",
+              "rightValue": "="
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Activate Workflow",
+      "type": "n8n-nodes-base.n8n",
+      "onError": "continueErrorOutput",
+      "position": [
+        2440,
+        20
+      ],
+      "parameters": {
+        "operation": "activate",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.id }}"
+        },
+        "requestOptions": {}
+      },
+      "credentials": {
+        "n8nApi": {
+          "id": "dHsxHtoIyVtfGJFZ",
+          "name": "n8n account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Deactivate Workflow",
+      "type": "n8n-nodes-base.n8n",
+      "onError": "continueErrorOutput",
+      "position": [
+        2440,
+        200
+      ],
+      "parameters": {
+        "operation": "deactivate",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.id }}"
+        },
+        "requestOptions": {}
+      },
+      "credentials": {
+        "n8nApi": {
+          "id": "dHsxHtoIyVtfGJFZ",
+          "name": "n8n account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Activate Arg",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        840,
+        20
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              },
+              "leftValue": "={{ $('Cmd Parse').item.json.arg1 }}",
+              "rightValue": "="
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Deactivate Arg",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        840,
+        200
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              },
+              "leftValue": "={{ $('Cmd Parse').item.json.arg1 }}",
+              "rightValue": "="
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Arg Error",
+      "type": "n8n-nodes-base.telegram",
+      "onError": "continueRegularOutput",
+      "position": [
+        1140,
+        660
+      ],
+      "webhookId": "d1b9cd05-5507-45aa-8ee8-5c19eccfc76d",
+      "parameters": {
+        "text": "=❌ This command requires an argument!",
+        "chatId": "123456789",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "9DBsP3DHmG78wJKe",
+          "name": "Telegram account n8ncrashbot"
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Cmd Error",
+      "type": "n8n-nodes-base.telegram",
+      "onError": "continueRegularOutput",
+      "position": [
+        840,
+        660
+      ],
+      "webhookId": "033ee218-b4e1-420b-bf73-592029ba53a1",
+      "parameters": {
+        "text": "=❌ Invalid command!",
+        "chatId": "123456789",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "9DBsP3DHmG78wJKe",
+          "name": "Telegram account n8ncrashbot"
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Executed",
+      "type": "n8n-nodes-base.telegram",
+      "onError": "continueRegularOutput",
+      "position": [
+        2740,
+        -160
+      ],
+      "webhookId": "93483e2c-71d5-4733-9572-b205551fff74",
+      "parameters": {
+        "text": "=✅ Workflow executed.",
+        "chatId": "123456789",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "9DBsP3DHmG78wJKe",
+          "name": "Telegram account n8ncrashbot"
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Activated",
+      "type": "n8n-nodes-base.telegram",
+      "onError": "continueRegularOutput",
+      "position": [
+        2740,
+        20
+      ],
+      "webhookId": "a26128ae-81be-4d1a-bf6d-bf38ef54816b",
+      "parameters": {
+        "text": "=✅ Workflow activated.",
+        "chatId": "123456789",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "9DBsP3DHmG78wJKe",
+          "name": "Telegram account n8ncrashbot"
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Deactivated",
+      "type": "n8n-nodes-base.telegram",
+      "onError": "continueRegularOutput",
+      "position": [
+        2740,
+        200
+      ],
+      "webhookId": "51e51fa0-93b9-4c39-8896-f9d72df898e4",
+      "parameters": {
+        "text": "=✅ Workflow deactivated.",
+        "chatId": "123456789",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "9DBsP3DHmG78wJKe",
+          "name": "Telegram account n8ncrashbot"
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Workflow Name Error",
+      "type": "n8n-nodes-base.telegram",
+      "onError": "continueRegularOutput",
+      "position": [
+        1920,
+        660
+      ],
+      "webhookId": "76b885b4-302a-4033-89f5-2e3b5c9f6f8c",
+      "parameters": {
+        "text": "=❌ Workflow name not found!",
+        "chatId": "123456789",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "9DBsP3DHmG78wJKe",
+          "name": "Telegram account n8ncrashbot"
+        }
+      },
+      "executeOnce": true,
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "List Workflows 1",
+      "type": "n8n-nodes-base.n8n",
+      "position": [
+        1140,
+        -160
+      ],
+      "parameters": {
+        "filters": {},
+        "requestOptions": {}
+      },
+      "credentials": {
+        "n8nApi": {
+          "id": "dHsxHtoIyVtfGJFZ",
+          "name": "n8n account"
+        }
+      },
+      "executeOnce": true,
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "List Workflows 2",
+      "type": "n8n-nodes-base.n8n",
+      "position": [
+        1140,
+        20
+      ],
+      "parameters": {
+        "filters": {},
+        "requestOptions": {}
+      },
+      "credentials": {
+        "n8nApi": {
+          "id": "dHsxHtoIyVtfGJFZ",
+          "name": "n8n account"
+        }
+      },
+      "executeOnce": true,
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "List Workflows 3",
+      "type": "n8n-nodes-base.n8n",
+      "position": [
+        1140,
+        200
+      ],
+      "parameters": {
+        "filters": {},
+        "requestOptions": {}
+      },
+      "credentials": {
+        "n8nApi": {
+          "id": "dHsxHtoIyVtfGJFZ",
+          "name": "n8n account"
+        }
+      },
+      "executeOnce": true,
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If Inactive",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1920,
+        20
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.active }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If Active",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1920,
+        200
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.active }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Workflow Active Error",
+      "type": "n8n-nodes-base.telegram",
+      "onError": "continueRegularOutput",
+      "position": [
+        2220,
+        660
+      ],
+      "webhookId": "0d7e6070-983e-47c1-8713-39359d6a41db",
+      "parameters": {
+        "text": "=❌ Workflow is already active!",
+        "chatId": "123456789",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "9DBsP3DHmG78wJKe",
+          "name": "Telegram account n8ncrashbot"
+        }
+      },
+      "executeOnce": true,
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Workflow Inactive Error",
+      "type": "n8n-nodes-base.telegram",
+      "onError": "continueRegularOutput",
+      "position": [
+        2220,
+        840
+      ],
+      "webhookId": "be3c092d-c053-4d15-9c64-4f8bb38ddf5c",
+      "parameters": {
+        "text": "=❌ Workflow is already inactive!",
+        "chatId": "123456789",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "9DBsP3DHmG78wJKe",
+          "name": "Telegram account n8ncrashbot"
+        }
+      },
+      "executeOnce": true,
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "List Workflows ",
+      "type": "n8n-nodes-base.n8n",
+      "position": [
+        840,
+        -340
+      ],
+      "parameters": {
+        "filters": {},
+        "requestOptions": {}
+      },
+      "credentials": {
+        "n8nApi": {
+          "id": "dHsxHtoIyVtfGJFZ",
+          "name": "n8n account"
+        }
+      },
+      "executeOnce": true,
+      "typeVersion": 1,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Help",
+      "type": "n8n-nodes-base.telegram",
+      "onError": "continueRegularOutput",
+      "position": [
+        840,
+        -900
+      ],
+      "webhookId": "2f993ec0-a72e-4bf3-a5c0-8d31742d80e1",
+      "parameters": {
+        "text": "=My commands are:\n\n\n➖ help\nList of commands.\n\n➖ cleanup\nDeletes all archived workflows.\n\n➖ backup\nBackup workflows and credentials.\n\n➖ workflows\nList all workflows.\n\n➖ execute <workflow-name>\nExecute a workflow.\n\n➖ activate <workflow-name>\nActivate a workflow.\n\n➖ deactivate <workflow-name>\nDeactivate a workflow.\n\n➖ executions <workflow-name>\nList last executions.\n\n\n💡 To execute a workflow, it must have a trigger node of type \"When Executed by Another Workflow\". To activate a workflow, it must have a trigger node that supports activation.",
+        "chatId": "123456789",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "9DBsP3DHmG78wJKe",
+          "name": "Telegram account n8ncrashbot"
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Workflow List",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1380,
+        -340
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "name",
+              "type": "string",
+              "value": "={{ $json.name }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "active",
+              "type": "boolean",
+              "value": "={{ $json.active }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Workflows",
+      "type": "n8n-nodes-base.telegram",
+      "onError": "continueRegularOutput",
+      "position": [
+        2740,
+        -340
+      ],
+      "webhookId": "5ae7f6bf-d7b9-4f2a-8a99-2b93109779ff",
+      "parameters": {
+        "text": "={{ $json.msg }}",
+        "chatId": "123456789",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "9DBsP3DHmG78wJKe",
+          "name": "Telegram account n8ncrashbot"
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Workflow Found 1",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1620,
+        -160
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.isEmpty() }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Workflow Found 2",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1620,
+        20
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.isEmpty() }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Workflow Found 3",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1620,
+        200
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.isEmpty() }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Not Archived",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        1140,
+        -340
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.isArchived }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Find Workflow 1",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        1380,
+        -160
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.name.toLowerCase() }}",
+              "rightValue": "={{ $('Execute Arg').item.json.arg1 }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.isArchived }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Find Workflow 2",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        1380,
+        20
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.name.toLowerCase() }}",
+              "rightValue": "={{ $('Activate Arg').item.json.arg1 }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.isArchived }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Find Workflow 3",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        1380,
+        200
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.name.toLowerCase() }}",
+              "rightValue": "={{ $('Deactivate Arg').item.json.arg1 }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.isArchived }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Executions Arg",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        840,
+        380
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              },
+              "leftValue": "={{ $('Cmd Parse').item.json.arg1 }}",
+              "rightValue": "="
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "List Workflows 4",
+      "type": "n8n-nodes-base.n8n",
+      "position": [
+        1140,
+        380
+      ],
+      "parameters": {
+        "filters": {},
+        "requestOptions": {}
+      },
+      "credentials": {
+        "n8nApi": {
+          "id": "dHsxHtoIyVtfGJFZ",
+          "name": "n8n account"
+        }
+      },
+      "executeOnce": true,
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Find Workflow 4",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        1380,
+        380
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.name.toLowerCase() }}",
+              "rightValue": "={{ $('Executions Arg').item.json.arg1 }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.isArchived }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Workflow Found 4",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1620,
+        380
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.isEmpty() }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "List Workflow Executions",
+      "type": "n8n-nodes-base.n8n",
+      "position": [
+        1920,
+        380
+      ],
+      "parameters": {
+        "limit": 50,
+        "filters": {
+          "workflowId": {
+            "__rl": true,
+            "mode": "id",
+            "value": "={{ $json.id }}"
+          }
+        },
+        "options": {},
+        "resource": "execution",
+        "requestOptions": {}
+      },
+      "credentials": {
+        "n8nApi": {
+          "id": "dHsxHtoIyVtfGJFZ",
+          "name": "n8n account"
+        }
+      },
+      "executeOnce": true,
+      "typeVersion": 1,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Executions Fields",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        2220,
+        380
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "id",
+              "type": "string",
+              "value": "={{ $json.id }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "mode",
+              "type": "string",
+              "value": "={{ $json.mode }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "started",
+              "type": "string",
+              "value": "={{ $json.startedAt?.toDateTime().toLocal().format(\"dd/MM/yyyy HH:mm\") }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "workflow",
+              "type": "string",
+              "value": "={{ $('Workflow Found 4').item.json.name }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "finished",
+              "type": "boolean",
+              "value": "={{ $json.finished }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Executions",
+      "type": "n8n-nodes-base.telegram",
+      "onError": "continueRegularOutput",
+      "position": [
+        2740,
+        380
+      ],
+      "webhookId": "43b75945-8442-4e0a-b848-afae7a4d0d35",
+      "parameters": {
+        "text": "={{ $json.msg }}",
+        "chatId": "123456789",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "9DBsP3DHmG78wJKe",
+          "name": "Telegram account n8ncrashbot"
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Executions Message",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        2440,
+        380
+      ],
+      "parameters": {
+        "jsCode": "let msg = \"Executions:\\n\\n\"\nif ($input.first().json.id === null) {\n  return {\n    json: {\n      msg: \"No executions.\"\n    }\n  }\n}\nfor (const item of $input.all()) {\n  let status = item.json.finished ? '✅' : '❌'\n  let mode = item.json.mode === 'manual' ? ' (manual)' : ''\n  msg = msg + (status + \" \" + item.json.workflow + \" - \" + item.json.id + \" - \" + item.json.started + mode + \"\\n\")\n}\nreturn {\n  json: {\n    msg: msg\n  }\n}"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Workflows Message",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        2440,
+        -340
+      ],
+      "parameters": {
+        "jsCode": "let msg = \"Workflows:\\n\\n\"\nif ($input.first().json.name === null) {\n  return {\n    json: {\n      msg: \"No workflows.\"\n    }\n  }\n}\nfor (const item of $input.all()) {\n  let status = item.json.active ? '🟢' : '⚫'\n  msg = msg + (status + \"  \" + item.json.name + \"\\n\")\n}\nreturn {\n  json: {\n    msg: msg\n  }\n}"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Execute Workflow",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "onError": "continueErrorOutput",
+      "position": [
+        2440,
+        -160
+      ],
+      "parameters": {
+        "options": {},
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.id }}",
+          "cachedResultName": "={{ $json.id }}"
+        },
+        "workflowInputs": {
+          "value": {},
+          "schema": [],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Execution Error",
+      "type": "n8n-nodes-base.telegram",
+      "onError": "continueRegularOutput",
+      "position": [
+        2740,
+        840
+      ],
+      "webhookId": "8a5b39fb-80d6-474f-810a-7d3151647e8c",
+      "parameters": {
+        "text": "=❌ Workflow execution failed!",
+        "chatId": "123456789",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "9DBsP3DHmG78wJKe",
+          "name": "Telegram account n8ncrashbot"
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Activation Error",
+      "type": "n8n-nodes-base.telegram",
+      "onError": "continueRegularOutput",
+      "position": [
+        2740,
+        1020
+      ],
+      "webhookId": "b38649fe-98bf-4b71-80cd-e800952e95b2",
+      "parameters": {
+        "text": "=❌ Workflow activation failed!",
+        "chatId": "123456789",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "9DBsP3DHmG78wJKe",
+          "name": "Telegram account n8ncrashbot"
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Deactivation Error",
+      "type": "n8n-nodes-base.telegram",
+      "onError": "continueRegularOutput",
+      "position": [
+        2740,
+        1200
+      ],
+      "webhookId": "516b2616-387f-4059-881c-1f41fe8a54de",
+      "parameters": {
+        "text": "=❌ Workflow deactivation failed!",
+        "chatId": "123456789",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "9DBsP3DHmG78wJKe",
+          "name": "Telegram account n8ncrashbot"
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "List Archived",
+      "type": "n8n-nodes-base.n8n",
+      "position": [
+        840,
+        -520
+      ],
+      "parameters": {
+        "filters": {
+          "activeWorkflows": false
+        },
+        "requestOptions": {}
+      },
+      "credentials": {
+        "n8nApi": {
+          "id": "dHsxHtoIyVtfGJFZ",
+          "name": "n8n account"
+        }
+      },
+      "executeOnce": true,
+      "typeVersion": 1,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Only Archived",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        1140,
+        -520
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.isArchived }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Archived Message",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        2440,
+        -520
+      ],
+      "parameters": {
+        "jsCode": "let msg = \"Archived Workflows Deleted:\\n\\n\"\nif ($('Archived List').first().json.name === null) {\n  return {\n    json: {\n      msg: \"No archived workflows.\"\n    }\n  }\n}\nfor (const item of $('Archived List').all()) {\n  msg = msg + (\"🗑\" + \"  \" + item.json.name + \"\\n\")\n}\nreturn {\n  json: {\n    msg: msg\n  }\n}"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Cleanup",
+      "type": "n8n-nodes-base.telegram",
+      "onError": "continueRegularOutput",
+      "position": [
+        2740,
+        -520
+      ],
+      "webhookId": "a48ea4b2-39a4-44d5-be6f-97c0029d9f3b",
+      "parameters": {
+        "text": "={{ $('Archived Message').item.json.msg }}",
+        "chatId": "123456789",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "9DBsP3DHmG78wJKe",
+          "name": "Telegram account n8ncrashbot"
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Archived List",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1380,
+        -520
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "name",
+              "type": "string",
+              "value": "={{ $json.name }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "id",
+              "type": "string",
+              "value": "={{ $json.id }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Delete Archived",
+      "type": "n8n-nodes-base.n8n",
+      "onError": "continueRegularOutput",
+      "position": [
+        1620,
+        -520
+      ],
+      "parameters": {
+        "operation": "delete",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Archived List').item.json.id }}"
+        },
+        "requestOptions": {}
+      },
+      "credentials": {
+        "n8nApi": {
+          "id": "dHsxHtoIyVtfGJFZ",
+          "name": "n8n account"
+        }
+      },
+      "typeVersion": 1,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Backup Workflows",
+      "type": "n8n-nodes-base.executeCommand",
+      "onError": "continueRegularOutput",
+      "position": [
+        840,
+        -700
+      ],
+      "parameters": {
+        "command": "n8n export:workflow --backup --output=/home/node/backup/workflows"
+      },
+      "typeVersion": 1,
+      "alwaysOutputData": false
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Backup Credentials",
+      "type": "n8n-nodes-base.executeCommand",
+      "onError": "continueRegularOutput",
+      "position": [
+        1140,
+        -700
+      ],
+      "parameters": {
+        "command": "n8n export:credentials --backup --decrypted --output=/home/node/backup/credentials"
+      },
+      "typeVersion": 1,
+      "alwaysOutputData": false
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Backup Tarball",
+      "type": "n8n-nodes-base.executeCommand",
+      "onError": "continueRegularOutput",
+      "position": [
+        1380,
+        -700
+      ],
+      "parameters": {
+        "command": "tar -czf /home/node/backup.tar.gz -C /home/node/backup workflows credentials"
+      },
+      "typeVersion": 1,
+      "alwaysOutputData": false
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Backup",
+      "type": "n8n-nodes-base.telegram",
+      "onError": "continueRegularOutput",
+      "position": [
+        2740,
+        -700
+      ],
+      "webhookId": "abecda49-24f5-4928-b98a-c4d850d0d2d6",
+      "parameters": {
+        "chatId": "123456789",
+        "operation": "sendDocument",
+        "binaryData": true,
+        "additionalFields": {
+          "fileName": "backup.tar.gz"
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "9DBsP3DHmG78wJKe",
+          "name": "Telegram account n8ncrashbot"
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Cleanup Files",
+      "type": "n8n-nodes-base.executeCommand",
+      "onError": "continueRegularOutput",
+      "position": [
+        2740,
+        -860
+      ],
+      "parameters": {
+        "command": "rm -rf /home/node/backup /home/node/backup.tar.gz"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Read File",
+      "type": "n8n-nodes-base.readWriteFile",
+      "onError": "continueErrorOutput",
+      "position": [
+        2440,
+        -700
+      ],
+      "parameters": {
+        "options": {},
+        "fileSelector": "/home/node/backup.tar.gz"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Backup Error",
+      "type": "n8n-nodes-base.telegram",
+      "onError": "continueRegularOutput",
+      "position": [
+        2740,
+        660
+      ],
+      "webhookId": "4c62b914-7d68-4520-bd82-0d169d1d84fa",
+      "parameters": {
+        "text": "=❌ Backup failed!",
+        "chatId": "123456789",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "9DBsP3DHmG78wJKe",
+          "name": "Telegram account n8ncrashbot"
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -100,
+        -1280
+      ],
+      "parameters": {
+        "width": 680,
+        "height": 940,
+        "content": "# Telegram n8n Commander\nRemotely manage and operate your n8n instance from Telegram with powerful admin commands.\n\nThis workflow connects your n8n instance with a Telegram Bot, giving you remote control over key admin operations through simple chat commands.\n\n## Commands\n- List your workflows (**workflows**)\n\n- Execute a workflow (**execute** [name])\n\n- Activate/deactivate workflows (**activate** [name], **deactivate** [name])\n\n- List past executions (**executions** [name])\n\n- Permanently delete archived workflows (**cleanup**)\n\n- Create backups of all your workflows and credentials (**backup**)\n\n- Get help (**help**)\n\n- Get notified when a workflow fails and when n8n instance starts.\n\n## Notes\n- **execute**, **activate**, **deactivate**, and **executions** require the workflow name as argument.\n\n- To **execute** a workflow, it must have a trigger node of type \"When Executed by Another Workflow\".\n\n- To **activate** a workflow, it must have a trigger node that supports activation.\n\n- **backup** only works on self-hosted setups.\n\n- Your credentials will be decrypted in the backup file. Please take security precautions when using this file.\n\n- In each workflow that fails and you want to receive a warning, configure this workflow as Error Workflow in its settings.\n\n\n\n*(See the Setup note for instructions on how to set up this workflow.)*"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -100,
+        140
+      ],
+      "parameters": {
+        "width": 680,
+        "height": 1260,
+        "content": "# Setup\nTo set up this workflow you will need credentials for your Telegram bot and for your n8n API. You will need to edit all Telegram Nodes and n8n Nodes.\n\n## Credentials\nFirst of all, let's create the necessary credentials.\nYou can see instructions on how to create credentials [here.](https://docs.n8n.io/credentials/)\n\n### n8n API\n- Go to your n8n settings, in the sidebar go to n8n API.\n- Click on the Create an API Key button. Then you must give the key a name and save it. Your key will only be displayed at this point; copy it for the next steps.\n- Now we can create a credential for the n8n nodes. Create a new n8n API credential and use the key we just created. You will need to configure your server address as well.\n\n### Telegram Bot\n- First you need to have a Telegram bot and its token.\n- In your Telegram application, start a conversation with @BotFather and send him the command /newbot, follow the steps and then he will create your bot and present your token.\n- You will also need your Telegram user's ChatID/UserID. This way we can protect this workflow so that it only responds to you on Telegram. You can use @userinfobot for this, see instructions [here.](https://bigone.zendesk.com/hc/en-us/articles/360008014894-How-to-get-the-Telegram-user-ID#:~:text=1.,The%20Number%20ID)\n- Now in your n8n create a Telegram API type credential using your bot's token.\n\n## Nodes\nNow you have what you need to configure the nodes for this workflow.\n\n### n8n Nodes\n\n\n\n\n\n\n\n\n\n\n\n\n\nEdit each of these nodes and in the \"Credentials to connect with\" field select your n8n credential.\n\n### Telegram Nodes\n\n\n\n\n\n\n\n\n\n\n\n\n\nEdit each of these nodes and in the \"Credentials to connect with\" field select your telegram credential.\nIn the \"Chat ID\", \"Restrict to Chat IDs\" or \"Restrict to User IDs\" fields, enter your ChatID.\n\n\n\n**Your workflow is ready! Activate it and interact with your bot on Telegram!**"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Telegram Nodes",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        -60,
+        1100
+      ],
+      "webhookId": "5f1283bb-cd9f-4c4d-a062-0b7c939f855e",
+      "parameters": {
+        "text": ".",
+        "chatId": "123456789",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "9DBsP3DHmG78wJKe",
+          "name": "Telegram account n8ncrashbot"
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "n8n Nodes",
+      "type": "n8n-nodes-base.n8n",
+      "position": [
+        -60,
+        840
+      ],
+      "parameters": {
+        "operation": "get",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1"
+        },
+        "requestOptions": {}
+      },
+      "credentials": {
+        "n8nApi": {
+          "id": "dHsxHtoIyVtfGJFZ",
+          "name": "n8n account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "position": [
+        840,
+        1020
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If not manual exec",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1060,
+        1020
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              },
+              "leftValue": "={{ $json.execution.mode }}",
+              "rightValue": "manual"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "n8n Started Trigger",
+      "type": "n8n-nodes-base.n8nTrigger",
+      "position": [
+        840,
+        1200
+      ],
+      "parameters": {
+        "events": [
+          "init"
+        ]
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Workflow Error Msg",
+      "type": "n8n-nodes-base.telegram",
+      "onError": "continueRegularOutput",
+      "position": [
+        1320,
+        1020
+      ],
+      "webhookId": "a2fee1cf-d8f5-4c51-aed4-9fa30e0251c5",
+      "parameters": {
+        "text": "=❌ Execution failed!\n{{ $now.format(\"dd/MM/yyyy HH:mm:ss\") }}\n\n\nWorkflow: \n{{ $json.workflow.name }}\n\nExecution Id:\n{{ $json.execution.id }}\n\nNode: \n{{ $json.execution.lastNodeExecuted }}\n\nError: \n{{ $json.execution.error.message }}",
+        "chatId": "123456789",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "9DBsP3DHmG78wJKe",
+          "name": "Telegram account n8ncrashbot"
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "n8n Started Msg",
+      "type": "n8n-nodes-base.telegram",
+      "onError": "continueRegularOutput",
+      "position": [
+        1320,
+        1200
+      ],
+      "webhookId": "a2fee1cf-d8f5-4c51-aed4-9fa30e0251c5",
+      "parameters": {
+        "text": "=❗ Instance started!\n{{ $now.format(\"dd/MM/yyyy HH:mm:ss\") }}",
+        "chatId": "123456789",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "9DBsP3DHmG78wJKe",
+          "name": "Telegram account n8ncrashbot"
+        }
+      },
+      "typeVersion": 1.2
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "oPfjCB6LU7nwNRiu",
+    "executionOrder": "v1"
+  },
+  "versionId": "baf25eeb-efc3-4fdd-9ee0-fa2f3f5928b6",
+  "connections": {
+    "Cmd Parse": {
+      "main": [
+        [
+          {
+            "node": "Cmd Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Active": {
+      "main": [
+        [
+          {
+            "node": "Deactivate Workflow",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Workflow Inactive Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read File": {
+      "main": [
+        [
+          {
+            "node": "Backup",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Cleanup Files",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Backup Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cmd Switch": {
+      "main": [
+        [
+          {
+            "node": "Help",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Help",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Backup Workflows",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "List Archived",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "List Workflows ",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Execute Arg",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Activate Arg",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Deactivate Arg",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Executions Arg",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Cmd Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute Arg": {
+      "main": [
+        [
+          {
+            "node": "List Workflows 1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Arg Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Inactive": {
+      "main": [
+        [
+          {
+            "node": "Activate Workflow",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Workflow Active Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Activate Arg": {
+      "main": [
+        [
+          {
+            "node": "List Workflows 2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Arg Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Not Archived": {
+      "main": [
+        [
+          {
+            "node": "Workflow List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Archived List": {
+      "main": [
+        [
+          {
+            "node": "Delete Archived",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "If not manual exec",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List Archived": {
+      "main": [
+        [
+          {
+            "node": "Only Archived",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Only Archived": {
+      "main": [
+        [
+          {
+            "node": "Archived List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Workflow List": {
+      "main": [
+        [
+          {
+            "node": "Workflows Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Backup Tarball": {
+      "main": [
+        [
+          {
+            "node": "Read File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deactivate Arg": {
+      "main": [
+        [
+          {
+            "node": "List Workflows 3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Arg Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Executions Arg": {
+      "main": [
+        [
+          {
+            "node": "List Workflows 4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Arg Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete Archived": {
+      "main": [
+        [
+          {
+            "node": "Archived Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Workflow 1": {
+      "main": [
+        [
+          {
+            "node": "Workflow Found 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Workflow 2": {
+      "main": [
+        [
+          {
+            "node": "Workflow Found 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Workflow 3": {
+      "main": [
+        [
+          {
+            "node": "Workflow Found 3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Workflow 4": {
+      "main": [
+        [
+          {
+            "node": "Workflow Found 4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List Workflows ": {
+      "main": [
+        [
+          {
+            "node": "Not Archived",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Archived Message": {
+      "main": [
+        [
+          {
+            "node": "Cleanup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Backup Workflows": {
+      "main": [
+        [
+          {
+            "node": "Backup Credentials",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute Workflow": {
+      "main": [
+        [
+          {
+            "node": "Executed",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Execution Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List Workflows 1": {
+      "main": [
+        [
+          {
+            "node": "Find Workflow 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List Workflows 2": {
+      "main": [
+        [
+          {
+            "node": "Find Workflow 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List Workflows 3": {
+      "main": [
+        [
+          {
+            "node": "Find Workflow 3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List Workflows 4": {
+      "main": [
+        [
+          {
+            "node": "Find Workflow 4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Cmd Parse",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Workflow Found 1": {
+      "main": [
+        [
+          {
+            "node": "Execute Workflow",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Workflow Name Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Workflow Found 2": {
+      "main": [
+        [
+          {
+            "node": "If Inactive",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Workflow Name Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Workflow Found 3": {
+      "main": [
+        [
+          {
+            "node": "If Active",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Workflow Name Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Workflow Found 4": {
+      "main": [
+        [
+          {
+            "node": "List Workflow Executions",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Workflow Name Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Activate Workflow": {
+      "main": [
+        [
+          {
+            "node": "Activated",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Activation Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Executions Fields": {
+      "main": [
+        [
+          {
+            "node": "Executions Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Workflows Message": {
+      "main": [
+        [
+          {
+            "node": "Workflows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Backup Credentials": {
+      "main": [
+        [
+          {
+            "node": "Backup Tarball",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Executions Message": {
+      "main": [
+        [
+          {
+            "node": "Executions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If not manual exec": {
+      "main": [
+        [
+          {
+            "node": "Workflow Error Msg",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deactivate Workflow": {
+      "main": [
+        [
+          {
+            "node": "Deactivated",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Deactivation Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "n8n Started Trigger": {
+      "main": [
+        [
+          {
+            "node": "n8n Started Msg",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List Workflow Executions": {
+      "main": [
+        [
+          {
+            "node": "Executions Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

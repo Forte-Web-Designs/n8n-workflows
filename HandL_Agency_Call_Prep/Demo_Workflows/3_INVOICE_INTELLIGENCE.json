@@ -1,0 +1,197 @@
+{
+  "name": "DEMO - Invoice Intelligence System",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger-3",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "invoice_text",
+              "value": "INVOICE\n\nTechSupply Solutions\n123 Business Ave, Suite 500\nNew York, NY 10001\nPhone: (555) 123-4567\nEmail: billing@techsupply.com\n\nBILL TO:\nHandL Agency\n456 Marketing Street\nLondon, UK\n\nInvoice Number: INV-2024-10892\nInvoice Date: October 15, 2024\nDue Date: November 14, 2024\nPayment Terms: Net 30\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\nITEM DESCRIPTION                    QTY    RATE      AMOUNT\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nCloudflare Enterprise Plan          1      $200.00   $200.00\nAdobe Creative Cloud Team License   5      $89.99    $449.95\nZoom Business Pro Annual            10     $149.90   $1,499.00\nSlack Business+ Monthly             15     $12.50    $187.50\nAWS Cloud Services (October)        1      $856.42   $856.42\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\nSubtotal:                                           $3,192.87\nTax (20% VAT):                                      $638.57\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nTOTAL DUE:                                          $3,831.44\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\nPayment Instructions:\nBank Transfer: Account #123456789\nPayPal: payments@techsupply.com\nCredit Card: Pay online at techsupply.com/pay\n\nThank you for your business!"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "sample-invoice",
+      "name": "Sample Invoice Text",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Extract invoice data from this text.\n\nInvoice Text:\n{{ $json.invoice_text }}\n\nReturn ONLY valid JSON (no markdown, no code blocks) with this exact structure:\n{\n  \"vendor_name\": \"company name\",\n  \"invoice_number\": \"invoice number\",\n  \"invoice_date\": \"YYYY-MM-DD\",\n  \"due_date\": \"YYYY-MM-DD\",\n  \"amount_subtotal\": \"number only, no currency symbol\",\n  \"tax_amount\": \"number only, no currency symbol\",\n  \"total_amount\": \"number only, no currency symbol\",\n  \"currency\": \"USD or GBP or EUR\",\n  \"line_items\": [\n    {\"description\": \"item name\", \"quantity\": \"number\", \"amount\": \"number\"}\n  ],\n  \"payment_terms\": \"terms if mentioned\",\n  \"category\": \"best guess at expense category: Software, Hardware, Services, Marketing, Office Supplies, etc\"\n}\n\nIf any field is not found, use null.",
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "id": "openai-invoice-extract",
+      "name": "OpenAI Invoice Extract",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.3,
+      "position": [680, 300],
+      "credentials": {
+        "openAiApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get the AI response\nconst aiResponse = $input.first().json.response || $input.first().json.message?.content || $input.first().json.text;\n\n// Parse the JSON response\nlet invoice;\ntry {\n  invoice = JSON.parse(aiResponse);\n} catch (error) {\n  const jsonMatch = aiResponse.match(/```json\\s*([\\s\\S]*?)```/) || aiResponse.match(/```\\s*([\\s\\S]*?)```/);\n  if (jsonMatch) {\n    invoice = JSON.parse(jsonMatch[1]);\n  } else {\n    throw new Error('Could not parse AI response');\n  }\n}\n\n// Validate data quality\nconst warnings = [];\n\nif (!invoice.invoice_number) {\n  warnings.push('Missing invoice number');\n}\n\nif (!invoice.total_amount || invoice.total_amount === 'null' || invoice.total_amount === null) {\n  warnings.push('Could not extract total amount');\n}\n\nif (!invoice.due_date) {\n  warnings.push('Missing due date');\n}\n\n// Parse amounts\nconst subtotal = parseFloat(String(invoice.amount_subtotal).replace(/[^0-9.]/g, ''));\nconst tax = parseFloat(String(invoice.tax_amount).replace(/[^0-9.]/g, ''));\nconst total = parseFloat(String(invoice.total_amount).replace(/[^0-9.]/g, ''));\n\n// Flag if amount is unusually high (over $1000)\nconst isHighValue = total > 1000;\n\n// Check for potential duplicate (in production, would query database)\nconst isDuplicate = false; // Placeholder\n\n// Format line items for display\nconst lineItemsSummary = invoice.line_items\n  .map(item => `${item.description}: ${item.quantity} x $${item.amount}`)\n  .join('; ');\n\nreturn [{\n  json: {\n    vendor: invoice.vendor_name,\n    invoice_number: invoice.invoice_number,\n    date: invoice.invoice_date,\n    due_date: invoice.due_date,\n    subtotal: subtotal,\n    tax: tax,\n    total: total,\n    currency: invoice.currency || 'USD',\n    category: invoice.category,\n    payment_terms: invoice.payment_terms,\n    line_items: lineItemsSummary,\n    num_line_items: invoice.line_items.length,\n    warnings: warnings.join('; ') || 'None',\n    needs_review: warnings.length > 0 || isHighValue || isDuplicate,\n    is_high_value: isHighValue,\n    processed_date: new Date().toISOString(),\n    status: warnings.length > 0 ? 'Needs Review' : 'Ready to Process'\n  }\n}];"
+      },
+      "id": "validate-invoice",
+      "name": "Validate Invoice Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [900, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.needs_review }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "check-review-needed",
+      "name": "Needs Review?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [1120, 300]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "alert_message",
+              "value": "=🚨 INVOICE NEEDS REVIEW\n\nVendor: {{ $json.vendor }}\nAmount: {{ $json.currency }} {{ $json.total }}\nInvoice #: {{ $json.invoice_number }}\nDue Date: {{ $json.due_date }}\n\nReason: {{ $json.is_high_value ? 'High value (over $1000)' : 'Data quality issue' }}\nWarnings: {{ $json.warnings }}\n\nPlease review in the Invoice Tracker."
+            }
+          ]
+        }
+      },
+      "id": "flag-for-review",
+      "name": "Flag for Review",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 2,
+      "position": [1340, 200]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "success_message",
+              "value": "=✅ INVOICE PROCESSED\n\nVendor: {{ $json.vendor }}\nAmount: {{ $json.currency }} {{ $json.total }}\nInvoice #: {{ $json.invoice_number }}\nDue Date: {{ $json.due_date }}\nCategory: {{ $json.category }}\n\nStatus: Ready for automatic processing\nNo review needed"
+            }
+          ]
+        }
+      },
+      "id": "auto-process",
+      "name": "Auto Process",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 2,
+      "position": [1340, 400]
+    },
+    {
+      "parameters": {
+        "content": "## Invoice Intelligence System Demo\n\nThis workflow demonstrates:\n\n1. **Invoice Intake** - Sample invoice text (in production: PDF or email)\n2. **AI Extraction** - Pulls all data points automatically\n3. **Validation** - Checks data quality\n4. **Smart Routing** - Flags issues or auto-processes\n5. **Logging** - Ready for Google Sheets\n6. **Alerts** - Notifies for high-value or problematic invoices\n\n### For HandL Agency:\nThis handles your FreeAgent automation:\n- Connects to FreeAgent Smart Capture\n- Pulls invoices from Gmail and platforms\n- AI extracts all data (even from messy PDFs)\n- Validates and categorizes\n- Auto-uploads to FreeAgent\n- Logs in Google Sheet for tracking\n- Flags anything unusual for review",
+        "height": 460,
+        "width": 460
+      },
+      "id": "sticky-note-3",
+      "name": "Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [240, 500]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Sample Invoice Text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample Invoice Text": {
+      "main": [
+        [
+          {
+            "node": "OpenAI Invoice Extract",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Invoice Extract": {
+      "main": [
+        [
+          {
+            "node": "Validate Invoice Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Invoice Data": {
+      "main": [
+        [
+          {
+            "node": "Needs Review?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Needs Review?": {
+      "main": [
+        [
+          {
+            "node": "Flag for Review",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Auto Process",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "updatedAt": "2024-10-20T00:00:00.000Z",
+  "versionId": "1"
+}

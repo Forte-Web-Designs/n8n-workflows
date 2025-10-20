@@ -1,0 +1,514 @@
+{
+  "meta": {
+    "instanceId": "894b3446666dc2807d20dfad165e2f6f3696905c2f8c352081f4fd666cdd7b1c",
+    "templateCredsSetupCompleted": true
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -448,
+        -112
+      ],
+      "parameters": {
+        "width": 260,
+        "height": 320,
+        "content": "## Set  \nSet your jamf BaseURL \nfrom your jamf URL\nhttps://yourServer.jamfcloud.com"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -160,
+        -112
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 188,
+        "height": 320,
+        "content": "## Get  \nGet the list of policies from your jamf patch management"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Click",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        -640,
+        80
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Loop Over Items",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        528,
+        32
+      ],
+      "parameters": {
+        "options": {}
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note8",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        272,
+        -112
+      ],
+      "parameters": {
+        "color": 6,
+        "width": 170,
+        "height": 320,
+        "content": "## Split\nSplit the array return into items"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Jamf Server",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -368,
+        48
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "server",
+              "type": "string",
+              "value": "youserver"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "XML",
+      "type": "n8n-nodes-base.xml",
+      "onError": "continueRegularOutput",
+      "position": [
+        752,
+        -96
+      ],
+      "parameters": {
+        "options": {},
+        "dataPropertyName": "=data"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Webhook-policies",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        -640,
+        -112
+      ],
+      "webhookId": "",
+      "parameters": {
+        "path": "",
+        "options": {}
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note9",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        48,
+        -112
+      ],
+      "parameters": {
+        "color": 2,
+        "width": 188,
+        "height": 320,
+        "content": "## Convert \nJamf v1 api JSS uses xml, so this node is needed to convert the output to JSON"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "XML-JSON",
+      "type": "n8n-nodes-base.xml",
+      "position": [
+        96,
+        48
+      ],
+      "parameters": {
+        "options": {},
+        "dataPropertyName": "=data"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Policies ID",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        320,
+        48
+      ],
+      "parameters": {
+        "include": "selectedOtherFields",
+        "options": {},
+        "fieldToSplitOut": "policies.policy",
+        "fieldsToInclude": "server"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Policies ids",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -128,
+        48
+      ],
+      "parameters": {
+        "url": "=https://{{ $json.server }}.jamfcloud.com/JSSResource/policies",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/xml"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "oAuth2Api": {
+          "id": "",
+          "name": ""
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Policy:id",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        752,
+        80
+      ],
+      "parameters": {
+        "url": "=https://{{ $('Jamf Server').item.json.server }}.jamfcloud.com/JSSResource/policies/id/{{ $json['policies.policy'].id }}",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/xml"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "oAuth2Api": {
+          "id": "",
+          "name": ""
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Post to Slack",
+      "type": "n8n-nodes-base.slack",
+      "position": [
+        1456,
+        -96
+      ],
+      "webhookId": "4ae7b233-a125-4249-b76c-226b26340331",
+      "parameters": {
+        "options": {
+          "fileName": "Policies.csv",
+          "channelId": ""
+        },
+        "resource": "file"
+      },
+      "credentials": {
+        "slackApi": {
+          "id": "8kwaKSXWJHzDApmZ",
+          "name": "Slack"
+        }
+      },
+      "typeVersion": 2.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note10",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        480,
+        -240
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 470,
+        "height": 520,
+        "content": "## Loop\n\nLoop on each ID to get the policy details.\nOnce done the XML output is converted to JSON\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        976,
+        -240
+      ],
+      "parameters": {
+        "height": 360,
+        "content": "## Set\nSet the fields to show in the XLSX output"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set-fields",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1040,
+        -96
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "ID",
+              "type": "number",
+              "value": "={{ $json.policy.general.id }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Policy Name",
+              "type": "string",
+              "value": "={{ $json.policy.general.name }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Category",
+              "type": "string",
+              "value": "={{ $json.policy.general.category.name }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Trigger",
+              "type": "string",
+              "value": "={{ $json.policy.general.trigger }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Frequency",
+              "type": "string",
+              "value": "={{ $json.policy.general.frequency }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Scope - Computers",
+              "type": "string",
+              "value": "={{ \n  $json.policy.scope.all_computers === \"true\"\n    ? \"All\"\n    : Array.isArray($json.policy.scope.computers?.computer)\n      ? $json.policy.scope.computers.computer.length\n      : $json.policy.scope.computers?.computer\n        ? \"1\"\n        : \"None\"\n}}\n"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Self Service",
+              "type": "string",
+              "value": "={{ $json.policy.self_service.use_for_self_service }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1248,
+        -240
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 340,
+        "height": 360,
+        "content": "## Convert & Send\nConvert the selected JSON field to xlsx and send the file to slack"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Convert",
+      "type": "n8n-nodes-base.convertToFile",
+      "position": [
+        1280,
+        -96
+      ],
+      "parameters": {
+        "options": {},
+        "binaryPropertyName": "=data"
+      },
+      "typeVersion": 1.1
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "XML": {
+      "main": [
+        [
+          {
+            "node": "Set-fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Click": {
+      "main": [
+        [
+          {
+            "node": "Jamf Server",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert": {
+      "main": [
+        [
+          {
+            "node": "Post to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "XML-JSON": {
+      "main": [
+        [
+          {
+            "node": "Split Policies ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set-fields": {
+      "main": [
+        [
+          {
+            "node": "Convert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Jamf Server": {
+      "main": [
+        [
+          {
+            "node": "Get Policies ids",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Policy:id": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "XML",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get Policy:id",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Policies ids": {
+      "main": [
+        [
+          {
+            "node": "XML-JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook-policies": {
+      "main": [
+        [
+          {
+            "node": "Jamf Server",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Policies ID": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

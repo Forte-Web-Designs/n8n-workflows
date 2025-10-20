@@ -1,0 +1,348 @@
+{
+  "id": "Fd7Bx75kjh5OtKnH",
+  "meta": {
+    "instanceId": "8931e7db592c2960ce253801ea290c1dc66e447734ce3d968310365665cefc80",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Automatic [slow] Discord Task Worker with no community Trigger node (This is a bad way to do this and you should probably not)",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        100,
+        -180
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Discord1",
+      "type": "n8n-nodes-base.discord",
+      "position": [
+        740,
+        -380
+      ],
+      "webhookId": "9e43c8f2-5c2a-450b-b5c2-ba55145ced4b",
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get All Servers' Channels",
+      "type": "n8n-nodes-base.discord",
+      "position": [
+        340,
+        -180
+      ],
+      "webhookId": "9e43c8f2-5c2a-450b-b5c2-ba55145ced4b",
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Values",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        100,
+        -380
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter (Remove empty)",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        340,
+        -380
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get last message",
+      "type": "n8n-nodes-base.discord",
+      "onError": "continueErrorOutput",
+      "position": [
+        500,
+        -160
+      ],
+      "webhookId": "9e43c8f2-5c2a-450b-b5c2-ba55145ced4b",
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter (Remove Old)",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        660,
+        -180
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter (Messages with mentions)",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        960,
+        -100
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter (Authorized User)",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        1220,
+        -460
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter (Messages mentioning bot)",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        1100,
+        -100
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "HTTP Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1300,
+        -280
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Clean Message",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1320,
+        -460
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Remove Duplicates",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "position": [
+        560,
+        -380
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Remove Duplicates1",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "position": [
+        840,
+        -380
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "It",
+      "type": "n8n-nodes-base.discord",
+      "position": [
+        1300,
+        -80
+      ],
+      "webhookId": "fcc25587-876a-4fbd-986f-9b3be3573e16",
+      "parameters": {},
+      "typeVersion": 2
+    }
+  ],
+  "active": true,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "3e20d696-8307-4ed8-a583-75390da1f572",
+  "connections": {
+    "It": {
+      "main": [
+        []
+      ]
+    },
+    "Discord1": {
+      "main": [
+        [
+          {
+            "node": "Remove Duplicates1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Values": {
+      "main": [
+        [
+          {
+            "node": "Get All Servers' Channels",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "It",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean Message": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get last message": {
+      "main": [
+        [
+          {
+            "node": "Remove Duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set Values",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove Duplicates": {
+      "main": [
+        [
+          {
+            "node": "Filter (Remove Old)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove Duplicates1": {
+      "main": [
+        [
+          {
+            "node": "Filter (Messages with mentions)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter (Remove Old)": {
+      "main": [
+        [
+          {
+            "node": "Discord1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter (Remove empty)": {
+      "main": [
+        [
+          {
+            "node": "Get last message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter (Authorized User)": {
+      "main": [
+        [
+          {
+            "node": "Clean Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get All Servers' Channels": {
+      "main": [
+        [
+          {
+            "node": "Filter (Remove empty)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter (Messages with mentions)": {
+      "main": [
+        [
+          {
+            "node": "Filter (Messages mentioning bot)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter (Messages mentioning bot)": {
+      "main": [
+        [
+          {
+            "node": "Filter (Authorized User)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

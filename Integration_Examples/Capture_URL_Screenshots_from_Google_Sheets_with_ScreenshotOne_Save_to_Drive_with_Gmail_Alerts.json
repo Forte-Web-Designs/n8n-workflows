@@ -1,0 +1,283 @@
+{
+  "id": "rVZ45LaNVNhJI9Fi",
+  "meta": {
+    "instanceId": "30cb288538cc1d60f7858cc4f67b4e877a90549434f7edd08c97301dabbccb6c"
+  },
+  "name": "Automated URL Screenshots: Google Sheets + ScreenshotOne with Email Alerts",
+  "tags": [
+    {
+      "id": "hl1c8l8cX6WLDebn",
+      "name": "Drive",
+      "createdAt": "2025-03-24T11:58:31.377Z",
+      "updatedAt": "2025-03-24T11:58:31.377Z"
+    },
+    {
+      "id": "hydbGbGQBvdtg5yG",
+      "name": "Spreadsheets",
+      "createdAt": "2025-03-24T11:58:38.767Z",
+      "updatedAt": "2025-03-24T11:58:38.767Z"
+    },
+    {
+      "id": "afr1S4wdtRDjJnkM",
+      "name": "Screenshotone",
+      "createdAt": "2025-03-24T11:58:51.623Z",
+      "updatedAt": "2025-03-24T11:58:51.623Z"
+    },
+    {
+      "id": "iWYO3N8hYXIBrRoM",
+      "name": "Gmail",
+      "createdAt": "2025-03-24T11:58:54.595Z",
+      "updatedAt": "2025-03-24T11:58:54.595Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get screenshots",
+      "type": "n8n-nodes-base.httpRequest",
+      "maxTries": 3,
+      "position": [
+        500,
+        0
+      ],
+      "parameters": {
+        "url": "https://api.screenshotone.com/take?",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "url",
+              "value": "={{ $json.Url }}"
+            },
+            {
+              "name": "block_cookie_banners",
+              "value": "true"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Access-Key",
+              "value": "--YOUR SCREENSHOTONE ACCESS KEY--"
+            }
+          ]
+        }
+      },
+      "executeOnce": false,
+      "retryOnFail": true,
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Urls",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "options": {},
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Sheet1"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.id }}"
+        }
+      },
+      "typeVersion": 4.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Upload images to the same folder",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        740,
+        0
+      ],
+      "parameters": {
+        "name": "=screenshot_{{ $('Get schreenshots').item.json.Url }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "options": {},
+        "folderId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('spreadsheets file with urls created').item.json.parents[0]}}"
+        },
+        "inputDataFieldName": "=data"
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "spreadsheets file with urls created",
+      "type": "n8n-nodes-base.googleDriveTrigger",
+      "position": [
+        -80,
+        0
+      ],
+      "parameters": {
+        "event": "fileCreated",
+        "options": {
+          "fileType": "application/vnd.google-apps.spreadsheet"
+        },
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "triggerOn": "specificFolder",
+        "folderToWatch": {
+          "__rl": true,
+          "mode": "id",
+          "value": "--YOUR GOOGLE DRIVE FOLDER ID TO LISTEN--"
+        }
+      },
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "MDuPeE9G7Xl1N6Uc",
+          "name": "nikushac@gmail.com"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send email with folder link",
+      "type": "n8n-nodes-base.gmail",
+      "position": [
+        980,
+        0
+      ],
+      "webhookId": "243e0e93-4216-4206-95a3-4dccc3f328c7",
+      "parameters": {
+        "sendTo": "--YOUR EMAIL ADDRESS--",
+        "message": "=Your screenshots are ready!\nYou can find them in the following folder:\nhttps://drive.google.com/drive/folders/{{ $json.parents }}?usp=drive_link",
+        "options": {},
+        "subject": "Screenshots are ready",
+        "emailType": "text"
+      },
+      "executeOnce": true,
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -140,
+        -240
+      ],
+      "parameters": {
+        "content": "## This node initiates the workflow by monitoring the designated folder"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        140,
+        -240
+      ],
+      "parameters": {
+        "height": 180,
+        "content": "## Ensure your spreadsheet’s ‘Url.’ column contains valid URLs"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        420,
+        -240
+      ],
+      "parameters": {
+        "height": 180,
+        "content": "## Replace the placeholder with your actual ScreenshotOne  [Access key](https://dash.screenshotone.com/access)"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        900,
+        -240
+      ],
+      "parameters": {
+        "height": 180,
+        "content": "## Review your email settings to ensure notifications are sent correctly"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "94542ebe-a9e6-406a-9ead-5e4ec094dbdd",
+  "connections": {
+    "Get Urls": {
+      "main": [
+        [
+          {
+            "node": "Get screenshots",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get screenshots": {
+      "main": [
+        [
+          {
+            "node": "Upload images to the same folder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload images to the same folder": {
+      "main": [
+        [
+          {
+            "node": "Send email with folder link",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "spreadsheets file with urls created": {
+      "main": [
+        [
+          {
+            "node": "Get Urls",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

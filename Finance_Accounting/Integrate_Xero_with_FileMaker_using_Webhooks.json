@@ -1,0 +1,298 @@
+{
+  "meta": {
+    "instanceId": "5663a0748c6a6e6071d13694c60722e799714f53ff7a9bfdda15fbadbaeebb76"
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Crypto",
+      "type": "n8n-nodes-base.crypto",
+      "position": [
+        1640,
+        660
+      ],
+      "parameters": {
+        "type": "SHA256",
+        "value": "={{$json[\"source_data\"]}}",
+        "action": "hmac",
+        "secret": "1",
+        "encoding": "base64",
+        "dataPropertyName": "target_data"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Move Binary Data",
+      "type": "n8n-nodes-base.moveBinaryData",
+      "position": [
+        1240,
+        660
+      ],
+      "parameters": {
+        "options": {},
+        "setAllData": false,
+        "destinationKey": "raw_data"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1440,
+        660
+      ],
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "source_data",
+              "value": "={{$json[\"raw_data\"]}}"
+            }
+          ]
+        },
+        "options": {},
+        "keepOnlySet": true
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "IF",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1860,
+        660
+      ],
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{$node[\"Crypto\"].json[\"target_data\"]}}",
+              "value2": "={{$node[\"Xero Webhook\"].json[\"headers\"][\"x-xero-signature\"]}}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Success",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "position": [
+        2080,
+        540
+      ],
+      "parameters": {
+        "options": {
+          "responseCode": 200
+        },
+        "respondWith": "noData"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Unauthorised",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "position": [
+        2080,
+        740
+      ],
+      "parameters": {
+        "options": {
+          "responseCode": 401
+        },
+        "respondWith": "noData"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create webhook record",
+      "type": "n8n-nodes-base.filemaker",
+      "position": [
+        2320,
+        540
+      ],
+      "parameters": {
+        "action": "create",
+        "layout": "Webhooks",
+        "fieldsParametersUi": {
+          "fields": [
+            {
+              "name": "json",
+              "value": "={{$node[\"Set\"].json[\"source_data\"]}}"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "fileMaker": {
+          "id": "T1MTy9Xu5m7Nubie",
+          "name": "Kounio FileMaker"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Perform processWebhook script",
+      "type": "n8n-nodes-base.filemaker",
+      "position": [
+        2540,
+        540
+      ],
+      "parameters": {
+        "action": "performscript",
+        "layout": "Webhooks",
+        "script": "processWebhook",
+        "scriptParam": "={{ $json.response.recordId }}"
+      },
+      "credentials": {
+        "fileMaker": {
+          "id": "T1MTy9Xu5m7Nubie",
+          "name": "Kounio FileMaker"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2600,
+        420
+      ],
+      "parameters": {
+        "content": "## Script Parameter\nPasses the record id as script parameter to be used in your processWebhook script"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1620,
+        540
+      ],
+      "parameters": {
+        "width": 158.74371859296477,
+        "height": 121.3065326633166,
+        "content": "## Input\nAdd your Xero webhook secret here"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Xero Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        1040,
+        660
+      ],
+      "webhookId": "4cf50a61-b550-4ee6-984d-ad8c94e2b5c2",
+      "parameters": {
+        "path": "4cf50a61-b550-4ee6-984d-ad8c94e2b5c2",
+        "options": {
+          "rawBody": true
+        },
+        "httpMethod": "POST",
+        "responseMode": "responseNode"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "IF": {
+      "main": [
+        [
+          {
+            "node": "Success",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Unauthorised",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set": {
+      "main": [
+        [
+          {
+            "node": "Crypto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Crypto": {
+      "main": [
+        [
+          {
+            "node": "IF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Success": {
+      "main": [
+        [
+          {
+            "node": "Create webhook record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Xero Webhook": {
+      "main": [
+        [
+          {
+            "node": "Move Binary Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Move Binary Data": {
+      "main": [
+        [
+          {
+            "node": "Set",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create webhook record": {
+      "main": [
+        [
+          {
+            "node": "Perform processWebhook script",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

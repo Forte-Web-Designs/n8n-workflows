@@ -1,0 +1,218 @@
+{
+  "id": "ymg0bc27jttcvbcj",
+  "meta": {
+    "instanceId": "ea2b41532677d34614d95d13d7d2ccb694657be482144baf71e7140df3b2a853",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Auto-Send Vtiger Support Tickets to Telegram (with Status Update)",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Schedule Trigger Every n Minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        -816,
+        -208
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "VtigerCRM get Tickets",
+      "type": "n8n-nodes-vtiger-crm.vtigerNode",
+      "position": [
+        -592,
+        -208
+      ],
+      "parameters": {
+        "query_field": "select * from HelpDesk where ticketstatus='Open' order by id desc limit 1;"
+      },
+      "credentials": {
+        "vtigerApi": {
+          "id": "GDVMGSZb4YFb0cMz",
+          "name": "SaadeddinTestCRM"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If there's a data returned",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -368,
+        -208
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.result[0].id }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send a Ticket detail to Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        112,
+        -384
+      ],
+      "webhookId": "78ebd6db-cd6a-4eac-af64-133af5c81e89",
+      "parameters": {
+        "text": "=New ticket with the following details:\nTicketid: {{ $json.result[0].ticket_no }}\nTitle: {{ $json.result[0].ticket_title }}\nStatus: {{ $json.result[0].ticketstatus }}\nPriority: {{ $json.result[0].ticketpriorities }}\nSeverity: {{ $json.result[0].ticketseverities }}\nCategory: {{ $json.result[0].ticketcategories }}\nDescription: {{ $json.result[0].description }}",
+        "chatId": "6885236190",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "lJq9SLWpaYUg6w8w",
+          "name": "Telegram account"
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "VtigerCRM Update Ticket Status",
+      "type": "n8n-nodes-vtiger-crm.vtigerNode",
+      "position": [
+        128,
+        -176
+      ],
+      "parameters": {
+        "operation": "update",
+        "element_field": "={\n  \"ticketstatus\": \"In Progress\"\n}",
+        "webservice_id_field": "={{ $json.result[0].id }}"
+      },
+      "credentials": {
+        "vtigerApi": {
+          "id": "GDVMGSZb4YFb0cMz",
+          "name": "SaadeddinTestCRM"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "No Operation, do nothing",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        -80,
+        -16
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -672,
+        -704
+      ],
+      "parameters": {
+        "width": 688,
+        "height": 368,
+        "content": "### 🎟️ Auto-Send Vtiger Tickets to Telegram  \n**(Real-time alerts + CRM update)**\nThis workflow runs **every 1 minute** to:\n- 📥 Fetch the most recent **open ticket** from Vtiger HelpDesk\n- 📲 Send a detailed message to **Telegram**\n- 🔁 Update the ticket status to **\"In Progress\"** to avoid duplicate alerts\n---\n> 💡 **Note:**  \n> This workflow uses a custom **Vtiger CRM** node from the **Community Nodes** registry.  \n> To install it in self-hosted n8n:\n> 1. Go to `Settings` → `Community Nodes`  \n> 2. Click **Install Node** and enter:\n> ```bash\n> n8n-nodes-vtiger-crm\n> ```\n---\n> ✅ Ideal for support teams that need **real-time alerts** and want to sync ticket progress across tools."
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": true,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "c66999f4-49e3-4e5f-8500-e5a8663d9f88",
+  "connections": {
+    "VtigerCRM get Tickets": {
+      "main": [
+        [
+          {
+            "node": "If there's a data returned",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If there's a data returned": {
+      "main": [
+        [
+          {
+            "node": "Send a Ticket detail to Telegram",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "VtigerCRM Update Ticket Status",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "VtigerCRM Update Ticket Status": {
+      "main": [
+        []
+      ]
+    },
+    "Schedule Trigger Every n Minutes": {
+      "main": [
+        [
+          {
+            "node": "VtigerCRM get Tickets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a Ticket detail to Telegram": {
+      "main": [
+        []
+      ]
+    }
+  }
+}

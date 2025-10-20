@@ -1,0 +1,354 @@
+{
+  "id": "Bo012Ve1xjb2UvGz",
+  "meta": {
+    "instanceId": "70da30c32dfca2c8fe2d688fa1f6bf834f1145a963b1dca87ba81a3c249f0060"
+  },
+  "name": "LinkedIn Profile Scraping & Structured Data Extraction with PhantomBuster & GPT-4",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Azure OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAzureOpenAi",
+      "position": [
+        608,
+        140
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Structured Output Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        728,
+        140
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        140,
+        -80
+      ],
+      "webhookId": "e9f0b9cc-f051-49fb-95bb-c20b9ef762f9",
+      "parameters": {},
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Azure OpenAI Chat Model1",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAzureOpenAi",
+      "position": [
+        1204,
+        140
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Structured Output Parser1",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "notes": "\\n\\n should break line ",
+      "position": [
+        1324,
+        140
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        -740,
+        -80
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Fetch URL from Spreadsheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        -520,
+        -80
+      ],
+      "parameters": {},
+      "typeVersion": 4.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Temp URL Storage",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        -300,
+        -80
+      ],
+      "parameters": {},
+      "typeVersion": 4.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "POST to Phantombuster API",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -80,
+        -80
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "GET from Phantombuster API",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        360,
+        -80
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extract URL from Output using GPT-4",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        580,
+        -80
+      ],
+      "parameters": {},
+      "typeVersion": 1.9
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "GET LinkedIn Data from URL",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        956,
+        -80
+      ],
+      "parameters": {},
+      "retryOnFail": true,
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Personalised Messages using a Template",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "position": [
+        1176,
+        -80
+      ],
+      "parameters": {},
+      "typeVersion": 1.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Update Personalised Messages to Spreadsheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        1552,
+        -80
+      ],
+      "parameters": {},
+      "retryOnFail": true,
+      "typeVersion": 4.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Delete Temp URL Storage",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        1772,
+        -80
+      ],
+      "parameters": {},
+      "typeVersion": 4.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1520,
+        -260
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "7aaed66f-b64b-416c-b023-e629aee84c38",
+  "connections": {
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "GET from Phantombuster API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Fetch URL from Spreadsheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Temp URL Storage": {
+      "main": [
+        [
+          {
+            "node": "POST to Phantombuster API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Azure OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Extract URL from Output using GPT-4",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Azure OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Create Personalised Messages using a Template",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Extract URL from Output using GPT-4",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "POST to Phantombuster API": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser1": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Create Personalised Messages using a Template",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch URL from Spreadsheet": {
+      "main": [
+        [
+          {
+            "node": "Temp URL Storage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET LinkedIn Data from URL": {
+      "main": [
+        [
+          {
+            "node": "Create Personalised Messages using a Template",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET from Phantombuster API": {
+      "main": [
+        [
+          {
+            "node": "Extract URL from Output using GPT-4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract URL from Output using GPT-4": {
+      "main": [
+        [
+          {
+            "node": "GET LinkedIn Data from URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Personalised Messages to Spreadsheet": {
+      "main": [
+        [
+          {
+            "node": "Delete Temp URL Storage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Personalised Messages using a Template": {
+      "main": [
+        [
+          {
+            "node": "Update Personalised Messages to Spreadsheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,325 @@
+{
+  "meta": {
+    "instanceId": "e5aa7986ab694604988fd614f16d3dd8cb275c306d75d6a818e14c909713473c"
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Unipile: Get Post Details",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        280,
+        -340
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Unipile: Comment on Post",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1280,
+        140
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "OpenAI: Chat Model (Comment Generation)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        580,
+        60
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Trigger: Chat Message Received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "position": [
+        -780,
+        -260
+      ],
+      "webhookId": "452de4b0-46d2-4d2c-bad8-bdd0ffbc3394",
+      "parameters": {},
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "OpenAI: Chat Model (Post ID Extraction)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        -220,
+        100
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Unipile: Add Post Reaction",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1840,
+        -60
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "LLM: Extract Post ID",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "position": [
+        -280,
+        -240
+      ],
+      "parameters": {},
+      "typeVersion": 1.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "LLM: Generate Comment",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        720,
+        -340
+      ],
+      "parameters": {},
+      "typeVersion": 1.9
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Telegram: Send Confirmation",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        2360,
+        -420
+      ],
+      "webhookId": "21d614af-b840-4488-90c5-ee15a3bcec0e",
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "LLM: Refine Comment (Thinking)",
+      "type": "@n8n/n8n-nodes-langchain.toolThink",
+      "position": [
+        920,
+        40
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Note: Workflow Description & Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -580,
+        300
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Note: Trigger Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -880,
+        -520
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Note: Post ID Extraction",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -300,
+        -540
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Note: Get Post Details",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        160,
+        -700
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Note: Generate Comment",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        640,
+        -720
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Note: Comment on Post",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1160,
+        -180
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Note: Add Post Reaction",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1720,
+        -320
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Note: Send Confirmation",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2240,
+        -740
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "LLM: Extract Post ID": {
+      "main": [
+        [
+          {
+            "node": "Unipile: Get Post Details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LLM: Generate Comment": {
+      "main": [
+        [
+          {
+            "node": "Unipile: Comment on Post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Unipile: Comment on Post": {
+      "main": [
+        [
+          {
+            "node": "Unipile: Add Post Reaction",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Unipile: Get Post Details": {
+      "main": [
+        [
+          {
+            "node": "LLM: Generate Comment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Unipile: Add Post Reaction": {
+      "main": [
+        [
+          {
+            "node": "Telegram: Send Confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "LLM: Refine Comment (Thinking)": {
+      "ai_tool": [
+        [
+          {
+            "node": "LLM: Generate Comment",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Trigger: Chat Message Received": {
+      "main": [
+        [
+          {
+            "node": "LLM: Extract Post ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI: Chat Model (Comment Generation)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "LLM: Generate Comment",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI: Chat Model (Post ID Extraction)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "LLM: Extract Post ID",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

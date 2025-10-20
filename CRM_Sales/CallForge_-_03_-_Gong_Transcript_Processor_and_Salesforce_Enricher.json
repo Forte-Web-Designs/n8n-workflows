@@ -1,0 +1,761 @@
+{
+  "meta": {
+    "instanceId": "cb484ba7b742928a2048bf8829668bed5b5ad9787579adea888f05980292a4a7",
+    "templateCredsSetupCompleted": true
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Execute Workflow Trigger",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "position": [
+        -180,
+        -60
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Retrieve detailed call data",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        60,
+        40
+      ],
+      "parameters": {
+        "url": "https://api.gong.io/v2/calls/extensive",
+        "options": {
+          "fullResponse": true
+        },
+        "requestMethod": "POST",
+        "authentication": "genericCredentialType",
+        "jsonParameters": true,
+        "genericAuthType": "httpHeaderAuth",
+        "bodyParametersJson": "={\n  \"contentSelector\": {\n    \"context\": \"Extended\",\n    \"contextTiming\": [\"Now\", \"TimeOfCall\"],\n    \"exposedFields\": {\n      \"collaboration\": {\n        \"publicComments\": true\n      },\n      \"content\": {\n        \"pointsOfInterest\": true,\n        \"structure\": true,\n        \"topics\": true,\n        \"trackers\": true\n      },\n      \"interaction\": {\n        \"personInteractionStats\": true,\n        \"questions\": true,\n        \"speakers\": true,\n        \"video\": true\n      },\n      \"media\": false,\n      \"parties\": true\n    }\n  },\n  \"filter\": {\n    \"callIds\": [\"{{ $json['calldata[0].calls'].id }}\"]\n  }\n}"
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "Bz7PHFY0lgEhLsC0",
+          "name": "Giulio Gong API"
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get transcript",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        60,
+        -140
+      ],
+      "parameters": {
+        "url": "https://api.gong.io/v2/calls/transcript?callIds=1807130744801961509",
+        "options": {
+          "fullResponse": true
+        },
+        "requestMethod": "POST",
+        "authentication": "genericCredentialType",
+        "jsonParameters": true,
+        "genericAuthType": "httpHeaderAuth",
+        "bodyParametersJson": "={\"filter\":{\"callIds\":[\"{{ $json['calldata[0].calls'].id }}\"]}}"
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "Bz7PHFY0lgEhLsC0",
+          "name": "Giulio Gong API"
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Join Transcript to String",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        260,
+        -140
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Conversation",
+              "type": "array",
+              "value": "={{ $jmespath($json.body.callTranscripts, '[].transcript[].{\"speaker\": speakerId, \"text\": sentences[].text}') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Isolate Notion Data",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        2720,
+        -100
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "metaData.CompanyName",
+              "type": "string",
+              "value": "={{ $json.sfOpp[0].Name }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Attendees.internal",
+              "type": "array",
+              "value": "={{ $jmespath($json.gongData[0].parties, '[?affiliation==`Internal`].emailAddress') }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "metaData.title",
+              "type": "string",
+              "value": "={{ $json.gongData[0].metaData.title }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "metaData.started",
+              "type": "string",
+              "value": "={{ $json.gongData[0].metaData.started }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "metaData.GongCallID",
+              "type": "string",
+              "value": "={{ $json.gongData[0].metaData.id }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "metaData.url",
+              "type": "string",
+              "value": "={{ $json.gongData[0].metaData.url }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Conversation",
+              "type": "string",
+              "value": "={{ $json.gongData[0].conversationText }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Attendees.external",
+              "type": "array",
+              "value": "={{ $jmespath($json.gongData[0].parties, '[?affiliation==`External` || affiliation==`Unknown`].emailAddress') }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Attendees.externalNames",
+              "type": "array",
+              "value": "={{ $jmespath($json.gongData[0].parties, '[?affiliation==`External` || affiliation==`Unknown`].name') }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Attendees.internalNames",
+              "type": "array",
+              "value": "={{ $jmespath($json.gongData[0].parties, '[?affiliation==`Internal`].name') }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "metaData.Integrations",
+              "type": "string",
+              "value": "={{ $('Execute Workflow Trigger').item.json['calldata[1].integrations'] }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "metaData.Competitors",
+              "type": "string",
+              "value": "={{ $('Execute Workflow Trigger').item.json['calldata[2].competitors'] }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "metaData.domain",
+              "type": "string",
+              "value": "={{ \n  (() => {\n    // List of known free email domains\n    const freeEmailDomains = [\n      'gmail.com',\n      'yahoo.com',\n      'hotmail.com',\n      'outlook.com',\n      'aol.com',\n      'icloud.com',\n      'mail.com',\n      'yandex.com',\n      'protonmail.com'\n    ];\n\n    // Extract email addresses using JMESPath\n    const emailAddresses = $jmespath($json.gongData[0].parties, '[?affiliation==`External` || affiliation==`Unknown`].emailAddress');\n\n    // Function to extract the domain from an email address\n    const extractDomain = (email) => email.match(/@([\\w.-]+)/)?.[1];\n\n    // Filter out free email domains\n    const companyDomains = emailAddresses\n      .map(extractDomain)\n      .filter(domain => domain && !freeEmailDomains.includes(domain.toLowerCase()));\n\n    // Return the first non-free domain or \"Unknown\" if none are found\n    return companyDomains[0] || 'Unknown';\n  })()\n}}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "sfOpp",
+              "type": "array",
+              "value": "={{ $json.sfOpp }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Join Affiliation",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        740,
+        -120
+      ],
+      "parameters": {
+        "jsCode": "// Retrieve input data from all items\nconst inputData = $input.all();\nconst originalJson = inputData[0].json; // Get the original JSON data\nconst conversation = originalJson.Conversation;\nconst parties = originalJson.parties;\n\n// Create a mapping of speakerId to affiliation\nconst affiliationMap = {};\nparties.forEach(party => {\n  affiliationMap[party.speakerId] = party.affiliation;\n});\n\n// Replace speakerId with affiliation in the conversation data\nconst updatedConversation = conversation.map(entry => {\n  const affiliation = affiliationMap[entry.speaker] || 'Unknown'; // Fallback to 'Unknown' if not found\n  return {\n    ...entry,\n    speaker: affiliation, // Replace speakerId with affiliation\n  };\n});\n\n// Return the updated conversation along with the original JSON data\nreturn [{ json: { ...originalJson, updatedConversation } }];\n"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Join conversation",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        940,
+        -120
+      ],
+      "parameters": {
+        "jsCode": "// Retrieve the original JSON data\nconst originalJson = $json;\nconst conversation = originalJson.updatedConversation;\n\n// Create an array to hold the formatted lines\nconst formattedLines = [];\n\n// Iterate over each entry in the conversation\nconversation.forEach(entry => {\n  const speaker = entry.speaker;\n  const texts = entry.text;\n\n  // Iterate over each text item and format it as \"speaker: text\"\n  texts.forEach(line => {\n    formattedLines.push(`${speaker}: ${line}`);\n  });\n});\n\n// Join the formatted lines with newline characters\nconst result = formattedLines.join('\\n');\n\n// Return the original JSON data along with the new conversationText field\nreturn [{ json: { ...originalJson, conversationText: result } }];\n"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -600,
+        -500
+      ],
+      "parameters": {
+        "width": 340,
+        "height": 820,
+        "content": "![Callforge](https://uploads.n8n.io/templates/callforgeshadow.png)\n## CallForge - The AI Gong Sales Call Processor\nCallForge allows you to extract important information for different departments from your Sales Gong Calls. \n\n### Transcript PreProcessor\nThis workflow preps the call transcripts to pass into the call processor. It starts by using the code node to separate the different speakers into either Internal or External speaker. It also pulls data from Salesforce to enrich the call data by pulling things such as company name. "
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -240,
+        -340
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 720,
+        "height": 660,
+        "content": "## Get Gong Transcript and Call Details\nThe transcript is to pass into the AI prompt, but needs to be transformed first. The Call details provide the Prompt with metadata."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        500,
+        -340
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 580,
+        "height": 660,
+        "content": "## Format Call Transcript \nHere we join the call transcript together and then set the speaker as either Internal (for our sales team) or External (for our customers). "
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1100,
+        -340
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 1320,
+        "height": 780,
+        "content": "## Enrich Call Data\nHere we get the Pipedrive ID using the email domain and use that to search pipedrive for the customer. We also pass the domain into the People Data Labs api to get location data. "
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2440,
+        -340
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 480,
+        "height": 660,
+        "content": "## Extract Final Data Blob\nHere we merge the final outputs and get rid of anything we don't need for the final AI prompt. "
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extract SF Opp Data",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1700,
+        80
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "SFOppId",
+              "type": "string",
+              "value": "={{ $json.Id }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "OppType",
+              "type": "string",
+              "value": "={{ $json.Type }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "LeadSource",
+              "type": "string",
+              "value": "={{ $json.LeadSource }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "IsClosed",
+              "type": "boolean",
+              "value": "={{ $json.IsClosed }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "IsWon",
+              "type": "boolean",
+              "value": "={{ $json.IsWon }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "sfStage",
+              "type": "string",
+              "value": "={{ $json.StageName }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "companyAccountId",
+              "type": "string",
+              "value": "={{ $json.AccountId }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "usingn8n",
+              "type": "string",
+              "value": "={{ $json.n8n_experience__c }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "ForecastCategory",
+              "type": "string",
+              "value": "={{ $json.ForecastCategory }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extract SF Opp Data1",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1880,
+        260
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Employees",
+              "type": "string",
+              "value": "={{ $json.Employees_Bucket__c }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Name",
+              "type": "string",
+              "value": "={{ $json.Name }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Opp Data",
+      "type": "n8n-nodes-base.salesforce",
+      "position": [
+        1460,
+        80
+      ],
+      "parameters": {
+        "resource": "opportunity",
+        "operation": "get",
+        "opportunityId": "={{ $('Execute Workflow Trigger').item.json[\"calldata[0].calls\"].sfOpp }}"
+      },
+      "credentials": {
+        "salesforceOAuth2Api": {
+          "id": "Ykybxuyh0jK0o3qH",
+          "name": "Angel SF Creds v3"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get account data",
+      "type": "n8n-nodes-base.salesforce",
+      "position": [
+        1700,
+        260
+      ],
+      "parameters": {
+        "resource": "account",
+        "accountId": "={{ $json.AccountId }}",
+        "operation": "get"
+      },
+      "credentials": {
+        "salesforceOAuth2Api": {
+          "id": "Ykybxuyh0jK0o3qH",
+          "name": "Angel SF Creds v3"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extract Call Data",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        260,
+        40
+      ],
+      "parameters": {
+        "options": {},
+        "fieldToSplitOut": "body.calls"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge call and transcript Data",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        540,
+        -120
+      ],
+      "parameters": {
+        "mode": "combine",
+        "options": {},
+        "combineBy": "combineByPosition"
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Aggregate Gong Call Transcript",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        1720,
+        -120
+      ],
+      "parameters": {
+        "options": {},
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "gongData"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get External Attendees Emails",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1280,
+        80
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "externalAttendees",
+              "type": "array",
+              "value": "={{ $jmespath($json.parties, '[?affiliation==`External` || affiliation==`Unknown`].emailAddress') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Combine Salesforce Opp Data",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        2060,
+        100
+      ],
+      "parameters": {
+        "mode": "combine",
+        "options": {},
+        "combineBy": "combineByPosition"
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Aggregate Salesforce data",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        2260,
+        100
+      ],
+      "parameters": {
+        "options": {},
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "sfOpp"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge Enriched Transcript Data",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        2520,
+        -100
+      ],
+      "parameters": {
+        "mode": "combine",
+        "options": {},
+        "combineBy": "combineByPosition"
+      },
+      "typeVersion": 3
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Get Opp Data": {
+      "main": [
+        [
+          {
+            "node": "Extract SF Opp Data",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get account data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get transcript": {
+      "main": [
+        [
+          {
+            "node": "Join Transcript to String",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get account data": {
+      "main": [
+        [
+          {
+            "node": "Extract SF Opp Data1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Join Affiliation": {
+      "main": [
+        [
+          {
+            "node": "Join conversation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Call Data": {
+      "main": [
+        [
+          {
+            "node": "Merge call and transcript Data",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Join conversation": {
+      "main": [
+        [
+          {
+            "node": "Get External Attendees Emails",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Aggregate Gong Call Transcript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract SF Opp Data": {
+      "main": [
+        [
+          {
+            "node": "Combine Salesforce Opp Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract SF Opp Data1": {
+      "main": [
+        [
+          {
+            "node": "Combine Salesforce Opp Data",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Execute Workflow Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get transcript",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Retrieve detailed call data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate Salesforce data": {
+      "main": [
+        [
+          {
+            "node": "Merge Enriched Transcript Data",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Join Transcript to String": {
+      "main": [
+        [
+          {
+            "node": "Merge call and transcript Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Combine Salesforce Opp Data": {
+      "main": [
+        [
+          {
+            "node": "Aggregate Salesforce data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retrieve detailed call data": {
+      "main": [
+        [
+          {
+            "node": "Extract Call Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get External Attendees Emails": {
+      "main": [
+        [
+          {
+            "node": "Get Opp Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate Gong Call Transcript": {
+      "main": [
+        [
+          {
+            "node": "Merge Enriched Transcript Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Enriched Transcript Data": {
+      "main": [
+        [
+          {
+            "node": "Isolate Notion Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge call and transcript Data": {
+      "main": [
+        [
+          {
+            "node": "Join Affiliation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

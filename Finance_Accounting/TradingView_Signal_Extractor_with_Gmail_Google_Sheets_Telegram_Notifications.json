@@ -1,0 +1,435 @@
+{
+  "meta": {
+    "instanceId": "761a3dddae2bb21eb8973ffca0ba97d5b4f499405873760164a536f547546882",
+    "templateCredsSetupCompleted": true
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Clean Email",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -160,
+        180
+      ],
+      "parameters": {
+        "jsCode": "// Make sure From exists and is a string\nconst rawFrom = $input.first().json.From;\n\nlet cleanEmail = \"\";\n\n// Proceed only if rawFrom is a valid string\nif (typeof rawFrom === \"string\" && rawFrom.trim() !== \"\") {\n  const match = rawFrom.match(/<(.+?)>/);\n  cleanEmail = match ? match[1] : rawFrom.trim();\n} else {\n  cleanEmail = \"[Missing From field]\";\n}\n\nreturn [\n  {\n    json: {\n      cleanEmail\n    }\n  }\n];\n"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Gmail",
+      "type": "n8n-nodes-base.gmail",
+      "position": [
+        -160,
+        -20
+      ],
+      "webhookId": "0c25cbb3-b954-4c3a-aabc-9f4473b9f733",
+      "parameters": {
+        "messageId": "={{ $json.id }}",
+        "operation": "markAsRead"
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "6I8sq2IhPgySI6XX",
+          "name": "Gmail account 2 - infodpatel15"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send Message",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        1380,
+        180
+      ],
+      "webhookId": "836270b1-beef-4520-b024-30b72af1582a",
+      "parameters": {
+        "text": "=KITE 11: {{ $('Get Email').item.json.snippet }}",
+        "chatId": "1520681602",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "bAaBU3SFXiLAdyvU",
+          "name": "Telegram account"
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Verify Mail",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        60,
+        180
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.cleanEmail }}",
+              "rightValue": "=noreply@tradingview.com"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extract Company Name",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        500,
+        180
+      ],
+      "parameters": {
+        "jsCode": "// Get subject from previous node (e.g., IMAP Email node)\nconst subject = $input.first().json.Subject;\n\nconst stockSymbol = subject.split('for ')[1]?.trim() || '';\n\nreturn [\n  {\n    json: {\n      symbol: stockSymbol,\n      originalSubject: subject,\n    }\n  }\n];\n"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        1160,
+        180
+      ],
+      "parameters": {
+        "columns": {
+          "value": {
+            "Date": "={{ $json.formattedDate }}",
+            "Stock": "={{ $('Extract Company Name').item.json.symbol }}"
+          },
+          "schema": [
+            {
+              "id": "Date",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "Date",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Stock",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "Stock",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {},
+        "operation": "append",
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1PBvePZN2yvVg23hDIDB62e91ogTgbuNXVduZTai-bZc/edit#gid=0",
+          "cachedResultName": "Sheet1"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1PBvePZN2yvVg23hDIDB62e91ogTgbuNXVduZTai-bZc",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1PBvePZN2yvVg23hDIDB62e91ogTgbuNXVduZTai-bZc/edit?usp=drivesdk",
+          "cachedResultName": "KITE FINAL 11"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "9NecV5qrcx7kjh5f",
+          "name": "Google Sheets account 2"
+        }
+      },
+      "typeVersion": 4.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Current Date & Time",
+      "type": "n8n-nodes-base.dateTime",
+      "position": [
+        720,
+        180
+      ],
+      "parameters": {
+        "options": {
+          "timezone": "Asia/kolkata"
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Formatted Date & Time",
+      "type": "n8n-nodes-base.dateTime",
+      "position": [
+        940,
+        180
+      ],
+      "parameters": {
+        "date": "={{ $json.currentDate }}",
+        "format": "custom",
+        "options": {},
+        "operation": "formatDate",
+        "customFormat": "DD"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Email",
+      "type": "n8n-nodes-base.gmail",
+      "position": [
+        300,
+        180
+      ],
+      "webhookId": "1fd0763d-5989-4fc4-aa5f-191eb8ee51bc",
+      "parameters": {
+        "messageId": "={{ $('Email Received').item.json.id }}",
+        "operation": "get"
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "6I8sq2IhPgySI6XX",
+          "name": "Gmail account 2 - infodpatel15"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -400,
+        -80
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 380,
+        "height": 400,
+        "content": "## Read Emails"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Email Received",
+      "type": "n8n-nodes-base.gmailTrigger",
+      "position": [
+        -380,
+        80
+      ],
+      "parameters": {
+        "filters": {},
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "6I8sq2IhPgySI6XX",
+          "name": "Gmail account 2 - infodpatel15"
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        20,
+        120
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 180,
+        "height": 200,
+        "content": "## Identify Email"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        240,
+        80
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 400,
+        "height": 260,
+        "content": "## Get Email Data - Extract Buy or Sell Signal"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        660,
+        120
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 440,
+        "height": 220,
+        "content": "## Get Current Date & Time"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1120,
+        120
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 420,
+        "height": 220,
+        "content": "## Update Data On Sheet & Notify"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Get Email": {
+      "main": [
+        [
+          {
+            "node": "Extract Company Name",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean Email": {
+      "main": [
+        [
+          {
+            "node": "Verify Mail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify Mail": {
+      "main": [
+        [
+          {
+            "node": "Get Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Message": {
+      "main": [
+        []
+      ]
+    },
+    "Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "Send Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Received": {
+      "main": [
+        [
+          {
+            "node": "Gmail",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Clean Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Current Date & Time": {
+      "main": [
+        [
+          {
+            "node": "Formatted Date & Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Company Name": {
+      "main": [
+        [
+          {
+            "node": "Current Date & Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Formatted Date & Time": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

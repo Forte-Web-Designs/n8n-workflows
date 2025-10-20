@@ -1,0 +1,519 @@
+{
+  "id": "eEmBseW5YPdHz35S",
+  "meta": {
+    "instanceId": "6c95892900403ee6d5a67d4e34c6cfd2346cc00474b9c722851858297e8e52b2",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "AA - Telegram bot 3 commands (for template)",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Telegram Trigger",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "position": [
+        -460,
+        200
+      ],
+      "webhookId": "30a3f361-4607-40f0-bc7e-d1fb385430d2",
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Switch (Command Routing)",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        -40,
+        160
+      ],
+      "parameters": {},
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Temp to Initiate Static Data",
+      "type": "n8n-nodes-base.code",
+      "notes": "You only need to run the initialization step once per workflow, regardless of the number of Telegram chat IDs. The initialization creates the telegramStates object within the global static data of the workflow. Once that object exists, the workflow will use it to store the state for any chat ID.",
+      "position": [
+        -460,
+        -300
+      ],
+      "parameters": {},
+      "notesInFlow": false,
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check State",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        -20,
+        880
+      ],
+      "parameters": {},
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Clear State",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        920,
+        760
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set waitingForContent1",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        240,
+        -340
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set waitingForContent2",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        240,
+        -120
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Prepare IF Value",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -180,
+        900
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Command Check",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -240,
+        200
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set waitingForContent3",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        240,
+        100
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send Typing action",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        -240,
+        -60
+      ],
+      "webhookId": "425443f1-117e-4aaa-84d5-74ce2a1a1b64",
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Command1 content request",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        500,
+        -340
+      ],
+      "webhookId": "e6222973-c851-4ee3-88e7-114eb59193e6",
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Command2 content request",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        500,
+        -120
+      ],
+      "webhookId": "4b6373cf-99db-4fd9-8665-bc8dbba64c32",
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Command3 content request",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        500,
+        100
+      ],
+      "webhookId": "8e2fb397-4b82-4a5d-a358-32ed6c18ac22",
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "No Command check",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        240,
+        1280
+      ],
+      "webhookId": "2814cc4c-0392-43f4-bbb4-fd096e61ac13",
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        160,
+        400
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Command1 result",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        520,
+        500
+      ],
+      "webhookId": "05e84345-6d19-42cf-bc8c-afdfd87339f1",
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Command2 result",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        520,
+        760
+      ],
+      "webhookId": "55ee4a03-2d14-4caa-94f8-b11db34ddabd",
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Command3 result",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        520,
+        1020
+      ],
+      "webhookId": "55ee4a03-2d14-4caa-94f8-b11db34ddabd",
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -560,
+        -580
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        160,
+        -440
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Command1 processing",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        240,
+        500
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Command2 processing",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        240,
+        760
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Command3 processing",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        240,
+        1020
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        160,
+        1480
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "aa1ed21d-c431-4866-ac73-9f21d69a28cf",
+  "connections": {
+    "Check State": {
+      "main": [
+        [
+          {
+            "node": "Command1 processing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Command2 processing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Command3 processing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Command check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Command Check": {
+      "main": [
+        [
+          {
+            "node": "Switch (Command Routing)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare IF Value",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Command1 result": {
+      "main": [
+        [
+          {
+            "node": "Clear State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Command2 result": {
+      "main": [
+        [
+          {
+            "node": "Clear State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Command3 result": {
+      "main": [
+        [
+          {
+            "node": "Clear State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare IF Value": {
+      "main": [
+        [
+          {
+            "node": "Check State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Command Check",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send Typing action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Command1 processing": {
+      "main": [
+        [
+          {
+            "node": "Command1 result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Command2 processing": {
+      "main": [
+        [
+          {
+            "node": "Command2 result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Command3 processing": {
+      "main": [
+        [
+          {
+            "node": "Command3 result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set waitingForContent1": {
+      "main": [
+        [
+          {
+            "node": "Command1 content request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set waitingForContent2": {
+      "main": [
+        [
+          {
+            "node": "Command2 content request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set waitingForContent3": {
+      "main": [
+        [
+          {
+            "node": "Command3 content request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Command2 content request": {
+      "main": [
+        []
+      ]
+    },
+    "Switch (Command Routing)": {
+      "main": [
+        [
+          {
+            "node": "Set waitingForContent1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set waitingForContent2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set waitingForContent3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

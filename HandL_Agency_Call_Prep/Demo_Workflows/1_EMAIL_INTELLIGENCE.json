@@ -1,0 +1,158 @@
+{
+  "name": "DEMO - Email Intelligence System",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger-1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "from",
+              "value": "client@acmecorp.com"
+            },
+            {
+              "name": "subject",
+              "value": "URGENT: Website down - losing sales"
+            },
+            {
+              "name": "body",
+              "value": "Hi team,\n\nOur e-commerce website has been completely down for the past 2 hours. We're in the middle of our biggest sale of the year and we're losing thousands of dollars every hour this continues.\n\nCustomers are calling and emailing saying they can't access the site. We need someone to look at this IMMEDIATELY.\n\nThis is costing us serious money and damaging our reputation.\n\nPlease help ASAP.\n\nJohn"
+            },
+            {
+              "name": "received_date",
+              "value": "={{ new Date().toISOString() }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-sample-email",
+      "name": "Sample Email Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Analyze this email and extract key information.\n\nFrom: {{ $json.from }}\nSubject: {{ $json.subject }}\nBody: {{ $json.body }}\n\nReturn ONLY valid JSON (no markdown, no code blocks) with this exact structure:\n{\n  \"category\": \"Client Request\" or \"Internal\" or \"Lead\" or \"Invoice\" or \"Spam\",\n  \"urgency\": \"High\" or \"Medium\" or \"Low\",\n  \"sentiment\": \"Positive\" or \"Neutral\" or \"Negative\" or \"Urgent\",\n  \"action_items\": [\"action 1\", \"action 2\"],\n  \"summary\": \"one sentence summary\",\n  \"suggested_response_tone\": \"description of how to respond\"\n}",
+        "options": {
+          "temperature": 0.3
+        }
+      },
+      "id": "openai-analysis",
+      "name": "OpenAI Analysis",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.3,
+      "position": [680, 300],
+      "credentials": {
+        "openAiApi": {
+          "id": "YOUR_CREDENTIAL_ID",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get the AI response\nconst aiResponse = $input.first().json.response || $input.first().json.message?.content || $input.first().json.text;\n\n// Parse the JSON response\nlet parsed;\ntry {\n  parsed = JSON.parse(aiResponse);\n} catch (error) {\n  // If parsing fails, try to extract JSON from markdown code blocks\n  const jsonMatch = aiResponse.match(/```json\\s*([\\s\\S]*?)```/) || aiResponse.match(/```\\s*([\\s\\S]*?)```/);\n  if (jsonMatch) {\n    parsed = JSON.parse(jsonMatch[1]);\n  } else {\n    throw new Error('Could not parse AI response as JSON');\n  }\n}\n\n// Get original email data\nconst emailData = $('Sample Email Data').first().json;\n\n// Return structured data\nreturn [{\n  json: {\n    from: emailData.from,\n    subject: emailData.subject,\n    category: parsed.category,\n    urgency: parsed.urgency,\n    sentiment: parsed.sentiment,\n    action_items: Array.isArray(parsed.action_items) ? parsed.action_items.join('; ') : parsed.action_items,\n    summary: parsed.summary,\n    response_tone: parsed.suggested_response_tone,\n    processed_date: new Date().toISOString(),\n    processed_time: new Date().toLocaleTimeString()\n  }\n}];"
+      },
+      "id": "parse-response",
+      "name": "Parse AI Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [900, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.urgency }}",
+              "operation": "equals",
+              "value2": "High"
+            }
+          ]
+        }
+      },
+      "id": "check-urgency",
+      "name": "Check if Urgent",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [1120, 300]
+    },
+    {
+      "parameters": {
+        "content": "## Email Intelligence System Demo\n\nThis workflow demonstrates:\n\n1. **Email Intake** - Sample email data (in production, this would be Gmail trigger)\n2. **AI Analysis** - OpenAI extracts structured data\n3. **Parsing** - Clean JSON output\n4. **Urgency Check** - Routes high-priority items\n5. **Logging** - Google Sheets for tracking\n6. **Alerts** - Slack notification for urgent items\n\n### For HandL Agency:\nThis is the foundation of your Gmail AI Responder. We just add:\n- Real Gmail trigger\n- AI response drafting\n- Approval flow\n- Auto-send capability",
+        "height": 340,
+        "width": 380
+      },
+      "id": "sticky-note",
+      "name": "Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [240, 460]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Sample Email Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample Email Data": {
+      "main": [
+        [
+          {
+            "node": "OpenAI Analysis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Analysis": {
+      "main": [
+        [
+          {
+            "node": "Parse AI Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse AI Response": {
+      "main": [
+        [
+          {
+            "node": "Check if Urgent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "updatedAt": "2024-10-20T00:00:00.000Z",
+  "versionId": "1"
+}

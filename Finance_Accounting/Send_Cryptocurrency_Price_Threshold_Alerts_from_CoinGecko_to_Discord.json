@@ -1,0 +1,414 @@
+{
+  "id": "KvtiflL8appirMde",
+  "meta": {
+    "instanceId": "740c1df6d3b1b6ea8a9d2223701f6904173f9e3cf7381cd181644b043420ba09",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "📈 Crypto Price Alert",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "CoinGecko",
+      "type": "n8n-nodes-base.coinGecko",
+      "position": [
+        -40,
+        -60
+      ],
+      "parameters": {
+        "options": {
+          "ids": "bitcoin"
+        },
+        "operation": "market",
+        "baseCurrency": "usd"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When clicking ‘Execute workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        -440,
+        -200
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        -440,
+        20
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Low and High",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        180,
+        -60
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "high",
+              "type": "number",
+              "value": 100500
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "low",
+              "type": "number",
+              "value": 100000
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check movement",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        480,
+        -60
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "or",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              },
+              "leftValue": "={{ $('CoinGecko').item.json.current_price }}",
+              "rightValue": "={{ $json.high }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              },
+              "leftValue": "={{ $('CoinGecko').item.json.current_price }}",
+              "rightValue": "={{ $json.low }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check Direction",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        740,
+        -60
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "or",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              },
+              "leftValue": "={{ $('CoinGecko').item.json.current_price }}",
+              "rightValue": "={{ $json.high }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Message High",
+      "type": "n8n-nodes-base.discord",
+      "position": [
+        1260,
+        -160
+      ],
+      "webhookId": "6f55d01d-f512-478f-85c4-9c80d1efb8df",
+      "parameters": {
+        "content": "=💹 {{ $json.name }} is now {{ $json.current_price }} ",
+        "guildId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "[SELECT YOUR CHANEL]"
+        },
+        "options": {},
+        "resource": "message",
+        "channelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "[SELECT YOUR CHANEL]"
+        }
+      },
+      "credentials": {
+        "discordBotApi": {
+          "id": "Y0I6czAZgnJ8lNoy",
+          "name": "Discord Bot Empty"
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Message Low",
+      "type": "n8n-nodes-base.discord",
+      "position": [
+        1260,
+        80
+      ],
+      "webhookId": "6f55d01d-f512-478f-85c4-9c80d1efb8df",
+      "parameters": {
+        "content": "=❗〽️ {{ $json.name }} is now {{ $json.current_price }} ",
+        "guildId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "[SELECT YOUR CHANEL]"
+        },
+        "options": {},
+        "resource": "message",
+        "channelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "[SELECT YOUR CHANEL]"
+        }
+      },
+      "credentials": {
+        "discordBotApi": {
+          "id": "Y0I6czAZgnJ8lNoy",
+          "name": "Discord Bot Empty"
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -560,
+        -340
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 360,
+        "height": 520,
+        "content": "# Triggers\nSet the trigger time\n– Run manually or on a schedule."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -120,
+        -340
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 480,
+        "height": 520,
+        "content": "# Coin and Price Thresholds\nSelect a coin and define price limits\n– Fetch current price from CoinGecko\n– Set your custom low and high price thresholds.\n\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        440,
+        -340
+      ],
+      "parameters": {
+        "width": 480,
+        "height": 520,
+        "content": "# Logic\nCheck if price crosses defined thresholds\n– Compare the current price with your limits\n– Determine if the movement is above or below threshold.\n\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        960,
+        -340
+      ],
+      "parameters": {
+        "color": 6,
+        "width": 580,
+        "height": 580,
+        "content": "# Send Alert on Discord\nNotify when price is too high or too low\n– Send a “High” alert if price is above threshold\n– Send a “Low” alert if price is below threshold.\n\nSet your connection and channel"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1180,
+        60
+      ],
+      "parameters": {
+        "color": 3,
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1180,
+        -180
+      ],
+      "parameters": {
+        "color": 4,
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1600,
+        -360
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 580,
+        "height": 620,
+        "content": "# 📈 Crypto Price Alert Workflow\n\nThis workflow monitors the price of a selected cryptocurrency using CoinGecko API and sends alerts to Discord when the price goes above or below your defined thresholds.\n\n## ✅ How it works:\n1. **Trigger:** Runs on schedule or manually.\n2. **Fetch Price:** Uses CoinGecko to get the current price of your selected coin.\n3. **Set Limits:** You define the minimum and maximum price thresholds.\n4. **Logic Check:** Compares current price to thresholds.\n5. **Alert:** Sends a Discord message if the price is too high or too low.\n\n## 🛠 Setup Instructions:\n- Edit the \"Set Low and High\" node to define your target coin and price limits.\n- Configure your Discord Webhook URLs in the “Message High” and “Message Low” nodes.\n- Optionally adjust the schedule trigger to run at your preferred interval.\n\nEnjoy automated crypto alerts 🚀\n"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "8ffd26de-f76b-4eb9-8299-f7d5a3058f0a",
+  "connections": {
+    "CoinGecko": {
+      "main": [
+        [
+          {
+            "node": "Set Low and High",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check movement": {
+      "main": [
+        [
+          {
+            "node": "Check Direction",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Direction": {
+      "main": [
+        [
+          {
+            "node": "Message High",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Message Low",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "CoinGecko",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Low and High": {
+      "main": [
+        [
+          {
+            "node": "Check movement",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "CoinGecko",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

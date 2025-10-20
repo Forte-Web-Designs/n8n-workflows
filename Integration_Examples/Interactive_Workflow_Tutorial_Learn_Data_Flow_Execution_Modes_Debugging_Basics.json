@@ -1,0 +1,1795 @@
+{
+  "name": "Learning n8n Lesson 1",
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        740,
+        840
+      ],
+      "parameters": {
+        "width": 1100,
+        "content": "## Before we begin... \n- Create your n8n account\n- Watch [these 9 videos](https://www.youtube.com/watch?v=4BVTkqbn_tY&t=30s&ab_channel=n8n).\n- Have chatgpt (or windsurf etc.) open at all times. It's better at questions than n8n AI help / docs, though with caveats we will explore. \n- Consider setting the n8n theme to dark mode (bottom left) - it can be hard to read things under default.\n "
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        740,
+        300
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 1100,
+        "height": 520,
+        "content": "# Let's Learn n8n! Lesson 1\nThis is a follow-along workflow that will teach you how to develop in n8n, from scratch. n8n is a powerful and flexible tool -- but it's quirky, the AI help is often wrong, and the docs are not sufficient or effective.\n\nUsing this workflow you will learn concepts 'live', and can then refer back to these examples as you build your own workflows.\n\nBecause this is a live script, you also will see that its **working with the latest version**, unlike many of the resources you will find on youtube etc. n8n changes very fast, so understandably things that worked even a few months ago may no longer apply to the current version.\n\n### Who is this for?\nYou should have familiarity with:\n- programming (any language)\n- javascript / typescript\n- REST API concepts\n- JSON data\n\n\nIf any of those are not in your wheelhouse, building in n8n will be much more difficult, despite what you are told. \n**Consider that using n8n may be difficult without this knowledge.**\n\n## Ok, Lets Continue Below..."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        740,
+        1020
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 540,
+        "height": 520,
+        "content": "## Triggers (Start Here)\nYou are reading this in a Workflow, a building block of n8n. Every workflow starts with a trigger, and there are many types, from incoming telegram messages, webhooks, user actions and more.\n\nThe trigger is a Form. When you hit \"Execute Workflow\" this workflow will activate and a web browser will pop up. \n\nGo ahead and click EXECUTE WORKFLOW now. "
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Form Start",
+      "type": "n8n-nodes-base.formTrigger",
+      "position": [
+        940,
+        1280
+      ],
+      "webhookId": "24e63036-9b31-41af-bc16-f86bfd922b7e",
+      "parameters": {
+        "options": {
+          "buttonLabel": "Begin",
+          "appendAttribution": false
+        },
+        "formTitle": "Let's Learn N8N! Lesson 1",
+        "formFields": {
+          "values": [
+            {
+              "html": "<strong>READ CAREFULLY:</strong>\n<ul>\n  <li>You will want to inspect how nodes are configured while going through the tutorial.</li>\n  <li>To see a node's settings, you will need to STOP EXECUTION of the tutorial, then double-click the node.</li>\n  <li>N8N doesn't like this and may bring up a spinner while it's trying to halt the execution.</li>\n  <li>It's <strong>SAFE</strong> to hit reload on the web browser instead of waiting, unless you have unsaved changes.</li>\n</ul>",
+              "fieldType": "html",
+              "elementName": "notes"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1300,
+        1020
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 540,
+        "height": 520,
+        "content": "## 1.a No Operation node\nThis node does nothing. It's very handy to add comments or just to control layout of wiring between nodes."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1860,
+        1020
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 540,
+        "height": 520,
+        "content": "## 1.b Form Next\nAfter the Form Start trigger, any number of Next Form Page nodes can be added, each with new configurations of choices / text / title etc.\n\nSince n8n doesn’t support breakpoints like in traditional debuggers, so we will be using these nodes to control workflow execution. For the rest of this tutorial, you will go back and forth between looking at the workflow here as it executes, and clicking buttons on the actual web form to advance the tutorial.\n\nLeave the web form open while working. don’t close it using the ‘X’."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Next Form",
+      "type": "n8n-nodes-base.form",
+      "position": [
+        2060,
+        1280
+      ],
+      "webhookId": "7a36a95d-ef02-4d38-894e-21c8ce76d233",
+      "parameters": {
+        "options": {
+          "formTitle": "Let's Begin...",
+          "buttonLabel": "Continue",
+          "formDescription": "Go look at the workspace, read the comments, then come back here to continue."
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2420,
+        1020
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 540,
+        "height": 520,
+        "content": "## 1.c Flow Control\nIt's important to understand that n8n does things everything one at a time (no concurrency). When two outputs are wired to a node, as below, the TOP PATH is always executed to completion first, then the BOTTOM PATH."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Do Thing 1",
+      "type": "n8n-nodes-base.form",
+      "position": [
+        2620,
+        1160
+      ],
+      "webhookId": "7a36a95d-ef02-4d38-894e-21c8ce76d233",
+      "parameters": {
+        "options": {
+          "formTitle": "Do Thing 1",
+          "buttonLabel": "Continue",
+          "formDescription": "This flow always happens first."
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Do Thing 2",
+      "type": "n8n-nodes-base.form",
+      "position": [
+        2620,
+        1380
+      ],
+      "webhookId": "7a36a95d-ef02-4d38-894e-21c8ce76d233",
+      "parameters": {
+        "options": {
+          "formTitle": "Do Thing 2",
+          "buttonLabel": "Continue",
+          "formDescription": "This will always happen second."
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2980,
+        1020
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 540,
+        "height": 520,
+        "content": "## 1.e Data\nData is passed downstream as a **side effect** when nodes execute. \n\nThis behavior can be unintuitive at first, so spend some time looking at this. There are no variables or storage in the classic programming sense. Instead, you configure a node to output the data you want, then you reference that nodes data somewhere further along the same flow.\n\nHere, we use Edit Data node to set a variable value, and then use the Next Form node to reference that passed-in value."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Value Passed Form",
+      "type": "n8n-nodes-base.form",
+      "position": [
+        3320,
+        1380
+      ],
+      "webhookId": "8d366e88-9fcf-4ea5-b824-d8642e183b50",
+      "parameters": {
+        "options": {
+          "formTitle": "Value Passed Example",
+          "buttonLabel": "Continue",
+          "formDescription": "=This form was passed a value:  {{ $json.my_value_1e }}"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note7",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3540,
+        1020
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 680,
+        "height": 520,
+        "content": "## 1.f Data & Flow\nIf you are not downstream from the data, you CAN'T access it."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Can See It",
+      "type": "n8n-nodes-base.form",
+      "position": [
+        3900,
+        1180
+      ],
+      "webhookId": "8d366e88-9fcf-4ea5-b824-d8642e183b50",
+      "parameters": {
+        "options": {
+          "formTitle": "Can See It",
+          "buttonLabel": "Continue",
+          "formDescription": "=This form CAN see the data.\nmy_value_1f is:  {{ $json.my_value_1f }}"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Cant See It",
+      "type": "n8n-nodes-base.form",
+      "position": [
+        3720,
+        1380
+      ],
+      "webhookId": "8d366e88-9fcf-4ea5-b824-d8642e183b50",
+      "parameters": {
+        "options": {
+          "formTitle": "Cannot See It",
+          "buttonLabel": "Continue",
+          "formDescription": "=This form CANNOT see the data because it was set on a different branch.\nmy_value_1f is:  {{ $json.my_value_1f }}\n"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note8",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        4240,
+        1020
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 840,
+        "height": 520,
+        "content": "## 1.g Merge\nThis can be fixed by using the Merge node, which lets us combine data from many paths.\nThe settings on the Merge node are \"Combine\". There are many options, some very complex, for how to combine data from several paths."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        4580,
+        1260
+      ],
+      "parameters": {
+        "mode": "combine",
+        "options": {},
+        "combineBy": "combineByPosition"
+      },
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Lets Fix It...",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        4020,
+        1380
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Can See Both",
+      "type": "n8n-nodes-base.form",
+      "position": [
+        4760,
+        1260
+      ],
+      "webhookId": "8d366e88-9fcf-4ea5-b824-d8642e183b50",
+      "parameters": {
+        "options": {
+          "formTitle": "Can See Both",
+          "buttonLabel": "Continue",
+          "formDescription": "=Thanks to the Merge node I can see both:\nmy_value_1g is:  {{ $json.my_value_1g }}\nmy_value_1g2 is:  {{ $json.my_value_1g2 }}\n"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Loop Over Items",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        4180,
+        1820
+      ],
+      "parameters": {
+        "options": {
+          "reset": false
+        }
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note10",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3920,
+        1560
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 860,
+        "height": 740,
+        "content": "## 2.d Looping\nIf you want to loop over items processing them one at a time, instead of triggering multiple flow executions, you can create a Loop like this.\n\n**Note:** When you examine the Loop node, you will see n8n suggests we might not need it. That's somewhat true, and you should try to avoid them, but they are unavoidable in some cases."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note11",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        740,
+        1560
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 1100,
+        "height": 740,
+        "content": "## 2."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note13",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        5100,
+        1020
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 780,
+        "height": 520,
+        "content": "## 1.h Data From Previous Nodes\nYou should notice that so far when we reference a variable from the previous node we did it like this:\n$json.my_value_1h\n\nThis ONLY works for referencing the immediately previous node, and generally is not a good way to refer to data. \n\nIt is **highly recommended** that you always use the explicit references to the prior node by name, in this case:\n$('Set Value 1h').item.json.my_value_1h\n\nHowever, if you use n8n's drag and drop feature to reference values, it will default to the simple version for immediately prior nodes."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Value 1e",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        3060,
+        1380
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "my_value_1e",
+              "type": "string",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Value 1f",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        3720,
+        1180
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "my_value_1f",
+              "type": "string",
+              "value": "20"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Value 1g",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        4340,
+        1180
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "my_value_1g",
+              "type": "string",
+              "value": "100"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Value 1g2",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        4340,
+        1380
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "my_value_1g2",
+              "type": "string",
+              "value": "200"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "FIRST",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        1500,
+        1280
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "SECOND",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        1500,
+        1920
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note15",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        5900,
+        1020
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 500,
+        "height": 520,
+        "content": "## 1.i Logs\nIf you haven't already, click **Logs** in the bottom left of the workflow.\n\nThis will let you inspect every node that ran on this flow, and what data came into and out of it. \n\nThis is a vital debugging tool, so get comfortable with it."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Do Something Unrelated",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        5400,
+        1340
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "city",
+              "type": "string",
+              "value": "seattle"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Value 1h",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        5180,
+        1340
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "my_value_1h",
+              "type": "string",
+              "value": "1001"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Reference Examples Form",
+      "type": "n8n-nodes-base.form",
+      "position": [
+        5620,
+        1340
+      ],
+      "webhookId": "2284fb96-b079-49bf-a759-8f77fab7bd59",
+      "parameters": {
+        "options": {
+          "formTitle": "Reference Examples Form",
+          "buttonLabel": "Continue",
+          "formDescription": "=This won't work: {{ $json.my_value_1h }}\nThis will work: {{ $('Set Value 1h').item.json.my_value_1h }}"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note16",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2600,
+        1560
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 700,
+        "height": 740,
+        "content": "## 2.b Aggregate\nUsing the Aggregate node we can combine all the separate results into one array. \n\n**Note that \"5 items\" becomes \"1 item\" after the Aggregate step!**\n\nThen we can operate on the whole array at once -- in this case, displaying it in the form.\n\nNote that \"5 items\" flow into Aggregate and only \"1 item\" flows out."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Aggregate Items",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        2880,
+        2080
+      ],
+      "parameters": {
+        "options": {},
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "all_items"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get This Item",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        4400,
+        1980
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "this_item_index",
+              "type": "number",
+              "value": "={{ $('Loop Over Items').context['currentRunIndex'] }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "this_item",
+              "type": "object",
+              "value": "={{ $json }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Four Items",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        3980,
+        1820
+      ],
+      "parameters": {
+        "jsCode": "const output = [];\n\nfor (let i = 1; i <= 4; i++) {\n  output.push({\n    json: {\n      id: i,\n      name: `User ${i}`,\n      email: `user${i}@example.com`,\n      active: i % 2 === 0,\n      createdAt: new Date().toISOString()\n    }\n  });\n}\n\nreturn output;"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note17",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1860,
+        1560
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 720,
+        "height": 740,
+        "content": "## 2.a Each Item Becomes an Execution\nNodes that return multiple data items create multiple downstream executions.\nThis is a key concept to n8n, and one that is hard to grasp. \n\nLet's look at several examples using the Code node. "
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Runs Three Times!",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        2220,
+        1760
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// If you look at the Mode setting above, this node is set to run once for each item\n// This means we reference the one and only items passed in as follows:\nconsole.log(\"Running Once for each item: \" + $input.item.json.name);\n\n// We can return whatever we want, or nothing at all. \n// Here we just return the item passed in.\n\nreturn $input.item;"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Runs Once!",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        2220,
+        1920
+      ],
+      "parameters": {
+        "jsCode": "// If you look at the Mode setting above, this node is set to run once for ALL ITEMS PASSED IN.\n// That means n8n will wait to call us until all the data is ready, then run this node once.\n\n// This means we reference the data as an array, as follows:\n// (bad/example code for clarity... typically make a for loop)\nconsole.log(\"Running Once for all items: \" + $input.all()[0].json.name + \", \" + $input.all()[1].json.name + \", \" + $input.all()[2].json.name);\n\n// Now we if return ALL items, then we would cause the following node to get called 3 times also\n// Instead return a single empty item, so the next node would be called a single time\nreturn [{ json: {} }];"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "2.a Notes",
+      "type": "n8n-nodes-base.form",
+      "position": [
+        2220,
+        2080
+      ],
+      "webhookId": "6417fe75-4076-4c38-81b2-52576220dcff",
+      "parameters": {
+        "options": {
+          "formTitle": "2.a Notes",
+          "buttonLabel": "Continue"
+        },
+        "formFields": {
+          "values": [
+            {
+              "html": "<p>Notice that in the workflow, on the connectors it says \"3 items\" or \"1 item\". This tells you both how many data items are moving along it as well as how many times it executed.</p>\n\n<p>Now open your web browser's debug console (F12 in Windows Chrome).</p>\n\n<p>Notice three console log prints for the first path. The three items from Create Three Items caused that Code node to execute three times.</p>\n\n<p>Notice a single print from the second path. By changing the Code node setting, we asked N8N to first gather all the data together, and then execute the node once.</p>\n\n<p><strong>Mastering the flow of data is fundamental to building in N8N.</strong> Using Code nodes and console logs will help you.</p>\n\n<p>Before you continue, make sure to stop the workflow and examine the code in each of these Code nodes.</p>\n",
+              "fieldType": "html",
+              "elementName": "notes"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Three Items",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1960,
+        1920
+      ],
+      "parameters": {
+        "jsCode": "// Code nodes can return an empty array or one or more items.\n\n// For this example we return 3 items. This will typically cause the following node to execute 3 times, once for each.\n\nreturn [\n  { json: { id: 1, name: \"Alice\", active: true } },\n  { json: { id: 2, name: \"Bob\", active: false } },\n  { json: { id: 3, name: \"Charlie\", active: true } }\n];"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Five Items",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        2680,
+        2080
+      ],
+      "parameters": {
+        "jsCode": "const output = [];\n\n// Another method for creating test data to return.\nfor (let i = 1; i <= 5; i++) {\n  output.push({\n    json: {\n      id: i,\n      name: `User ${i}`,\n      email: `user${i}@example.com`,\n      active: i % 2 === 0,\n      createdAt: new Date().toISOString()\n    }\n  });\n}\n\nreturn output;"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note21",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3320,
+        1560
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 580,
+        "height": 740,
+        "content": "## 2.c Split\nThe opposite of Aggregate is Split Out, which lets us execute the next node once per data item again."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Out",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        3380,
+        2080
+      ],
+      "parameters": {
+        "options": {},
+        "fieldToSplitOut": "all_items"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Runs Five Times!",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        3620,
+        1880
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// If you look at the Mode setting above, this node is set to run once for each item\n// This means we reference the one and only items passed in as follows:\nconsole.log(\"Running Once for each item: \" + $input.item.json.name);\n\n// We can return whatever we want, or nothing at all. \n// Here we just return the item passed in.\n\nreturn $input.item;"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "2.c Notes",
+      "type": "n8n-nodes-base.form",
+      "position": [
+        3620,
+        2080
+      ],
+      "webhookId": "96b27442-bcaf-4e9d-8ea5-8e8c4be9efa6",
+      "parameters": {
+        "options": {
+          "formTitle": "2.c Notes",
+          "buttonLabel": "Continue"
+        },
+        "formFields": {
+          "values": [
+            {
+              "html": "Notice we again have 5 prints to the web browser's console log, one for each data item.",
+              "fieldType": "html",
+              "elementName": "2c_notes"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "2.b Notes",
+      "type": "n8n-nodes-base.form",
+      "position": [
+        3120,
+        1860
+      ],
+      "webhookId": "96b27442-bcaf-4e9d-8ea5-8e8c4be9efa6",
+      "parameters": {
+        "options": {
+          "formTitle": "2.b Notes",
+          "buttonLabel": "Continue"
+        },
+        "formFields": {
+          "values": [
+            {
+              "html": "<p>Now we can operate on the entire aggregated array at once:</p>\n<p>{{ JSON.stringify($('Aggregate Items').item.json.all_items) }}</p>",
+              "fieldType": "html"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Only Once",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        4900,
+        1920
+      ],
+      "parameters": {},
+      "executeOnce": true,
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note22",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        4800,
+        1560
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 540,
+        "height": 740,
+        "content": "## 2.e Only Once\nNote that the incoming flow is executing four time (4 items) but we only want n8n flow to continue once.\n\nWe can use a NOP with Settings set to \"Only Once\" to reduce the downstream execution to one: \"1 Item\".\n\n*You should develop a strong understanding of the relationship between data items and executions when creating your workflows, as it creates hard to understand bugs.*"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "2d Once for Each Form",
+      "type": "n8n-nodes-base.form",
+      "position": [
+        4560,
+        1980
+      ],
+      "webhookId": "a7dfc984-0a68-4c0b-9b6e-e7ffcdc459d2",
+      "parameters": {
+        "options": {
+          "formTitle": "2.d Once For Each Form",
+          "buttonLabel": "Continue"
+        },
+        "formFields": {
+          "values": [
+            {
+              "html": "<p>You will see this same form pop up four times, one for each item.</p>\n<p>Make sure to stop the workflow and look at how the loop item is referenced in the Get This Item node.</p>\n<p>The current index is {{ $json.this_item_index }}</p>\n<p>The current item name is:  {{ $json.this_item.name }}</p>\n",
+              "fieldType": "html",
+              "elementName": "notes"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "2e Notes1",
+      "type": "n8n-nodes-base.form",
+      "position": [
+        5120,
+        1920
+      ],
+      "webhookId": "a7dfc984-0a68-4c0b-9b6e-e7ffcdc459d2",
+      "parameters": {
+        "options": {
+          "formTitle": "2.e Notes",
+          "buttonLabel": "Continue"
+        },
+        "formFields": {
+          "values": [
+            {
+              "html": "<p>Inspect the settings on the No Op node to see it reduces execution to once.</p>\n",
+              "fieldType": "html",
+              "elementName": "notes"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note23",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        5360,
+        1560
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 2080,
+        "height": 740,
+        "content": "## 2.f Execution Flows Don't Combine\nYou may be tempted to try something like this from 2 flows together. \n\n**But notice Aggregate outputs 2 items, not 1.**\n\nThis is a misunderstanding of how to think about n8n execution flows:\n- Don't think of it as \"Combine flow A and B\"\n- Instead, think of it as \"FIRST\", \"SECOND\" and \"FINALLY\""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "NOP",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        5440,
+        1920
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Set A1",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        5680,
+        1800
+      ],
+      "parameters": {
+        "jsCode": "const output = [];\n\nfor (let i = 0; i <= 4; i++) {\n  output.push({\n    json: {\n      id: i,\n      name: `User ${i}`,\n      email: `user${i}@example.com`,\n      active: i % 2 === 0,\n      createdAt: new Date().toISOString()\n    }\n  });\n}\n\nreturn output;"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Set B1",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        5680,
+        1960
+      ],
+      "parameters": {
+        "jsCode": "const output = [];\n\nfor (let i = 5; i <= 10; i++) {\n  output.push({\n    json: {\n      id: i,\n      name: `User ${i}`,\n      email: `user${i}@example.com`,\n      active: i % 2 === 0,\n      createdAt: new Date().toISOString()\n    }\n  });\n}\n\nreturn output;"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Aggregate Sets",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        5920,
+        1880
+      ],
+      "parameters": {
+        "options": {},
+        "aggregate": "aggregateAllItemData"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Set A",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        6560,
+        1640
+      ],
+      "parameters": {
+        "jsCode": "const output = [];\n\nfor (let i = 0; i <= 4; i++) {\n  output.push({\n    json: {\n      id: i,\n      name: `User ${i}`,\n      email: `user${i}@example.com`,\n      active: i % 2 === 0,\n      createdAt: new Date().toISOString()\n    }\n  });\n}\n\nreturn output;"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Set B",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        6560,
+        1840
+      ],
+      "parameters": {
+        "jsCode": "const output = [];\n\nfor (let i = 5; i <= 10; i++) {\n  output.push({\n    json: {\n      id: i,\n      name: `User ${i}`,\n      email: `user${i}@example.com`,\n      active: i % 2 === 0,\n      createdAt: new Date().toISOString()\n    }\n  });\n}\n\nreturn output;"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge1",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        6800,
+        1920
+      ],
+      "parameters": {
+        "numberInputs": 3
+      },
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "FINALLY",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        6340,
+        2040
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "SECOND TASK",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        6340,
+        1840
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "FIRST TASK",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        6340,
+        1640
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Aggregate",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        6980,
+        1920
+      ],
+      "parameters": {
+        "options": {},
+        "aggregate": "aggregateAllItemData"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "2f Notes 1",
+      "type": "n8n-nodes-base.form",
+      "position": [
+        5920,
+        2140
+      ],
+      "webhookId": "a7dfc984-0a68-4c0b-9b6e-e7ffcdc459d2",
+      "parameters": {
+        "options": {
+          "formTitle": "2f Notes",
+          "buttonLabel": "Continue"
+        },
+        "formFields": {
+          "values": [
+            {
+              "html": "<p>Execution flows can't be combined. Hit continue to see the solution.</p>\n",
+              "fieldType": "html",
+              "elementName": "notes"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "2f Notes 2",
+      "type": "n8n-nodes-base.form",
+      "position": [
+        7160,
+        1920
+      ],
+      "webhookId": "a7dfc984-0a68-4c0b-9b6e-e7ffcdc459d2",
+      "parameters": {
+        "options": {
+          "formTitle": "2f Notes",
+          "buttonLabel": "Continue"
+        },
+        "formFields": {
+          "values": [
+            {
+              "html": "<p>Now we get a final, correctly combined result we can work on.</p>\n<p>Combined all items for a final count of: {{ $json.data.length }}</p>\n",
+              "fieldType": "html",
+              "elementName": "notes"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "NOP2",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        5680,
+        2140
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note12",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        740,
+        2320
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 1100,
+        "height": 420,
+        "content": "## 3."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "THIRD",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        1500,
+        2500
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note14",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1860,
+        2320
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 600,
+        "height": 420,
+        "content": "## Completed Lesson 1"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Logs",
+      "type": "n8n-nodes-base.form",
+      "position": [
+        6100,
+        1340
+      ],
+      "webhookId": "ac5a7be0-8892-4632-9415-150ea271591d",
+      "parameters": {
+        "options": {
+          "formTitle": "Logs",
+          "buttonLabel": "Continue",
+          "formDescription": "Follow the comments in the workflow to open and inspect the Logs."
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Congrats",
+      "type": "n8n-nodes-base.form",
+      "position": [
+        1960,
+        2500
+      ],
+      "webhookId": "8e02c96b-a018-468d-a860-5722becc528d",
+      "parameters": {
+        "options": {
+          "formTitle": "Lesson 1 Completed",
+          "buttonLabel": "Continue"
+        },
+        "formFields": {
+          "values": [
+            {
+              "html": "<p><strong>Congratulations!</strong></p>\n<p>Now use the nodes from this lesson to create your own workflows.</p>\n<p>Spend time with the Logs interface, and learning how to debug. This will really pay off.</p>\n<p>If you want to do something more rewarding, use the Form node to get messages from the user and send them to an AI agent -- It's easy in N8N.</p>\n<p>When you are ready for the next lesson, look for it <a href=\"https://n8n.io/creators/wyeth/\">here</a> along with other workflows showing solutions to common problems.</p>\n<p>Have fun!</p>",
+              "fieldType": "html",
+              "elementName": "notes"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "End",
+      "type": "n8n-nodes-base.form",
+      "position": [
+        2200,
+        2500
+      ],
+      "webhookId": "934e81ed-efef-425d-ad49-947196572908",
+      "parameters": {
+        "operation": "completion",
+        "redirectUrl": "https://n8n.io/creators/wyeth/",
+        "respondWith": "redirect"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "connections": {
+    "NOP": {
+      "main": [
+        [
+          {
+            "node": "Create Set A1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Create Set B1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "NOP2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "NOP2": {
+      "main": [
+        [
+          {
+            "node": "2f Notes 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FIRST": {
+      "main": [
+        [
+          {
+            "node": "Next Form",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Can See Both",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "THIRD": {
+      "main": [
+        [
+          {
+            "node": "Congrats",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SECOND": {
+      "main": [
+        [
+          {
+            "node": "Create Three Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FINALLY": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Congrats": {
+      "main": [
+        [
+          {
+            "node": "End",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2.a Notes": {
+      "main": [
+        [
+          {
+            "node": "Create Five Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2.c Notes": {
+      "main": [
+        [
+          {
+            "node": "Create Four Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2e Notes1": {
+      "main": [
+        [
+          {
+            "node": "NOP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "2f Notes 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Next Form": {
+      "main": [
+        [
+          {
+            "node": "Do Thing 1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Do Thing 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Only Once": {
+      "main": [
+        [
+          {
+            "node": "2e Notes1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Runs Five Times!",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "2.c Notes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2f Notes 1": {
+      "main": [
+        [
+          {
+            "node": "FIRST TASK",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "SECOND TASK",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "FINALLY",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Do Thing 2": {
+      "main": [
+        [
+          {
+            "node": "Set Value 1e",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FIRST TASK": {
+      "main": [
+        [
+          {
+            "node": "Create Set A",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Form Start": {
+      "main": [
+        [
+          {
+            "node": "THIRD",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "FIRST",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "SECOND",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cant See It": {
+      "main": [
+        [
+          {
+            "node": "Lets Fix It...",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SECOND TASK": {
+      "main": [
+        [
+          {
+            "node": "Create Set B",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Can See Both": {
+      "main": [
+        [
+          {
+            "node": "Set Value 1h",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Set A": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Set B": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Set Value 1e": {
+      "main": [
+        [
+          {
+            "node": "Value Passed Form",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Value 1f": {
+      "main": [
+        [
+          {
+            "node": "Can See It",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Value 1g": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Value 1h": {
+      "main": [
+        [
+          {
+            "node": "Do Something Unrelated",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Set A1": {
+      "main": [
+        [
+          {
+            "node": "Aggregate Sets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Set B1": {
+      "main": [
+        [
+          {
+            "node": "Aggregate Sets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get This Item": {
+      "main": [
+        [
+          {
+            "node": "2d Once for Each Form",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Value 1g2": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Lets Fix It...": {
+      "main": [
+        [
+          {
+            "node": "Set Value 1g2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Set Value 1g",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate Items": {
+      "main": [
+        [
+          {
+            "node": "2.b Notes",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Only Once",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get This Item",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Five Items": {
+      "main": [
+        [
+          {
+            "node": "Aggregate Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Four Items": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Value Passed Form": {
+      "main": [
+        [
+          {
+            "node": "Set Value 1f",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Cant See It",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Three Items": {
+      "main": [
+        [
+          {
+            "node": "Runs Three Times!",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Runs Once!",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "2.a Notes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2d Once for Each Form": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Do Something Unrelated": {
+      "main": [
+        [
+          {
+            "node": "Reference Examples Form",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reference Examples Form": {
+      "main": [
+        [
+          {
+            "node": "Logs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

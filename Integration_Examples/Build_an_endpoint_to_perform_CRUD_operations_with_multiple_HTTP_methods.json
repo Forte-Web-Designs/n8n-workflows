@@ -1,0 +1,705 @@
+{
+  "id": "GWXjIqENWvx6OqvX",
+  "meta": {
+    "instanceId": "94467bfa3af1aedd621d1940913d2d1a79e58bb9e7bbb0aa858d7f4a635296a5",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "TEMPLATE - Multi Methods API Endpoint",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "position": [
+        1220,
+        -180
+      ],
+      "parameters": {
+        "options": {},
+        "respondWith": "allIncomingItems"
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Respond to Webhook1",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "position": [
+        1220,
+        860
+      ],
+      "parameters": {
+        "options": {
+          "responseCode": 201
+        },
+        "respondWith": "allIncomingItems"
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Respond to Webhook2",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "position": [
+        1220,
+        340
+      ],
+      "parameters": {
+        "options": {
+          "responseCode": 200
+        },
+        "respondWith": "allIncomingItems"
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Respond to Webhook4",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "position": [
+        1220,
+        600
+      ],
+      "parameters": {
+        "options": {},
+        "respondWith": "allIncomingItems"
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        940,
+        765.3897477624087
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 514,
+        "height": 255.253864930838,
+        "content": "#### Creation\nCreates a new record"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create",
+      "type": "n8n-nodes-base.airtable",
+      "position": [
+        1000,
+        860
+      ],
+      "parameters": {
+        "base": {
+          "__rl": true,
+          "mode": "list",
+          "value": "app662qLY5J8ys4fU",
+          "cachedResultUrl": "https://airtable.com/app662qLY5J8ys4fU",
+          "cachedResultName": "customers"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "list",
+          "value": "tblwvA7Wrmvmv37rq",
+          "cachedResultUrl": "https://airtable.com/app662qLY5J8ys4fU/tblwvA7Wrmvmv37rq",
+          "cachedResultName": "Table 1"
+        },
+        "columns": {
+          "value": {
+            "email": "={{ $json.query.email }}",
+            "phone": "={{ $json.query.phone }}",
+            "address": "={{ $json.query.address }}",
+            "last_name": "={{ $json.query.last_name }}",
+            "first_name": "={{ $json.query.first_name }}",
+            "customer_id": "={{ $json.query.customer_id }}"
+          },
+          "schema": [
+            {
+              "id": "customer_id",
+              "type": "number",
+              "display": true,
+              "removed": false,
+              "readOnly": false,
+              "required": false,
+              "displayName": "customer_id",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "first_name",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "readOnly": false,
+              "required": false,
+              "displayName": "first_name",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_name",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "readOnly": false,
+              "required": false,
+              "displayName": "last_name",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "readOnly": false,
+              "required": false,
+              "displayName": "email",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "readOnly": false,
+              "required": false,
+              "displayName": "phone",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "address",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "readOnly": false,
+              "required": false,
+              "displayName": "address",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": []
+        },
+        "options": {},
+        "operation": "create"
+      },
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "yX3WnQ0zNClN0JoN",
+          "name": "Airtable giulio@n8n"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get All",
+      "type": "n8n-nodes-base.airtable",
+      "position": [
+        1000,
+        600
+      ],
+      "parameters": {
+        "base": {
+          "__rl": true,
+          "mode": "list",
+          "value": "app662qLY5J8ys4fU",
+          "cachedResultUrl": "https://airtable.com/app662qLY5J8ys4fU",
+          "cachedResultName": "customers"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "list",
+          "value": "tblwvA7Wrmvmv37rq",
+          "cachedResultUrl": "https://airtable.com/app662qLY5J8ys4fU/tblwvA7Wrmvmv37rq",
+          "cachedResultName": "Table 1"
+        },
+        "options": {},
+        "operation": "search"
+      },
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "yX3WnQ0zNClN0JoN",
+          "name": "Airtable giulio@n8n"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        940,
+        522.9617575264442
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 514,
+        "height": 228.69080553295362,
+        "content": "#### Get All\nRetrieves all records"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        940,
+        -260
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 514,
+        "height": 228,
+        "content": "#### Get\nRetrieves a single record"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Single",
+      "type": "n8n-nodes-base.airtable",
+      "position": [
+        1000,
+        -180
+      ],
+      "parameters": {
+        "base": {
+          "__rl": true,
+          "mode": "list",
+          "value": "app662qLY5J8ys4fU",
+          "cachedResultUrl": "https://airtable.com/app662qLY5J8ys4fU",
+          "cachedResultName": "customers"
+        },
+        "limit": 1,
+        "table": {
+          "__rl": true,
+          "mode": "list",
+          "value": "tblwvA7Wrmvmv37rq",
+          "cachedResultUrl": "https://airtable.com/app662qLY5J8ys4fU/tblwvA7Wrmvmv37rq",
+          "cachedResultName": "Table 1"
+        },
+        "options": {},
+        "operation": "search",
+        "returnAll": false,
+        "filterByFormula": "=({customer_id} = {{ $json.params.id }})"
+      },
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "yX3WnQ0zNClN0JoN",
+          "name": "Airtable giulio@n8n"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        940,
+        260
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 508.29454841334433,
+        "height": 248.84784377542707,
+        "content": "#### Update\nUpdates of an existing record"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Airtable",
+      "type": "n8n-nodes-base.airtable",
+      "position": [
+        1000,
+        340
+      ],
+      "parameters": {
+        "base": {
+          "__rl": true,
+          "mode": "list",
+          "value": "app662qLY5J8ys4fU",
+          "cachedResultUrl": "https://airtable.com/app662qLY5J8ys4fU",
+          "cachedResultName": "customers"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "list",
+          "value": "tblwvA7Wrmvmv37rq",
+          "cachedResultUrl": "https://airtable.com/app662qLY5J8ys4fU/tblwvA7Wrmvmv37rq",
+          "cachedResultName": "Table 1"
+        },
+        "columns": {
+          "value": {
+            "email": "={{ $json.query.email }}",
+            "phone": "={{ $json.query.phone }}",
+            "address": "={{ $json.query.address }}",
+            "last_name": "={{ $json.query.last_name }}",
+            "first_name": "={{ $json.query.first_name }}",
+            "customer_id": "={{ $json.query.customer_id }}"
+          },
+          "schema": [
+            {
+              "id": "id",
+              "type": "string",
+              "display": true,
+              "removed": true,
+              "readOnly": true,
+              "required": false,
+              "displayName": "id",
+              "defaultMatch": true
+            },
+            {
+              "id": "customer_id",
+              "type": "number",
+              "display": true,
+              "removed": false,
+              "readOnly": false,
+              "required": false,
+              "displayName": "customer_id",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "first_name",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "readOnly": false,
+              "required": false,
+              "displayName": "first_name",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_name",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "readOnly": false,
+              "required": false,
+              "displayName": "last_name",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "readOnly": false,
+              "required": false,
+              "displayName": "email",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "readOnly": false,
+              "required": false,
+              "displayName": "phone",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "address",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "readOnly": false,
+              "required": false,
+              "displayName": "address",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [
+            "customer_id"
+          ]
+        },
+        "options": {},
+        "operation": "update"
+      },
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "yX3WnQ0zNClN0JoN",
+          "name": "Airtable giulio@n8n"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Respond to Webhook5",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "position": [
+        1420,
+        80
+      ],
+      "parameters": {
+        "options": {
+          "responseCode": 200
+        },
+        "respondWith": "allIncomingItems"
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        940,
+        -20
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 737.8307567127741,
+        "height": 267.43205858421476,
+        "content": "#### Delete\nDeletes a record"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Airtable1",
+      "type": "n8n-nodes-base.airtable",
+      "position": [
+        1200,
+        80
+      ],
+      "parameters": {
+        "id": "={{ $json.id }}",
+        "base": {
+          "__rl": true,
+          "mode": "list",
+          "value": "app662qLY5J8ys4fU",
+          "cachedResultUrl": "https://airtable.com/app662qLY5J8ys4fU",
+          "cachedResultName": "customers"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "list",
+          "value": "tblwvA7Wrmvmv37rq",
+          "cachedResultUrl": "https://airtable.com/app662qLY5J8ys4fU/tblwvA7Wrmvmv37rq",
+          "cachedResultName": "Table 1"
+        },
+        "operation": "deleteRecord"
+      },
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "yX3WnQ0zNClN0JoN",
+          "name": "Airtable giulio@n8n"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Single1",
+      "type": "n8n-nodes-base.airtable",
+      "position": [
+        1000,
+        80
+      ],
+      "parameters": {
+        "base": {
+          "__rl": true,
+          "mode": "list",
+          "value": "app662qLY5J8ys4fU",
+          "cachedResultUrl": "https://airtable.com/app662qLY5J8ys4fU",
+          "cachedResultName": "customers"
+        },
+        "limit": 1,
+        "table": {
+          "__rl": true,
+          "mode": "list",
+          "value": "tblwvA7Wrmvmv37rq",
+          "cachedResultUrl": "https://airtable.com/app662qLY5J8ys4fU/tblwvA7Wrmvmv37rq",
+          "cachedResultName": "Table 1"
+        },
+        "options": {},
+        "operation": "search",
+        "returnAll": false,
+        "filterByFormula": "=({customer_id} = {{ $json.params.id }})"
+      },
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "yX3WnQ0zNClN0JoN",
+          "name": "Airtable giulio@n8n"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        500,
+        720
+      ],
+      "webhookId": "580ccc56-f308-4b64-961d-38323501a170",
+      "parameters": {
+        "path": "customers",
+        "options": {},
+        "responseMode": "responseNode",
+        "multipleMethods": true
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Webhook (with ID)",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        500,
+        80
+      ],
+      "webhookId": "580ccc56-f308-4b64-961d-38323501a170",
+      "parameters": {
+        "path": "customers/:id",
+        "options": {},
+        "httpMethod": [
+          "GET",
+          "DELETE",
+          "PUT"
+        ],
+        "responseMode": "responseNode",
+        "multipleMethods": true
+      },
+      "typeVersion": 2
+    }
+  ],
+  "active": true,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b9009017-c9f6-4f8c-9592-350825e54476",
+  "connections": {
+    "Create": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get All": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Get All",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Airtable": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Airtable1": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Single": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Single1": {
+      "main": [
+        [
+          {
+            "node": "Airtable1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook (with ID)": {
+      "main": [
+        [
+          {
+            "node": "Get Single",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get Single1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Airtable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

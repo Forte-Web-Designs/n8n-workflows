@@ -1,0 +1,312 @@
+{
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When clicking ‘Execute workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        140,
+        -20
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Loop Over Items",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        800,
+        -20
+      ],
+      "parameters": {
+        "options": {}
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Switch error codes",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        1260,
+        -20
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "outputKey": "404",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "type": "number",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $json.error.status }}",
+                    "rightValue": 404
+                  }
+                ]
+              },
+              "renameOutput": true
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Stop and Error",
+      "type": "n8n-nodes-base.stopAndError",
+      "position": [
+        1500,
+        200
+      ],
+      "parameters": {
+        "errorMessage": "Unexpected error code when checking if Gitea repo already exists"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Setup (CHANGE ME)",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        360,
+        -20
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "gitlabAccessToken",
+              "type": "string",
+              "value": "1234567890"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "gitlabGroupPathName",
+              "type": "string",
+              "value": "gitlab-group-name"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "giteaOrganizationPathName",
+              "type": "string",
+              "value": "gitea-org-name"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Gitea: Migrate repo",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1500,
+        -20
+      ],
+      "parameters": {
+        "url": "=https://gitea.example.com/api/v1/repos/migrate",
+        "method": "POST",
+        "options": {},
+        "jsonBody": "={\n  \"auth_token\": \"{{ $('Setup (CHANGE ME)').item.json.gitlabAccessToken }}\",\n  \"clone_addr\": \"{{ $('Loop Over Items').item.json.http_url_to_repo }}\",\n  \"description\": \"{{ $('Loop Over Items').item.json.description }}\",\n  \"issues\": true,\n  \"labels\": true,\n  \"lfs\": true,\n  \"milestones\": true,\n  \"mirror\": false,\n  \"private\": true,\n  \"pull_requests\": true,\n  \"releases\": true,\n  \"repo_name\": \"{{ $('Loop Over Items').item.json.path }}\",\n  \"repo_owner\": \"{{ $('Setup (CHANGE ME)').item.json.giteaOrganizationPathName }}\",\n  \"service\": \"gitlab\",\n  \"wiki\": true\n}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "CYeYVeqp4akR6yUQ",
+          "name": "user @ gitea.example.com"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Gitea: Search for repo",
+      "type": "n8n-nodes-base.httpRequest",
+      "onError": "continueErrorOutput",
+      "position": [
+        1040,
+        -20
+      ],
+      "parameters": {
+        "url": "=https://gitea.example.com/api/v1/repos/{{ $('Setup (CHANGE ME)').item.json.giteaOrganizationPathName }}/{{ $json.path }}",
+        "options": {},
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "CYeYVeqp4akR6yUQ",
+          "name": "user @ gitea.example.com"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Gitlab: Get projects",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        580,
+        -20
+      ],
+      "parameters": {
+        "url": "=https://gitlab.com/api/v4/groups/{{ $json.gitlabGroupPathName }}/projects",
+        "options": {
+          "pagination": {
+            "pagination": {
+              "parameters": {
+                "parameters": [
+                  {
+                    "name": "page",
+                    "value": "={{ $response.headers['x-next-page'] }}"
+                  }
+                ]
+              },
+              "completeExpression": "={{ $response.headers['x-page'] == $response.headers['x-total-pages'] }}",
+              "paginationCompleteWhen": "other"
+            }
+          }
+        },
+        "sendQuery": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "per_page",
+              "value": "20"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "G4Myr7VP19BAIaW9",
+          "name": "user @ gitlab.com"
+        }
+      },
+      "typeVersion": 4.2
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Gitea: Search for repo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Setup (CHANGE ME)": {
+      "main": [
+        [
+          {
+            "node": "Gitlab: Get projects",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch error codes": {
+      "main": [
+        [
+          {
+            "node": "Gitea: Migrate repo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop and Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gitea: Migrate repo": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gitlab: Get projects": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gitea: Search for repo": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Switch error codes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Setup (CHANGE ME)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

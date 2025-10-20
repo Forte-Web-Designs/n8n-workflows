@@ -1,0 +1,363 @@
+{
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "On form submission",
+      "type": "n8n-nodes-base.formTrigger",
+      "position": [
+        128,
+        160
+      ],
+      "webhookId": "2a214afa-ab6b-463f-89a5-ef6b8f5822b7",
+      "parameters": {
+        "options": {
+          "path": "find-enrich-contact"
+        },
+        "formTitle": "Contact to enrich",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "First name",
+              "placeholder": "Jane",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Last name",
+              "placeholder": "Doe",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Company name",
+              "placeholder": "Acme Corp",
+              "requiredField": true
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Enrich contact with Apollo",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        352,
+        160
+      ],
+      "parameters": {
+        "url": "=https://api.apollo.io/api/v1/people/match?first_name={{ $json['First name'].urlEncode() }}&last_name={{ $json['Last name'].urlEncode() }}&organization_name={{ $json['Company name'].urlEncode() }}&reveal_personal_emails=false&reveal_phone_number=false",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Cache-Control",
+              "value": "no-cache"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "XVzIvBldzEUwPCgd",
+          "name": "Plan A Apollo"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Find Linkedin profile information with Linkup",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        800,
+        160
+      ],
+      "parameters": {
+        "url": "https://api.linkup.so/v1/search",
+        "method": "POST",
+        "options": {},
+        "sendBody": true,
+        "authentication": "genericCredentialType",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "q",
+              "value": "=Research information on this linkedin profile:\n{{ $('Enrich contact with Apollo').item.json.person.linkedin_url }}"
+            },
+            {
+              "name": "depth",
+              "value": "standard"
+            },
+            {
+              "name": "outputType",
+              "value": "structured"
+            },
+            {
+              "name": "structuredOutputSchema",
+              "value": "={\n  \"type\": \"object\",\n  \"properties\": {\n    \"about_that_person_summary\": {\n      \"type\": \"string\",\n      \"description\": \"A concise qualitative summary about the lead's professional background, inferred specialization, seniority, and key professional interests, derived solely from their LinkedIn profile.\"\n    },\n    \"potential_pain_points_summary\": {\n      \"type\": \"string\",\n      \"description\": \"A summary of the most likely challenges or problems this lead or their role/company might be facing, specifically considering the following area(s):\\n\\n{{ JSON.stringify($json['Area for which the prospect could experience pain points'] || '').slice(1,-1) }}\\n\\nThis should connect the lead's profile to potential difficulties within that specified area.\"\n    },\n    \"how_we_could_bring_them_value_summary\": {\n      \"type\": \"string\",\n      \"description\": \"A concise explanation of how your product or service could specifically address the lead's inferred pain points and bring them value. This explanation should leverage the following description of our offering provided to articulate the specific value proposition based on the lead's profile and the identified pain points:\\n{{ JSON.stringify($json['My offering'] || '').slice(1,-1) }}\"\n    }\n  },\n  \"required\": [\n    \"about_that_person_summary\",\n    \"potential_pain_points_summary\",\n    \"how_we_could_bring_them_value_summary\"\n  ]\n}\n"
+            },
+            {
+              "name": "includeImages",
+              "value": "false"
+            }
+          ]
+        },
+        "genericAuthType": "httpBearerAuth"
+      },
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "W7AgeoVOv60DlvyS",
+          "name": "Linkup - web search AI"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Define our business context",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        560,
+        160
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Area for which the prospect could experience pain points",
+              "type": "string",
+              "value": "=Getting online visibility to sell coding bootcamps as a solopreneur"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "My offering",
+              "type": "string",
+              "value": "=We offer online marketing services for solo-preneurs to help them get online visibility (SEO blog redaction, social media campaigns, personal branding coaching and gohst writing, etc).\n\nWe also provide deals on the best platforms to host bootcamps."
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Consolidate results",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1008,
+        160
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "First name",
+              "type": "string",
+              "value": "={{ $('On form submission').item.json['First name'] }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Last name",
+              "type": "string",
+              "value": "={{ $('On form submission').item.json['Last name'] }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Company name",
+              "type": "string",
+              "value": "={{ $('On form submission').item.json['Company name'] }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "LinkedIn URL",
+              "type": "string",
+              "value": "={{ $('Enrich contact with Apollo').item.json.person.linkedin_url }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Job title",
+              "type": "string",
+              "value": "={{ $('Enrich contact with Apollo').item.json.person.title }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Email",
+              "type": "string",
+              "value": "={{ $('Enrich contact with Apollo').item.json.person.email }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Summary about that person",
+              "type": "string",
+              "value": "={{ $json.about_that_person_summary }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Potential pain points",
+              "type": "string",
+              "value": "={{ $json.potential_pain_points_summary }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "How we could bring them value",
+              "type": "string",
+              "value": "={{ $json.how_we_could_bring_them_value_summary }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Company website",
+              "type": "string",
+              "value": "={{ $('Enrich contact with Apollo').item.json.person.organization.website_url }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Company LinkedIn URL",
+              "type": "string",
+              "value": "={{ $('Enrich contact with Apollo').item.json.person.organization.linkedin_url }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Company industry",
+              "type": "string",
+              "value": "={{ $('Enrich contact with Apollo').item.json.person.organization.industry }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Company number of employees",
+              "type": "number",
+              "value": "={{ $('Enrich contact with Apollo').item.json.person.organization.estimated_num_employees }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Company description",
+              "type": "string",
+              "value": "={{ $('Enrich contact with Apollo').item.json.person.organization.short_description }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        752,
+        352
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 192,
+        "height": 144,
+        "content": "### Connect your Linkup credential\n\nGet a free API key at: https://www.linkup.so/"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        304,
+        352
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 192,
+        "height": 144,
+        "content": "### Connect your Apollo credential\n\nGet an API key at: apollo.io"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        528,
+        352
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 192,
+        "height": 144,
+        "content": "### Document your business context\n\nThe more details the better"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -384,
+        -128
+      ],
+      "parameters": {
+        "width": 448,
+        "height": 624,
+        "content": "## AI Sales Research Assistant\n\nThis workflow finds a person, analyzes their professional profile in the context of your business, and provides you with smart summaries to prepare for personalized outreach.\n\n### **How it works**\n\n1.  **Find Person:** Starts with a name/company and uses **Apollo** to find their LinkedIn URL and professional data.\n2.  **Contextualize:** Injects your unique business offering and target pain points into the prompt.\n3.  **Analyze & Synthesize:** Uses **Linkup** to read the person's profile and generate actionable summaries about their potential needs and how you can help.\n\n### **How to use**\n\n1.  **Define your business (Critical):** In the **Define our business context** node, describe your product/service and the problems you solve. **This makes the AI smart.**\n2.  **Connect your APIs:**\n    * Add your **Apollo API key** to its HTTP node.\n    * Add your **Linkup API key** to its HTTP node.\n3.  **Run the workflow:** Activate the workflow and use the **Form Trigger** to enrich your first contact!"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Enrich contact with Apollo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enrich contact with Apollo": {
+      "main": [
+        [
+          {
+            "node": "Define our business context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Define our business context": {
+      "main": [
+        [
+          {
+            "node": "Find Linkedin profile information with Linkup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Linkedin profile information with Linkup": {
+      "main": [
+        [
+          {
+            "node": "Consolidate results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "id": "z4xPJfvx6uKmPidQ",
+  "meta": {
+    "instanceId": "226ff60d1b101e03a49c220caed8183bf9434c3b3e710d21a81c4a994f1bea06"
+  },
+  "name": "My workflow",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1520,
+        200
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -100,
+        -60
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Build HTML Data Tables",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -540,
+        -40
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Assign Valid Values",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -1120,
+        60
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Scrape Google SERPs",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -900,
+        60
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Start",
+      "type": "n8n-nodes-base.formTrigger",
+      "position": [
+        -1340,
+        60
+      ],
+      "webhookId": "46703448-dd28-468a-8e76-b55d844bf76b",
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Build CSV Data Tables",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -540,
+        160
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -100,
+        160
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Download SEO Report",
+      "type": "n8n-nodes-base.convertToFile",
+      "position": [
+        -320,
+        160
+      ],
+      "parameters": {},
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Mail SEO Report",
+      "type": "n8n-nodes-base.mailjet",
+      "position": [
+        -320,
+        -40
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1020,
+        280
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "cd728c46-63f4-4eee-9c1d-97ec3664c42c",
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Assign Valid Values",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Assign Valid Values": {
+      "main": [
+        [
+          {
+            "node": "Scrape Google SERPs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scrape Google SERPs": {
+      "main": [
+        [
+          {
+            "node": "Build HTML Data Tables",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Build CSV Data Tables",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build CSV Data Tables": {
+      "main": [
+        [
+          {
+            "node": "Download SEO Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build HTML Data Tables": {
+      "main": [
+        [
+          {
+            "node": "Mail SEO Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

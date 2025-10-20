@@ -1,0 +1,727 @@
+{
+  "meta": {
+    "instanceId": "enhanced_workflow_instance"
+  },
+  "name": "Generate Qualified Finance Leads from LinkedIn with Apify, GPT-4, and Airtable",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        80,
+        520
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "edit-variables-node",
+      "name": "Edit Variables",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        260,
+        520
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "config_linkedin_urls",
+              "name": "linkedinUrls",
+              "type": "string",
+              "value": "https://www.linkedin.com/jobs/search/?keywords=CFO&location=United%20States"
+            },
+            {
+              "id": "config_max_employees",
+              "name": "maxEmployees",
+              "type": "number",
+              "value": 200
+            },
+            {
+              "id": "config_batch_size",
+              "name": "batchSize",
+              "type": "number",
+              "value": 5
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Scrape LinkedIn Jobs",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        420,
+        520
+      ],
+      "parameters": {
+        "url": "https://api.apify.com/v2/acts/curious_coder~linkedin-jobs-scraper/run-sync-get-dataset-items",
+        "method": "POST",
+        "options": {},
+        "jsonBody": "{\n    \"count\": 750,\n    \"scrapeCompany\": true,\n    \"urls\": [\n        \"{{ $('Edit Variables').item.json.linkedinUrls }}\"\n    ]\n}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "apifyApi"
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Job Data",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        600,
+        520
+      ],
+      "parameters": {
+        "include": "selectedOtherFields",
+        "options": {},
+        "fieldToSplitOut": "companyName",
+        "fieldsToInclude": "title, link, descriptionText, postedAt, companyLinkedinUrl, jobPosterName, seniorityLevel, industries, companyEmployeesCount, location, jobPosterProfileUrl"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Remove Duplicates",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "position": [
+        820,
+        520
+      ],
+      "parameters": {
+        "compare": "selectedFields",
+        "options": {},
+        "fieldsToCompare": "companyName"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Clean Data Format",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1100,
+        520
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "company_name",
+              "type": "string",
+              "value": "={{ $json.companyName }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "title",
+              "type": "string",
+              "value": "={{ $json.title }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "job_link",
+              "type": "string",
+              "value": "={{ $json.link }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "description",
+              "type": "string",
+              "value": "={{ $json.descriptionText }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "posted_at",
+              "type": "string",
+              "value": "={{ $json.postedAt }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "company_link",
+              "type": "string",
+              "value": "={{ $json.companyLinkedinUrl }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "job_poster",
+              "type": "string",
+              "value": "={{ $json.jobPosterName }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "seniority_level",
+              "type": "string",
+              "value": "={{ $json.seniorityLevel }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "industry",
+              "type": "string",
+              "value": "={{ $json.industries }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "company_employees",
+              "type": "number",
+              "value": "={{ $json.companyEmployeesCount }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "location",
+              "type": "string",
+              "value": "={{ $json.location }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "jobposter_profile",
+              "type": "string",
+              "value": "={{ $json.jobPosterProfileUrl }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Existing Leads",
+      "type": "n8n-nodes-base.airtable",
+      "position": [
+        80,
+        780
+      ],
+      "parameters": {
+        "base": {
+          "__rl": true,
+          "mode": "list",
+          "value": "YOUR_AIRTABLE_BASE_ID"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "list",
+          "value": "YOUR_AIRTABLE_TABLE_ID"
+        },
+        "options": {
+          "fields": [
+            "company_name",
+            "jobposter_profile",
+            "company_link",
+            "company_category",
+            "job_summary"
+          ]
+        },
+        "operation": "search"
+      },
+      "executeOnce": true,
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Categorize Leads",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        360,
+        780
+      ],
+      "parameters": {
+        "jsCode": "// Lead deduplication and categorization logic\nconst existingLeads = $('Get Existing Leads').all().map(i => i.json);\nconst newLeads = $('Clean Data Format').all().map(i => i.json);\n\nreturn newLeads.map(lead => {\n  const match = existingLeads.find(existing =>\n    existing.company_name?.toLowerCase().trim() === lead.company_name?.toLowerCase().trim()\n  );\n\n  const existingSummary = match?.job_summary ?? '';\n  const existingJobPoster = match?.jobposter_profile ?? '';\n\n  const isSummaryMissing = existingSummary.trim() === '';\n  const isJobPosterMissing = existingJobPoster.trim() === '';\n\n  let category;\n  let processingReason = '';\n\n  if (!match || isSummaryMissing) {\n    category = 1;\n    processingReason = !match ? 'New company lead' : 'Existing lead missing AI analysis';\n  } else if (isJobPosterMissing) {\n    category = 2;\n    processingReason = 'Lead ready for enrichment';\n  } else {\n    category = 3;\n    processingReason = 'Complete lead - already processed';\n  }\n\n  return {\n    ...lead,\n    category,\n    processingReason,\n    isExistingLead: !!match\n  };\n});"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Route Leads",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        1080,
+        780
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "outputKey": "New Leads",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "type": "number",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $json.category }}",
+                    "rightValue": 1
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "Incomplete Leads",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "type": "number",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $json.category }}",
+                    "rightValue": 2
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "Existing Leads",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "type": "number",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $json.category }}",
+                    "rightValue": 3
+                  }
+                ]
+              },
+              "renameOutput": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter by Company Size",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        1560,
+        440
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              },
+              "leftValue": "={{ $json.company_employees }}",
+              "rightValue": "={{ $('Edit Variables').item.json.maxEmployees }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Process in Batches",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        1980,
+        440
+      ],
+      "parameters": {
+        "options": {},
+        "batchSize": "={{ $('Edit Variables').item.json.batchSize }}"
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "AI Lead Analyzer",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        2340,
+        460
+      ],
+      "parameters": {
+        "text": "=You are a professional lead qualification assistant specializing in finance and accounting roles.\n\nAnalyze this job posting:\nCompany: {{ $json.company_name }}\nJob Title: {{ $json.title }}\nDescription: {{ $json.description }}\nCompany Link: {{ $json.company_link }}\n\nCategorize according to:\n\n1. Company Category:\n   - \"Consumer\": Companies hiring for their own operations\n   - \"Fractional CFO\": Companies providing fractional CFO services\n   - \"Recruiting\": Recruitment agencies\n   - \"Other\": None of the above\n\n2. Finance Job: Is this truly a finance-related position?\n\n3. Seniority Level: Entry, Mid, Senior, Director, C-Level\n\n4. Summary: One-line role description\n\nReturn JSON format only.",
+        "options": {},
+        "promptType": "define",
+        "hasOutputParser": true
+      },
+      "executeOnce": false,
+      "typeVersion": 1.9
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "OpenAI GPT-4 Mini",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        2340,
+        160
+      ],
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Structure AI Output",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        2500,
+        160
+      ],
+      "parameters": {
+        "jsonSchemaExample": "{\n    \"company_name\": \"TechCorp Inc\",\n    \"company_link\": \"https://linkedin.com/company/techcorp\",\n    \"seniority_level\": \"C-Level\",\n    \"is_finance_job\": true,\n    \"company_category\": \"Consumer\",\n    \"recap\": \"CFO role for financial strategy\"\n}"
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Save to Airtable",
+      "type": "n8n-nodes-base.airtable",
+      "position": [
+        2800,
+        460
+      ],
+      "parameters": {
+        "base": {
+          "__rl": true,
+          "mode": "list",
+          "value": "YOUR_AIRTABLE_BASE_ID"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "list",
+          "value": "YOUR_AIRTABLE_TABLE_ID"
+        },
+        "columns": {
+          "value": {
+            "job_summary": "={{ $json.output.recap }}",
+            "company_link": "={{ $('Process in Batches').item.json.company_link }}",
+            "company_name": "={{ $('Process in Batches').item.json.company_name }}",
+            "is_finance_job": "={{ $json.output.is_finance_job }}",
+            "seniority_level": "={{ $json.output.seniority_level }}",
+            "company_category": "={{ $json.output.company_category }}"
+          },
+          "mappingMode": "defineBelow",
+          "matchingColumns": [
+            "company_name"
+          ]
+        },
+        "options": {},
+        "operation": "upsert"
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Workflow Complete",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        1540,
+        1140
+      ],
+      "parameters": {},
+      "typeVersion": 1,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Workflow Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 1300,
+        "height": 400,
+        "content": "## 🎯 Qualified Finance Lead Generation\n\n**Generate high-quality finance leads from LinkedIn**\n\n### Required:\n✅ Airtable (Free tier OK)\n✅ Apify (14-day trial) \n✅ OpenAI (Pay-per-use)\n\n### What it does:\n1. Scrapes LinkedIn finance jobs\n2. Filters by company size\n3. AI analyzes & categorizes\n4. Saves qualified leads to Airtable"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Data Collection",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        400
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 1300,
+        "height": 400,
+        "content": "## 📊 Data Collection\n\n**LinkedIn Job Scraping**\n- Apify scraper for reliable data\n- Configurable search parameters\n- Company & job information\n\n**Data Processing**\n- Remove duplicates\n- Filter by company size\n- Clean data format"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Lead Intelligence",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        800
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 1300,
+        "height": 520,
+        "content": "## 🔄 Lead Intelligence\n\n**Smart Categorization**\n- Category 1: New leads (process with AI)\n- Category 2: Incomplete leads\n- Category 3: Complete leads (skip)\n\n**Benefits**\n- Reduces API costs\n- Avoids re-processing\n- Optimizes workflow efficiency"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "AI Qualification",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1300,
+        0
+      ],
+      "parameters": {
+        "color": 6,
+        "width": 1800,
+        "height": 600,
+        "content": "## 🤖 AI-Powered Qualification\n\n**GPT-4 Mini Analysis**\n- Company categorization\n- Finance role validation  \n- Seniority assessment\n- Job summarization\n\n**Structured Output**\n- JSON schema validation\n- Consistent data format\n- Ready for CRM integration"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "enhanced-linkedin-lead-gen-v2",
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Edit Variables",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Leads": {
+      "main": [
+        [
+          {
+            "node": "Filter by Company Size",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Workflow Complete",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Workflow Complete",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Variables": {
+      "main": [
+        [
+          {
+            "node": "Scrape LinkedIn Jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Job Data": {
+      "main": [
+        [
+          {
+            "node": "Remove Duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Lead Analyzer": {
+      "main": [
+        [
+          {
+            "node": "Save to Airtable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Categorize Leads": {
+      "main": [
+        [
+          {
+            "node": "Route Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save to Airtable": {
+      "main": [
+        [
+          {
+            "node": "Process in Batches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean Data Format": {
+      "main": [
+        [
+          {
+            "node": "Get Existing Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI GPT-4 Mini": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Lead Analyzer",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove Duplicates": {
+      "main": [
+        [
+          {
+            "node": "Clean Data Format",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Existing Leads": {
+      "main": [
+        [
+          {
+            "node": "Categorize Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process in Batches": {
+      "main": [
+        [],
+        [
+          {
+            "node": "AI Lead Analyzer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structure AI Output": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Lead Analyzer",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scrape LinkedIn Jobs": {
+      "main": [
+        [
+          {
+            "node": "Split Job Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter by Company Size": {
+      "main": [
+        [
+          {
+            "node": "Process in Batches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

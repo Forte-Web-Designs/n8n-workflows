@@ -1,0 +1,157 @@
+{
+  "id": "aVHTqyPUFPTiCz9C",
+  "meta": {
+    "instanceId": "0c91cd2a3133931f13781d4dcd6db321515413596b36e6bddb494176726841a7",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "macOS Clipboard Sync Agent",
+  "tags": [
+    {
+      "id": "a6b41kNUtX65uzIo",
+      "name": "tuguidragos.com",
+      "createdAt": "2025-05-14T18:52:56.055Z",
+      "updatedAt": "2025-05-14T18:52:56.055Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Clipboard Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "21569125-f0aa-4e18-aa41-bb13452c8a9a",
+      "parameters": {
+        "path": "copy-paste",
+        "options": {},
+        "httpMethod": "POST"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Data Formatter",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Timestamp",
+              "type": "string",
+              "value": "={{ new Date().toLocaleString(\"ro-RO\", { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "Text",
+              "type": "string",
+              "value": "={{ $json.body.text }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Clipboard Logger Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "columns": {
+          "value": {
+            "Text": "={{ $json.Text }}",
+            "Timestamp": "={{ $json.Timestamp }}"
+          },
+          "schema": [
+            {
+              "id": "Timestamp",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "Timestamp",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Text",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "Text",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [
+            "Timestamp"
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {},
+        "operation": "appendOrUpdate",
+        "sheetName": {
+          "__rl": true,
+          "mode": "url",
+          "value": "https://docs.google.com/"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "https://docs.google.com/"
+        },
+        "authentication": "serviceAccount"
+      },
+      "credentials": {
+        "googleApi": {
+          "id": "e9gcRrYVILRIWShY",
+          "name": "Google Service Account account"
+        }
+      },
+      "typeVersion": 4.5
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "237f855a-6699-43cc-9268-46f6dcbc1e08",
+  "connections": {
+    "Data Formatter": {
+      "main": [
+        [
+          {
+            "node": "Clipboard Logger Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clipboard Webhook": {
+      "main": [
+        [
+          {
+            "node": "Data Formatter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

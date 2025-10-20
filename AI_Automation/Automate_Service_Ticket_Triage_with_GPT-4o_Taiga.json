@@ -1,0 +1,1096 @@
+{
+  "id": "YMlKRgPrCs1HCvXm",
+  "meta": {
+    "instanceId": "c1cc2e18d32a91e26eb78bbc6373615a06451476e56efe94394fc82c93d00305",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Service Ticket Triage Helper",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Service Ticket Created",
+      "type": "n8n-nodes-base.taigaTrigger",
+      "position": [
+        -880,
+        780
+      ],
+      "webhookId": "b6256ab6-982d-4e60-942d-d6b3c1303752",
+      "parameters": {
+        "projectId": 1694047,
+        "resources": [
+          "issue"
+        ],
+        "operations": [
+          "create"
+        ]
+      },
+      "credentials": {
+        "taigaApi": {
+          "id": "YlBnqAiNyP5fKz1v",
+          "name": "Taiga account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -920,
+        360
+      ],
+      "parameters": {
+        "width": 680,
+        "height": 340,
+        "content": "## Service Ticket Triage Helper\nUsecase: When a service ticket comes in, it's possible that it may not have enough information to act on. So we use AI to help classify the information to determine if there's enough information. \n \nNeed to determine the following fields from the initial ticket:\n\n1. Can the 'Type' be determined?\n2. Can the 'Priority' be determined?\n3. Can the 'Recipient' be determined?\n4. Can the 'Status' be determined?\n5. 'Missing' will have what is missing in the ticket. \n\nIf all of these can be determined, then we can set the status accordingly. If not, then we set the status to \"Needs More Info\" and populate the \"Missing\" parameter with the issue. The ticket also is set to 'Blocker' so it cannot move forward until the issue is resolved. "
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "More Info Needed?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1036,
+        780
+      ],
+      "parameters": {
+        "options": {
+          "ignoreCase": "={{ true }}"
+        },
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": false,
+            "typeValidation": "loose"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $('AI Agent').item.json.output.Status }}",
+              "rightValue": "=Needs More Info"
+            }
+          ]
+        },
+        "looseTypeValidation": true
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Type to Question",
+      "type": "n8n-nodes-base.taiga",
+      "position": [
+        -64,
+        480
+      ],
+      "parameters": {
+        "issueId": "={{ $('Service Ticket Created').item.json.data.id }}",
+        "operation": "update",
+        "projectId": "={{ $('Service Ticket Created').item.json.data.project.id }}",
+        "updateFields": {
+          "type": 5097140
+        }
+      },
+      "credentials": {
+        "taigaApi": {
+          "id": "YlBnqAiNyP5fKz1v",
+          "name": "Taiga account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Define Type",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        -284,
+        759
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "outputKey": "Question",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $json.output.Type }}",
+                    "rightValue": "Question"
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "Enhancement",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "name": "filter.operator.equals",
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $json.output.Type }}",
+                    "rightValue": "Enhancement"
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "Bug",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "name": "filter.operator.equals",
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $json.output.Type }}",
+                    "rightValue": "Bug"
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "Onboarding",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "name": "filter.operator.equals",
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $json.output.Type }}",
+                    "rightValue": "Onboarding"
+                  }
+                ]
+              },
+              "renameOutput": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Type to Enhancement",
+      "type": "n8n-nodes-base.taiga",
+      "position": [
+        -64,
+        680
+      ],
+      "parameters": {
+        "issueId": "={{ $('Service Ticket Created').item.json.data.id }}",
+        "operation": "update",
+        "projectId": "={{ $('Service Ticket Created').item.json.data.project.id }}",
+        "updateFields": {
+          "type": 5097141
+        }
+      },
+      "credentials": {
+        "taigaApi": {
+          "id": "YlBnqAiNyP5fKz1v",
+          "name": "Taiga account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Type to Bug",
+      "type": "n8n-nodes-base.taiga",
+      "position": [
+        -64,
+        880
+      ],
+      "parameters": {
+        "issueId": "={{ $('Service Ticket Created').item.json.data.id }}",
+        "operation": "update",
+        "projectId": "={{ $('Service Ticket Created').item.json.data.project.id }}",
+        "updateFields": {
+          "type": 5097139
+        }
+      },
+      "credentials": {
+        "taigaApi": {
+          "id": "YlBnqAiNyP5fKz1v",
+          "name": "Taiga account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set to Needs Info & Block",
+      "type": "n8n-nodes-base.taiga",
+      "position": [
+        1260,
+        760
+      ],
+      "parameters": {
+        "issueId": "={{ $('Service Ticket Created').item.json.data.id }}",
+        "operation": "update",
+        "projectId": "={{ $('Service Ticket Created').item.json.data.project.id }}",
+        "updateFields": {
+          "status": 11860979,
+          "is_blocked": true,
+          "description": "=We need more information to forward this ticket: \n{{ $('AI Agent').item.json.output.Missing }}\n\nExisting information: \n{{ $('Service Ticket Created').item.json.data.description }}"
+        }
+      },
+      "credentials": {
+        "taigaApi": {
+          "id": "YlBnqAiNyP5fKz1v",
+          "name": "Taiga account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Type to Onboarding",
+      "type": "n8n-nodes-base.taiga",
+      "position": [
+        -64,
+        1080
+      ],
+      "parameters": {
+        "issueId": "={{ $('Service Ticket Created').item.json.data.id }}",
+        "operation": "update",
+        "projectId": "={{ $('Service Ticket Created').item.json.data.project.id }}",
+        "updateFields": {
+          "type": 5099270
+        }
+      },
+      "credentials": {
+        "taigaApi": {
+          "id": "YlBnqAiNyP5fKz1v",
+          "name": "Taiga account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Define Severity",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        156,
+        738
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "outputKey": "Wishlist",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "name": "filter.operator.equals",
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $('AI Agent').item.json.output.Severity }}",
+                    "rightValue": "Wishlist"
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "Minor",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $('AI Agent').item.json.output.Severity }}",
+                    "rightValue": "Minor"
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "Normal",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "name": "filter.operator.equals",
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $('AI Agent').item.json.output.Severity }}",
+                    "rightValue": "Normal"
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "Critical",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "name": "filter.operator.equals",
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $('AI Agent').item.json.output.Severity }}",
+                    "rightValue": "Critical"
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "Important",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "name": "filter.operator.equals",
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $('AI Agent').item.json.output.Severity }}",
+                    "rightValue": "Important"
+                  }
+                ]
+              },
+              "renameOutput": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Severity to Wishlist",
+      "type": "n8n-nodes-base.taiga",
+      "position": [
+        376,
+        380
+      ],
+      "parameters": {
+        "issueId": "={{ $('Service Ticket Created').item.json.data.id }}",
+        "operation": "update",
+        "projectId": "={{ $('Service Ticket Created').item.json.data.project.id }}",
+        "updateFields": {
+          "severity": 8467039
+        }
+      },
+      "credentials": {
+        "taigaApi": {
+          "id": "YlBnqAiNyP5fKz1v",
+          "name": "Taiga account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Severity to Minor",
+      "type": "n8n-nodes-base.taiga",
+      "position": [
+        376,
+        580
+      ],
+      "parameters": {
+        "issueId": "={{ $('Service Ticket Created').item.json.data.id }}",
+        "operation": "update",
+        "projectId": "={{ $('Service Ticket Created').item.json.data.project.id }}",
+        "updateFields": {
+          "severity": 8467040
+        }
+      },
+      "credentials": {
+        "taigaApi": {
+          "id": "YlBnqAiNyP5fKz1v",
+          "name": "Taiga account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Severity to Normal",
+      "type": "n8n-nodes-base.taiga",
+      "position": [
+        376,
+        780
+      ],
+      "parameters": {
+        "issueId": "={{ $('Service Ticket Created').item.json.data.id }}",
+        "operation": "update",
+        "projectId": "={{ $('Service Ticket Created').item.json.data.project.id }}",
+        "updateFields": {
+          "severity": 8467041
+        }
+      },
+      "credentials": {
+        "taigaApi": {
+          "id": "YlBnqAiNyP5fKz1v",
+          "name": "Taiga account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Severity to Critical",
+      "type": "n8n-nodes-base.taiga",
+      "position": [
+        376,
+        980
+      ],
+      "parameters": {
+        "issueId": "={{ $('Service Ticket Created').item.json.data.id }}",
+        "operation": "update",
+        "projectId": "={{ $('Service Ticket Created').item.json.data.project.id }}",
+        "updateFields": {
+          "severity": 8467043
+        }
+      },
+      "credentials": {
+        "taigaApi": {
+          "id": "YlBnqAiNyP5fKz1v",
+          "name": "Taiga account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Severity to Important",
+      "type": "n8n-nodes-base.taiga",
+      "position": [
+        376,
+        1180
+      ],
+      "parameters": {
+        "issueId": "={{ $('Service Ticket Created').item.json.data.id }}",
+        "operation": "update",
+        "projectId": "={{ $('Service Ticket Created').item.json.data.project.id }}",
+        "updateFields": {
+          "severity": 8467042
+        }
+      },
+      "credentials": {
+        "taigaApi": {
+          "id": "YlBnqAiNyP5fKz1v",
+          "name": "Taiga account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Define Priority",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        596,
+        780
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "outputKey": "Low",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "name": "filter.operator.equals",
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $('AI Agent').item.json.output.Priority }}",
+                    "rightValue": "Low"
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "Normal",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $('AI Agent').item.json.output.Priority }}",
+                    "rightValue": "Normal"
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "High",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "name": "filter.operator.equals",
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $('AI Agent').item.json.output.Priority }}",
+                    "rightValue": "High"
+                  }
+                ]
+              },
+              "renameOutput": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Priority To Low",
+      "type": "n8n-nodes-base.taiga",
+      "position": [
+        816,
+        580
+      ],
+      "parameters": {
+        "issueId": "={{ $('Service Ticket Created').item.json.data.id }}",
+        "operation": "update",
+        "projectId": "={{ $('Service Ticket Created').item.json.data.project.id }}",
+        "updateFields": {
+          "priority": 5086090
+        }
+      },
+      "credentials": {
+        "taigaApi": {
+          "id": "YlBnqAiNyP5fKz1v",
+          "name": "Taiga account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Priority To High",
+      "type": "n8n-nodes-base.taiga",
+      "position": [
+        816,
+        980
+      ],
+      "parameters": {
+        "issueId": "={{ $('Service Ticket Created').item.json.data.id }}",
+        "operation": "update",
+        "projectId": "={{ $('Service Ticket Created').item.json.data.project.id }}",
+        "updateFields": {
+          "priority": 5086092
+        }
+      },
+      "credentials": {
+        "taigaApi": {
+          "id": "YlBnqAiNyP5fKz1v",
+          "name": "Taiga account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Priority To Normal",
+      "type": "n8n-nodes-base.taiga",
+      "position": [
+        816,
+        780
+      ],
+      "parameters": {
+        "issueId": "={{ $('Service Ticket Created').item.json.data.id }}",
+        "operation": "update",
+        "projectId": "={{ $('Service Ticket Created').item.json.data.project.id }}",
+        "updateFields": {
+          "priority": 5086091
+        }
+      },
+      "credentials": {
+        "taigaApi": {
+          "id": "YlBnqAiNyP5fKz1v",
+          "name": "Taiga account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        -660,
+        780
+      ],
+      "parameters": {
+        "text": "={{ $json.data.subject }}",
+        "options": {
+          "systemMessage": "You are a helpful AI assistant designed to analyze Taiga service ticket descriptions and extract these 4 fields and their values from the description:\n\nType: [Bug, Question, Enhancement, Onboarding]\nSeverity: [Wishlist, Minor, Normal, Important, Critical]\nPriority: [Low, Normal, High]\nStatus: [New, Rejected, Needs More Info]\nMissing: Blank if all the info is in the ticket\n\nEach parameter will return one of these options each. \nIf the status is \"Needs More Info\" then, it should say what's missing in the 'Missing' Parameter. "
+        },
+        "promptType": "define",
+        "hasOutputParser": true
+      },
+      "typeVersion": 1.9
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Structured Output Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        -512,
+        1000
+      ],
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"Type\": \"Bug\",\n  \"Severity\": \"Important\",\n  \"Priority\": \"Medium\",\n  \"Status\": \"New\",\n  \"Missing\": \"Need more information about the fix. Where is it and what's the problem that is happening?\" \n  \n}"
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "OpenAI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        -632,
+        1000
+      ],
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4o-mini"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "openAiApi": {
+          "id": "DZaBabO9u605tAtZ",
+          "name": "OpenAi account"
+        }
+      },
+      "typeVersion": 1.2
+    }
+  ],
+  "active": true,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "db6d4091-3c3f-4ba8-8e86-bd130ff06b74",
+  "connections": {
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Define Type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Define Type": {
+      "main": [
+        [
+          {
+            "node": "Set Type to Question",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set Type to Enhancement",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set Type to Bug",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set Type to Onboarding",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Define Priority": {
+      "main": [
+        [
+          {
+            "node": "Set Priority To Low",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set Priority To Normal",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set Priority To High",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Define Severity": {
+      "main": [
+        [
+          {
+            "node": "Set Severity to Wishlist",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set Severity to Minor",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set Severity to Normal",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set Severity to Critical",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set Severity to Important",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Type to Bug": {
+      "main": [
+        [
+          {
+            "node": "Define Severity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "More Info Needed?": {
+      "main": [
+        [
+          {
+            "node": "Set to Needs Info & Block",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Priority To Low": {
+      "main": [
+        [
+          {
+            "node": "More Info Needed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Priority To High": {
+      "main": [
+        [
+          {
+            "node": "More Info Needed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Type to Question": {
+      "main": [
+        [
+          {
+            "node": "Define Severity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Severity to Minor": {
+      "main": [
+        [
+          {
+            "node": "Define Priority",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Service Ticket Created": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Priority To Normal": {
+      "main": [
+        [
+          {
+            "node": "More Info Needed?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Severity to Normal": {
+      "main": [
+        [
+          {
+            "node": "Define Priority",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Type to Onboarding": {
+      "main": [
+        [
+          {
+            "node": "Define Severity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Type to Enhancement": {
+      "main": [
+        [
+          {
+            "node": "Define Severity",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Severity to Critical": {
+      "main": [
+        [
+          {
+            "node": "Define Priority",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Severity to Wishlist": {
+      "main": [
+        [
+          {
+            "node": "Define Priority",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Severity to Important": {
+      "main": [
+        [
+          {
+            "node": "Define Priority",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

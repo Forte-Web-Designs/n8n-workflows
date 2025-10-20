@@ -1,0 +1,1211 @@
+{
+  "id": "aC9sCGsVQNLzG2xx",
+  "meta": {
+    "instanceId": "6e768e1641d5138eab6003235059436fff37b0dfd201aeb913cfc5c011d5b83c",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Linear to Todoist sync",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Update task",
+      "type": "n8n-nodes-base.todoist",
+      "position": [
+        2300,
+        120
+      ],
+      "parameters": {
+        "taskId": "={{ $('if task already exists3').item.json.id }}",
+        "operation": "update",
+        "updateFields": {
+          "content": "={{ $json.title }}",
+          "description": "={{ $('Switch based on action').item.json.data.url }}\n\n{{ $('Switch based on action').item.json.data.description }}  \n\nID: {{ $('Switch based on action').item.json.data.id }}",
+          "dueDateTime": "={{ $('Switch based on action').item.json.data.dueDate }}"
+        }
+      },
+      "credentials": {
+        "todoistApi": {
+          "id": "gnCECSozD5wQfRiI",
+          "name": "Todoist account"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "New issue or updated issue",
+      "type": "n8n-nodes-base.linearTrigger",
+      "position": [
+        -960,
+        -100
+      ],
+      "webhookId": "154092cf-e62c-46fe-80aa-3bbae1734fdc",
+      "parameters": {
+        "teamId": "5abb18c7-f59d-4516-a97c-fe390fb8b1f8",
+        "resources": [
+          "issue"
+        ],
+        "authentication": "oAuth2"
+      },
+      "credentials": {
+        "linearOAuth2Api": {
+          "id": "qZNJgALxIFFGCr3w",
+          "name": "Linear account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check if task already exists1",
+      "type": "n8n-nodes-base.todoist",
+      "position": [
+        60,
+        -120
+      ],
+      "parameters": {
+        "filters": {
+          "filter": "=rechercher : {{ $json.data.id }}"
+        },
+        "operation": "getAll",
+        "returnAll": true
+      },
+      "credentials": {
+        "todoistApi": {
+          "id": "gnCECSozD5wQfRiI",
+          "name": "Todoist account"
+        }
+      },
+      "typeVersion": 2.1,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "if task already exists1",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        280,
+        -120
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "loose"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "object",
+                "operation": "notEmpty",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json }}",
+              "rightValue": "[Object: {}]"
+            }
+          ]
+        },
+        "looseTypeValidation": true
+      },
+      "typeVersion": 2.2,
+      "alwaysOutputData": false
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Remove task",
+      "type": "n8n-nodes-base.todoist",
+      "position": [
+        780,
+        20
+      ],
+      "parameters": {
+        "taskId": "={{ $json.id }}",
+        "operation": "delete"
+      },
+      "credentials": {
+        "todoistApi": {
+          "id": "gnCECSozD5wQfRiI",
+          "name": "Todoist account"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Do nothing1",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        780,
+        220
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Switch based on action",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        -440,
+        -100
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "outputKey": "remove",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "remove"
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "create",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "name": "filter.operator.equals",
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "create"
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "update",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "name": "filter.operator.equals",
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "update"
+                  }
+                ]
+              },
+              "renameOutput": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If action's due date is not empty and assignee is me",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        780,
+        400
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              },
+              "leftValue": "={{ $('Switch based on action').item.json.data.dueDate }}",
+              "rightValue": ""
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $('Switch based on action').item.json.data.assignee.email }}",
+              "rightValue": "youremail@example.com"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Task finished ?",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        2020,
+        20
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "outputKey": "Task finished",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $('Switch based on action').item.json.data.state.name }}",
+                    "rightValue": "Done"
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "Task not finished",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    },
+                    "leftValue": "={{ [\"Todo\", \"In Progress\", \"Backlog\", \"In Review\"].includes($('Switch based on action').item.json.data.state.name) }}",
+                    "rightValue": ""
+                  }
+                ]
+              },
+              "renameOutput": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Close task",
+      "type": "n8n-nodes-base.todoist",
+      "position": [
+        2300,
+        -80
+      ],
+      "parameters": {
+        "taskId": "={{ $('if task already exists3').item.json.id }}",
+        "operation": "close"
+      },
+      "credentials": {
+        "todoistApi": {
+          "id": "gnCECSozD5wQfRiI",
+          "name": "Todoist account"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If it's a sub-issue",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1240,
+        280
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              },
+              "leftValue": "={{ $('Switch based on action').item.json.data.parentId }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get parent issue",
+      "type": "n8n-nodes-base.linear",
+      "position": [
+        1460,
+        20
+      ],
+      "parameters": {
+        "issueId": "={{ $('Switch based on action').item.json.data.parentId }}",
+        "operation": "get",
+        "authentication": "oAuth2"
+      },
+      "credentials": {
+        "linearOAuth2Api": {
+          "id": "qZNJgALxIFFGCr3w",
+          "name": "Linear account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set title with parent and sub-issue",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1680,
+        20
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "=title",
+              "type": "string",
+              "value": "={{ '[' + $json.title + ']' + ' -> ' + $('Switch based on action').item.json.data.title }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        "includeOtherFields": true
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Update task1",
+      "type": "n8n-nodes-base.todoist",
+      "position": [
+        2300,
+        600
+      ],
+      "parameters": {
+        "taskId": "={{ $json.id }}",
+        "operation": "update",
+        "updateFields": {
+          "content": "={{ $('New issue or updated issue').item.json.data.title }}",
+          "description": "={{ $('New issue or updated issue').item.json.data.url }}\n\n{{ $('New issue or updated issue').item.json.data.description }}  \n\nID: {{ $('New issue or updated issue').item.json.data.id }}",
+          "dueDateTime": "={{ $('New issue or updated issue').item.json.data.dueDate }}"
+        }
+      },
+      "credentials": {
+        "todoistApi": {
+          "id": "gnCECSozD5wQfRiI",
+          "name": "Todoist account"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Task finished ?1",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        2020,
+        300
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "outputKey": "Task finished",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $('New issue or updated issue').item.json.data.state.name }}",
+                    "rightValue": "Done"
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "Task not finished",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    },
+                    "leftValue": "={{ [\"Todo\", \"In Progress\", \"Backlog\", \"In Review\"].includes($('New issue or updated issue').item.json.data.state.name) }}",
+                    "rightValue": ""
+                  }
+                ]
+              },
+              "renameOutput": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Close task1",
+      "type": "n8n-nodes-base.todoist",
+      "position": [
+        2300,
+        300
+      ],
+      "parameters": {
+        "taskId": "={{ $json.id }}",
+        "operation": "close"
+      },
+      "credentials": {
+        "todoistApi": {
+          "id": "gnCECSozD5wQfRiI",
+          "name": "Todoist account"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check if task already exists3",
+      "type": "n8n-nodes-base.todoist",
+      "position": [
+        60,
+        420
+      ],
+      "parameters": {
+        "filters": {
+          "filter": "=rechercher : {{ $json.data.id }}"
+        },
+        "operation": "getAll",
+        "returnAll": true
+      },
+      "credentials": {
+        "todoistApi": {
+          "id": "gnCECSozD5wQfRiI",
+          "name": "Todoist account"
+        }
+      },
+      "typeVersion": 2.1,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "if task already exists3",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        280,
+        420
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "loose"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "object",
+                "operation": "notEmpty",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json }}",
+              "rightValue": "[Object: {}]"
+            }
+          ]
+        },
+        "looseTypeValidation": true
+      },
+      "typeVersion": 2.2,
+      "alwaysOutputData": false
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Do nothing2",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        1240,
+        900
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If action's due date is not empty and assignee is me1",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        780,
+        800
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              },
+              "leftValue": "={{ $('Switch based on action').item.json.data.dueDate }}",
+              "rightValue": ""
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $('Switch based on action').item.json.data.assignee.email }}",
+              "rightValue": "youremail@example.com"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If it's a sub-issue1",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1240,
+        700
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              },
+              "leftValue": "={{ $('Switch based on action').item.json.data.parentId }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Remove task1",
+      "type": "n8n-nodes-base.todoist",
+      "position": [
+        1240,
+        500
+      ],
+      "parameters": {
+        "taskId": "={{ $json.id }}",
+        "operation": "delete"
+      },
+      "credentials": {
+        "todoistApi": {
+          "id": "gnCECSozD5wQfRiI",
+          "name": "Todoist account"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get parent issue1",
+      "type": "n8n-nodes-base.linear",
+      "position": [
+        1460,
+        600
+      ],
+      "parameters": {
+        "issueId": "={{ $('Switch based on action').item.json.data.parentId }}",
+        "operation": "get",
+        "authentication": "oAuth2"
+      },
+      "credentials": {
+        "linearOAuth2Api": {
+          "id": "qZNJgALxIFFGCr3w",
+          "name": "Linear account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set title with parent and sub-issue1",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1680,
+        600
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "=title",
+              "type": "string",
+              "value": "={{ '[' + $json.title + ']' + ' -> ' + $('Switch based on action').item.json.data.title }}"
+            }
+          ]
+        },
+        "includeOtherFields": true
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create task2",
+      "type": "n8n-nodes-base.todoist",
+      "position": [
+        1460,
+        800
+      ],
+      "parameters": {
+        "labels": [
+          "linear"
+        ],
+        "content": "={{ $('Switch based on action').item.json.data.title }}",
+        "options": {
+          "description": "={{ $('Switch based on action').item.json.data.url }}\n\n{{ $('Switch based on action').item.json.data.description }}\n\nID:\n{{ $('Switch based on action').item.json.data.id }}",
+          "dueDateTime": "={{ $('Switch based on action').item.json.data.dueDate }}"
+        },
+        "project": {
+          "__rl": true,
+          "mode": "list",
+          "value": "2353872970",
+          "cachedResultName": "Inbox"
+        }
+      },
+      "credentials": {
+        "todoistApi": {
+          "id": "gnCECSozD5wQfRiI",
+          "name": "Todoist account"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create task3",
+      "type": "n8n-nodes-base.todoist",
+      "position": [
+        2020,
+        600
+      ],
+      "parameters": {
+        "labels": [
+          "linear"
+        ],
+        "content": "={{ $json.title }}",
+        "options": {
+          "description": "={{ $('Switch based on action').item.json.data.url }}\n\n{{ $('Switch based on action').item.json.data.description }}\n\nID:\n{{ $('Switch based on action').item.json.data.id }}",
+          "dueDateTime": "={{ $('Switch based on action').item.json.data.dueDate }}"
+        },
+        "project": {
+          "__rl": true,
+          "mode": "list",
+          "value": "2353872970",
+          "cachedResultName": "Inbox"
+        }
+      },
+      "credentials": {
+        "todoistApi": {
+          "id": "gnCECSozD5wQfRiI",
+          "name": "Todoist account"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1600,
+        -280
+      ],
+      "parameters": {
+        "width": 440,
+        "height": 1520,
+        "content": "## ✨ Try It Out!\nSync your **Linear issues to Todoist** automatically with this n8n workflow. When an issue is created, updated, or completed in Linear, a corresponding task is created, updated, or closed in Todoist.\n\n---\n\n## ⚙️ How It Works\n\n- Triggered by issue changes via `linearTrigger`\n- Routes based on action (`create`, `update`, `remove`)\n- Checks if a matching Todoist task already exists (via issue ID)\n- If the issue has:\n  - A **due date**\n  - And is assigned to **you** (`youremail@example.com`)  \n  ➤ Then it creates or updates the task accordingly\n- If the issue is marked **Done**, the Todoist task is closed\n- If it's deleted in Linear, the Todoist task is also removed\n- Sub-issues get enriched with their parent title for clarity\n\n---\n\n## 🛠️ Customization\n\n- Replace `youremail@example.com` with your **Linear email** in the `IF` nodes\n- Adjust which states are synced (e.g. “In Progress”, “Todo”...)\n- Customize the Todoist project, labels, or title formatting\n\n---\n\n## ⚠️ Bi-directional Sync?\n\nThis workflow is **one-way** (Linear ➜ Todoist).  \nBi-directional syncing *might* be possible but isn’t handled here—it would be a cool upgrade!\n\n---\n\n## ✅ Requirements\n\n- n8n with OAuth2 access to **Linear** and **Todoist**\n- Your **Linear email** set in the workflow for filtering\n- A target Todoist project (default: *Inbox*)\n\n---\n\n## 💬 Need Help?\n\nAsk in the [n8n Forum](https://community.n8n.io/) or join the [Discord](https://discord.com/invite/XPKeKXeB7d).\n\nHappy Automating! 🚀\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1120,
+        -280
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 420,
+        "height": 400,
+        "content": "## 1. Listen for Linear Issue Events\n[Learn more about the Linear Trigger node](https://docs.n8n.io/integrations/linear/)\n\nThis node captures events from Linear like issue creation, update, or removal—it's the starting point of our workflow."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -660,
+        -280
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 540,
+        "height": 400,
+        "content": "## 2. Route by Action: Create, Update or Remove\n[See how Switch nodes work](https://docs.n8n.io/nodes/n8n-nodes-base.switch/)\n\nBased on the type of action (`create`, `update`, or `remove`), we branch into different flows. Each one handles the task accordingly in Todoist."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -80,
+        -280
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 600,
+        "height": 900,
+        "content": "## 3. Check for Existing Task in Todoist\n[Explore Todoist Node Docs](https://docs.n8n.io/integrations/todoist/)\n\nBefore creating or updating anything, we check if a task for the Linear issue already exists in Todoist—using a custom search on the issue ID. This helps avoid duplicates."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1160,
+        -280
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 720,
+        "height": 1340,
+        "content": "## 5. Handle Sub-Issues with Context\n[Example: Fetching Parent Data](https://docs.n8n.io/nodes/n8n-nodes-base.linear/)\n\nIf the Linear issue is a sub-task, we fetch the parent issue's title and combine both to generate a meaningful task name in Todoist like:  \n`[Parent] → Sub-Issue`."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        560,
+        -280
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 560,
+        "height": 1340,
+        "content": "## 4. Conditional Logic for Updates or Completion\n[Learn about IF & Switch nodes](https://docs.n8n.io/workflows/expressions/conditions/)\n\nWe make sure the issue:\n- Has a due date\n- Is assigned to *you*\n- Is not already completed (or should be marked done in Todoist if the issue is finished)\n\nThis logic helps filter out irrelevant or already-completed issues. You can customize this to your needs."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1920,
+        -280
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 720,
+        "height": 1080,
+        "content": "## 6. Create, Update or Close Todoist Tasks\n[Todoist Integration Guide](https://docs.n8n.io/integrations/todoist/)\n\nFinally, based on the logic above, we either:\n- Create a new task in your Todoist project\n- Update an existing task with new title, description, or due date\n- Close the task if the Linear issue is marked as \"Done\""
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": true,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "ad8ea79a-1b64-47b0-84c0-46f5c322eb9c",
+  "connections": {
+    "Task finished ?": {
+      "main": [
+        [
+          {
+            "node": "Close task",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get parent issue": {
+      "main": [
+        [
+          {
+            "node": "Set title with parent and sub-issue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Task finished ?1": {
+      "main": [
+        [
+          {
+            "node": "Close task1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update task1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get parent issue1": {
+      "main": [
+        [
+          {
+            "node": "Set title with parent and sub-issue1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If it's a sub-issue": {
+      "main": [
+        [
+          {
+            "node": "Get parent issue",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Task finished ?1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If it's a sub-issue1": {
+      "main": [
+        [
+          {
+            "node": "Get parent issue1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create task2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch based on action": {
+      "main": [
+        [
+          {
+            "node": "Check if task already exists1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Check if task already exists3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Check if task already exists3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "if task already exists1": {
+      "main": [
+        [
+          {
+            "node": "Remove task",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Do nothing1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "if task already exists3": {
+      "main": [
+        [
+          {
+            "node": "If action's due date is not empty and assignee is me",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If action's due date is not empty and assignee is me1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "New issue or updated issue": {
+      "main": [
+        [
+          {
+            "node": "Switch based on action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if task already exists1": {
+      "main": [
+        [
+          {
+            "node": "if task already exists1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if task already exists3": {
+      "main": [
+        [
+          {
+            "node": "if task already exists3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set title with parent and sub-issue": {
+      "main": [
+        [
+          {
+            "node": "Task finished ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set title with parent and sub-issue1": {
+      "main": [
+        [
+          {
+            "node": "Create task3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If action's due date is not empty and assignee is me": {
+      "main": [
+        [
+          {
+            "node": "If it's a sub-issue",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Remove task1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If action's due date is not empty and assignee is me1": {
+      "main": [
+        [
+          {
+            "node": "If it's a sub-issue1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Do nothing2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,504 @@
+{
+  "meta": {
+    "instanceId": "b01651a347630e90a4bc33ea9cf043eb9b1a7593a0e49cd5542c1c0d34c726d2",
+    "templateCredsSetupCompleted": true
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "position": [
+        0,
+        640
+      ],
+      "webhookId": "e03aaa29-25f0-41a6-ac38-4530aeea2855",
+      "parameters": {
+        "options": {}
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -64,
+        400
+      ],
+      "parameters": {
+        "width": 740,
+        "height": 440,
+        "content": "# Supported Commands\nFollowing commands can be used in Chat:\n\n/start - start login via Phone Number and code (MFA is also supported if set)\n/stop - terminates current ClientSession for this Credential\n/clear - deletes local tdlib database, new login is required\n/cred - shows which Telegram Credential is used in this ChatTrigger (name + apiId, apiHash, phoneNumber)\n/stat - print all open Telegram sessions"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        0,
+        224
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Stop auth",
+      "type": "@telepilotco/n8n-nodes-telepilot.telePilot",
+      "position": [
+        1120,
+        368
+      ],
+      "parameters": {
+        "resource": "login"
+      },
+      "credentials": {
+        "telePilotApi": {
+          "id": "3ByPfxvvIjIyEX9F",
+          "name": "Lesnikov Telegram account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Start auth",
+      "type": "@telepilotco/n8n-nodes-telepilot.telePilot",
+      "position": [
+        1120,
+        592
+      ],
+      "parameters": {
+        "resource": "login"
+      },
+      "credentials": {
+        "telePilotApi": {
+          "id": "3ByPfxvvIjIyEX9F",
+          "name": "Lesnikov Telegram account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        848,
+        304
+      ],
+      "parameters": {
+        "width": 480,
+        "height": 692,
+        "content": "# Automatic Reconnect"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Manual control",
+      "type": "@telepilotco/n8n-nodes-telepilot.telePilot",
+      "position": [
+        224,
+        640
+      ],
+      "parameters": {
+        "resource": "login"
+      },
+      "credentials": {
+        "telePilotApi": {
+          "id": "3ByPfxvvIjIyEX9F",
+          "name": "Lesnikov Telegram account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Automatic control",
+      "type": "@telepilotco/n8n-nodes-telepilot.telePilot",
+      "position": [
+        448,
+        224
+      ],
+      "parameters": {
+        "resource": "login"
+      },
+      "credentials": {
+        "telePilotApi": {
+          "id": "3ByPfxvvIjIyEX9F",
+          "name": "Lesnikov Telegram account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Session Status",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        224,
+        224
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "sessionId",
+              "type": "string",
+              "value": "67a853b868cd4f06a0113163ec8b2458"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "action",
+              "type": "string",
+              "value": "sendMessage"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "chatInput",
+              "type": "string",
+              "value": "/stat"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Stop Session",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        912,
+        368
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "sessionId",
+              "type": "string",
+              "value": "67a853b868cd4f06a0113163ec8b2458"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "action",
+              "type": "string",
+              "value": "sendMessage"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "chatInput",
+              "type": "string",
+              "value": "/stop"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Start Session",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        912,
+        592
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "sessionId",
+              "type": "string",
+              "value": "67a853b868cd4f06a0113163ec8b2458"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "action",
+              "type": "string",
+              "value": "sendMessage"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "chatInput",
+              "type": "string",
+              "value": "/start"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Pass on Closed Status",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        672,
+        224
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              },
+              "leftValue": "={{ $json[0].authState }}",
+              "rightValue": "authorizationStateReady"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send Closed Status message",
+      "type": "n8n-nodes-base.telegram",
+      "disabled": true,
+      "position": [
+        880,
+        128
+      ],
+      "webhookId": "231c216e-646c-45e3-a3ca-145d48ca7e8d",
+      "parameters": {
+        "text": "=❌ Lesnikov UserBot Error:\n{{ $json.toJsonString() }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "eA9CvzGGscu3q5LF",
+          "name": "LesnikovCoreBot"
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check Session Connection",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        912,
+        800
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json[0].authState }}",
+              "rightValue": "authorizationStateReady"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send Session Connection message",
+      "type": "n8n-nodes-base.telegram",
+      "disabled": true,
+      "position": [
+        1120,
+        800
+      ],
+      "webhookId": "f61ba988-2a26-4d07-87b6-9ef9e9eab2bc",
+      "parameters": {
+        "text": "=✅ Lesnikov UserBot Info:\n{{ $json.toJsonString() }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "eA9CvzGGscu3q5LF",
+          "name": "LesnikovCoreBot"
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -64,
+        160
+      ],
+      "parameters": {
+        "width": 880,
+        "height": 224,
+        "content": "# Automatic Session Check"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Stop auth": {
+      "main": [
+        [
+          {
+            "node": "Start Session",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start auth": {
+      "main": [
+        [
+          {
+            "node": "Check Session Connection",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stop Session": {
+      "main": [
+        [
+          {
+            "node": "Stop auth",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start Session": {
+      "main": [
+        [
+          {
+            "node": "Start auth",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual control": {
+      "main": [
+        []
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get Session Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Automatic control": {
+      "main": [
+        [
+          {
+            "node": "Pass on Closed Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Session Status": {
+      "main": [
+        [
+          {
+            "node": "Automatic control",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pass on Closed Status": {
+      "main": [
+        [
+          {
+            "node": "Send Closed Status message",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Stop Session",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Session Connection": {
+      "main": [
+        [
+          {
+            "node": "Send Session Connection message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Manual control",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

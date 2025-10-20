@@ -1,0 +1,774 @@
+{
+  "id": "4aKofiCShqdDSsIS",
+  "meta": {
+    "instanceId": "05578cf7a897ec6100e0a45f52bd1e8b9130ac799ebd6a9ebe3531f9bd89fc01",
+    "templateId": "3181"
+  },
+  "name": "Import Odoo Product Images from Google Drive",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter Images",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        820,
+        340
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "or",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "endsWith"
+              },
+              "leftValue": "={{ $json.name }}",
+              "rightValue": ".png"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "endsWith"
+              },
+              "leftValue": "={{ $json.name }}",
+              "rightValue": ".jpg"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Find Files",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        600,
+        340
+      ],
+      "parameters": {
+        "filter": {
+          "driveId": {
+            "__rl": true,
+            "mode": "list",
+            "value": "0AGL-iqy2wxM8Uk9PVA",
+            "cachedResultUrl": "https://drive.google.com/drive/folders/0AGL-iqy2wxM8Uk9PVA",
+            "cachedResultName": "Middleware"
+          },
+          "folderId": {
+            "__rl": true,
+            "mode": "list",
+            "value": "1VG-7mRW8tsmJelW5FTeoj2jXeObMvan6",
+            "cachedResultUrl": "https://drive.google.com/drive/folders/1VG-7mRW8tsmJelW5FTeoj2jXeObMvan6",
+            "cachedResultName": "input"
+          }
+        },
+        "options": {},
+        "resource": "fileFolder",
+        "returnAll": true
+      },
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "HTm4uAxSPW7DoxGv",
+          "name": "Google Drive Administrator"
+        }
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Decorate Images",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1040,
+        340
+      ],
+      "parameters": {
+        "jsCode": "for (const item of $input.all()) {\n    let parts = item.json.name.split('.').slice(0, -1).join('.').split('_');\n    item.json.model = parts[0];\n    item.json.sku = parts.slice(1).join('_');\n}\n\nreturn $input.all();\n"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Switch",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        1260,
+        40
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $json.model }}",
+                    "rightValue": "template"
+                  }
+                ]
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "name": "filter.operator.equals",
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $json.model }}",
+                    "rightValue": "product"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Move Images",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        1260,
+        540
+      ],
+      "parameters": {
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.id }}"
+        },
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "0AAaxIiOTPGeCUk9PVA",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/0AAaxIiOTPGeCUk9PVA",
+          "cachedResultName": "Middleware"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1NqxzbwarAZ1BtkoyM-T8NNcO5m_cmO1V",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1NqxzbwarAZ1BtkoyM-T8NNcO5m_cmO1V",
+          "cachedResultName": "done"
+        },
+        "operation": "move"
+      },
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "HTm4uAxSPW7DoxGv",
+          "name": "Google Drive Administrator"
+        }
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        380,
+        440
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 10
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sum Images",
+      "type": "n8n-nodes-base.summarize",
+      "position": [
+        1480,
+        540
+      ],
+      "parameters": {
+        "options": {},
+        "fieldsToSummarize": {
+          "values": [
+            {
+              "field": "id"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Announce",
+      "type": "n8n-nodes-base.googleChat",
+      "position": [
+        1700,
+        540
+      ],
+      "webhookId": "a1b21478-fbd9-49e7-9e0c-cdf86048d038",
+      "parameters": {
+        "spaceId": "spaces/AAAAt6xI1aY",
+        "messageUi": {
+          "text": "=Product images done onto Google Drive (total : {{ $json.count_id }})."
+        },
+        "authentication": "oAuth2",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "googleChatOAuth2Api": {
+          "id": "Gv5dSRXyRjQcwRph",
+          "name": "Google Chat Administrator"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Find Templates",
+      "type": "n8n-nodes-base.odoo",
+      "position": [
+        1480,
+        -60
+      ],
+      "parameters": {
+        "limit": 1,
+        "options": {
+          "fieldsList": [
+            "id"
+          ]
+        },
+        "resource": "custom",
+        "operation": "getAll",
+        "filterRequest": {
+          "filter": [
+            {
+              "value": "={{ $json.sku }}",
+              "fieldName": "default_code"
+            }
+          ]
+        },
+        "customResource": "product.template"
+      },
+      "credentials": {
+        "odooApi": {
+          "id": "eTbK0f2MmAZsrOtT",
+          "name": "Odoo AArtIntelligent"
+        }
+      },
+      "typeVersion": 1,
+      "alwaysOutputData": false
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Download Images Templates",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        1700,
+        -60
+      ],
+      "parameters": {
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Filter Images').item.json.id }}"
+        },
+        "options": {
+          "binaryPropertyName": "data"
+        },
+        "operation": "download"
+      },
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "HTm4uAxSPW7DoxGv",
+          "name": "Google Drive Administrator"
+        }
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Update Images Templates",
+      "type": "n8n-nodes-base.odoo",
+      "position": [
+        2140,
+        -60
+      ],
+      "parameters": {
+        "resource": "custom",
+        "operation": "update",
+        "customResource": "product.template",
+        "customResourceId": "={{ $('Find Templates').item.json.id }}",
+        "fieldsToCreateOrUpdate": {
+          "fields": [
+            {
+              "fieldName": "image_1920",
+              "fieldValue": "={{ $json.data }}"
+            },
+            {
+              "fieldName": "image_1024",
+              "fieldValue": "={{ $json.data }}"
+            },
+            {
+              "fieldName": "image_512",
+              "fieldValue": "={{ $json.data }}"
+            },
+            {
+              "fieldName": "image_256",
+              "fieldValue": "={{ $json.data }}"
+            },
+            {
+              "fieldName": "image_128",
+              "fieldValue": "={{ $json.data }}"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "odooApi": {
+          "id": "eTbK0f2MmAZsrOtT",
+          "name": "Odoo AArtIntelligent"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Find Products",
+      "type": "n8n-nodes-base.odoo",
+      "position": [
+        1480,
+        140
+      ],
+      "parameters": {
+        "limit": 1,
+        "options": {
+          "fieldsList": [
+            "id"
+          ]
+        },
+        "resource": "custom",
+        "operation": "getAll",
+        "filterRequest": {
+          "filter": [
+            {
+              "value": "={{ $json.sku }}",
+              "fieldName": "default_code"
+            }
+          ]
+        },
+        "customResource": "product.product"
+      },
+      "credentials": {
+        "odooApi": {
+          "id": "eTbK0f2MmAZsrOtT",
+          "name": "Odoo AArtIntelligent"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Download Images Products",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        1700,
+        140
+      ],
+      "parameters": {
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Filter Images').item.json.id }}"
+        },
+        "options": {
+          "binaryPropertyName": "data"
+        },
+        "operation": "download"
+      },
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "HTm4uAxSPW7DoxGv",
+          "name": "Google Drive Administrator"
+        }
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Update Images Products",
+      "type": "n8n-nodes-base.odoo",
+      "position": [
+        2140,
+        140
+      ],
+      "parameters": {
+        "resource": "custom",
+        "operation": "update",
+        "customResource": "product.product",
+        "customResourceId": "={{ $('Find Products').item.json.id }}",
+        "fieldsToCreateOrUpdate": {
+          "fields": [
+            {
+              "fieldName": "image_1920",
+              "fieldValue": "={{ $json.data }}"
+            },
+            {
+              "fieldName": "image_1024",
+              "fieldValue": "={{ $json.data }}"
+            },
+            {
+              "fieldName": "image_512",
+              "fieldValue": "={{ $json.data }}"
+            },
+            {
+              "fieldName": "image_256",
+              "fieldValue": "={{ $json.data }}"
+            },
+            {
+              "fieldName": "image_128",
+              "fieldValue": "={{ $json.data }}"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "odooApi": {
+          "id": "eTbK0f2MmAZsrOtT",
+          "name": "Odoo AArtIntelligent"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Convert Base64 Images Templates",
+      "type": "n8n-nodes-base.extractFromFile",
+      "position": [
+        1920,
+        -60
+      ],
+      "parameters": {
+        "options": {},
+        "operation": "binaryToPropery"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Convert Base64 Images Products",
+      "type": "n8n-nodes-base.extractFromFile",
+      "position": [
+        1920,
+        140
+      ],
+      "parameters": {
+        "options": {},
+        "operation": "binaryToPropery"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Search Old Images",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        1260,
+        340
+      ],
+      "parameters": {
+        "filter": {
+          "driveId": {
+            "__rl": true,
+            "mode": "list",
+            "value": "0AAaxIiOTPGeCUk9PVA",
+            "cachedResultUrl": "https://drive.google.com/drive/folders/0AAaxIiOTPGeCUk9PVA",
+            "cachedResultName": "Middleware"
+          },
+          "folderId": {
+            "__rl": true,
+            "mode": "list",
+            "value": "1NqxzbwarAZ1BtkoyM-T8NNcO5m_cmO1V",
+            "cachedResultUrl": "https://drive.google.com/drive/folders/1NqxzbwarAZ1BtkoyM-T8NNcO5m_cmO1V",
+            "cachedResultName": "done"
+          }
+        },
+        "options": {},
+        "resource": "fileFolder",
+        "queryString": "={{ $('Filter Images').item.json.name }}"
+      },
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "HTm4uAxSPW7DoxGv",
+          "name": "Google Drive Administrator"
+        }
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Drop Old Images",
+      "type": "n8n-nodes-base.googleDrive",
+      "position": [
+        1480,
+        340
+      ],
+      "parameters": {
+        "fileId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.id }}"
+        },
+        "options": {},
+        "operation": "deleteFile"
+      },
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "HTm4uAxSPW7DoxGv",
+          "name": "Google Drive Administrator"
+        }
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Click Manual",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        380,
+        240
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {},
+  "versionId": "b98c3b1d-52f1-4dd2-b204-892bb96b1b8a",
+  "connections": {
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Find Templates",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Find Products",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Files": {
+      "main": [
+        [
+          {
+            "node": "Filter Images",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sum Images": {
+      "main": [
+        [
+          {
+            "node": "Announce",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Move Images": {
+      "main": [
+        [
+          {
+            "node": "Sum Images",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Click Manual": {
+      "main": [
+        [
+          {
+            "node": "Find Files",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Images": {
+      "main": [
+        [
+          {
+            "node": "Decorate Images",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Products": {
+      "main": [
+        [
+          {
+            "node": "Download Images Products",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Templates": {
+      "main": [
+        [
+          {
+            "node": "Download Images Templates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Decorate Images": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Move Images",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Search Old Images",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Find Files",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search Old Images": {
+      "main": [
+        [
+          {
+            "node": "Drop Old Images",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Images Products": {
+      "main": [
+        [
+          {
+            "node": "Convert Base64 Images Products",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Images Templates": {
+      "main": [
+        [
+          {
+            "node": "Convert Base64 Images Templates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert Base64 Images Products": {
+      "main": [
+        [
+          {
+            "node": "Update Images Products",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert Base64 Images Templates": {
+      "main": [
+        [
+          {
+            "node": "Update Images Templates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

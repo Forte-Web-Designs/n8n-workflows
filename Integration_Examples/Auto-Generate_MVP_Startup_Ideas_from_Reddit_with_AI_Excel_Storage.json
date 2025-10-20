@@ -1,0 +1,623 @@
+{
+  "id": "foXkX0nL4cnf9Dgv",
+  "meta": {
+    "instanceId": "af1304279c36394cf7e1e6db31c2843c938d1f54a2d426026e7b1320cee2a899",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Reddit MVP Generator",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Comments",
+      "type": "n8n-nodes-base.reddit",
+      "onError": "continueRegularOutput",
+      "position": [
+        2380,
+        180
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Trending Posts",
+      "type": "n8n-nodes-base.reddit",
+      "position": [
+        200,
+        0
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "OpenRouter Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "position": [
+        2900,
+        0
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Structured Output Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        3080,
+        0
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -260,
+        -420
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -140,
+        -360
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -240,
+        300
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2860,
+        -400
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        480,
+        400
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1000,
+        240
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1560,
+        260
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Select a subreddit",
+      "type": "n8n-nodes-base.formTrigger",
+      "position": [
+        -60,
+        -80
+      ],
+      "webhookId": "f7261c07-02f2-4c44-baaf-10ba84b494d4",
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get used reddit post slugs",
+      "type": "n8n-nodes-base.microsoftExcel",
+      "position": [
+        200,
+        -180
+      ],
+      "parameters": {},
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Flatten list of slugs",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        380,
+        -180
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extract subreddits and post ids",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        540,
+        -20
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create post slugs",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        700,
+        -20
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create list of posts",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        540,
+        160
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge used post slugs with new post slugs",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        920,
+        -100
+      ],
+      "parameters": {},
+      "typeVersion": 3.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create list of all post slugs",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1120,
+        -100
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Remove duplicate post slugs",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "position": [
+        1320,
+        -100
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split out post slugs",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        1540,
+        -220
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Update \"Used Posts\" with new post slugs",
+      "type": "n8n-nodes-base.microsoftExcel",
+      "position": [
+        1740,
+        -300
+      ],
+      "parameters": {},
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge new post slugs with post data",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        1740,
+        0
+      ],
+      "parameters": {},
+      "typeVersion": 3.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter out used posts",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1920,
+        0
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Loop over posts",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        2200,
+        40
+      ],
+      "parameters": {},
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge post with comments",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        2580,
+        100
+      ],
+      "parameters": {},
+      "typeVersion": 3.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Flatten post and comments",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        2780,
+        180
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "AI powered MVP Generator",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "position": [
+        2900,
+        -200
+      ],
+      "parameters": {},
+      "typeVersion": 1.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split llm output prep for spreadsheet",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        3220,
+        -200
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Append new row to Excel sheet",
+      "type": "n8n-nodes-base.microsoftExcel",
+      "position": [
+        3400,
+        -200
+      ],
+      "parameters": {},
+      "typeVersion": 2.1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "e59e387e-3ca8-4536-ba82-d33e2621addc",
+  "connections": {
+    "Get Comments": {
+      "main": [
+        [
+          {
+            "node": "Merge post with comments",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Loop over posts": {
+      "main": [
+        [
+          {
+            "node": "AI powered MVP Generator",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get Comments",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge post with comments",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create post slugs": {
+      "main": [
+        [
+          {
+            "node": "Merge used post slugs with new post slugs",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Get Trending Posts": {
+      "main": [
+        [
+          {
+            "node": "Extract subreddits and post ids",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Create list of posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select a subreddit": {
+      "main": [
+        [
+          {
+            "node": "Get used reddit post slugs",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get Trending Posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create list of posts": {
+      "main": [
+        [
+          {
+            "node": "Merge new post slugs with post data",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Split out post slugs": {
+      "main": [
+        [
+          {
+            "node": "Update \"Used Posts\" with new post slugs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter out used posts": {
+      "main": [
+        [
+          {
+            "node": "Loop over posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Flatten list of slugs": {
+      "main": [
+        [
+          {
+            "node": "Merge used post slugs with new post slugs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI powered MVP Generator",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI powered MVP Generator": {
+      "main": [
+        [
+          {
+            "node": "Split llm output prep for spreadsheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge post with comments": {
+      "main": [
+        [
+          {
+            "node": "Flatten post and comments",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI powered MVP Generator",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Flatten post and comments": {
+      "main": [
+        [
+          {
+            "node": "Loop over posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get used reddit post slugs": {
+      "main": [
+        [
+          {
+            "node": "Flatten list of slugs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove duplicate post slugs": {
+      "main": [
+        [
+          {
+            "node": "Merge new post slugs with post data",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Split out post slugs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create list of all post slugs": {
+      "main": [
+        [
+          {
+            "node": "Remove duplicate post slugs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract subreddits and post ids": {
+      "main": [
+        [
+          {
+            "node": "Create post slugs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge new post slugs with post data": {
+      "main": [
+        [
+          {
+            "node": "Filter out used posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split llm output prep for spreadsheet": {
+      "main": [
+        [
+          {
+            "node": "Append new row to Excel sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge used post slugs with new post slugs": {
+      "main": [
+        [
+          {
+            "node": "Create list of all post slugs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

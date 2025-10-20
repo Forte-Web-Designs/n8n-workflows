@@ -1,0 +1,789 @@
+{
+  "id": "jjh7DW2zjntkc8HX",
+  "meta": {
+    "instanceId": "7b96b092d810c2802f78805c0ebb75731d1fee5ea94ed15e682859bc5660ae38"
+  },
+  "name": "My workflow",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "FB Lead Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "68d72cbe-1ea1-4f4d-8253-aa85f9650cae",
+      "parameters": {
+        "path": "fb-lead-webhook",
+        "options": {},
+        "httpMethod": "POST"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Add to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        200,
+        0
+      ],
+      "parameters": {
+        "range": "Sheet1!A:E",
+        "options": {},
+        "sheetId": "YOUR_SHEET_ID",
+        "operation": "append"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send WhatsApp to Lead",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        460,
+        0
+      ],
+      "parameters": {
+        "url": "https://api.ultramsg.com/instanceXXXX/messages/chat",
+        "options": {},
+        "jsonParameters": true
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check Booking Status",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        1480,
+        480
+      ],
+      "parameters": {
+        "range": "Sheet1!A:E",
+        "options": {},
+        "sheetId": "YOUR_SHEET_ID",
+        "operation": "lookup",
+        "lookupValue": "={{$json[\"phone\"]}}",
+        "lookupColumn": "B"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If Booked?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        740,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{$json[\"3\"]}}",
+              "value2": "Booked",
+              "operation": "equals"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send Confirmation to Lead",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1860,
+        180
+      ],
+      "parameters": {
+        "url": "https://api.ultramsg.com/instanceXXXX/messages/chat",
+        "options": {},
+        "jsonParameters": true
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Notify Gym Owner",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1820,
+        640
+      ],
+      "parameters": {
+        "url": "https://api.ultramsg.com/instanceXXXX/messages/chat",
+        "options": {},
+        "jsonParameters": true
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check Booking Day 1",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        340,
+        260
+      ],
+      "parameters": {
+        "range": "Sheet1!A:F",
+        "options": {},
+        "sheetId": "your-google-sheet-id"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send WhatsApp Day 1",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        560,
+        260
+      ],
+      "parameters": {
+        "url": "https://api.twilio.com/2010-04-01/Accounts/YOUR_ACCOUNT_SID/Messages.json",
+        "options": {},
+        "authentication": "basicAuth",
+        "jsonParameters": true
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait Day 2",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        80,
+        500
+      ],
+      "webhookId": "658b194e-3b67-4766-8fb0-a9ab7c626207",
+      "parameters": {
+        "unit": "days"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check Booking Day 2",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        320,
+        500
+      ],
+      "parameters": {
+        "range": "Sheet1!A:F",
+        "options": {},
+        "sheetId": "your-google-sheet-id"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send WhatsApp Day 2",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        620,
+        500
+      ],
+      "parameters": {
+        "url": "https://api.twilio.com/2010-04-01/Accounts/YOUR_ACCOUNT_SID/Messages.json",
+        "options": {},
+        "authentication": "basicAuth",
+        "jsonParameters": true
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait Day 3",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        80,
+        720
+      ],
+      "webhookId": "176f47b4-3ffe-4c69-b983-4c4e1349d998",
+      "parameters": {
+        "unit": "days"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check Booking Day 3",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        320,
+        720
+      ],
+      "parameters": {
+        "range": "Sheet1!A:F",
+        "options": {},
+        "sheetId": "your-google-sheet-id"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send WhatsApp Day 3",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        620,
+        720
+      ],
+      "parameters": {
+        "url": "https://api.twilio.com/2010-04-01/Accounts/YOUR_ACCOUNT_SID/Messages.json",
+        "options": {},
+        "authentication": "basicAuth",
+        "jsonParameters": true
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait Day 4",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        160,
+        940
+      ],
+      "webhookId": "a540fa94-5543-42a4-9be2-6f4d473d2b37",
+      "parameters": {
+        "unit": "days"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check Booking Day 4",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        380,
+        940
+      ],
+      "parameters": {
+        "range": "Sheet1!A:F",
+        "options": {},
+        "sheetId": "your-google-sheet-id"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send WhatsApp Day 4",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        600,
+        940
+      ],
+      "parameters": {
+        "url": "https://api.twilio.com/2010-04-01/Accounts/YOUR_ACCOUNT_SID/Messages.json",
+        "options": {},
+        "authentication": "basicAuth",
+        "jsonParameters": true
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait Day 5",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        160,
+        1180
+      ],
+      "webhookId": "edf9f6e6-5205-496a-a77d-3380f78f6032",
+      "parameters": {
+        "unit": "days"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check Booking Day 5",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        380,
+        1180
+      ],
+      "parameters": {
+        "range": "Sheet1!A:F",
+        "options": {},
+        "sheetId": "your-google-sheet-id"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send WhatsApp Day 5",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        600,
+        1180
+      ],
+      "parameters": {
+        "url": "https://api.twilio.com/2010-04-01/Accounts/YOUR_ACCOUNT_SID/Messages.json",
+        "options": {},
+        "authentication": "basicAuth",
+        "jsonParameters": true
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait 2 hrs",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        100,
+        260
+      ],
+      "webhookId": "069a166b-fc80-487d-bfd0-07418a3c1e72",
+      "parameters": {
+        "unit": "hours",
+        "amount": 2
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        840,
+        720
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If1",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        820,
+        500
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If2",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        780,
+        260
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If3",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        840,
+        940
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "9d8245cf-5e53-456e-9858-7b85fb51ad4c",
+  "connections": {
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Check Booking Status",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait Day 4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Check Booking Status",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait Day 3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If2": {
+      "main": [
+        [
+          {
+            "node": "Check Booking Status",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait Day 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If3": {
+      "main": [
+        [
+          {
+            "node": "Check Booking Status",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait Day 5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Booked?": {
+      "main": [
+        [
+          {
+            "node": "Check Booking Status",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait 2 hrs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 2 hrs": {
+      "main": [
+        [
+          {
+            "node": "Check Booking Day 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait Day 2": {
+      "main": [
+        [
+          {
+            "node": "Check Booking Day 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait Day 3": {
+      "main": [
+        [
+          {
+            "node": "Check Booking Day 3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait Day 4": {
+      "main": [
+        [
+          {
+            "node": "Check Booking Day 4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait Day 5": {
+      "main": [
+        [
+          {
+            "node": "Check Booking Day 5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FB Lead Webhook": {
+      "main": [
+        [
+          {
+            "node": "Add to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Booking Day 1": {
+      "main": [
+        [
+          {
+            "node": "Send WhatsApp Day 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Booking Day 2": {
+      "main": [
+        [
+          {
+            "node": "Send WhatsApp Day 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Booking Day 3": {
+      "main": [
+        [
+          {
+            "node": "Send WhatsApp Day 3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Booking Day 4": {
+      "main": [
+        [
+          {
+            "node": "Send WhatsApp Day 4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Booking Day 5": {
+      "main": [
+        [
+          {
+            "node": "Send WhatsApp Day 5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send WhatsApp Day 1": {
+      "main": [
+        [
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send WhatsApp Day 2": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send WhatsApp Day 3": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send WhatsApp Day 4": {
+      "main": [
+        [
+          {
+            "node": "If3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add to Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "Send WhatsApp to Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Booking Status": {
+      "main": [
+        [
+          {
+            "node": "Send Confirmation to Lead",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Notify Gym Owner",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send WhatsApp to Lead": {
+      "main": [
+        [
+          {
+            "node": "If Booked?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

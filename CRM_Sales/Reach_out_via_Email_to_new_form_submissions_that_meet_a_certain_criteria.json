@@ -1,0 +1,670 @@
+{
+  "meta": {
+    "instanceId": "257476b1ef58bf3cb6a46e65fac7ee34a53a5e1a8492d5c6e4da5f87c9b82833"
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "n8n Form Trigger",
+      "type": "n8n-nodes-base.formTrigger",
+      "position": [
+        1060,
+        360
+      ],
+      "webhookId": "1ad4ce6c-f29a-4371-a5b9-a17ce7939280",
+      "parameters": {
+        "path": "1ad4ce6c-f29a-4371-a5b9-a17ce7939280",
+        "options": {},
+        "formTitle": "Contact us",
+        "formFields": {
+          "values": [
+            {
+              "fieldType": "dropdown",
+              "fieldLabel": "What's your role?",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Product"
+                  },
+                  {
+                    "option": "Sales"
+                  },
+                  {
+                    "option": "Marketing"
+                  },
+                  {
+                    "option": "Other"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "What's your business email?",
+              "requiredField": true
+            }
+          ]
+        },
+        "formDescription": "Thanks for showing interest in our product. We'll come back to you soon!"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Clearbit",
+      "type": "n8n-nodes-base.clearbit",
+      "position": [
+        1660,
+        360
+      ],
+      "parameters": {
+        "email": "={{ $json['What\\'s your business email?'] }}",
+        "resource": "person",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "clearbitApi": {
+          "id": "cKDImrinp9tg0ZHW",
+          "name": "Clearbit account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Enrich Company",
+      "type": "n8n-nodes-base.clearbit",
+      "position": [
+        1880,
+        360
+      ],
+      "parameters": {
+        "domain": "={{ $json.employment.domain }}",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "clearbitApi": {
+          "id": "cKDImrinp9tg0ZHW",
+          "name": "Clearbit account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If B2B and > 499 employees",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        2100,
+        360
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.tags.includes(\"B2B\") }}",
+              "rightValue": ""
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              },
+              "leftValue": "={{ $json.metrics.employees }}",
+              "rightValue": 499
+            }
+          ]
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send Email",
+      "type": "n8n-nodes-base.gmail",
+      "position": [
+        2340,
+        340
+      ],
+      "parameters": {
+        "sendTo": "={{ $('Map email field').item.json.email }}",
+        "message": "=Hi {{ $('Clearbit').item.json.name.givenName }},\n\nthanks so much for contacting us. We'll get back to your soon.\nBest\nYour Name",
+        "options": {},
+        "subject": "Thanks for contacting us",
+        "emailType": "text"
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "3",
+          "name": "Gmail account"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        737.3351420060183,
+        300
+      ],
+      "parameters": {
+        "width": 272.6648579939821,
+        "height": 228.48330548901615,
+        "content": "### Setup\n1. Add the `Clearbit` and `Gmail` credentials\n2. Click on `Test Workflow`\n3. Enter your own email (which needs to be a business email to work) in the Form\n4. Check your email\n5. Once you're happy don't forget to activate this workflow"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1840,
+        300
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 190,
+        "height": 232,
+        "content": "Change the conditions in this node to your needs"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1020,
+        300
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 190,
+        "height": 229.23497494011445,
+        "content": "Replace this node with your form of choice"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Map email field",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1280,
+        360
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "email",
+              "type": "string",
+              "value": "={{ $json['What\\'s your business email?'] }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1240,
+        282.46994988022897
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 190,
+        "height": 247.95993317363863,
+        "content": "Make sure to map the email field of your form here when changing it"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2300,
+        280
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 190,
+        "height": 218,
+        "content": "Adjust your message here"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Submission does not match criteria, don't do anything",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        2340,
+        580
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter out personal emails",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        1460,
+        360
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              },
+              "leftValue": "={{ $json.email }}",
+              "rightValue": "@gmail.com"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              },
+              "leftValue": "={{ $json.email }}",
+              "rightValue": "@yahoo.com"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              },
+              "leftValue": "={{ $json.email }}",
+              "rightValue": "@outlook.com"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              },
+              "leftValue": "={{ $json.email }}",
+              "rightValue": "@hotmail.com"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              },
+              "leftValue": "={{ $json.email }}",
+              "rightValue": "@icloud.com"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              },
+              "leftValue": "={{ $json.email }}",
+              "rightValue": "@mail.com"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              },
+              "leftValue": "={{ $json.email }}",
+              "rightValue": "@aol.com"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              },
+              "leftValue": "={{ $json.email }}",
+              "rightValue": "@zoho.com"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              },
+              "leftValue": "={{ $json.email }}",
+              "rightValue": "@gmx"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2
+    }
+  ],
+  "pinData": {
+    "Clearbit": [
+      {
+        "id": "YOUR_CREDENTIAL_ID",
+        "bio": null,
+        "geo": {
+          "lat": 53.5510846,
+          "lng": 9.9936819,
+          "city": "Hamburg",
+          "state": "Hamburg",
+          "country": "Germany",
+          "stateCode": "HH",
+          "countryCode": "DE"
+        },
+        "name": {
+          "fullName": "Niklas Hatje",
+          "givenName": "Niklas",
+          "familyName": "Hatje"
+        },
+        "site": null,
+        "email": "niklas@n8n.io",
+        "fuzzy": false,
+        "avatar": null,
+        "github": {
+          "id": null,
+          "blog": null,
+          "avatar": null,
+          "handle": null,
+          "company": null,
+          "followers": null,
+          "following": null
+        },
+        "twitter": {
+          "id": null,
+          "bio": null,
+          "site": null,
+          "avatar": null,
+          "handle": null,
+          "location": null,
+          "statuses": null,
+          "favorites": null,
+          "followers": null,
+          "following": null
+        },
+        "facebook": {
+          "handle": null
+        },
+        "gravatar": {
+          "urls": [],
+          "avatar": null,
+          "handle": null,
+          "avatars": []
+        },
+        "linkedin": {
+          "handle": "in/niklashatje"
+        },
+        "location": "Hamburg, HH, DE",
+        "timeZone": "Europe/Berlin",
+        "indexedAt": "2024-01-24T15:49:16.888Z",
+        "utcOffset": 1,
+        "employment": {
+          "name": "n8n",
+          "role": null,
+          "title": "Senior Produktmanager",
+          "domain": "n8n.io",
+          "subRole": null,
+          "seniority": "manager"
+        },
+        "googleplus": {
+          "handle": null
+        },
+        "emailProvider": false
+      }
+    ],
+    "Enrich Company": [
+      {
+        "id": "YOUR_CREDENTIAL_ID",
+        "geo": {
+          "lat": 52.5297761,
+          "lng": 13.3892831,
+          "city": "Berlin",
+          "state": "Berlin",
+          "country": "Germany",
+          "stateCode": "BE",
+          "postalCode": "10115",
+          "streetName": "Borsigstraße",
+          "subPremise": null,
+          "countryCode": "DE",
+          "streetNumber": "27",
+          "streetAddress": "27 Borsigstraße"
+        },
+        "logo": "https://logo.clearbit.com/n8n.io",
+        "name": "n8n",
+        "site": {
+          "phoneNumbers": [],
+          "emailAddresses": []
+        },
+        "tags": [
+          "Information Technology & Services",
+          "Computer Programming",
+          "Software",
+          "Professional Services",
+          "Computers",
+          "E-commerce",
+          "Technology",
+          "B2B",
+          "B2C",
+          "SAAS",
+          "Mobile"
+        ],
+        "tech": [
+          "mailgun",
+          "cloud_flare",
+          "workable",
+          "google_tag_manager",
+          "google_apps",
+          "typeform",
+          "google_analytics",
+          "facebook_advertiser",
+          "stripe"
+        ],
+        "type": "private",
+        "phone": null,
+        "domain": "n8n.io",
+        "parent": {
+          "domain": null
+        },
+        "ticker": null,
+        "metrics": {
+          "raised": 13500000,
+          "employees": 550,
+          "marketCap": null,
+          "alexaUsRank": null,
+          "trafficRank": "high",
+          "annualRevenue": null,
+          "fiscalYearEnd": null,
+          "employeesRange": "51-250",
+          "alexaGlobalRank": 61323,
+          "estimatedAnnualRevenue": "$10M-$50M"
+        },
+        "twitter": {
+          "id": "1068479892537384960",
+          "bio": "n8n is an extendable workflow automation tool which enables you to connect anything to everything via its open, fair-code model.",
+          "site": "https://t.co/F1fzJ95bij",
+          "avatar": "https://pbs.twimg.com/profile_images/1536335358803251202/-gASF0c6_normal.png",
+          "handle": "n8n_io",
+          "location": "Berlin, Germany",
+          "followers": 7238,
+          "following": 1
+        },
+        "category": {
+          "sector": "Information Technology",
+          "sicCode": "73",
+          "gicsCode": "45102010",
+          "industry": "Internet Software & Services",
+          "naicsCode": "54",
+          "sic4Codes": [
+            "7371"
+          ],
+          "naics6Codes": [
+            "541511"
+          ],
+          "subIndustry": "Internet Software & Services",
+          "industryGroup": "Software & Services",
+          "naics6Codes2022": [
+            "541511"
+          ]
+        },
+        "facebook": {
+          "likes": null,
+          "handle": null
+        },
+        "linkedin": {
+          "handle": "company/n8n"
+        },
+        "location": "Borsigstraße 27, 10115 Berlin, Germany",
+        "timeZone": "Europe/Berlin",
+        "indexedAt": "2024-02-08T21:30:12.524Z",
+        "legalName": null,
+        "utcOffset": 1,
+        "crunchbase": {
+          "handle": null
+        },
+        "description": "n8n.io is a powerful workflow automation tool that enables you to connect anything to everything. It is a free and open-source tool that can be installed on-premises, downloaded as a desktop app, or used as a cloud service. With n8n, you can automate b...",
+        "foundedYear": 2019,
+        "identifiers": {
+          "usCIK": null,
+          "usEIN": null
+        },
+        "domainAliases": [
+          "n8n.cloud",
+          "n8n.com"
+        ],
+        "emailProvider": false,
+        "techCategories": [
+          "email_delivery_service",
+          "dns",
+          "applicant_tracking_system",
+          "tag_management",
+          "productivity",
+          "form_builder",
+          "analytics",
+          "advertising",
+          "payment"
+        ],
+        "ultimateParent": {
+          "domain": null
+        }
+      }
+    ],
+    "n8n Form Trigger": [
+      {
+        "formMode": "test",
+        "submittedAt": "2024-02-21T10:06:56.002Z",
+        "What's your role?": "Product",
+        "What's your business email?": "niklas@n8n.io"
+      }
+    ]
+  },
+  "connections": {
+    "Clearbit": {
+      "main": [
+        [
+          {
+            "node": "Enrich Company",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enrich Company": {
+      "main": [
+        [
+          {
+            "node": "If B2B and > 499 employees",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Map email field": {
+      "main": [
+        [
+          {
+            "node": "Filter out personal emails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "n8n Form Trigger": {
+      "main": [
+        [
+          {
+            "node": "Map email field",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter out personal emails": {
+      "main": [
+        [
+          {
+            "node": "Clearbit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If B2B and > 499 employees": {
+      "main": [
+        [
+          {
+            "node": "Send Email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Submission does not match criteria, don't do anything",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

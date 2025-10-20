@@ -1,0 +1,477 @@
+{
+  "meta": {
+    "instanceId": "473ff4054f1a6c3ed6f17a2b4a2e55676fe5b921cceb87b2256e6c416c158559",
+    "templateCredsSetupCompleted": true
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        220,
+        20
+      ],
+      "parameters": {},
+      "typeVersion": 3.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Ollama Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "position": [
+        860,
+        180
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge1",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        1660,
+        20
+      ],
+      "parameters": {},
+      "typeVersion": 3.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Ollama Chat Model1",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "position": [
+        1140,
+        -100
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Gemini Search Tool",
+      "type": "n8n-nodes-gemini-search.geminiSearchToolTool",
+      "position": [
+        1000,
+        200
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge2",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        1660,
+        -100
+      ],
+      "parameters": {},
+      "typeVersion": 3.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge3",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        1900,
+        -20
+      ],
+      "parameters": {},
+      "typeVersion": 3.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Parse Uploaded CSV of Candidates",
+      "type": "n8n-nodes-base.formTrigger",
+      "position": [
+        -420,
+        20
+      ],
+      "webhookId": "9efa65f7-1717-4009-abbd-9a7c9ac3d858",
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "create a sheet in google spreadsheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        0,
+        -80
+      ],
+      "parameters": {},
+      "typeVersion": 4.6,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "extract csv data",
+      "type": "n8n-nodes-base.extractFromFile",
+      "position": [
+        -60,
+        120
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Add csv data to google spreadsheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {},
+      "executeOnce": false,
+      "retryOnFail": false,
+      "typeVersion": 4.6,
+      "alwaysOutputData": false,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Select first row based on selected column",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {},
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Job Interview Preparation Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        840,
+        0
+      ],
+      "parameters": {},
+      "executeOnce": true,
+      "typeVersion": 2,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "change item name to markdown",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1180,
+        60
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create PDF files",
+      "type": "n8n-nodes-base.apiTemplateIo",
+      "position": [
+        1360,
+        20
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Email prompt Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        860,
+        -220
+      ],
+      "parameters": {},
+      "executeOnce": true,
+      "typeVersion": 2,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send Email with PDF",
+      "type": "n8n-nodes-base.emailSend",
+      "position": [
+        1600,
+        200
+      ],
+      "webhookId": "3df365d5-ba8d-4174-bf74-28b2cecb8cec",
+      "parameters": {},
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Update the selected column to spreadsheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        1760,
+        200
+      ],
+      "parameters": {},
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -480,
+        -240
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        800,
+        -240
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1480,
+        -240
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Add csv data to google spreadsheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "Merge3",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge2": {
+      "main": [
+        [
+          {
+            "node": "Merge3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge3": {
+      "main": [
+        [
+          {
+            "node": "Send Email with PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create PDF files": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          },
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "extract csv data": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Job Interview Preparation Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email prompt Agent": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini Search Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "Job Interview Preparation Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Email prompt Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Email with PDF": {
+      "main": [
+        [
+          {
+            "node": "Update the selected column to spreadsheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "change item name to markdown": {
+      "main": [
+        [
+          {
+            "node": "Create PDF files",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Job Interview Preparation Agent": {
+      "main": [
+        [
+          {
+            "node": "change item name to markdown",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Uploaded CSV of Candidates": {
+      "main": [
+        [
+          {
+            "node": "extract csv data",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "create a sheet in google spreadsheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add csv data to google spreadsheet": {
+      "main": [
+        [
+          {
+            "node": "Select first row based on selected column",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "create a sheet in google spreadsheet": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select first row based on selected column": {
+      "main": [
+        [
+          {
+            "node": "Job Interview Preparation Agent",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Email prompt Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update the selected column to spreadsheet": {
+      "main": [
+        [
+          {
+            "node": "Select first row based on selected column",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

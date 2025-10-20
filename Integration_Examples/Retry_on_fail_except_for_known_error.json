@@ -1,0 +1,439 @@
+{
+  "id": "qAzZekQuABuH8uho",
+  "meta": {
+    "instanceId": "fb8bc2e315f7f03c97140b30aa454a27bc7883a19000fa1da6e6b571bf56ad6d"
+  },
+  "name": "Retry on fail except for known error Template",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Retry limit reached",
+      "type": "n8n-nodes-base.stopAndError",
+      "position": [
+        -940,
+        500
+      ],
+      "parameters": {
+        "errorMessage": "Retry limit reached"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set tries",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -940,
+        260
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "tries",
+              "type": "number",
+              "value": "={{ $json.tries || 0 }}"
+            }
+          ]
+        },
+        "includeOtherFields": true
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Update tries",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -60,
+        500
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "tries",
+              "type": "number",
+              "value": "={{ $('Set tries').item.json.tries + 1 }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        -280,
+        500
+      ],
+      "webhookId": "9d3b561f-4afd-478c-8f6e-60641d4f1d0b",
+      "parameters": {},
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Catch known error",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -500,
+        380
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              },
+              "leftValue": "={{ $json.error }}",
+              "rightValue": "could not be found"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Replace Me",
+      "type": "n8n-nodes-base.noOp",
+      "onError": "continueErrorOutput",
+      "position": [
+        -720,
+        260
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Success",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        -500,
+        140
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Known Error",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        -280,
+        260
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -560,
+        280
+      ],
+      "parameters": {
+        "width": 220,
+        "height": 240,
+        "content": "## Set filter\nFilter by status code or error message."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -780,
+        80
+      ],
+      "parameters": {
+        "width": 220,
+        "height": 320,
+        "content": "## Replace Node\nReplace this by the Node which retrieves the admired data.\nEnable error branch in Node Settings and connect the outputs like in this example"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1220,
+        420
+      ],
+      "parameters": {
+        "width": 220,
+        "height": 220,
+        "content": "## Set max tries\nChange if needed, default is 3"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        -1160,
+        260
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -340,
+        400
+      ],
+      "parameters": {
+        "width": 220,
+        "height": 240,
+        "content": "## Set Wait\nChange duration if needed, default is 5s"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -560,
+        80
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 220,
+        "height": 200,
+        "content": "Continue here, if the request succeeded"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -340,
+        200
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 220,
+        "height": 200,
+        "content": "Continue here, if the request failed"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1000,
+        420
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 220,
+        "height": 220,
+        "content": "Stop here, if all tries have failed"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note7",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1000,
+        200
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 220,
+        "height": 220,
+        "content": "Define counter for tries"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If tries left",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -1160,
+        500
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              },
+              "leftValue": "={{ $json.tries }}",
+              "rightValue": 3
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note8",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -120,
+        440
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 220,
+        "height": 220,
+        "content": "Update counter for tries"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "ad610eea-ad27-4a3b-b662-edea474bc5ff",
+  "connections": {
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Update tries",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set tries": {
+      "main": [
+        [
+          {
+            "node": "Replace Me",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Replace Me": {
+      "main": [
+        [
+          {
+            "node": "Success",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Catch known error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update tries": {
+      "main": [
+        [
+          {
+            "node": "If tries left",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If tries left": {
+      "main": [
+        [
+          {
+            "node": "Set tries",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Retry limit reached",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set tries",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Catch known error": {
+      "main": [
+        [
+          {
+            "node": "Known Error",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

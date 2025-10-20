@@ -1,0 +1,517 @@
+{
+  "id": "eSPsRuvDjDKmvlRD",
+  "meta": {
+    "instanceId": "c2650793f644091dc80fb900fe63448ad1f4b774008de9608064d67294f8307c",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "BuzzBlast",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky - Chat Trigger",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -760,
+        -340
+      ],
+      "parameters": {
+        "color": "#FF0000",
+        "width": 300,
+        "content": "Receives the initial chat message that triggers the workflow. This node captures user input from a configured chat platform, which is then passed to the AI for optimization."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky - AI Optimizer",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -400,
+        -340
+      ],
+      "parameters": {
+        "color": "#FF0000",
+        "width": 300,
+        "content": "Uses OpenRouter's AI to optimize the input message for virality across X, Discord, and LinkedIn. Detects the input language and generates platform-specific content in the same language."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky - OpenRouter",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -520,
+        80
+      ],
+      "parameters": {
+        "color": "#FF0000",
+        "width": 280,
+        "height": 180,
+        "content": "\n\n\n\n\nConfigures the OpenRouter AI model (LLaMA-4) to process the chat input and generate optimized content for each social media platform."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky - Parser",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -220,
+        80
+      ],
+      "parameters": {
+        "color": {},
+        "width": 280,
+        "height": 180,
+        "content": "\n\n\n\n\nParses the AI-generated output into a structured JSON format, separating content for each platform (X, Discord, LinkedIn)."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky - Split",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -40,
+        -340
+      ],
+      "parameters": {
+        "color": "#FF0000",
+        "width": 220,
+        "content": "Splits the structured JSON output into individual items for each platform, enabling routing to the appropriate social media node."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky - Switch",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        240,
+        -340
+      ],
+      "parameters": {
+        "color": "#FF0000",
+        "content": "Routes the optimized content to the correct platform (X, Discord, or LinkedIn) based on the 'platform' field in the JSON output."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky - Post to X",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        660,
+        -540
+      ],
+      "parameters": {
+        "color": "#FF0000",
+        "content": "Posts the AI-optimized content to X, using the input message and the output tailored for X's character limits and style."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky - Post to Discord",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        660,
+        40
+      ],
+      "parameters": {
+        "color": "#FF0000",
+        "content": "Sends the AI-optimized content to a Discord server via a webhook, formatted for community engagement."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky - Post to LinkedIn",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        660,
+        -260
+      ],
+      "parameters": {
+        "color": "#FF0000",
+        "content": "Shares the AI-optimized content on LinkedIn, formatted for professional tone and audience engagement."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Generate Content",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "position": [
+        -360,
+        0
+      ],
+      "parameters": {
+        "model": "meta-llama/llama-4-maverick:free",
+        "options": {}
+      },
+      "credentials": {
+        "openRouterApi": {
+          "id": "DPrHlBN0s5WFDxi9",
+          "name": "OpenRouter account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Output Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        -200,
+        0
+      ],
+      "parameters": {
+        "jsonSchemaExample": "[\n  {\n    \"platform\": \"twitter\",\n    \"content\": \"tweet goes here\"\n  },\n  {\n    \"platform\": \"discord\",\n    \"content\": \"message goes here\"\n  }\n]"
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky - Parser1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        200,
+        80
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 280,
+        "height": 180,
+        "content": "**Enjoy BuzzBlast for free!** Got ideas, feedback, or just wanna chat? Hit me up at [khmuhtadin.com](https://khmuhtadin.com).  \n\nFeeling generous? Buy me a coffee at [buymeacoffee.com/khmuhtadin](https://buymeacoffee.com/khmuhtadin) to keep the buzz going! ☕"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Platform Content",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        20,
+        -200
+      ],
+      "parameters": {
+        "options": {},
+        "fieldToSplitOut": "output"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Route to Platform",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        260,
+        -220
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "outputKey": "Twitter",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "loose"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $json.platform }}",
+                    "rightValue": "Twitter"
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "Discord",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "loose"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $json.platform }}",
+                    "rightValue": "Discord"
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "LinkedIn",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "loose"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "name": "filter.operator.equals",
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $json.platform }}",
+                    "rightValue": "LinkedIn"
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "Linkedin",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "loose"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "name": "filter.operator.equals",
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $json.platform }}",
+                    "rightValue": "Linkedin"
+                  }
+                ]
+              },
+              "renameOutput": true
+            }
+          ]
+        },
+        "options": {},
+        "looseTypeValidation": true
+      },
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Post to X",
+      "type": "n8n-nodes-base.twitter",
+      "position": [
+        660,
+        -440
+      ],
+      "parameters": {
+        "text": "=test automation: \ninput: {{ $('Chat Input Trigger').item.json.chatInput }}\n\noutput: {{ $json.content }}",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "twitterOAuth2Api": {
+          "id": "aqNCObySDN0ov1eG",
+          "name": "X account"
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Post to LinkedIn",
+      "type": "n8n-nodes-base.linkedIn",
+      "position": [
+        660,
+        -160
+      ],
+      "parameters": {
+        "text": "=test app buzzer LOL\ninput: {{ $('Chat Input Trigger').item.json.chatInput }}\n\noutput: {{ $json.content }}",
+        "person": "XkhxgLp6zG",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "linkedInOAuth2Api": {
+          "id": "PTWnCdmDwxD5qWcc",
+          "name": "LinkedIn account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Post to Discord",
+      "type": "n8n-nodes-base.discord",
+      "position": [
+        660,
+        140
+      ],
+      "webhookId": "b00e2e50-81ad-4d96-8457-84d2518dc851",
+      "parameters": {
+        "content": "=test automation: \ninput: {{ $('Chat Input Trigger').item.json.chatInput }}\n\noutput: {{ $json.content }}",
+        "options": {},
+        "authentication": "webhook"
+      },
+      "credentials": {
+        "discordWebhookApi": {
+          "id": "LLZlMnlqvhY0SVaL",
+          "name": "Discord Webhook account"
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Chat Input Trigger",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "position": [
+        -580,
+        -200
+      ],
+      "webhookId": "463358fb-2984-4e4f-be94-46a3e1365380",
+      "parameters": {
+        "options": {}
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "AI Content Optimizer",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "position": [
+        -360,
+        -200
+      ],
+      "parameters": {
+        "text": "Do as instructed!",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=you are a social media specialist, optimize this input ({{ $json.chatInput }}) for several platform like twitter, discord and linkedin\n\nthe main focus is to get viral!\n\ndetect the language input first. generate the output in the same language"
+            }
+          ]
+        },
+        "promptType": "define",
+        "hasOutputParser": true
+      },
+      "typeVersion": 1.6
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "811ada06-e49b-4cea-a696-2b8eb40921fd",
+  "connections": {
+    "Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Content Optimizer",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Content": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Content Optimizer",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route to Platform": {
+      "main": [
+        [
+          {
+            "node": "Post to X",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Post to Discord",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Post to LinkedIn",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Post to LinkedIn",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chat Input Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Content Optimizer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Content Optimizer": {
+      "main": [
+        [
+          {
+            "node": "Split Platform Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Platform Content": {
+      "main": [
+        [
+          {
+            "node": "Route to Platform",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

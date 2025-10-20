@@ -1,0 +1,1347 @@
+{
+  "meta": {
+    "instanceId": "408f9fb9940c3cb18ffdef0e0150fe342d6e655c3a9fac21f0f644e8bedabcd9",
+    "templateCredsSetupCompleted": true
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "position": [
+        680,
+        260
+      ],
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "operation"
+            },
+            {
+              "name": "query"
+            },
+            {
+              "name": "employeeId"
+            },
+            {
+              "name": "values",
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Operation",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        1040,
+        260
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "outputKey": "searchEmployee",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $('When Executed by Another Workflow').first().json.operation }}",
+                    "rightValue": "searchEmployees"
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "getEmployeeById",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "name": "filter.operator.equals",
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $('When Executed by Another Workflow').first().json.operation }}",
+                    "rightValue": "getEmployeeById"
+                  }
+                ]
+              },
+              "renameOutput": true
+            },
+            {
+              "outputKey": "updateEmployee",
+              "conditions": {
+                "options": {
+                  "version": 2,
+                  "leftValue": "",
+                  "caseSensitive": true,
+                  "typeValidation": "strict"
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "YOUR_CREDENTIAL_ID",
+                    "operator": {
+                      "name": "filter.operator.equals",
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "leftValue": "={{ $('When Executed by Another Workflow').first().json.operation }}",
+                    "rightValue": "updateEmployee"
+                  }
+                ]
+              },
+              "renameOutput": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -80,
+        -120
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 680,
+        "height": 660,
+        "content": "## 1. Set up an MCP Server Trigger\n[Read more about the MCP Server Trigger](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.mcptrigger)"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        620,
+        -120
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 600,
+        "height": 260,
+        "content": "## 2. Build Your MCP Server from Existing APIs\n[Read more about the HTTP Request Node](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest)\n\nN8N allows any organisation to quickly build and host their own MCP server by leveraging existing APIs. Here's a quick example for PayCaptain.com - a cloud-based payroll software for modern companies.\n\nWith this set of tools, Paycaptain customers can simplify employee management from within their favourite MCP client such as Claude Desktop. Better yet, n8n also handles distribution so this MCP server can serve entire departments as well."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -80,
+        -240
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 380,
+        "height": 100,
+        "content": "### Always Authenticate Your Server!\nBefore going to production, it's always advised to enable authentication on your MCP server trigger."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Paycaptain MCP Server",
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "position": [
+        80,
+        40
+      ],
+      "webhookId": "5f6728df-d3e8-48bb-9a38-0f2e54c7962c",
+      "parameters": {
+        "path": "5f6728df-d3e8-48bb-9a38-0f2e54c7962c"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Update Employee",
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "position": [
+        380,
+        260
+      ],
+      "parameters": {
+        "name": "updateEmployee",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $workflow.id }}"
+        },
+        "description": "Updates an employee's details.",
+        "workflowInputs": {
+          "value": {
+            "query": "null",
+            "values": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('values', ``, 'string') }}",
+            "operation": "updateEmployee",
+            "employeeId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('employeeId', ``, 'string') }}"
+          },
+          "schema": [
+            {
+              "id": "operation",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "operation",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "query",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "query",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "employeeId",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "employeeId",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "values",
+              "type": "object",
+              "display": true,
+              "required": false,
+              "displayName": "values",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Employee",
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "position": [
+        240,
+        360
+      ],
+      "parameters": {
+        "name": "getEmployeeById",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $workflow.id }}"
+        },
+        "description": "Returns an employee's details by employee ID.",
+        "workflowInputs": {
+          "value": {
+            "query": "null",
+            "values": "null",
+            "operation": "getEmployeeById",
+            "employeeId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('employeeId', ``, 'string') }}"
+          },
+          "schema": [
+            {
+              "id": "operation",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "operation",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "query",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "query",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "employeeId",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "employeeId",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "values",
+              "type": "object",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "values",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Employees",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1380,
+        60
+      ],
+      "parameters": {
+        "url": "https://api.paycaptain.com/employees",
+        "options": {
+          "pagination": {
+            "pagination": {
+              "parameters": {
+                "parameters": [
+                  {
+                    "name": "page",
+                    "value": "={{ $request.qs.page + 1 }}"
+                  }
+                ]
+              },
+              "maxRequests": 3,
+              "requestInterval": 1000,
+              "limitPagesFetched": true
+            }
+          }
+        },
+        "sendQuery": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "company",
+              "value": "paycaptain"
+            },
+            {
+              "name": "page",
+              "value": "={{ $json.page ?? 1 }}"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "sPolCkoJ1zhzWabJ",
+          "name": "JWT TOKEN"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Search Employees",
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "position": [
+        100,
+        260
+      ],
+      "parameters": {
+        "name": "searchEmployees",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $workflow.id }}"
+        },
+        "description": "Searches for and returns an employee's details.",
+        "workflowInputs": {
+          "value": {
+            "query": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('query', ``, 'string') }}",
+            "values": "null",
+            "operation": "searchEmployees",
+            "employeeId": "null"
+          },
+          "schema": [
+            {
+              "id": "operation",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "operation",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "query",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "query",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "employeeId",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "employeeId",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "values",
+              "type": "object",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "values",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Log Call",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        860,
+        260
+      ],
+      "parameters": {
+        "columns": {
+          "value": {
+            "query": "={{ $json.query }}",
+            "values": "={{ $json.values.toJsonString() }}",
+            "operation": "={{ $json.operation }}",
+            "timestamp": "={{ $now.toISO() }}",
+            "employeeId": "={{ $json.employeeId }}"
+          },
+          "schema": [
+            {
+              "id": "timestamp",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "timestamp",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "operation",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "operation",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "query",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "query",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "employeeId",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "employeeId",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "values",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "values",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "useAppend": true
+        },
+        "operation": "append",
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Ls_3pmzIafl1NUAzzflkJgyq1smPW6vfGjbVuVzdkac/edit#gid=0",
+          "cachedResultName": "Sheet1"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1Ls_3pmzIafl1NUAzzflkJgyq1smPW6vfGjbVuVzdkac",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Ls_3pmzIafl1NUAzzflkJgyq1smPW6vfGjbVuVzdkac/edit?usp=drivesdk",
+          "cachedResultName": "98. MCP Audit"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "XHvC7jIRR8A2TlUl",
+          "name": "Google Sheets account"
+        }
+      },
+      "typeVersion": 4.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter Matches",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        1580,
+        60
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{\n[\n  $json.hrEmployeeId,\n  $json.payrollCode,\n  $json.firstName + ' ' + $json.lastName,\n  $json.email,\n  $json.niNumber,\n  $json.mailingCity,\n  $json.jobTitle,\n  $json.jobGrade,\n  $json.department,\n  $json.team\n]\n  .join(' ')\n  .toLowerCase()\n}}",
+              "rightValue": "={{ $('When Executed by Another Workflow').first().json.query.toLowerCase() }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Aggregate Search Results",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        2020,
+        60
+      ],
+      "parameters": {
+        "options": {},
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "response"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Employees1",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1380,
+        260
+      ],
+      "parameters": {
+        "url": "https://api.paycaptain.com/employees",
+        "options": {
+          "pagination": {
+            "pagination": {
+              "parameters": {
+                "parameters": [
+                  {
+                    "name": "page",
+                    "value": "={{ $request.qs.page + 1 }}"
+                  }
+                ]
+              },
+              "maxRequests": 3,
+              "requestInterval": 1000,
+              "limitPagesFetched": true
+            }
+          }
+        },
+        "sendQuery": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "company",
+              "value": "paycaptain"
+            },
+            {
+              "name": "page",
+              "value": "={{ $json.page ?? 1 }}"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "sPolCkoJ1zhzWabJ",
+          "name": "JWT TOKEN"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter Matching ID",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        1580,
+        260
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.hrEmployeeId }}",
+              "rightValue": "={{ $('When Executed by Another Workflow').first().json.employeeId }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Strip Sensitive Fields1",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1800,
+        260
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "company",
+              "type": "string",
+              "value": "={{ $json.company }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "hrEmployeeId",
+              "type": "string",
+              "value": "={{ $json.hrEmployeeId }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "payrollCode",
+              "type": "string",
+              "value": "={{ $json.payrollCode }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "firstName",
+              "type": "string",
+              "value": "={{ $json.firstName }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "lastName",
+              "type": "string",
+              "value": "={{ $json.lastName }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "email",
+              "type": "string",
+              "value": "={{ $json.email }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "phone",
+              "type": "string",
+              "value": "={{ $json.phone }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "mailingStreet",
+              "type": "string",
+              "value": "={{ $json.mailingStreet }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "mailingStateProvince",
+              "type": "string",
+              "value": "={{ $json.mailingStateProvince }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "mailingPostalCode",
+              "type": "string",
+              "value": "={{ $json.mailingPostalCode }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "mailingCountry",
+              "type": "string",
+              "value": "={{ $json.mailingCountry }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "location",
+              "type": "string",
+              "value": "={{ $json.location }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "department",
+              "type": "string",
+              "value": "={{ $json.department }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "team",
+              "type": "string",
+              "value": "={{ $json.team }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "jobGrade",
+              "type": "string",
+              "value": "={{ $json.jobGrade }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "jobTitle",
+              "type": "string",
+              "value": "={{ $json.jobTitle }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "jobEffectiveDate",
+              "type": "string",
+              "value": "={{ $json.jobEffectiveDate }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "contractType",
+              "type": "string",
+              "value": "={{ $json.contractType }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "normalWeeklyHours",
+              "type": "number",
+              "value": "={{ $json.normalWeeklyHours }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "daysWorkedPerWeek",
+              "type": "number",
+              "value": "={{ $json.daysWorkedPerWeek }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Strip Sensitive Fields",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1800,
+        60
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "company",
+              "type": "string",
+              "value": "={{ $json.company }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "hrEmployeeId",
+              "type": "string",
+              "value": "={{ $json.hrEmployeeId }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "payrollCode",
+              "type": "string",
+              "value": "={{ $json.payrollCode }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "firstName",
+              "type": "string",
+              "value": "={{ $json.firstName }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "lastName",
+              "type": "string",
+              "value": "={{ $json.lastName }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "email",
+              "type": "string",
+              "value": "={{ $json.email }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "phone",
+              "type": "string",
+              "value": "={{ $json.phone }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "mailingStreet",
+              "type": "string",
+              "value": "={{ $json.mailingStreet }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "mailingStateProvince",
+              "type": "string",
+              "value": "={{ $json.mailingStateProvince }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "mailingPostalCode",
+              "type": "string",
+              "value": "={{ $json.mailingPostalCode }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "mailingCountry",
+              "type": "string",
+              "value": "={{ $json.mailingCountry }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "location",
+              "type": "string",
+              "value": "={{ $json.location }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "department",
+              "type": "string",
+              "value": "={{ $json.department }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "team",
+              "type": "string",
+              "value": "={{ $json.team }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "jobGrade",
+              "type": "string",
+              "value": "={{ $json.jobGrade }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "jobTitle",
+              "type": "string",
+              "value": "={{ $json.jobTitle }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "jobEffectiveDate",
+              "type": "string",
+              "value": "={{ $json.jobEffectiveDate }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "contractType",
+              "type": "string",
+              "value": "={{ $json.contractType }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "normalWeeklyHours",
+              "type": "number",
+              "value": "={{ $json.normalWeeklyHours }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "daysWorkedPerWeek",
+              "type": "number",
+              "value": "={{ $json.daysWorkedPerWeek }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Update Employee1",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1800,
+        460
+      ],
+      "parameters": {
+        "url": "https://api.paycaptain.com/employee",
+        "method": "POST",
+        "options": {
+          "pagination": {
+            "pagination": {
+              "parameters": {
+                "parameters": [
+                  {
+                    "name": "page",
+                    "value": "={{ $request.qs.page + 1 }}"
+                  }
+                ]
+              },
+              "maxRequests": 3,
+              "requestInterval": 1000,
+              "limitPagesFetched": true
+            }
+          }
+        },
+        "jsonBody": "={{\n{\n  hrEmployeeId: $('When Executed by Another Workflow').item.json.employeeId,\n  ..\n}\n}}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "sPolCkoJ1zhzWabJ",
+          "name": "JWT TOKEN"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Valid Fields Only",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1380,
+        460
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "values",
+              "type": "object",
+              "value": "={{\n([\n  \"firstname\",\n  \"middlename\",\n  \"lastname\",\n  \"mailingStreet\",\n  \"mailingCity\",\n  \"mailingStateProvince\",\n  \"mailingPostalCode\",\n  \"mailingCountry\",\n  \"email\",\n  \"phone\",\n  \"niNumber\",\n  \"location\",\n  \"department\",\n  \"team\",\n  \"jobGrade\",\n  \"jobTitle\",\n]\n  .reduce((acc, key) => ({\n    ...acc,\n    [key]: $('When Executed by Another Workflow').item.json.values[key] ?? undefined\n  }), {}))\n}}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Has Valid Request?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1580,
+        460
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "object",
+                "operation": "notEmpty",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.values }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Error Response",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1800,
+        640
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "response",
+              "type": "string",
+              "value": "=Request included fields which cannot be updated. Editable fields are: {{ [\n  \"firstname\",\n  \"middlename\",\n  \"lastname\",\n  \"mailingStreet\",\n  \"mailingCity\",\n  \"mailingStateProvince\",\n  \"mailingPostalCode\",\n  \"mailingCountry\",\n  \"email\",\n  \"phone\",\n  \"niNumber\",\n  \"location\",\n  \"department\",\n  \"team\",\n  \"jobGrade\",\n  \"jobTitle\",\n].join(', ')}}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Success Response",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        2020,
+        460
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "response",
+              "type": "string",
+              "value": "ok"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Aggregate Get Response",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        2020,
+        260
+      ],
+      "parameters": {
+        "options": {},
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "response"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        620,
+        -360
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 400,
+        "height": 220,
+        "content": "![](https://cdn.prod.website-files.com/6628137b611845ebff95551f/6628137b611845ebff9556e7_paycaptain-logo.svg#full-width)\n**Website**: https://paycaptain.com\n**DeveloperHub**: https://developer.paycaptain.com\n\n**Good to know:** PayCaptain also sponsors the n8n London Meetups - Definitely check them out!"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -540,
+        -640
+      ],
+      "parameters": {
+        "width": 440,
+        "height": 1180,
+        "content": "## Try It Out!\n### This n8n demonstrates how any organisation can quickly and easily build and offer MCP servers to their customers or internal staff to improve productivity.\n\nThis MCP example uses PayCaptain.com as an example and shows how to create an MCP server which can search for and update employee data.\n\n### How it works\n* A MCP server trigger is used and connected to 3 custom workflow tools: Search Employee, Get Employee by ID and Update Employee.\n* Each tool makes calls to the PayCaptain API to perform their respective tasks. Extra care  is performed to strip out sensitive data and ensure we're not sharing too much.\n* The Update Employee too also guards against updating fields which would preferably remain readonly. When you control the MCP server, you can determine behaviour of the tool.\n* Finally, a Google Sheet node is used to log all operations for later audit. This will add a tiny bit of latency but recommended if sensitive data is being accessed.\n\n### How to use\n* This MCP server allows any compatible MCP client to manage their PayCaptain employee database. You will need to have a PayCaptain account and developer key to use it.\n* Connect your MCP client by following the n8n guidelines here - https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.mcptrigger/#integrating-with-claude-desktop\n* Try the following queries in your MCP client:\n  * \"When did Sarah start here employment at the company?\"\n  * \"Does Jack work Wednesdays or Fridays?\"\n  * \"Please update Tracy's NI number to ABCD123456\"\n\n### Requirements\n* PayCaptain Account and Developer Key.\n* Google Sheets to log actions for later audit.\n* MCP Client or Agent for usage such as Claude Desktop - https://claude.ai/download\n\n### Customising this workflow\n* Add or remove employee attributes as required for your user case.\n* If Google Sheets is too slow, consider an API call to a faster service to log calls to the MCP server.\n* Remember to set the MCP server to require credentials before going to production and sharing this MCP server with others!"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Log Call": {
+      "main": [
+        [
+          {
+            "node": "Operation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Operation": {
+      "main": [
+        [
+          {
+            "node": "Get Employees",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get Employees1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Valid Fields Only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Employee": {
+      "ai_tool": [
+        [
+          {
+            "node": "Paycaptain MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Employees": {
+      "main": [
+        [
+          {
+            "node": "Filter Matches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Matches": {
+      "main": [
+        [
+          {
+            "node": "Strip Sensitive Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Employees1": {
+      "main": [
+        [
+          {
+            "node": "Filter Matching ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Employee": {
+      "ai_tool": [
+        [
+          {
+            "node": "Paycaptain MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search Employees": {
+      "ai_tool": [
+        [
+          {
+            "node": "Paycaptain MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Employee1": {
+      "main": [
+        [
+          {
+            "node": "Get Success Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid Fields Only": {
+      "main": [
+        [
+          {
+            "node": "Has Valid Request?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Matching ID": {
+      "main": [
+        [
+          {
+            "node": "Strip Sensitive Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Valid Request?": {
+      "main": [
+        [
+          {
+            "node": "Update Employee1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get Error Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Strip Sensitive Fields": {
+      "main": [
+        [
+          {
+            "node": "Aggregate Search Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Strip Sensitive Fields1": {
+      "main": [
+        [
+          {
+            "node": "Aggregate Get Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Log Call",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,843 @@
+{
+  "id": "Je3vR1nLDqm3aMqQ",
+  "meta": {
+    "instanceId": "daae7bb90c8655b08e0b68de8a52b1178f2812f6a234efb0b0509279dbb70b3e",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "💬 Demo Call Back",
+  "tags": [
+    {
+      "id": "no8Mb078mvRgw7PS",
+      "name": "DEMO",
+      "createdAt": "2025-04-30T05:34:10.330Z",
+      "updatedAt": "2025-04-30T05:34:10.330Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Media Switch",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        200,
+        920
+      ],
+      "parameters": {},
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Flow Trigger",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "position": [
+        -1820,
+        760
+      ],
+      "parameters": {},
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Input",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -1580,
+        760
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Test Trigger",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "position": [
+        -1820,
+        960
+      ],
+      "webhookId": "2ec1c862-0f3d-4c69-824d-b9b0baebf1d2",
+      "parameters": {},
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Test Fields",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -1580,
+        960
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Download Minimax Audio",
+      "type": "n8n-nodes-base.httpRequest",
+      "notes": "👻 ON ERROR STOP",
+      "onError": "continueErrorOutput",
+      "position": [
+        1540,
+        640
+      ],
+      "parameters": {},
+      "notesInFlow": true,
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Telegram Voice Output",
+      "type": "n8n-nodes-base.telegram",
+      "notes": "@chpy_demo_bot",
+      "position": [
+        1740,
+        620
+      ],
+      "webhookId": "dac3e1d8-1927-4faa-97e8-ce82fc8504cf",
+      "parameters": {},
+      "notesInFlow": true,
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1160,
+        400
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        740,
+        480
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        100,
+        760
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If Provider No",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -1340,
+        760
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Provider Cache",
+      "type": "n8n-nodes-base.redis",
+      "notes": "TTL 15m",
+      "onError": "continueRegularOutput",
+      "position": [
+        -1080,
+        520
+      ],
+      "parameters": {},
+      "notesInFlow": true,
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Save Provider Cache",
+      "type": "n8n-nodes-base.redis",
+      "notes": "TTL 15m",
+      "onError": "continueRegularOutput",
+      "position": [
+        -380,
+        600
+      ],
+      "parameters": {},
+      "notesInFlow": true,
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If Provider Cache",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -860,
+        520
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Provider",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -160,
+        500
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Load Provider Data",
+      "type": "n8n-nodes-base.postgres",
+      "onError": "continueRegularOutput",
+      "position": [
+        -600,
+        600
+      ],
+      "parameters": {},
+      "executeOnce": true,
+      "typeVersion": 2.6,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If Provider Voice",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        560,
+        780
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2100,
+        660
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Switch",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        820,
+        720
+      ],
+      "parameters": {},
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Chat Log Output",
+      "type": "n8n-nodes-base.postgres",
+      "onError": "continueRegularOutput",
+      "position": [
+        560,
+        160
+      ],
+      "parameters": {},
+      "executeOnce": true,
+      "typeVersion": 2.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Chat Log Input",
+      "type": "n8n-nodes-base.postgres",
+      "onError": "continueRegularOutput",
+      "position": [
+        340,
+        60
+      ],
+      "parameters": {},
+      "executeOnce": true,
+      "typeVersion": 2.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If Input",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        120,
+        140
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Output",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        2220,
+        1380
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Media Switch1",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        200,
+        1140
+      ],
+      "parameters": {},
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Chinese,Yue",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1100,
+        520
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Minimax TTS",
+      "type": "n8n-nodes-base.httpRequest",
+      "onError": "continueRegularOutput",
+      "position": [
+        1340,
+        640
+      ],
+      "parameters": {},
+      "notesInFlow": false,
+      "typeVersion": 4.2,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Chinese",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1100,
+        680
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Japanese",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1100,
+        840
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "English",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1100,
+        1000
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If Reply",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1980,
+        800
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Telegram Reply Output",
+      "type": "n8n-nodes-base.telegram",
+      "notes": "@chpy_demo_bot",
+      "position": [
+        2220,
+        700
+      ],
+      "webhookId": "ff303e8b-3ed5-429f-b26b-88acf01bc90d",
+      "parameters": {},
+      "notesInFlow": true,
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Telegram Output",
+      "type": "n8n-nodes-base.telegram",
+      "notes": "@chpy_demo_bot",
+      "position": [
+        2220,
+        940
+      ],
+      "webhookId": "ff303e8b-3ed5-429f-b26b-88acf01bc90d",
+      "parameters": {},
+      "notesInFlow": true,
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        520,
+        400
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Parse Cache",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -600,
+        440
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "timezone": "Asia/Hong_Kong",
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "oxs9DmRSQHNYlBEr",
+    "executionOrder": "v1"
+  },
+  "versionId": "f0c00aed-6394-4a2f-b4a8-669f30441226",
+  "connections": {
+    "Input": {
+      "main": [
+        [
+          {
+            "node": "If Provider No",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Chinese,Yue",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Chinese",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Chinese",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Japanese",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "English",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chinese": {
+      "main": [
+        [
+          {
+            "node": "Minimax TTS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "English": {
+      "main": [
+        [
+          {
+            "node": "Minimax TTS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Input": {
+      "main": [
+        [
+          {
+            "node": "Create Chat Log Input",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create Chat Log Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Reply": {
+      "main": [
+        [
+          {
+            "node": "Telegram Reply Output",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Telegram Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Japanese": {
+      "main": [
+        [
+          {
+            "node": "Minimax TTS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Provider": {
+      "main": [
+        [
+          {
+            "node": "Media Switch",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "If Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chinese,Yue": {
+      "main": [
+        [
+          {
+            "node": "Minimax TTS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Minimax TTS": {
+      "main": [
+        [
+          {
+            "node": "Download Minimax Audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Cache": {
+      "main": [
+        [
+          {
+            "node": "Provider",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Test Fields": {
+      "main": [
+        [
+          {
+            "node": "Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Flow Trigger": {
+      "main": [
+        [
+          {
+            "node": "Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Media Switch": {
+      "main": [
+        [
+          {
+            "node": "If Provider Voice",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [],
+        [
+          {
+            "node": "Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Test Trigger": {
+      "main": [
+        [
+          {
+            "node": "Test Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Media Switch1": {
+      "main": [
+        [
+          {
+            "node": "If Reply",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [],
+        [
+          {
+            "node": "Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Provider No": {
+      "main": [
+        [
+          {
+            "node": "Provider Cache",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Media Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Provider Cache": {
+      "main": [
+        [
+          {
+            "node": "If Provider Cache",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Output": {
+      "main": [
+        [
+          {
+            "node": "Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Provider Cache": {
+      "main": [
+        [
+          {
+            "node": "Parse Cache",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Load Provider Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Provider Voice": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load Provider Data": {
+      "main": [
+        [
+          {
+            "node": "Save Provider Cache",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Provider Cache": {
+      "main": [
+        [
+          {
+            "node": "Provider",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Chat Log Input": {
+      "main": [
+        [
+          {
+            "node": "Create Chat Log Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Reply Output": {
+      "main": [
+        [
+          {
+            "node": "Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Voice Output": {
+      "main": [
+        [
+          {
+            "node": "If Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Minimax Audio": {
+      "main": [
+        [
+          {
+            "node": "Telegram Voice Output",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

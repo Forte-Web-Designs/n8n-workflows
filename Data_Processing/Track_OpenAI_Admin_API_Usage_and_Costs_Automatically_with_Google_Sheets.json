@@ -1,0 +1,773 @@
+{
+  "meta": {
+    "instanceId": "f4f5d195bb2162a0972f737368404b18be694648d365d6c6771d7b4909d28167",
+    "templateCredsSetupCompleted": true
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        -800,
+        100
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "OpenAI Admin - get token usage",
+      "type": "n8n-nodes-base.httpRequest",
+      "maxTries": 3,
+      "position": [
+        -320,
+        -100
+      ],
+      "parameters": {},
+      "retryOnFail": true,
+      "typeVersion": 4.2,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "OpenAI Admin - Get cost",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -320,
+        300
+      ],
+      "parameters": {},
+      "retryOnFail": true,
+      "typeVersion": 4.2,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Remove Duplicates",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "position": [
+        900,
+        80
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3160,
+        -60
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set api_key and project ids",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        20,
+        80
+      ],
+      "parameters": {},
+      "executeOnce": true,
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set api_key id and name",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        680,
+        80
+      ],
+      "parameters": {},
+      "executeOnce": false,
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Add api_key name to token usage",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1440,
+        20
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get project_ids",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1880,
+        500
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge token, usage, projects",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        2320,
+        300
+      ],
+      "parameters": {},
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge token and usage",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        1640,
+        280
+      ],
+      "parameters": {},
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Structure usage, cost, projects",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        2540,
+        300
+      ],
+      "parameters": {},
+      "executeOnce": true,
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Out api_key and project",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        240,
+        80
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Out Usage",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        3200,
+        120
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Out Cost",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        3200,
+        540
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Out Usage Results",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        3620,
+        120
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Out Cost results",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        3620,
+        540
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Structure Usage data",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        3420,
+        120
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Structure Cost data",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        3420,
+        540
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Append Usage to GSheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        4120,
+        120
+      ],
+      "parameters": {},
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Append Cost to GSheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        4120,
+        540
+      ],
+      "parameters": {},
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Usage data for Gsheets",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        3840,
+        120
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Cost data for Gsheets",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        3840,
+        540
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note12",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1960,
+        -560
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note13",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1960,
+        -240
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -900,
+        -60
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -400,
+        -280
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge Usage data",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        1180,
+        -80
+      ],
+      "parameters": {},
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -40,
+        -20
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1360,
+        -80
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1840,
+        400
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note7",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2500,
+        220
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Add Project name in cost and usage objects",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        2760,
+        300
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note8",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        4040,
+        -60
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note9",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3160,
+        360
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note10",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        4040,
+        360
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note11",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        4040,
+        -180
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1960,
+        880
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "OpenAI Admin - Get Project details",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        2060,
+        500
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "OpenAI Admin - Get API Key details",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        460,
+        80
+      ],
+      "parameters": {},
+      "retryOnFail": true,
+      "typeVersion": 4.2,
+      "waitBetweenTries": 5000
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Split Out Cost": {
+      "main": [
+        [
+          {
+            "node": "Structure Cost data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get project_ids": {
+      "main": [
+        [
+          {
+            "node": "OpenAI Admin - Get Project details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out Usage": {
+      "main": [
+        [
+          {
+            "node": "Structure Usage data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Usage data": {
+      "main": [
+        [
+          {
+            "node": "Add api_key name to token usage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "OpenAI Admin - Get cost",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "OpenAI Admin - get token usage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove Duplicates": {
+      "main": [
+        [
+          {
+            "node": "Merge Usage data",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Structure Cost data": {
+      "main": [
+        [
+          {
+            "node": "Split Out Cost results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structure Usage data": {
+      "main": [
+        [
+          {
+            "node": "Split Out Usage Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge token and usage": {
+      "main": [
+        [
+          {
+            "node": "Get project_ids",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge token, usage, projects",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out Cost results": {
+      "main": [
+        [
+          {
+            "node": "Set Cost data for Gsheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Admin - Get cost": {
+      "main": [
+        [
+          {
+            "node": "Merge token and usage",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Set api_key id and name": {
+      "main": [
+        [
+          {
+            "node": "Remove Duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out Usage Results": {
+      "main": [
+        [
+          {
+            "node": "Set Usage data for Gsheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Cost data for Gsheets": {
+      "main": [
+        [
+          {
+            "node": "Append Cost to GSheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Usage data for Gsheets": {
+      "main": [
+        [
+          {
+            "node": "Append Usage to GSheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set api_key and project ids": {
+      "main": [
+        [
+          {
+            "node": "Split Out api_key and project",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge token, usage, projects": {
+      "main": [
+        [
+          {
+            "node": "Structure usage, cost, projects",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out api_key and project": {
+      "main": [
+        [
+          {
+            "node": "OpenAI Admin - Get API Key details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Admin - get token usage": {
+      "main": [
+        [
+          {
+            "node": "Set api_key and project ids",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge Usage data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add api_key name to token usage": {
+      "main": [
+        [
+          {
+            "node": "Merge token and usage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structure usage, cost, projects": {
+      "main": [
+        [
+          {
+            "node": "Add Project name in cost and usage objects",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Admin - Get API Key details": {
+      "main": [
+        [
+          {
+            "node": "Set api_key id and name",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Admin - Get Project details": {
+      "main": [
+        [
+          {
+            "node": "Merge token, usage, projects",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Add Project name in cost and usage objects": {
+      "main": [
+        [
+          {
+            "node": "Split Out Usage",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Split Out Cost",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

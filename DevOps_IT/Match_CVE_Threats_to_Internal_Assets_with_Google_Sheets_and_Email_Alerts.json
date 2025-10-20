@@ -1,0 +1,213 @@
+{
+  "id": "FulCIypj42nIklCO",
+  "meta": {
+    "instanceId": "6feff41aadeb8409737e26476f9d0a45f95eec6a9c16afff8ef87a662455b6df"
+  },
+  "name": "M2 - Asset Enrichment Engine",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        100,
+        240
+      ],
+      "parameters": {},
+      "typeVersion": 3.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "🔁 Daily Trigger",
+      "type": "n8n-nodes-base.cron",
+      "position": [
+        -420,
+        240
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "🧠Match Threats to Assets",
+      "type": "n8n-nodes-base.function",
+      "position": [
+        320,
+        240
+      ],
+      "parameters": {},
+      "executeOnce": true,
+      "typeVersion": 1,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "📊 Apend New Threat",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        560,
+        240
+      ],
+      "parameters": {},
+      "typeVersion": 4.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "📊 Delete Row",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        560,
+        420
+      ],
+      "parameters": {},
+      "typeVersion": 4.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "📬Send Summary Email",
+      "type": "n8n-nodes-base.emailSend",
+      "position": [
+        560,
+        80
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "🗃️  Archived_Threats",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        740,
+        240
+      ],
+      "parameters": {},
+      "typeVersion": 4.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "📊Threats Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        -200,
+        160
+      ],
+      "parameters": {},
+      "typeVersion": 4.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "📊Load Asset DB",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        -200,
+        360
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1b243f06-2e22-46c7-a269-65b35fe3cbd4",
+  "connections": {
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "🧠Match Threats to Assets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📊Load Asset DB": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "📊Threats Sheets": {
+      "main": [
+        [
+          {
+            "node": "📊Load Asset DB",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🔁 Daily Trigger": {
+      "main": [
+        [
+          {
+            "node": "📊Threats Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📊 Apend New Threat": {
+      "main": [
+        [
+          {
+            "node": "🗃️  Archived_Threats",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧠Match Threats to Assets": {
+      "main": [
+        [
+          {
+            "node": "📬Send Summary Email",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "📊 Apend New Threat",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "📊 Delete Row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,585 @@
+{
+  "id": "veLZQlpr9v5pEgDx",
+  "meta": {
+    "instanceId": "4d636d76f504736fe1411740aa5378f35110bd722b6afb8e0cedb47992a97d30",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Snapshot API VPS Hostinger",
+  "tags": [
+    {
+      "id": "JCeTWzAG1RlEvpld",
+      "name": "Hostinger",
+      "createdAt": "2025-04-30T02:53:12.363Z",
+      "updatedAt": "2025-04-30T02:53:12.363Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        -100,
+        500
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Out",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        500,
+        360
+      ],
+      "parameters": {
+        "options": {},
+        "fieldToSplitOut": "response"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -240,
+        -480
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 609,
+        "height": 496,
+        "content": "## Hostinger Snapshot with VPS Metrics\nAutomate the creation of snapshots of all your Hostinger VPS, receive success or failure alerts via WhatsApp, use in n8n self-hosting.\n\n### Prerequisites (Community Nodes):\nn8n-nodes-hostinger-api\nn8n-nodes-evolution-api (you can use another notification method, but copy first content message model)\n\n### Setup:\n1 - Install Community Nodes\n2 - Create Hostinger API Key: https://hpanel.hostinger.com/profile/api\n3 - Create credential in first node and set in next nodes;\n4 - Configure notifications Evolution API (WhatsApp) or other means;\n\nNote: Hostinger allows one snapshot per VPS and the previous one will always be replaced.\n\nWorkflow by [Leandro Melo]\nbuy me a coffe!☕😀\nPaypal/Pix: contato@sistemanaweb.com\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Loop Over Items",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        1280,
+        360
+      ],
+      "parameters": {
+        "options": {}
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait 2 seg",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        2340,
+        360
+      ],
+      "webhookId": "51576f9f-ca59-499e-a510-23a568d7964d",
+      "parameters": {
+        "amount": 2
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Every day 4:00am",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        -100,
+        260
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 4
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Hostinger API list VPS",
+      "type": "n8n-nodes-hostinger-api.hostingerApi",
+      "position": [
+        300,
+        360
+      ],
+      "parameters": {
+        "vpsAction": "listVms"
+      },
+      "credentials": {
+        "hostingerApi": {
+          "id": "jVddXbfl7TVKOktS",
+          "name": "Hostinger account 2"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Avaliables VPS",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        660,
+        360
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.state }}",
+              "rightValue": "running"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get VPS Metrics",
+      "type": "n8n-nodes-hostinger-api.hostingerApi",
+      "position": [
+        860,
+        360
+      ],
+      "parameters": {
+        "date_to": "={{ $now.minus({ minute: 0 }).toISO() }}",
+        "date_from": "={{ $now.minus({ minute: 30 }).toISO() }}",
+        "vpsAction": "getVmMetrics",
+        "virtualMachineId": "={{ $('Avaliables VPS').item.json.id }}"
+      },
+      "credentials": {
+        "hostingerApi": {
+          "id": "jVddXbfl7TVKOktS",
+          "name": "Hostinger account 2"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "WhatsApp Message (success)",
+      "type": "n8n-nodes-evolution-api.evolutionApi",
+      "position": [
+        1560,
+        220
+      ],
+      "parameters": {
+        "resource": "messages-api",
+        "remoteJid": "55119999999",
+        "messageText": "=💾 Info Snapshot Hostinger:\n\n🔹Status: {{ $('Create Snapshot').item.json.response.state === \"sent\" ? \"SUCCESS\" : $('Create Snapshot').item.json.response.state }}\n🔹Date: {{ $now.setZone(\"America/Sao_Paulo\").toFormat(\"dd/MM/yyyy HH:mm\") }}\n🔹Server: {{ $('Calculate metrics').item.json.plan }} / {{ $('Calculate metrics').item.json.hostname }}\n🔹IP: {{ $('Calculate metrics').item.json.IP }}\n\n⚙️ Métrics: \n🔹 {{ $('Calculate metrics').item.json.cpus }}vCPUs \n🔹 {{ $('Calculate metrics').item.json.ram_usage }} \n🔹 {{ $('Calculate metrics').item.json.disco }} \n🔹 {{ $('Calculate metrics').item.json.OS }}(SO) \n🔹 Uptime: {{ $('Calculate metrics').item.json.uptime }}",
+        "instanceName": "alertasinstance",
+        "options_message": {}
+      },
+      "credentials": {
+        "evolutionApi": {
+          "id": "aoptZJkDE26UU8y2",
+          "name": "Evolution account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Snapshot",
+      "type": "n8n-nodes-hostinger-api.hostingerApi",
+      "onError": "continueErrorOutput",
+      "position": [
+        1880,
+        380
+      ],
+      "parameters": {
+        "vpsAction": "createSnapshot",
+        "subcategory": "snapshots",
+        "virtualMachineId": "={{ $json.id }}"
+      },
+      "credentials": {
+        "hostingerApi": {
+          "id": "jVddXbfl7TVKOktS",
+          "name": "Hostinger account 2"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Next VPS",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        2160,
+        360
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "WhatsApp Message (error)",
+      "type": "n8n-nodes-evolution-api.evolutionApi",
+      "position": [
+        1560,
+        600
+      ],
+      "parameters": {
+        "resource": "messages-api",
+        "remoteJid": "55119999999",
+        "messageText": "=🚨⚠️ Error Snapshot Hostinger:\n\n🔹Status: {{ $('Create Snapshot').item.json.response.state }}\n🔹Date: {{ $now.setZone(\"America/Sao_Paulo\").toFormat(\"dd/MM/yyyy HH:mm\") }}\n🔹Server: {{ $('Calculate metrics').item.json.plan }} / {{ $('Calculate metrics').item.json.hostname }}\n🔹IP: {{ $('Calculate metrics').item.json.IP }}",
+        "instanceName": "alertsinstance",
+        "options_message": {}
+      },
+      "credentials": {
+        "evolutionApi": {
+          "id": "aoptZJkDE26UU8y2",
+          "name": "Evolution account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        400,
+        -320
+      ],
+      "parameters": {
+        "width": 340,
+        "height": 340,
+        "content": "### VPS Metrics avaliables (send in messages):\n\n\n🔹Status: snapshot status\n🔹Date: snapshot date time\n🔹Server: server name\n🔹IP: external server IP\n\n⚙️ Métrics: \n🔹 Number of vCPUs \n🔹 Ram usage / avaliable \n🔹 Hard Disk usage / avaliable\n🔹 Operational Sys and version\n🔹 Uptime time (days, hours)"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        240,
+        100
+      ],
+      "parameters": {
+        "color": 6,
+        "width": 220,
+        "height": 680,
+        "content": "### Set Hostinger API credential"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        800,
+        100
+      ],
+      "parameters": {
+        "color": 6,
+        "width": 220,
+        "height": 680,
+        "content": "### Set Hostinger API credential"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1820,
+        100
+      ],
+      "parameters": {
+        "color": 6,
+        "width": 220,
+        "height": 680,
+        "content": "### Set Hostinger API credential"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1440,
+        100
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 320,
+        "height": 680,
+        "content": "### Set destination alert message (use message model inside)"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Calculate metrics",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1080,
+        360
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "id",
+              "type": "number",
+              "value": "={{ $('Avaliables VPS').item.json.id }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "plan",
+              "type": "string",
+              "value": "={{ $('Avaliables VPS').item.json.plan }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "hostname",
+              "type": "string",
+              "value": "={{ $('Avaliables VPS').item.json.hostname }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "cpus",
+              "type": "number",
+              "value": "={{ $('Avaliables VPS').item.json.cpus }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "disk",
+              "type": "number",
+              "value": "={{ $('Avaliables VPS').item.json.disk }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "IP",
+              "type": "string",
+              "value": "={{ $('Avaliables VPS').item.json.ipv4[0].address }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "OS",
+              "type": "string",
+              "value": "={{ $('Avaliables VPS').item.json.template.name }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "cpu_usage",
+              "type": "string",
+              "value": "={{ $('Get VPS Metrics').item.json.response.cpu_usage.usage.values().last() }}%"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "ram_usage",
+              "type": "string",
+              "value": "={{\n  \"RAM: \" + \n  ($('Get VPS Metrics').item.json.response.ram_usage.usage.values().last() / 1073741824).toFixed(2) + \n  \" GB (\" + \n  (($('Get VPS Metrics').item.json.response.ram_usage.usage.values().last() / ($('Avaliables VPS').item.json.memory * 1048576)) * 100).toFixed(2) + \n  \"%) | Free: \" + \n  (($('Avaliables VPS').item.json.memory - ($('Get VPS Metrics').item.json.response.ram_usage.usage.values().last() / 1048576)) / 1024).toFixed(2) + \n  \" GB\"\n}}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "uptime",
+              "type": "string",
+              "value": "={{ \n  \"Days: \" + Math.floor($('Get VPS Metrics').item.json.response.uptime.usage.values().last() / 86400) + \n  \" | Hours: \" + Math.floor(($('Get VPS Metrics').item.json.response.uptime.usage.values().last() % 86400) / 3600)\n}}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "disco",
+              "type": "string",
+              "value": "={{ \"Used: \" + ($('Get VPS Metrics').item.json.response.disk_space.usage.values().last() / 1073741824).toFixed(2) + \" GB (\" + (($('Get VPS Metrics').item.json.response.disk_space.usage.values().last() / 1073741824) / ($('Avaliables VPS').item.json.disk / 1024) * 100).toFixed(2) + \"%) | Free: \" + ($('Avaliables VPS').item.json.disk / 1024 - $('Get VPS Metrics').item.json.response.disk_space.usage.values().last() / 1073741824).toFixed(2) + \" GB\" }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -240,
+        80
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 2840,
+        "height": 720,
+        "content": ""
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "3791c97d-8433-438e-a8c2-b0fae6926186",
+  "connections": {
+    "Next VPS": {
+      "main": [
+        [
+          {
+            "node": "Wait 2 seg",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Avaliables VPS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 2 seg": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Avaliables VPS": {
+      "main": [
+        [
+          {
+            "node": "Get VPS Metrics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Snapshot": {
+      "main": [
+        [
+          {
+            "node": "Next VPS",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "WhatsApp Message (error)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get VPS Metrics": {
+      "main": [
+        [
+          {
+            "node": "Calculate metrics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "WhatsApp Message (success)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create Snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every day 4:00am": {
+      "main": [
+        [
+          {
+            "node": "Hostinger API list VPS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate metrics": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hostinger API list VPS": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp Message (success)": {
+      "main": [
+        []
+      ]
+    },
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Hostinger API list VPS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

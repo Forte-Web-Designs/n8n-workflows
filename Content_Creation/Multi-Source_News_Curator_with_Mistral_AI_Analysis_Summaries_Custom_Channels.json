@@ -1,0 +1,2428 @@
+{
+  "id": "7925XBYVlzBHDy7P",
+  "meta": {
+    "instanceId": "c8661626eeda758e004fa6cdc30e89de83810c1ff0923b0bb91a200abd0100f3",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Flexible News Curator - Multi-Source Integration, AI Analysis, and Settable Channels",
+  "tags": [
+    {
+      "id": "7Ebg06QToXQ2UrOO",
+      "name": "WHITE LABEL",
+      "createdAt": "2025-07-17T18:04:33.197Z",
+      "updatedAt": "2025-07-17T18:04:33.197Z"
+    },
+    {
+      "id": "QryMJD23lbek4XwO",
+      "name": "News Curator",
+      "createdAt": "2025-06-20T18:01:44.652Z",
+      "updatedAt": "2025-06-20T18:01:44.652Z"
+    },
+    {
+      "id": "mjVVOH6FMUzE3McG",
+      "name": "V3.0",
+      "createdAt": "2025-06-20T18:01:25.814Z",
+      "updatedAt": "2025-06-20T18:01:25.814Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        -360,
+        820
+      ],
+      "parameters": {},
+      "typeVersion": 3.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Aggregate",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        1940,
+        980
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter by Datetime",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        200,
+        820
+      ],
+      "parameters": {},
+      "retryOnFail": false,
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Limit Number of Articles",
+      "type": "n8n-nodes-base.limit",
+      "position": [
+        740,
+        820
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Mistral Cloud Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatMistralCloud",
+      "position": [
+        3360,
+        1740
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "News Analyzer",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "onError": "continueErrorOutput",
+      "maxTries": 4,
+      "position": [
+        2120,
+        1000
+      ],
+      "parameters": {},
+      "retryOnFail": true,
+      "typeVersion": 1.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Out News Data",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        2840,
+        980
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Remove Certain Content",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        380,
+        820
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        -2080,
+        740
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Join Outputs",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        3060,
+        800
+      ],
+      "parameters": {},
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Final Aggregate",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        3960,
+        780
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Website Summarizer",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "onError": "continueErrorOutput",
+      "maxTries": 2,
+      "position": [
+        3360,
+        800
+      ],
+      "parameters": {},
+      "retryOnFail": true,
+      "typeVersion": 1.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Results to Text",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        4580,
+        1080
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -220,
+        560
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        920,
+        560
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2780,
+        560
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        4220,
+        560
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1580,
+        180
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -940,
+        320
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1460,
+        320
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note7",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        420,
+        1760
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "JSON Output Parser 2",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        3600,
+        1000
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "JSON Output Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        2360,
+        1160
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Final Markdown Conversion",
+      "type": "n8n-nodes-base.markdown",
+      "position": [
+        4780,
+        1080
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Call Get Webpage Content to Data",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "position": [
+        -820,
+        660
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note8",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -220,
+        1080
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Remove Elements with Empty Content",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        -580,
+        660
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Custom RSS Feed List",
+      "type": "n8n-nodes-base.code",
+      "notes": "If you would like, you can provide a list of custom RSS feeds. Please indicate if they will require a sub-workflow to retrieve content as well. Use needs_content_search.",
+      "position": [
+        -1340,
+        1000
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Call Loop Over Custom RSS Feed News List",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "position": [
+        -1040,
+        1000
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Loop Over Items",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        -620,
+        2520
+      ],
+      "parameters": {},
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Remove Elements with Empty Content  (Custom Feed)",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        480,
+        2560
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        40,
+        2480
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Call Get Webpage Content to Data (Custom Feed)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "position": [
+        260,
+        2480
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Custom Feed",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "onError": "continueRegularOutput",
+      "position": [
+        -380,
+        2460
+      ],
+      "parameters": {},
+      "typeVersion": 1.1,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note9",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -860,
+        2300
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note10",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1120,
+        940
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Final Edit Fields",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        5660,
+        1060
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note11",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -900,
+        600
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note12",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -3520,
+        180
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note13",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2440,
+        460
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Configure Workflow Args",
+      "type": "n8n-nodes-globals.globalConstants",
+      "notes": "This is useful to quickly setting variables for new workflow variants. Additionally:\n- It helps avoid leaving important information in a node when creating new templates to share.\n- Easier to add new variables.",
+      "position": [
+        -1800,
+        1000
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Configure Workflow Args (Alternative)",
+      "type": "n8n-nodes-base.set",
+      "notes": "If you don't want to use the Global Variables Node, you can use this one as a replacement.",
+      "position": [
+        -2080,
+        220
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note15",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2200,
+        160
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "HTTP Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "notes": "It is a necessary node because sites like lobste.rs do not provide the actual content of the links.",
+      "onError": "continueErrorOutput",
+      "position": [
+        260,
+        1280
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Markdown Conversion",
+      "type": "n8n-nodes-base.markdown",
+      "onError": "continueRegularOutput",
+      "position": [
+        520,
+        1240
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Rejoin Data",
+      "type": "n8n-nodes-base.set",
+      "onError": "continueRegularOutput",
+      "position": [
+        560,
+        1440
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter Fields for Custom Feed",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -180,
+        2420
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Combine General Summary with Specific Summaries",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        4380,
+        1080
+      ],
+      "parameters": {},
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Final Join Outputs",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        4980,
+        1060
+      ],
+      "parameters": {},
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If Not Empty",
+      "type": "n8n-nodes-base.if",
+      "notes": "It is necessary because the JSON parser can fail while still returning a success status for some reason.",
+      "position": [
+        2500,
+        1120
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Stop and Error",
+      "type": "n8n-nodes-base.stopAndError",
+      "position": [
+        3040,
+        1260
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Switch",
+      "type": "n8n-nodes-base.switch",
+      "position": [
+        6440,
+        1160
+      ],
+      "parameters": {},
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        7160,
+        920
+      ],
+      "webhookId": "ca398961-db40-47c9-9f2e-3bb26b01c9c4",
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note18",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1400,
+        600
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Loop Over Items (Search)",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        1160,
+        2480
+      ],
+      "parameters": {},
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Out",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        880,
+        2480
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If1",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        0,
+        1280
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Remove Duplicates",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "position": [
+        20,
+        820
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sending Step Prep",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        6280,
+        1200
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Custom Feed Test",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "notes": "This node is used to test new RSS Feeds before adding them.",
+      "onError": "continueRegularOutput",
+      "position": [
+        240,
+        280
+      ],
+      "parameters": {},
+      "typeVersion": 1.1,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note19",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        120,
+        220
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Quality Assurance",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "onError": "continueRegularOutput",
+      "maxTries": 2,
+      "position": [
+        1660,
+        1340
+      ],
+      "parameters": {},
+      "retryOnFail": true,
+      "typeVersion": 1.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If QA isn't Needed",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1020,
+        920
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Aggregate for QA",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        1500,
+        1340
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Loop for QA",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        1300,
+        1220
+      ],
+      "parameters": {},
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "JSON Output Parser (QA)",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        1820,
+        1640
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Out QA Results",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        1500,
+        1160
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Prep QA Results",
+      "type": "n8n-nodes-base.set",
+      "notes": "This node will prepare the QA results for the next step.\nObs: we don't need pubDate after already using it for filtering, so I'm ignoring it in this step.",
+      "position": [
+        1720,
+        1160
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Clean Content",
+      "type": "n8n-nodes-base.set",
+      "onError": "continueRegularOutput",
+      "position": [
+        260,
+        1460
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When clicking ‘Execute workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        -2080,
+        1320
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Configure Workflow Args (Custom Credentials)",
+      "type": "n8n-nodes-globals.globalConstants",
+      "notes": "This is useful to quickly setting variables for new workflow variants. Additionally:\n- It helps avoid leaving important information in a node when creating new templates to share.\n- Easier to add new variables.",
+      "position": [
+        -3100,
+        1440
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Custom Credentials",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -3440,
+        1440
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Email Trigger (IMAP)",
+      "type": "n8n-nodes-base.emailReadImap",
+      "position": [
+        -2080,
+        920
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note22",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        980,
+        1140
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Webhook: Call Workflow Activation",
+      "type": "n8n-nodes-base.webhook",
+      "notes": "To execute a POST request using cURL, you can use the command: curl -X POST [URL] -d \"key=value\". This sends data to the specified URL in the request body.\n\nFor this node, you can use:\ncurl -X POST http://localhost:5678/webhook-test/deep-news-curator",
+      "disabled": true,
+      "position": [
+        -2080,
+        1100
+      ],
+      "webhookId": "c9e01ade-ada3-47b4-8546-4052ad82a17f",
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Respond to Webhook: JSON with Result",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "disabled": true,
+      "position": [
+        7160,
+        1440
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Write contents to disk",
+      "type": "n8n-nodes-base.readWriteFile",
+      "notes": "- Hint -\n\nUse:\nsudo find / -name \"filename\"\n\nIf you cannot find the file in your Linux.",
+      "position": [
+        7380,
+        1700
+      ],
+      "parameters": {},
+      "notesInFlow": true,
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create a binary data for the Latest News",
+      "type": "n8n-nodes-base.function",
+      "position": [
+        7160,
+        1700
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note21",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -3940,
+        980
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note23",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        4480,
+        1600
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Setting Email Body",
+      "type": "n8n-nodes-base.set",
+      "disabled": true,
+      "position": [
+        5600,
+        1720
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note24",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        5500,
+        1660
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send email",
+      "type": "n8n-nodes-base.emailSend",
+      "position": [
+        7160,
+        680
+      ],
+      "webhookId": "fef178f7-1c1b-455a-9f77-6b15d93e7937",
+      "parameters": {},
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Content Translator",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "maxTries": 2,
+      "position": [
+        4780,
+        1340
+      ],
+      "parameters": {},
+      "retryOnFail": false,
+      "typeVersion": 1.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Determine Language & Tone",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        4780,
+        880
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If Tone isn't Empty",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        5380,
+        1060
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If Not English",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        5160,
+        1060
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If Video Search is Enabled",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -1340,
+        1460
+      ],
+      "parameters": {},
+      "typeVersion": 2.2,
+      "alwaysOutputData": false
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "No Operation, do nothing",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        -820,
+        1480
+      ],
+      "parameters": {},
+      "typeVersion": 1,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note28",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1120,
+        1240
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "WhatsApp message",
+      "type": "n8n-nodes-base.whatsApp",
+      "disabled": true,
+      "position": [
+        7160,
+        1200
+      ],
+      "webhookId": "a2bf42d5-7c12-4b61-b2d3-aee12b7bb31f",
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note31",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -3940,
+        1660
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note30",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2700,
+        260
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note32",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -3940,
+        180
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note33",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2440,
+        2300
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note34",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2420,
+        2360
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note35",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1620,
+        2360
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note37",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2940,
+        1180
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note38",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2420,
+        1500
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Shuffle News",
+      "type": "n8n-nodes-base.sort",
+      "position": [
+        560,
+        820
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note14",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3260,
+        1660
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Confirmation",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -600,
+        1260
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Remove Empty",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        -160,
+        820
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Remove Video Info with Empty Content",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        140,
+        1940
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Custom Video Feed List",
+      "type": "n8n-nodes-base.code",
+      "notes": "If you would like, you can provide a list of custom RSS feeds. Please indicate if they will require a sub-workflow to retrieve content as well. Use needs_content_search.",
+      "position": [
+        -1180,
+        1940
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Video Filter by Datetime",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        -80,
+        1940
+      ],
+      "parameters": {},
+      "retryOnFail": false,
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note29",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1580,
+        1700
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "XML",
+      "type": "n8n-nodes-base.xml",
+      "position": [
+        -700,
+        1940
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Edit Video Fields",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -280,
+        1940
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "HTTP Request to XML Feed",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -940,
+        1940
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Out Videos",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        -480,
+        1940
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Process Video Feed Searches",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -1440,
+        1940
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Google_news search",
+      "type": "n8n-nodes-serpapi.serpApi",
+      "position": [
+        1380,
+        2500
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note17",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        780,
+        2200
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Remove Elements with Empty Links",
+      "type": "n8n-nodes-base.filter",
+      "notes": "This is happening to SerpAPI results for some reason.",
+      "position": [
+        1740,
+        2500
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter Fields for Loop",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1940,
+        2500
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Out News Results",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        1560,
+        2500
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Call Search Queries with SerpAPI",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "position": [
+        -1320,
+        660
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note16",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        6180,
+        560
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Call Video News - Get the Descriptions of Video Found through Feeds and Theme Search",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "onError": "continueRegularOutput",
+      "position": [
+        -1040,
+        1300
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "callerPolicy": "workflowsFromSameOwner",
+    "executionOrder": "v1",
+    "executionTimeout": 1800
+  },
+  "versionId": "36ff9cc8-f255-4a63-9050-19b46239f319",
+  "connections": {
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Call Get Webpage Content to Data (Custom Feed)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Clean Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "XML": {
+      "main": [
+        [
+          {
+            "node": "Split Out Videos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Remove Empty",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Send email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "WhatsApp message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond to Webhook: JSON with Result",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create a binary data for the Latest News",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule": {
+      "main": [
+        [
+          {
+            "node": "Configure Workflow Args",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram": {
+      "main": [
+        []
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "News Analyzer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items (Search)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send email": {
+      "main": [
+        []
+      ]
+    },
+    "Custom Feed": {
+      "main": [
+        [
+          {
+            "node": "Filter Fields for Custom Feed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop for QA": {
+      "main": [
+        [
+          {
+            "node": "Split Out QA Results",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Aggregate for QA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Confirmation": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Markdown Conversion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Not Empty": {
+      "main": [
+        [
+          {
+            "node": "Split Out News Data",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Combine General Summary with Specific Summaries",
+            "type": "main",
+            "index": 1
+          }
+        ],
+        [
+          {
+            "node": "Stop and Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Join Outputs": {
+      "main": [
+        [
+          {
+            "node": "Website Summarizer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove Empty": {
+      "main": [
+        [
+          {
+            "node": "Remove Duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Shuffle News": {
+      "main": [
+        [
+          {
+            "node": "Limit Number of Articles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "News Analyzer": {
+      "main": [
+        [
+          {
+            "node": "If Not Empty",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "If Not English": {
+      "main": [
+        [
+          {
+            "node": "If Tone isn't Empty",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Content Translator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Final Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Combine General Summary with Specific Summaries",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Custom Feed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prep QA Results": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Results to Text": {
+      "main": [
+        [
+          {
+            "node": "Final Markdown Conversion",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Determine Language & Tone",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate for QA": {
+      "main": [
+        [
+          {
+            "node": "Quality Assurance",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Custom Feed Test": {
+      "main": [
+        []
+      ]
+    },
+    "Split Out Videos": {
+      "main": [
+        [
+          {
+            "node": "Edit Video Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp message": {
+      "main": [
+        []
+      ]
+    },
+    "Edit Video Fields": {
+      "main": [
+        [
+          {
+            "node": "Video Filter by Datetime",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Final Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Sending Step Prep",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Quality Assurance": {
+      "main": [
+        [
+          {
+            "node": "Loop for QA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove Duplicates": {
+      "main": [
+        [
+          {
+            "node": "Filter by Datetime",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sending Step Prep": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Content Translator": {
+      "main": [
+        [
+          {
+            "node": "Sending Step Prep",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Custom Credentials": {
+      "main": [
+        [
+          {
+            "node": "Configure Workflow Args (Custom Credentials)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter by Datetime": {
+      "main": [
+        [
+          {
+            "node": "Remove Certain Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Final Join Outputs": {
+      "main": [
+        [
+          {
+            "node": "If Not English",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google_news search": {
+      "main": [
+        [
+          {
+            "node": "Split Out News Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If QA isn't Needed": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop for QA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "JSON Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "News Analyzer",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Website Summarizer": {
+      "main": [
+        [
+          {
+            "node": "Final Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Tone isn't Empty": {
+      "main": [
+        [
+          {
+            "node": "Final Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Content Translator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Markdown Conversion": {
+      "main": [
+        [
+          {
+            "node": "Rejoin Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out News Data": {
+      "main": [
+        [
+          {
+            "node": "Join Outputs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Custom RSS Feed List": {
+      "main": [
+        [
+          {
+            "node": "Call Loop Over Custom RSS Feed News List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Trigger (IMAP)": {
+      "main": [
+        [
+          {
+            "node": "Configure Workflow Args",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "JSON Output Parser 2": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Website Summarizer",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out QA Results": {
+      "main": [
+        [
+          {
+            "node": "Prep QA Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Custom Video Feed List": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request to XML Feed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Fields for Loop": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items (Search)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove Certain Content": {
+      "main": [
+        [
+          {
+            "node": "Shuffle News",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out News Results": {
+      "main": [
+        [
+          {
+            "node": "Remove Elements with Empty Links",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configure Workflow Args": {
+      "main": [
+        [
+          {
+            "node": "If Video Search is Enabled",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Call Search Queries with SerpAPI",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Custom RSS Feed List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "JSON Output Parser (QA)": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Quality Assurance",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request to XML Feed": {
+      "main": [
+        [
+          {
+            "node": "XML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit Number of Articles": {
+      "main": [
+        [
+          {
+            "node": "Join Outputs",
+            "type": "main",
+            "index": 1
+          },
+          {
+            "node": "If QA isn't Needed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items (Search)": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Google_news search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mistral Cloud Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Website Summarizer",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Content Translator",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Quality Assurance",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "News Analyzer",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "No Operation, do nothing": {
+      "main": [
+        [
+          {
+            "node": "Confirmation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Video Filter by Datetime": {
+      "main": [
+        [
+          {
+            "node": "Remove Video Info with Empty Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Determine Language & Tone": {
+      "main": [
+        [
+          {
+            "node": "Final Join Outputs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Final Markdown Conversion": {
+      "main": [
+        [
+          {
+            "node": "Final Join Outputs",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "If Video Search is Enabled": {
+      "main": [
+        [
+          {
+            "node": "Call Video News - Get the Descriptions of Video Found through Feeds and Theme Search",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process Video Feed Searches": {
+      "main": [
+        [
+          {
+            "node": "Custom Video Feed List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Fields for Custom Feed": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Get Webpage Content to Data": {
+      "main": [
+        [
+          {
+            "node": "Remove Elements with Empty Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Search Queries with SerpAPI": {
+      "main": [
+        [
+          {
+            "node": "Call Get Webpage Content to Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove Elements with Empty Links": {
+      "main": [
+        [
+          {
+            "node": "Filter Fields for Loop",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook: Call Workflow Activation": {
+      "main": [
+        [
+          {
+            "node": "Configure Workflow Args",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove Elements with Empty Content": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond to Webhook: JSON with Result": {
+      "main": [
+        []
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Configure Workflow Args",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Loop Over Custom RSS Feed News List": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Create a binary data for the Latest News": {
+      "main": [
+        [
+          {
+            "node": "Write contents to disk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Get Webpage Content to Data (Custom Feed)": {
+      "main": [
+        [
+          {
+            "node": "Remove Elements with Empty Content  (Custom Feed)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Combine General Summary with Specific Summaries": {
+      "main": [
+        [
+          {
+            "node": "Results to Text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove Elements with Empty Content  (Custom Feed)": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Video News - Get the Descriptions of Video Found through Feeds and Theme Search": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    }
+  }
+}

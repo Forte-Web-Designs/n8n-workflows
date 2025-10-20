@@ -1,0 +1,838 @@
+{
+  "id": "GZqZRs30KLvYLk4T",
+  "meta": {
+    "instanceId": "e76981884963d13b9deb7bc5a6b15daf6838937e1dd529f22f2c146d8b79cae4",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Backup workflows to GitHub",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "n8n",
+      "type": "n8n-nodes-base.n8n",
+      "position": [
+        660,
+        -300
+      ],
+      "parameters": {
+        "filters": {},
+        "requestOptions": {}
+      },
+      "credentials": {
+        "n8nApi": {
+          "id": "f2iSnAHCaePA8jyU",
+          "name": "n8n account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Find new workflows",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        880,
+        -250
+      ],
+      "parameters": {
+        "mode": "combine",
+        "options": {},
+        "joinMode": "keepNonMatches",
+        "outputDataFrom": "input1",
+        "fieldsToMatchString": "id"
+      },
+      "typeVersion": 3.1,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Find updated workflows",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "mode": "combine",
+        "options": {},
+        "joinMode": "keepNonMatches",
+        "outputDataFrom": "input1",
+        "fieldsToMatchString": "id, updatedAt"
+      },
+      "typeVersion": 3.1,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait for GitHub create/edit file finished",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        2680,
+        -140
+      ],
+      "parameters": {},
+      "typeVersion": 3.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create new PR via GitHub API",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        2900,
+        -140
+      ],
+      "parameters": {
+        "url": "=https://api.github.com/repos/{{ $('Define Local Variables').item.json.github_owner }}/{{ $('Define Local Variables').item.json.repo_name }}/pulls",
+        "method": "POST",
+        "options": {},
+        "jsonBody": "={\n\"title\": \"Automated PR for {{ $('Define Local Variables').item.json.branch_name }}\",\n\"body\": \"\",\n\"head\": \"{{ $('Define Local Variables').item.json.branch_name }}\",\n\"base\": \"main\"\n}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi"
+      },
+      "credentials": {
+        "githubApi": {
+          "id": "R8n2QZnsA7dlSq4d",
+          "name": "GitHub account"
+        }
+      },
+      "executeOnce": true,
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Define Local Variables",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        40,
+        -160
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "branch_name",
+              "type": "string",
+              "value": "=workflows_{{ $now.format('yyyy-MM-dd-hh-mm-ss')}}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "github_owner",
+              "type": "string",
+              "value": "duynb92"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "repo_name",
+              "type": "string",
+              "value": "n8n-workflows"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get all workflows on GitHub",
+      "type": "n8n-nodes-base.github",
+      "position": [
+        220,
+        50
+      ],
+      "webhookId": "481a47c9-57bf-4c5f-a9c8-7246190c4b3c",
+      "parameters": {
+        "owner": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Define Local Variables').item.json.github_owner }}"
+        },
+        "filePath": "workflows",
+        "resource": "file",
+        "operation": "list",
+        "repository": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Define Local Variables').item.json.repo_name }}"
+        }
+      },
+      "credentials": {
+        "githubApi": {
+          "id": "R8n2QZnsA7dlSq4d",
+          "name": "GitHub account"
+        }
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get content for each workflow",
+      "type": "n8n-nodes-base.github",
+      "position": [
+        440,
+        50
+      ],
+      "webhookId": "bfb94e71-96eb-4fc3-9fe0-1b5255d48b53",
+      "parameters": {
+        "owner": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Define Local Variables').item.json.github_owner }}"
+        },
+        "filePath": "={{ $json.path }}",
+        "resource": "file",
+        "operation": "get",
+        "repository": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Define Local Variables').item.json.repo_name }}"
+        },
+        "asBinaryProperty": false,
+        "additionalParameters": {}
+      },
+      "credentials": {
+        "githubApi": {
+          "id": "R8n2QZnsA7dlSq4d",
+          "name": "GitHub account"
+        }
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Base64decode workflow content",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        660,
+        50
+      ],
+      "parameters": {
+        "mode": "raw",
+        "options": {},
+        "jsonOutput": "={{ $json.content.base64Decode() }}"
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait for finished",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        1100,
+        -125
+      ],
+      "parameters": {
+        "mode": "chooseBranch",
+        "output": "empty"
+      },
+      "typeVersion": 3.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If there are any changes in workflows",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1320,
+        -125
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "or",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "array",
+                "operation": "notEmpty",
+                "singleValue": true
+              },
+              "leftValue": "={{ $('Find updated workflows').all() }}",
+              "rightValue": ""
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "array",
+                "operation": "notEmpty",
+                "singleValue": true
+              },
+              "leftValue": "={{ $('Find new workflows').all() }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "No Operation, do nothing",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        1560,
+        160
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create new branch via GitHub API",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1760,
+        -125
+      ],
+      "parameters": {
+        "url": "=https://api.github.com/repos/{{ $('Define Local Variables').item.json.github_owner }}/{{ $('Define Local Variables').item.json.repo_name }}/git/refs",
+        "method": "POST",
+        "options": {},
+        "jsonBody": "={\n  \"ref\": \"refs/heads/{{ $('Define Local Variables').item.json.branch_name }}\",\n  \"sha\": \"{{ $json.object.sha }}\"\n}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi"
+      },
+      "credentials": {
+        "githubApi": {
+          "id": "R8n2QZnsA7dlSq4d",
+          "name": "GitHub account"
+        }
+      },
+      "executeOnce": true,
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get latest commit SHA on main  via GitHub API",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1540,
+        -125
+      ],
+      "parameters": {
+        "url": "=https://api.github.com/repos/{{ $('Define Local Variables').item.json.github_owner }}/{{ $('Define Local Variables').item.json.repo_name }}/git/ref/heads/main",
+        "options": {},
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "githubApi"
+      },
+      "credentials": {
+        "githubApi": {
+          "id": "R8n2QZnsA7dlSq4d",
+          "name": "GitHub account"
+        }
+      },
+      "executeOnce": true,
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait until branch created",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        1980,
+        0
+      ],
+      "parameters": {
+        "mode": "chooseBranch",
+        "useDataOfInput": 2
+      },
+      "typeVersion": 3.1,
+      "alwaysOutputData": false
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait until branch created1",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        1980,
+        -250
+      ],
+      "parameters": {
+        "mode": "chooseBranch",
+        "useDataOfInput": 2
+      },
+      "typeVersion": 3.1,
+      "alwaysOutputData": false
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter empty data",
+      "type": "n8n-nodes-base.filter",
+      "notes": "Empty data can happen because 'Find new workflows' always output data",
+      "position": [
+        2200,
+        -250
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.id }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "notesInFlow": true,
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter empty data1",
+      "type": "n8n-nodes-base.filter",
+      "notes": "Empty data can happen because 'Find updated workflows' always output data",
+      "position": [
+        2200,
+        0
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.id }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "notesInFlow": true,
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create new commit to add new workflow",
+      "type": "n8n-nodes-base.github",
+      "position": [
+        2420,
+        -250
+      ],
+      "webhookId": "843c09e3-953a-40c4-a208-38acdd2ea466",
+      "parameters": {
+        "owner": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Define Local Variables').item.json.github_owner }}"
+        },
+        "filePath": "=workflows/{{ $json.id }}.json",
+        "resource": "file",
+        "repository": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Define Local Variables').item.json.repo_name }}"
+        },
+        "fileContent": "={{ $json.toJsonString() }}",
+        "commitMessage": "=Add new workflow {{ $json.id }}",
+        "additionalParameters": {
+          "branch": {
+            "branch": "={{ $('Define Local Variables').item.json.branch_name }}"
+          }
+        }
+      },
+      "credentials": {
+        "githubApi": {
+          "id": "R8n2QZnsA7dlSq4d",
+          "name": "GitHub account"
+        }
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create new commit to update changed workflow",
+      "type": "n8n-nodes-base.github",
+      "position": [
+        2420,
+        0
+      ],
+      "webhookId": "843c09e3-953a-40c4-a208-38acdd2ea466",
+      "parameters": {
+        "owner": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Define Local Variables').item.json.github_owner }}"
+        },
+        "filePath": "=workflows/{{ $json.id }}.json",
+        "resource": "file",
+        "operation": "edit",
+        "repository": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Define Local Variables').item.json.repo_name }}"
+        },
+        "fileContent": "={{ $json.toJsonString() }}",
+        "commitMessage": "=Update workflow {{ $json.id }}",
+        "additionalParameters": {
+          "branch": {
+            "branch": "={{ $('Define Local Variables').item.json.branch_name }}"
+          }
+        }
+      },
+      "credentials": {
+        "githubApi": {
+          "id": "R8n2QZnsA7dlSq4d",
+          "name": "GitHub account"
+        }
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Slack",
+      "type": "n8n-nodes-base.slack",
+      "position": [
+        3120,
+        -140
+      ],
+      "webhookId": "799530a9-9c2f-482e-9265-a2d58663223e",
+      "parameters": {
+        "text": "=:firework: {{ $workflow.name }} executed succesfully. \nIt created a new <{{ $json.html_url }}|GitHub PR>.",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "C08NZ6D9CRF",
+          "cachedResultName": "n8n-notifications"
+        },
+        "otherOptions": {}
+      },
+      "credentials": {
+        "slackApi": {
+          "id": "gz8u4Mu9o2dA9gbl",
+          "name": "Slack Bot Access Token"
+        }
+      },
+      "typeVersion": 2.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Click me to trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        -200,
+        -160
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -280,
+        -500
+      ],
+      "parameters": {
+        "width": 280,
+        "height": 260,
+        "content": "## Setup\n1. GitHub credentials: Add your GitHub API credentials in n8n.\n2. Slack integration: Connect your Slack Bot token if you want PR notifications.\n3. Repository details: Update github_owner, repo_name, and workflow directory path in the “Define Local Variables” node.\n4. n8n API key - [Check this doc](https://docs.n8n.io/api/authentication/)"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "c2e49f18-b2a4-4ced-a1a7-67dc69926a78",
+  "connections": {
+    "n8n": {
+      "main": [
+        [
+          {
+            "node": "Find new workflows",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Find updated workflows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter empty data": {
+      "main": [
+        [
+          {
+            "node": "Create new commit to add new workflow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for finished": {
+      "main": [
+        [
+          {
+            "node": "If there are any changes in workflows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter empty data1": {
+      "main": [
+        [
+          {
+            "node": "Create new commit to update changed workflow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find new workflows": {
+      "main": [
+        [
+          {
+            "node": "Wait until branch created1",
+            "type": "main",
+            "index": 1
+          },
+          {
+            "node": "Wait for finished",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Click me to trigger": {
+      "main": [
+        [
+          {
+            "node": "Define Local Variables",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Define Local Variables": {
+      "main": [
+        [
+          {
+            "node": "n8n",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get all workflows on GitHub",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find updated workflows": {
+      "main": [
+        [
+          {
+            "node": "Wait for finished",
+            "type": "main",
+            "index": 1
+          },
+          {
+            "node": "Wait until branch created",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Wait until branch created": {
+      "main": [
+        [
+          {
+            "node": "Filter empty data1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait until branch created1": {
+      "main": [
+        [
+          {
+            "node": "Filter empty data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get all workflows on GitHub": {
+      "main": [
+        [
+          {
+            "node": "Get content for each workflow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create new PR via GitHub API": {
+      "main": [
+        [
+          {
+            "node": "Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Base64decode workflow content": {
+      "main": [
+        [
+          {
+            "node": "Find updated workflows",
+            "type": "main",
+            "index": 1
+          },
+          {
+            "node": "Find new workflows",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Get content for each workflow": {
+      "main": [
+        [
+          {
+            "node": "Base64decode workflow content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create new branch via GitHub API": {
+      "main": [
+        [
+          {
+            "node": "Wait until branch created1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Wait until branch created",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create new commit to add new workflow": {
+      "main": [
+        [
+          {
+            "node": "Wait for GitHub create/edit file finished",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If there are any changes in workflows": {
+      "main": [
+        [
+          {
+            "node": "Get latest commit SHA on main  via GitHub API",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for GitHub create/edit file finished": {
+      "main": [
+        [
+          {
+            "node": "Create new PR via GitHub API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create new commit to update changed workflow": {
+      "main": [
+        [
+          {
+            "node": "Wait for GitHub create/edit file finished",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Get latest commit SHA on main  via GitHub API": {
+      "main": [
+        [
+          {
+            "node": "Create new branch via GitHub API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

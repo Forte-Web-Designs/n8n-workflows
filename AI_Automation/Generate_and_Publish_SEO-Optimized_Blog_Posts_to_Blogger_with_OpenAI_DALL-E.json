@@ -1,0 +1,388 @@
+{
+  "id": "eXhBHiSdeLyGHFzS",
+  "meta": {
+    "instanceId": "c2650793f644091dc80fb900fe63448ad1f4b774008de9608064d67294f8307c",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Blog Blitz: Blogger Edition",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "🖼️ Generate Blog Image",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "position": [
+        -460,
+        620
+      ],
+      "parameters": {},
+      "typeVersion": 1.8
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "☁️ Upload Image to Imgur",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -240,
+        620
+      ],
+      "parameters": {},
+      "typeVersion": 4.2,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "\t🟢 Start: Telegram Input",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "position": [
+        -820,
+        -120
+      ],
+      "webhookId": "69c62591-71fe-4d8e-8039-ba3e8c12b676",
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "\t📨 Notify: Title Received",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        -600,
+        -120
+      ],
+      "webhookId": "913313df-ba77-4d62-a6a7-f9ed9b00b216",
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "🔑 Get Blogger Profile",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -380,
+        -120
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "\t🧠 Generate Blog Metadata",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "position": [
+        -160,
+        -120
+      ],
+      "parameters": {},
+      "retryOnFail": true,
+      "typeVersion": 1.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "\t📄 Extract Metadata Structure",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        0,
+        100
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "🧠 AI Model: Metadata Generator",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        -160,
+        100
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "\t✍️ Write Full Blog Content",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "position": [
+        220,
+        -120
+      ],
+      "parameters": {},
+      "retryOnFail": true,
+      "typeVersion": 1.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "🧠 AI Model: Article Writer",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        220,
+        100
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "🔗 Create Custom Blog Post URL",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -680,
+        620
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "🧷 Embed Image in HTML",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -20,
+        620
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "\t🚀 Publish Article to Blogger",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        300,
+        620
+      ],
+      "parameters": {},
+      "typeVersion": 4.2,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "\t📬 Send Blog Link to User",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        500,
+        620
+      ],
+      "webhookId": "b50ba0b0-77ca-47ae-82ae-ac6d179c50f2",
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1340,
+        140
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -200,
+        -420
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -520,
+        260
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        200,
+        260
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -920,
+        -420
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "05f9cbde-9689-4207-9501-f3d2cfb6d958",
+  "connections": {
+    "🔑 Get Blogger Profile": {
+      "main": [
+        [
+          {
+            "node": "\t🧠 Generate Blog Metadata",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧷 Embed Image in HTML": {
+      "main": [
+        [
+          {
+            "node": "\t🚀 Publish Article to Blogger",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "\t🟢 Start: Telegram Input": {
+      "main": [
+        [
+          {
+            "node": "\t📨 Notify: Title Received",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🖼️ Generate Blog Image": {
+      "main": [
+        [
+          {
+            "node": "☁️ Upload Image to Imgur",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "\t📨 Notify: Title Received": {
+      "main": [
+        [
+          {
+            "node": "🔑 Get Blogger Profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "\t🧠 Generate Blog Metadata": {
+      "main": [
+        [
+          {
+            "node": "\t✍️ Write Full Blog Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "☁️ Upload Image to Imgur": {
+      "main": [
+        [
+          {
+            "node": "🧷 Embed Image in HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧠 AI Model: Article Writer": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "\t✍️ Write Full Blog Content",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "\t✍️ Write Full Blog Content": {
+      "main": [
+        [
+          {
+            "node": "🔗 Create Custom Blog Post URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "\t📄 Extract Metadata Structure": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "\t🧠 Generate Blog Metadata",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "\t🚀 Publish Article to Blogger": {
+      "main": [
+        [
+          {
+            "node": "\t📬 Send Blog Link to User",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🔗 Create Custom Blog Post URL": {
+      "main": [
+        [
+          {
+            "node": "🖼️ Generate Blog Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧠 AI Model: Metadata Generator": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "\t🧠 Generate Blog Metadata",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

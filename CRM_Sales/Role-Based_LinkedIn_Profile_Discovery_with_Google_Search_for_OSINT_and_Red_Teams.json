@@ -1,0 +1,184 @@
+{
+  "id": "gx80ylkt6Qe9LtJr",
+  "meta": {
+    "instanceId": "6feff41aadeb8409737e26476f9d0a45f95eec6a9c16afff8ef87a662455b6df"
+  },
+  "name": "🔴 RedOps Module 3 – Social_Graph_Builder",
+  "tags": [
+    {
+      "id": "uNqHAlvBtMsP4gFd",
+      "name": "Pro",
+      "createdAt": "2025-07-07T09:34:20.437Z",
+      "updatedAt": "2025-07-07T09:34:20.437Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "⚡ Trigger SocialGraph",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        -1360,
+        460
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "🧠 Set Search Queries",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -1140,
+        460
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "🔁 Split Queries",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        -920,
+        460
+      ],
+      "parameters": {},
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "🌐 Google Search API",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -660,
+        520
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "🧪 Extract Profiles",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -420,
+        520
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "📄 Append to RedOps_Targets",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        -200,
+        520
+      ],
+      "parameters": {},
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        200
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "b33ffee9-a862-412a-b7e6-dbc273e7d69f",
+  "connections": {
+    "🔁 Split Queries": {
+      "main": [
+        [],
+        [
+          {
+            "node": "🌐 Google Search API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧪 Extract Profiles": {
+      "main": [
+        [
+          {
+            "node": "📄 Append to RedOps_Targets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🌐 Google Search API": {
+      "main": [
+        [
+          {
+            "node": "🧪 Extract Profiles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "⚡ Trigger SocialGraph": {
+      "main": [
+        [
+          {
+            "node": "🧠 Set Search Queries",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧠 Set Search Queries": {
+      "main": [
+        [
+          {
+            "node": "🔁 Split Queries",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📄 Append to RedOps_Targets": {
+      "main": [
+        [
+          {
+            "node": "🔁 Split Queries",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

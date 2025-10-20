@@ -1,0 +1,291 @@
+{
+  "id": "cMccNWyyvptrhRt6",
+  "meta": {
+    "instanceId": "7d362a334cd7fabe145eb8ec1b9c6b483cd4fa9315ab54f45d181e73340a0ebc",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Baserow markdown to html",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get single record from baserow",
+      "type": "n8n-nodes-base.baserow",
+      "position": [
+        1660,
+        1200
+      ],
+      "parameters": {
+        "rowId": "={{ $('Baserow sync video description').item.json.query.rec }}",
+        "tableId": 260956,
+        "operation": "get",
+        "databaseId": 94671
+      },
+      "credentials": {
+        "baserowApi": {
+          "id": "ZtSVpTPWpIusSF9B",
+          "name": "baserowCloud"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Update single record in baserow",
+      "type": "n8n-nodes-base.baserow",
+      "position": [
+        2100,
+        1200
+      ],
+      "parameters": {
+        "rowId": "={{ $json.id }}",
+        "tableId": 260956,
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": 2314683,
+              "fieldValue": "={{ $json.data }}"
+            }
+          ]
+        },
+        "operation": "update",
+        "databaseId": 94671
+      },
+      "credentials": {
+        "baserowApi": {
+          "id": "ZtSVpTPWpIusSF9B",
+          "name": "baserowCloud"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Update all records in baserow",
+      "type": "n8n-nodes-base.baserow",
+      "position": [
+        2100,
+        1420
+      ],
+      "parameters": {
+        "rowId": "={{ $json.id }}",
+        "tableId": 260956,
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": 2314683,
+              "fieldValue": "={{ $json.data }}"
+            }
+          ]
+        },
+        "operation": "update",
+        "databaseId": 94671
+      },
+      "credentials": {
+        "baserowApi": {
+          "id": "ZtSVpTPWpIusSF9B",
+          "name": "baserowCloud"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check if it's 1 record or all records - Baserow",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1460,
+        1220
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.query.rec }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get all records from baserow",
+      "type": "n8n-nodes-base.baserow",
+      "position": [
+        1660,
+        1420
+      ],
+      "parameters": {
+        "tableId": 260956,
+        "returnAll": true,
+        "databaseId": 94671,
+        "additionalOptions": {}
+      },
+      "credentials": {
+        "baserowApi": {
+          "id": "ZtSVpTPWpIusSF9B",
+          "name": "baserowCloud"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Baserow sync video description",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        1240,
+        1220
+      ],
+      "webhookId": "d4858ac8-2d80-41c5-a9d9-06b8e1a14347",
+      "parameters": {
+        "path": "d4858ac8-2d80-41c5-a9d9-06b8e1a14347",
+        "options": {}
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Convert markdown to HTML (single)",
+      "type": "n8n-nodes-base.markdown",
+      "position": [
+        1880,
+        1200
+      ],
+      "parameters": {
+        "mode": "markdownToHtml",
+        "options": {
+          "emoji": true,
+          "simpleLineBreaks": true,
+          "backslashEscapesHTMLTags": true
+        },
+        "markdown": "={{ $json['📥 Video Description'] }}"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Convert markdown to HTML (all records)",
+      "type": "n8n-nodes-base.markdown",
+      "position": [
+        1880,
+        1420
+      ],
+      "parameters": {
+        "mode": "markdownToHtml",
+        "options": {},
+        "markdown": "={{ $json['📥 Video Description'] }}"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1240,
+        1000
+      ],
+      "parameters": {
+        "content": "# Tutorial\n[Youtube video](https://www.youtube.com/watch?v=PAoxZjICd7o)"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "7172dabc-5b15-478f-b956-9ac736af4745",
+  "connections": {
+    "Get all records from baserow": {
+      "main": [
+        [
+          {
+            "node": "Convert markdown to HTML (all records)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Baserow sync video description": {
+      "main": [
+        [
+          {
+            "node": "Check if it's 1 record or all records - Baserow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get single record from baserow": {
+      "main": [
+        [
+          {
+            "node": "Convert markdown to HTML (single)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert markdown to HTML (single)": {
+      "main": [
+        [
+          {
+            "node": "Update single record in baserow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert markdown to HTML (all records)": {
+      "main": [
+        [
+          {
+            "node": "Update all records in baserow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if it's 1 record or all records - Baserow": {
+      "main": [
+        [
+          {
+            "node": "Get single record from baserow",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get all records from baserow",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

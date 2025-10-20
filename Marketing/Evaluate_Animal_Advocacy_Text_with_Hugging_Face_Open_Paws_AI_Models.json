@@ -1,0 +1,314 @@
+{
+  "id": "DTAMHkTadEbS2Xsv",
+  "meta": {
+    "instanceId": "26bd595441827fb23edb0643d6d240e79b0b8993d278e90950f16e18bf9e3c4a"
+  },
+  "name": "Scoring Text (Sub-Workflow)",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "position": [
+        -600,
+        -20
+      ],
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "text"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Performance Score",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -340,
+        -120
+      ],
+      "parameters": {
+        "url": "INSERT_YOUR_ENDPOINT_URL_HERE",
+        "method": "POST",
+        "options": {},
+        "jsonBody": "={\n  \"inputs\": {{ JSON.stringify($json.text) }},\n  \"parameters\": {}\n} ",
+        "sendBody": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "authentication": "predefinedCredentialType",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "nodeCredentialType": "huggingFaceApi"
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "obk2OV7pJHPdAiyg",
+          "name": "Header Auth account"
+        },
+        "huggingFaceApi": {
+          "id": "N2L9e0Csws9dfDOW",
+          "name": "HuggingFaceApi account"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Preference Score",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -340,
+        80
+      ],
+      "parameters": {
+        "url": "INSERT_YOUR_ENDPOINT_URL_HERE",
+        "method": "POST",
+        "options": {},
+        "jsonBody": "={\n  \"inputs\": {{ JSON.stringify($json.text) }},\n  \"parameters\": {}\n} ",
+        "sendBody": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "authentication": "predefinedCredentialType",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "nodeCredentialType": "huggingFaceApi"
+      },
+      "credentials": {
+        "huggingFaceApi": {
+          "id": "N2L9e0Csws9dfDOW",
+          "name": "HuggingFaceApi account"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Performance Score",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -120,
+        -120
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "performance_score",
+              "type": "number",
+              "value": "={{ $json.score }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Preference Score2",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -120,
+        80
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "preference_score",
+              "type": "number",
+              "value": "={{ $json.score }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Output",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        480,
+        -20
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "performance_score",
+              "type": "number",
+              "value": "={{ $json.data[0].performance_score }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "preference_score",
+              "type": "number",
+              "value": "={{ $json.data[1].preference_score }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "text",
+              "type": "string",
+              "value": "={{ $('When Executed by Another Workflow').item.json.text }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge Branches",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        100,
+        -20
+      ],
+      "parameters": {},
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Single Item",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        280,
+        -20
+      ],
+      "parameters": {
+        "options": {},
+        "aggregate": "aggregateAllItemData"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1260,
+        -180
+      ],
+      "parameters": {
+        "width": 560,
+        "height": 460,
+        "content": "## Sub-Workflow Setup: Text Scoring Models\n\nTo use the scoring sub-workflow, you’ll need to deploy two Hugging Face regression models as inference endpoints:\n\n1. [**Animal Advocate Preference Prediction (Longform)**](https://huggingface.co/open-paws/animal_advocate_preference_prediction_longform)  \n2. [**Text Performance Prediction (Longform)**](https://huggingface.co/open-paws/text_performance_prediction_longform)\n\n### Steps:\n\n1. Visit each model’s Hugging Face page.\n2. Click the **\"Deploy\"** button to create an **inference endpoint** for each model.\n3. Once deployed, copy the **Inference Endpoint URL** for each model.\n4. Add the URLs to the appropriate fields in the n8n sub-workflow where indicated and add your access token to the Hugging Face API credential type for the HTTP nodes.\n\n> ⚠️ Make sure your Hugging Face account has the necessary permissions to create inference endpoints and that your access token has API access enabled.\n"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "f7607f90-ee08-40f1-9565-0e6caca0c491",
+  "connections": {
+    "Merge Branches": {
+      "main": [
+        [
+          {
+            "node": "Create Single Item",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Single Item": {
+      "main": [
+        [
+          {
+            "node": "Set Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Preference Score": {
+      "main": [
+        [
+          {
+            "node": "Get Preference Score2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Performance Score": {
+      "main": [
+        [
+          {
+            "node": "Set Performance Score",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Preference Score2": {
+      "main": [
+        [
+          {
+            "node": "Merge Branches",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Set Performance Score": {
+      "main": [
+        [
+          {
+            "node": "Merge Branches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Get Performance Score",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get Preference Score",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

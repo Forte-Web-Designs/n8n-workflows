@@ -1,0 +1,324 @@
+{
+  "meta": {
+    "instanceId": "4786bf0f18c0e8e92c361de5a158cabf4eb0bb3b9c113091b054ff26e359a029"
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Workflow Instructions",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1080,
+        40
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Data Collection Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -360,
+        -80
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Analysis Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        780,
+        -80
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Storage Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1760,
+        -80
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "1) Fetch LinkedIn Posts",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -320,
+        100
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "2) Wait for Scraping",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        -100,
+        100
+      ],
+      "webhookId": "e238029e-e85d-46a0-8c30-aef3ddeeef77",
+      "parameters": {},
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "3) Check Scraping Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        120,
+        100
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "4) Verify Completion",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        340,
+        100
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "5) Get LinkedIn Data",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        580,
+        40
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "6) Combine Posts",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        800,
+        40
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "7) Analyze Writing Style",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "position": [
+        1020,
+        40
+      ],
+      "parameters": {},
+      "typeVersion": 1.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "8) Generate Style Prompt",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "position": [
+        1440,
+        40
+      ],
+      "parameters": {},
+      "typeVersion": 1.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "0) Start LinkedIn Analysis",
+      "type": "n8n-nodes-base.formTrigger",
+      "position": [
+        -540,
+        100
+      ],
+      "webhookId": "0490147c-6165-477a-a482-d3ff1abdd7c8",
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Style Analysis Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "position": [
+        940,
+        280
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Prompt Creation Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "position": [
+        1400,
+        280
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "9) Save to Airtable",
+      "type": "n8n-nodes-base.airtable",
+      "position": [
+        1800,
+        40
+      ],
+      "parameters": {},
+      "typeVersion": 2.1
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "6) Combine Posts": {
+      "main": [
+        [
+          {
+            "node": "7) Analyze Writing Style",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2) Wait for Scraping": {
+      "main": [
+        [
+          {
+            "node": "3) Check Scraping Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4) Verify Completion": {
+      "main": [
+        [
+          {
+            "node": "5) Get LinkedIn Data",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "2) Wait for Scraping",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "5) Get LinkedIn Data": {
+      "main": [
+        [
+          {
+            "node": "6) Combine Posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Style Analysis Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "7) Analyze Writing Style",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prompt Creation Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "8) Generate Style Prompt",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1) Fetch LinkedIn Posts": {
+      "main": [
+        [
+          {
+            "node": "2) Wait for Scraping",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3) Check Scraping Status": {
+      "main": [
+        [
+          {
+            "node": "4) Verify Completion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "7) Analyze Writing Style": {
+      "main": [
+        [
+          {
+            "node": "8) Generate Style Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "8) Generate Style Prompt": {
+      "main": [
+        [
+          {
+            "node": "9) Save to Airtable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "0) Start LinkedIn Analysis": {
+      "main": [
+        [
+          {
+            "node": "1) Fetch LinkedIn Posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

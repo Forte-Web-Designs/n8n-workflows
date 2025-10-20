@@ -1,0 +1,138 @@
+{
+  "id": "Pk4Ou8ITce0vjJHj",
+  "meta": {
+    "instanceId": "6feff41aadeb8409737e26476f9d0a45f95eec6a9c16afff8ef87a662455b6df"
+  },
+  "name": "🔴 RedOps Module 6 - Auto_Report",
+  "tags": [
+    {
+      "id": "uNqHAlvBtMsP4gFd",
+      "name": "Pro",
+      "createdAt": "2025-07-07T09:34:20.437Z",
+      "updatedAt": "2025-07-07T09:34:20.437Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "🕒 Trigger AutoReport",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        -1840,
+        40
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "📄 Read Trap Log Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        -1620,
+        40
+      ],
+      "parameters": {},
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "📊 Format Report Data",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -1400,
+        40
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "📑 Build HTML Report Summary",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -1180,
+        40
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "📧 Send Summary Email",
+      "type": "n8n-nodes-base.gmail",
+      "position": [
+        -960,
+        40
+      ],
+      "webhookId": "64e24252-6bea-459a-8051-9852ae8a3e27",
+      "parameters": {},
+      "typeVersion": 2.1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "fb18e6b4-0a37-453b-a24d-e36437e2b41c",
+  "connections": {
+    "📊 Format Report Data": {
+      "main": [
+        [
+          {
+            "node": "📑 Build HTML Report Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🕒 Trigger AutoReport": {
+      "main": [
+        [
+          {
+            "node": "📄 Read Trap Log Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📄 Read Trap Log Sheet": {
+      "main": [
+        [
+          {
+            "node": "📊 Format Report Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📑 Build HTML Report Summary": {
+      "main": [
+        [
+          {
+            "node": "📧 Send Summary Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

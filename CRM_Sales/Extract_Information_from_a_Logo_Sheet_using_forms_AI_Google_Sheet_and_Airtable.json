@@ -1,0 +1,1992 @@
+{
+  "id": "dDAqkobn2pqgdl2N",
+  "meta": {
+    "instanceId": "9e331a89ae45a204c6dee51c77131d32a8c962ec20ccf002135ea60bd285dba9"
+  },
+  "name": "AI Logo Sheet Extractor to Airtable",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "On form submission",
+      "type": "n8n-nodes-base.formTrigger",
+      "position": [
+        -660,
+        -220
+      ],
+      "webhookId": "43837a27-f752-40a8-852a-d5d63d647bfd",
+      "parameters": {
+        "options": {
+          "path": "logo-sheet-feeder"
+        },
+        "formTitle": "AI Logo Sheet Feeder",
+        "formFields": {
+          "values": [
+            {
+              "fieldType": "file",
+              "fieldLabel": "The Logo-Sheet as Image",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Addional Prompt (e.g.: What the meaning of the graphic?) *optional but helps from time to time.",
+              "placeholder": "It's a graph chart comparing AI Tools"
+            }
+          ]
+        },
+        "formDescription": "Provide a Image with multiple Logos comparing or bringing multiple Tools into Context with one another."
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Retrieve and Parser Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        -180,
+        -220
+      ],
+      "parameters": {
+        "options": {
+          "systemMessage": "Your task is to retrieve Information from the given Input. Extract Categories and Attributes of all given and shown Tools, Softwares or Products you've got by the user.\n\nProvide the Output Array of Tools with the following Structure as JSON:\n\n[{\n\"name\": \"Name of the Tool, Software, etc.\",\n\"attributes\": [\"Some category or attribute\", \"something else you can see from the context or image\"],\n\"similar\": [\"similar tool, product, etc. from shown context\", \"another similar software, product, tool from context\"]\n},{\n\"name\": \"Name of anotherTool, Software, etc.\",\n\"attributes\": [\"Some category, subcategory or general attribute\", \"something else you can see from the context or image\"],\n\"similar\": [\"similar tool, product, etc. from shown context\", \"another similar software, product, tool from context\"]\n}]\n\nList these structure for all the Products you see!\n\nHere a description of the JSON fields:\n\"name\": Just the Name of the Software.\n\"attribute\": Turn any information from the context or image into multiple useful Attributes for this tool. Could be a category, could be a feature, etc. Try to split this information in multiple specific Attributes or Categories.\n\"similar\": if multiple tools are shown that could compare to this one (like on the same level or in the same category), list those here\n\nTake a deep breath and think step by step.\nTry to extract every mentioned tool. There are for sure multiple listed.",
+          "passthroughBinaryImages": true
+        },
+        "hasOutputParser": true
+      },
+      "typeVersion": 1.7
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "JSON it",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        220,
+        -220
+      ],
+      "parameters": {
+        "mode": "raw",
+        "options": {},
+        "jsonOutput": "={{ $json.output }}"
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Structured Output Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "position": [
+        40,
+        20
+      ],
+      "parameters": {
+        "jsonSchemaExample": "{\n\t\"tools\": [{\n\"name\": \"Name of the Tool, Software, etc.\",\n\"attributes\": [\"Some category or attribute\", \"something else you can see from the context or image\"],\n\"similar\": [\"similar tool, product, etc. from shown context\", \"another similar software, product, tool from context\"]\n},{\n\"name\": \"Name of anotherTool, Software, etc.\",\n\"attributes\": [\"Some category, subcategory or general attribute\", \"something else you can see from the context or image\"],\n\"similar\": [\"similar tool, product, etc. from shown context\", \"another similar software, product, tool from context\"]\n}]}"
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check if Attribute exists",
+      "type": "n8n-nodes-base.airtable",
+      "position": [
+        1380,
+        0
+      ],
+      "parameters": {
+        "base": {
+          "__rl": true,
+          "mode": "list",
+          "value": "appq0gcmxHAZQhswW",
+          "cachedResultUrl": "https://airtable.com/appq0gcmxHAZQhswW",
+          "cachedResultName": "AI Tools"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "list",
+          "value": "tblX2rj8yNAZZRhwt",
+          "cachedResultUrl": "https://airtable.com/appq0gcmxHAZQhswW/tblX2rj8yNAZZRhwt",
+          "cachedResultName": "Attributes"
+        },
+        "columns": {
+          "value": {
+            "Name": "={{$json.attributes}}"
+          },
+          "schema": [
+            {
+              "id": "id",
+              "type": "string",
+              "display": true,
+              "removed": true,
+              "readOnly": true,
+              "required": false,
+              "displayName": "id",
+              "defaultMatch": true
+            },
+            {
+              "id": "Name",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "readOnly": false,
+              "required": false,
+              "displayName": "Name",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Tools",
+              "type": "array",
+              "display": true,
+              "removed": true,
+              "readOnly": false,
+              "required": false,
+              "displayName": "Tools",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [
+            "Name"
+          ]
+        },
+        "options": {},
+        "operation": "upsert"
+      },
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "jMqH6HkKUYTgyHVm",
+          "name": "Airtable Personal Access Token account"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        1620,
+        80
+      ],
+      "parameters": {
+        "mode": "combine",
+        "options": {},
+        "combineBy": "combineByPosition"
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Map Attribute ID",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1840,
+        80
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "id",
+              "type": "string",
+              "value": "={{ $json.id }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "attribute",
+              "type": "string",
+              "value": "={{ $json.attributes }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Loop Over Attributes",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        720,
+        -40
+      ],
+      "parameters": {
+        "options": {}
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "All Attributes",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        940,
+        -60
+      ],
+      "parameters": {
+        "mode": "raw",
+        "options": {},
+        "jsonOutput": "={{ $json }}"
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait for Attribute Creation",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        1120,
+        -200
+      ],
+      "parameters": {
+        "mode": "chooseBranch"
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Change each Attribute to the corresponding RecID",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1340,
+        -200
+      ],
+      "parameters": {
+        "jsCode": "let knownAttributesOutput = $('All Attributes').all();\nlet knownAttributes = new Map();\nknownAttributesOutput.forEach((nodeOutput)=>{\nknownAttributes.set(nodeOutput.json.attribute.toString().trim(), nodeOutput.json.id);\n});\n\n\nfor (const item of $input.all()) {\n  item.json.attributes.forEach((attribute, index)=>{\n    item.json.attributes[index] = knownAttributes.get(attribute.toString().trim());\n  });\n}\n\nreturn $input.all();"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        600,
+        -280
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 1460,
+        "height": 600,
+        "content": "## Attribute Creation and Mapping those created or existing Ids "
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -260,
+        -360
+      ],
+      "parameters": {
+        "color": 6,
+        "width": 420,
+        "height": 540,
+        "content": "## Eat the provided Images, Extract the Information out of them as \"Tool -> Attributes\" list."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Out Tools",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        440,
+        -220
+      ],
+      "parameters": {
+        "options": {},
+        "fieldToSplitOut": "tools"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Out each Attribute String",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        1140,
+        100
+      ],
+      "parameters": {
+        "options": {},
+        "fieldToSplitOut": "attributes"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2120,
+        -280
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 880,
+        "height": 600,
+        "content": "## Create the Tools (if not exists)"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Generate Unique Hash for Name",
+      "type": "n8n-nodes-base.crypto",
+      "position": [
+        2180,
+        -200
+      ],
+      "parameters": {
+        "value": "={{ $json.name.toLowerCase().trim() }}",
+        "dataPropertyName": "hash"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create if not Exist",
+      "type": "n8n-nodes-base.airtable",
+      "position": [
+        2400,
+        -100
+      ],
+      "parameters": {
+        "base": {
+          "__rl": true,
+          "mode": "list",
+          "value": "appq0gcmxHAZQhswW",
+          "cachedResultUrl": "https://airtable.com/appq0gcmxHAZQhswW",
+          "cachedResultName": "AI Tools"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "list",
+          "value": "tblrikRHbX1N6P2JI",
+          "cachedResultUrl": "https://airtable.com/appq0gcmxHAZQhswW/tblrikRHbX1N6P2JI",
+          "cachedResultName": "Tools"
+        },
+        "columns": {
+          "value": {
+            "Hash": "={{$json.hash}}",
+            "Name": "={{$json.name}}"
+          },
+          "schema": [
+            {
+              "id": "id",
+              "type": "string",
+              "display": true,
+              "removed": true,
+              "readOnly": true,
+              "required": false,
+              "displayName": "id",
+              "defaultMatch": true
+            },
+            {
+              "id": "Name",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "readOnly": false,
+              "required": false,
+              "displayName": "Name",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Description",
+              "type": "string",
+              "display": true,
+              "removed": true,
+              "readOnly": false,
+              "required": false,
+              "displayName": "Description",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Website",
+              "type": "string",
+              "display": true,
+              "removed": true,
+              "readOnly": false,
+              "required": false,
+              "displayName": "Website",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Category",
+              "type": "array",
+              "display": true,
+              "options": [],
+              "removed": true,
+              "readOnly": false,
+              "required": false,
+              "displayName": "Category",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Attributes",
+              "type": "array",
+              "display": true,
+              "removed": true,
+              "readOnly": false,
+              "required": false,
+              "displayName": "Attributes",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Hash",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "readOnly": false,
+              "required": false,
+              "displayName": "Hash",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [
+            "Hash"
+          ]
+        },
+        "options": {},
+        "operation": "upsert"
+      },
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "jMqH6HkKUYTgyHVm",
+          "name": "Airtable Personal Access Token account"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge Old Data + RecID",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        2820,
+        -180
+      ],
+      "parameters": {
+        "mode": "combine",
+        "options": {},
+        "fieldsToMatchString": "hash"
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Only what we need",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        2600,
+        -100
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "hash",
+              "type": "string",
+              "value": "={{ $json.fields.Hash }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "id",
+              "type": "string",
+              "value": "={{ $json.id }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "existingAttributes",
+              "type": "array",
+              "value": "={{ $json.fields.Attributes ? $json.fields.Attributes : [] }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "existingSimilars",
+              "type": "array",
+              "value": "={{ $json.fields.Similar ? $json.fields.Similar : [] }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Determine Attributes we should save",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        3040,
+        -180
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "let savingAttributes = $input.item.json.existingAttributes ? $input.item.json.existingAttributes : [];\n$input.item.json.attributes.forEach((attrId)=>{\nif($input.item.json.existingAttributes.indexOf(attrId) == -1) savingAttributes.push(attrId);\n});\n\n$input.item.json.savingAttributes = savingAttributes;\n\nreturn $input.item;"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Out similar",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        3300,
+        20
+      ],
+      "parameters": {
+        "options": {},
+        "fieldToSplitOut": "similar"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge1",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        3960,
+        0
+      ],
+      "parameters": {
+        "mode": "combine",
+        "options": {},
+        "combineBy": "combineByPosition"
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Generate Unique Hash for Similar",
+      "type": "n8n-nodes-base.crypto",
+      "position": [
+        3520,
+        -100
+      ],
+      "parameters": {
+        "value": "={{ $json.similar.toLowerCase().trim() }}",
+        "dataPropertyName": "hash"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "It Should exists",
+      "type": "n8n-nodes-base.airtable",
+      "position": [
+        3740,
+        -100
+      ],
+      "parameters": {
+        "base": {
+          "__rl": true,
+          "mode": "list",
+          "value": "appq0gcmxHAZQhswW",
+          "cachedResultUrl": "https://airtable.com/appq0gcmxHAZQhswW",
+          "cachedResultName": "AI Tools"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "list",
+          "value": "tblrikRHbX1N6P2JI",
+          "cachedResultUrl": "https://airtable.com/appq0gcmxHAZQhswW/tblrikRHbX1N6P2JI",
+          "cachedResultName": "Tools"
+        },
+        "columns": {
+          "value": {
+            "Hash": "={{$json.hash}}",
+            "Name": "={{$json.similar}}"
+          },
+          "schema": [
+            {
+              "id": "id",
+              "type": "string",
+              "display": true,
+              "removed": true,
+              "readOnly": true,
+              "required": false,
+              "displayName": "id",
+              "defaultMatch": true
+            },
+            {
+              "id": "Name",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "readOnly": false,
+              "required": false,
+              "displayName": "Name",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Description",
+              "type": "string",
+              "display": true,
+              "removed": true,
+              "readOnly": false,
+              "required": false,
+              "displayName": "Description",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Website",
+              "type": "string",
+              "display": true,
+              "removed": true,
+              "readOnly": false,
+              "required": false,
+              "displayName": "Website",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Category",
+              "type": "array",
+              "display": true,
+              "options": [],
+              "removed": true,
+              "readOnly": false,
+              "required": false,
+              "displayName": "Category",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Attributes",
+              "type": "array",
+              "display": true,
+              "removed": true,
+              "readOnly": false,
+              "required": false,
+              "displayName": "Attributes",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Hash",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "readOnly": false,
+              "required": false,
+              "displayName": "Hash",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [
+            "Hash"
+          ]
+        },
+        "options": {},
+        "operation": "upsert"
+      },
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "jMqH6HkKUYTgyHVm",
+          "name": "Airtable Personal Access Token account"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "All Similar",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        4180,
+        0
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "id",
+              "type": "string",
+              "value": "={{ $json.id }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "similar",
+              "type": "string",
+              "value": "={{ $json.similar }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge2",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        4400,
+        -160
+      ],
+      "parameters": {
+        "mode": "chooseBranch"
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3200,
+        -280
+      ],
+      "parameters": {
+        "color": 2,
+        "width": 1600,
+        "height": 600,
+        "content": "## Map Competitors"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Change each Smiliar to the corresponding RecID",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        4600,
+        -160
+      ],
+      "parameters": {
+        "jsCode": "let knownSimilarsOutput = $('All Similar').all();\nlet knownSimilars = new Map();\nknownSimilarsOutput.forEach((nodeOutput)=>{\n  knownSimilars.set(nodeOutput.json.similar.toString().trim(), nodeOutput.json.id);\n});\n\nfor (const item of $input.all()) {\n  item.json.similar.forEach((similar, index)=>{\n    item.json.similar[index] = knownSimilars.get(similar.toString().trim());\n  });\n}\n\nreturn $input.all();"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Determine Similar we should save",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        4880,
+        -160
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "let savingSimilar = $input.item.json.existingSimilars ? $input.item.json.existingSimilars : [];\n$input.item.json.similar.forEach((simId)=>{\nif($input.item.json.existingSimilars.indexOf(simId) == -1) savingSimilar.push(simId);\n});\n\n$input.item.json.savingSimilars = savingSimilar;\n\nreturn $input.item;"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Save all this juicy data",
+      "type": "n8n-nodes-base.airtable",
+      "position": [
+        5120,
+        -160
+      ],
+      "parameters": {
+        "base": {
+          "__rl": true,
+          "mode": "list",
+          "value": "appq0gcmxHAZQhswW",
+          "cachedResultUrl": "https://airtable.com/appq0gcmxHAZQhswW",
+          "cachedResultName": "AI Tools"
+        },
+        "table": {
+          "__rl": true,
+          "mode": "list",
+          "value": "tblrikRHbX1N6P2JI",
+          "cachedResultUrl": "https://airtable.com/appq0gcmxHAZQhswW/tblrikRHbX1N6P2JI",
+          "cachedResultName": "Tools"
+        },
+        "columns": {
+          "value": {
+            "Hash": "={{$json.hash}}",
+            "Name": "={{$json.name}}",
+            "Similar": "={{ $json.savingSimilars }}",
+            "Attributes": "={{ $json.savingAttributes }}"
+          },
+          "schema": [
+            {
+              "id": "id",
+              "type": "string",
+              "display": true,
+              "removed": true,
+              "readOnly": true,
+              "required": false,
+              "displayName": "id",
+              "defaultMatch": true
+            },
+            {
+              "id": "Name",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "readOnly": false,
+              "required": false,
+              "displayName": "Name",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Description",
+              "type": "string",
+              "display": true,
+              "removed": true,
+              "readOnly": false,
+              "required": false,
+              "displayName": "Description",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Website",
+              "type": "string",
+              "display": true,
+              "removed": true,
+              "readOnly": false,
+              "required": false,
+              "displayName": "Website",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Category",
+              "type": "array",
+              "display": true,
+              "options": [],
+              "removed": true,
+              "readOnly": false,
+              "required": false,
+              "displayName": "Category",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Attributes",
+              "type": "array",
+              "display": true,
+              "removed": false,
+              "readOnly": false,
+              "required": false,
+              "displayName": "Attributes",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Hash",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "readOnly": false,
+              "required": false,
+              "displayName": "Hash",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Similar",
+              "type": "array",
+              "display": true,
+              "removed": false,
+              "readOnly": false,
+              "required": false,
+              "displayName": "Similar",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [
+            "Hash"
+          ]
+        },
+        "options": {},
+        "operation": "upsert"
+      },
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "jMqH6HkKUYTgyHVm",
+          "name": "Airtable Personal Access Token account"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Map Agent Input",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -440,
+        -220
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "chatInput",
+              "type": "string",
+              "value": "={{$json.Prompt}}"
+            }
+          ]
+        },
+        "includeOtherFields": true
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "gpt-4o",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "position": [
+        -200,
+        20
+      ],
+      "parameters": {
+        "model": "gpt-4o",
+        "options": {}
+      },
+      "credentials": {
+        "openAiApi": {
+          "id": "25",
+          "name": "Key 3 vom 15. Jan. 2023\t"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1440,
+        -580
+      ],
+      "parameters": {
+        "width": 668,
+        "height": 786,
+        "content": "## Instructions\n\nThis automation enables you to just upload any Image (via Form) of a Logo Sheet, containing multiple Images of Products, most likely and bringing them in some context to one another. \n\nAfter submitting an AI-Agent eats **that Logo Sheet**, turning it into an List of \"Productname\" and \"Attributes\", also checks if Tools are kind of similar to another, given the Context of the Image.\n\nWe utilize AI Vision capabilities for that. **NOTE:** It might not be able to extract all informations. For a \"upload and forget it\" Workflow it works for me. You can even run it multiple times, to be sure. \n\nBut if you need to make sure it extracts **everything** you might need to think about an Multi-Agent Setup with Validation-Agent Steps.\n\nOnce the Agent finishes the extraction, it will traditionally and deterministicly add those Attributes to Airtable (**Creates** those, if not already existing.) and also **Upserts** the Tool Informations.\n\nIt uses MD5 **Hashes** for turning Product Names into.. something fancy really, you could also use it without that, but I wanted to have something that looks atleast like an ID.  \n\n### Setup\n\n1. Set Up the Airtable like shown below.\n2. Update and set Credentials for all Airtable Nodes.\n3. Check or Adjust the Prompt of the Agent matching your use-case.\n4. Activate the Workflow. \n5. Open the Form (default: https://your-n8n.io/form/logo-sheet-feeder)\n6. Enjoy growing your Airtable.\n\n![Image](https://cloud.let-the-work-flow.com/logo-64.png)  \nEnjoy the workflow! ❤️  \n[let the workf low](https://let-the-work-flow.com) — Workflow Automation & Development"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Table: Tools",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        -1340,
+        340
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Table: Attributes",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        -1000,
+        340
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1440,
+        240
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 668,
+        "height": 786,
+        "content": "## Airtable Structure\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1420,
+        580
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 300,
+        "height": 320,
+        "content": "### Tools Table Fields\n\n**Required:**\nName (singleLineText) \nAttributes (multipleRecordLinks=Link to Attributes Table) \nHash (singleLineText) \nSimilar (multipleRecordLinks=Link to the Same Table:\"Tools\") \n\n_Description (multilineText)_ \n_Website (url)_\n_Category (multipleSelects)_"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "make it a readable list",
+      "type": "n8n-nodes-base.html",
+      "disabled": true,
+      "position": [
+        -420,
+        800
+      ],
+      "parameters": {
+        "html": ""
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Schema",
+      "type": "n8n-nodes-base.airtable",
+      "disabled": true,
+      "position": [
+        -640,
+        800
+      ],
+      "parameters": {
+        "base": {
+          "__rl": true,
+          "mode": "list",
+          "value": "appq0gcmxHAZQhswW",
+          "cachedResultUrl": "https://airtable.com/appq0gcmxHAZQhswW",
+          "cachedResultName": "AI Tools"
+        },
+        "resource": "base",
+        "operation": "getSchema"
+      },
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "jMqH6HkKUYTgyHVm",
+          "name": "Airtable Personal Access Token account"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -720,
+        660
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 488,
+        "height": 366,
+        "content": "## Helper for Documentation (ignore or enjoy it)\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1080,
+        580
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 280,
+        "height": 320,
+        "content": "### Attributes Table Fields\n\n**Required:**\nName (singleLineText)\nTools (multipleRecordLinks=Link to Tools Table) "
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -160,
+        -460
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 220,
+        "height": 80,
+        "content": "### Might want to Adjust Prompt to your \"Use-Case\" 🤖"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -2440,
+        -580
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 968,
+        "height": 646,
+        "content": "## Example Logo Sheet\n### For these kind of sheets the Prompt is designed per default\n\n![Image](https://cloud.let-the-work-flow.com/workflow-data/example-ai-logo-sheet.jpg)  "
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": true,
+  "pinData": {
+    "Retrieve and Parser Agent": [
+      {
+        "json": {
+          "output": {
+            "tools": [
+              {
+                "name": "airOps",
+                "similar": [
+                  "Cognition",
+                  "Gradial"
+                ],
+                "attributes": [
+                  "Agentic Application",
+                  "AI infrastructure"
+                ]
+              },
+              {
+                "name": "Cognition",
+                "similar": [
+                  "airOps",
+                  "Gradial"
+                ],
+                "attributes": [
+                  "Agentic Application",
+                  "AI infrastructure"
+                ]
+              },
+              {
+                "name": "Gradial",
+                "similar": [
+                  "Cognition",
+                  "airOps"
+                ],
+                "attributes": [
+                  "Agentic Application",
+                  "AI infrastructure"
+                ]
+              },
+              {
+                "name": "Cognosys",
+                "similar": [
+                  "FIXIE",
+                  "continuia"
+                ],
+                "attributes": [
+                  "Agentic Application",
+                  "AI infrastructure"
+                ]
+              },
+              {
+                "name": "FIXIE",
+                "similar": [
+                  "Cognosys",
+                  "continuia"
+                ],
+                "attributes": [
+                  "Agentic Application",
+                  "AI infrastructure"
+                ]
+              },
+              {
+                "name": "continuia",
+                "similar": [
+                  "Cognosys",
+                  "FIXIE"
+                ],
+                "attributes": [
+                  "Agentic Application",
+                  "AI infrastructure"
+                ]
+              },
+              {
+                "name": "Agentlabs",
+                "similar": [
+                  "OpenAI",
+                  "LangChain"
+                ],
+                "attributes": [
+                  "Presentation Tool",
+                  "Utilizes OpenAI and LangChain"
+                ]
+              },
+              {
+                "name": "TINY FISH",
+                "similar": [
+                  "Superagent",
+                  "basepilot"
+                ],
+                "attributes": [
+                  "UI Automation",
+                  "Agent as a Service"
+                ]
+              },
+              {
+                "name": "Superagent",
+                "similar": [
+                  "TINY FISH",
+                  "basepilot"
+                ],
+                "attributes": [
+                  "UI Automation",
+                  "Agent as a Service"
+                ]
+              },
+              {
+                "name": "basepilot",
+                "similar": [
+                  "TINY FISH",
+                  "Superagent"
+                ],
+                "attributes": [
+                  "UI Automation",
+                  "Agent as a Service"
+                ]
+              },
+              {
+                "name": "Browserbase",
+                "similar": [
+                  "browsersless",
+                  "APIFY"
+                ],
+                "attributes": [
+                  "Browser Infrastructure",
+                  "Web services"
+                ]
+              },
+              {
+                "name": "browsersless",
+                "similar": [
+                  "Browserbase",
+                  "APIFY"
+                ],
+                "attributes": [
+                  "Browser Infrastructure",
+                  "Web services"
+                ]
+              },
+              {
+                "name": "APIFY",
+                "similar": [
+                  "Browserbase",
+                  "browsersless"
+                ],
+                "attributes": [
+                  "Browser Infrastructure",
+                  "Web services"
+                ]
+              },
+              {
+                "name": "Cloudflare",
+                "similar": [
+                  "bright data",
+                  "platform.sh"
+                ],
+                "attributes": [
+                  "Browser Infrastructure",
+                  "Web services"
+                ]
+              },
+              {
+                "name": "bright data",
+                "similar": [
+                  "Cloudflare",
+                  "platform.sh"
+                ],
+                "attributes": [
+                  "Browser Infrastructure",
+                  "Web services"
+                ]
+              },
+              {
+                "name": "platform.sh",
+                "similar": [
+                  "Cloudflare",
+                  "bright data"
+                ],
+                "attributes": [
+                  "Browser Infrastructure",
+                  "Web services"
+                ]
+              },
+              {
+                "name": "ingest",
+                "similar": [
+                  "hatchet",
+                  "Trigger.dev"
+                ],
+                "attributes": [
+                  "Persistence Tool",
+                  "Data management"
+                ]
+              },
+              {
+                "name": "hatchet",
+                "similar": [
+                  "ingest",
+                  "Trigger.dev"
+                ],
+                "attributes": [
+                  "Persistence Tool",
+                  "Data management"
+                ]
+              },
+              {
+                "name": "Trigger.dev",
+                "similar": [
+                  "ingest",
+                  "hatchet"
+                ],
+                "attributes": [
+                  "Persistence Tool",
+                  "Data management"
+                ]
+              },
+              {
+                "name": "DSPy",
+                "similar": [
+                  "AutoGen",
+                  "Scma4.ai"
+                ],
+                "attributes": [
+                  "Orchestration Tool",
+                  "AI Workflow Management"
+                ]
+              },
+              {
+                "name": "AutoGen",
+                "similar": [
+                  "DSPy",
+                  "Scma4.ai"
+                ],
+                "attributes": [
+                  "Orchestration Tool",
+                  "AI Workflow Management"
+                ]
+              },
+              {
+                "name": "Scma4.ai",
+                "similar": [
+                  "DSPy",
+                  "AutoGen"
+                ],
+                "attributes": [
+                  "Orchestration Tool",
+                  "AI Workflow Management"
+                ]
+              },
+              {
+                "name": "WhyHowAI",
+                "similar": [
+                  "Graphlit",
+                  "LangMem"
+                ],
+                "attributes": [
+                  "Personalization Tool",
+                  "Memory management"
+                ]
+              },
+              {
+                "name": "Graphlit",
+                "similar": [
+                  "WhyHowAI",
+                  "LangMem"
+                ],
+                "attributes": [
+                  "Personalization Tool",
+                  "Memory management"
+                ]
+              },
+              {
+                "name": "LangMem",
+                "similar": [
+                  "WhyHowAI",
+                  "Graphlit"
+                ],
+                "attributes": [
+                  "Personalization Tool",
+                  "Memory management"
+                ]
+              },
+              {
+                "name": "Pinecone",
+                "similar": [
+                  "Chroma",
+                  "Weaviate"
+                ],
+                "attributes": [
+                  "Storage Tool",
+                  "Memory management"
+                ]
+              },
+              {
+                "name": "Chroma",
+                "similar": [
+                  "Pinecone",
+                  "Weaviate"
+                ],
+                "attributes": [
+                  "Storage Tool",
+                  "Memory management"
+                ]
+              },
+              {
+                "name": "Weaviate",
+                "similar": [
+                  "Pinecone",
+                  "Chroma"
+                ],
+                "attributes": [
+                  "Storage Tool",
+                  "Memory management"
+                ]
+              },
+              {
+                "name": "MongoDB",
+                "similar": [
+                  "WhiteLodge",
+                  "Chroma"
+                ],
+                "attributes": [
+                  "Context Management",
+                  "Data storage"
+                ]
+              },
+              {
+                "name": "LangServe",
+                "similar": [
+                  "E2B",
+                  "Ollama"
+                ],
+                "attributes": [
+                  "Agent Hosting",
+                  "Deployment platform"
+                ]
+              },
+              {
+                "name": "E2B",
+                "similar": [
+                  "LangServe",
+                  "Ollama"
+                ],
+                "attributes": [
+                  "Agent Hosting",
+                  "Deployment platform"
+                ]
+              },
+              {
+                "name": "Ollama",
+                "similar": [
+                  "LangServe",
+                  "E2B"
+                ],
+                "attributes": [
+                  "Agent Hosting",
+                  "Deployment platform"
+                ]
+              },
+              {
+                "name": "LangGraph",
+                "similar": [
+                  "Semantic Kernel",
+                  "LlamaIndex"
+                ],
+                "attributes": [
+                  "Framework Tool",
+                  "Graph Management"
+                ]
+              },
+              {
+                "name": "LlamaIndex",
+                "similar": [
+                  "LangGraph",
+                  "Semantic Kernel"
+                ],
+                "attributes": [
+                  "Framework Tool",
+                  "Graph Management"
+                ]
+              },
+              {
+                "name": "Semantic Kernel",
+                "similar": [
+                  "LangGraph",
+                  "LlamaIndex"
+                ],
+                "attributes": [
+                  "Framework Tool",
+                  "Graph Management"
+                ]
+              },
+              {
+                "name": "agentops",
+                "similar": [
+                  "context",
+                  "LangSmith"
+                ],
+                "attributes": [
+                  "Agent Evaluation Tool",
+                  "Performance Assessment"
+                ]
+              },
+              {
+                "name": "context",
+                "similar": [
+                  "agentops",
+                  "LangSmith"
+                ],
+                "attributes": [
+                  "Agent Evaluation Tool",
+                  "Performance Assessment"
+                ]
+              },
+              {
+                "name": "LangSmith",
+                "similar": [
+                  "agentops",
+                  "context"
+                ],
+                "attributes": [
+                  "Agent Evaluation Tool",
+                  "Performance Assessment"
+                ]
+              },
+              {
+                "name": "WHYLabs",
+                "similar": [
+                  "griptape",
+                  "braintrust"
+                ],
+                "attributes": [
+                  "Developer Tools",
+                  "Data Management"
+                ]
+              },
+              {
+                "name": "griptape",
+                "similar": [
+                  "WHYLabs",
+                  "braintrust"
+                ],
+                "attributes": [
+                  "Developer Tools",
+                  "Data Management"
+                ]
+              },
+              {
+                "name": "braintrust",
+                "similar": [
+                  "WHYLabs",
+                  "griptape"
+                ],
+                "attributes": [
+                  "Developer Tools",
+                  "Data Management"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "cd74efad-4f0c-45ea-bc7e-3f7c5554c204",
+  "connections": {
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Map Attribute ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "All Similar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge2": {
+      "main": [
+        [
+          {
+            "node": "Change each Smiliar to the corresponding RecID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "gpt-4o": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Retrieve and Parser Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "JSON it": {
+      "main": [
+        [
+          {
+            "node": "Split Out Tools",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Schema": {
+      "main": [
+        [
+          {
+            "node": "make it a readable list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "All Similar": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Table: Tools": {
+      "main": [
+        [
+          {
+            "node": "Table: Tools",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Table: Attributes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "All Attributes": {
+      "main": [
+        [
+          {
+            "node": "Wait for Attribute Creation",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Map Agent Input": {
+      "main": [
+        [
+          {
+            "node": "Retrieve and Parser Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out Tools": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Attributes",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Wait for Attribute Creation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "It Should exists": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Map Attribute ID": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Attributes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Only what we need": {
+      "main": [
+        [
+          {
+            "node": "Merge Old Data + RecID",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Split Out similar": {
+      "main": [
+        [
+          {
+            "node": "Generate Unique Hash for Similar",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Table: Attributes": {
+      "main": [
+        []
+      ]
+    },
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Map Agent Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create if not Exist": {
+      "main": [
+        [
+          {
+            "node": "Only what we need",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Attributes": {
+      "main": [
+        [
+          {
+            "node": "All Attributes",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Split Out each Attribute String",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Old Data + RecID": {
+      "main": [
+        [
+          {
+            "node": "Determine Attributes we should save",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Retrieve and Parser Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if Attribute exists": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retrieve and Parser Agent": {
+      "main": [
+        [
+          {
+            "node": "JSON it",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for Attribute Creation": {
+      "main": [
+        [
+          {
+            "node": "Change each Attribute to the corresponding RecID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Unique Hash for Name": {
+      "main": [
+        [
+          {
+            "node": "Create if not Exist",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge Old Data + RecID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out each Attribute String": {
+      "main": [
+        [
+          {
+            "node": "Check if Attribute exists",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Determine Similar we should save": {
+      "main": [
+        [
+          {
+            "node": "Save all this juicy data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Unique Hash for Similar": {
+      "main": [
+        [
+          {
+            "node": "It Should exists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Determine Attributes we should save": {
+      "main": [
+        [
+          {
+            "node": "Split Out similar",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Change each Smiliar to the corresponding RecID": {
+      "main": [
+        [
+          {
+            "node": "Determine Similar we should save",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Change each Attribute to the corresponding RecID": {
+      "main": [
+        [
+          {
+            "node": "Generate Unique Hash for Name",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

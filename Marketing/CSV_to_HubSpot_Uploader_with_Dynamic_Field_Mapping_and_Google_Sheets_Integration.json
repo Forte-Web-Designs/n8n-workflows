@@ -1,0 +1,1291 @@
+{
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split by object",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        -260,
+        540
+      ],
+      "parameters": {
+        "options": {},
+        "fieldToSplitOut": "object"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Fetch properties from Hubspot",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -40,
+        540
+      ],
+      "parameters": {
+        "url": "=https://api.hubapi.com/crm/v3/properties/{{ $json.object }}",
+        "options": {},
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "hubspotOAuth2Api"
+      },
+      "credentials": {
+        "hubspotOAuth2Api": {
+          "id": "JxzF93M0SJ00jDD9",
+          "name": "HubSpot account"
+        },
+        "hubspotDeveloperApi": {
+          "id": "EN6KsMdrxSVNfhyz",
+          "name": "HubSpot Developer account"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Define crm_type",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        180,
+        540
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\n\nfor (let result of $json.results) {\n  result.crm_type = $('Split by object').item.json.object;\n  delete result.options\n}\nreturn {results: $json.results};\n\n"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split results",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        400,
+        540
+      ],
+      "parameters": {
+        "include": "allOtherFields",
+        "options": {},
+        "fieldToSplitOut": "results"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Transforms the results",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        840,
+        540
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\nlet test = []\nlet entry = $input.item.json.results\nreturn {json: entry}\n"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Append to Google sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        1060,
+        540
+      ],
+      "parameters": {
+        "columns": {
+          "value": {},
+          "schema": [
+            {
+              "id": "updatedAt",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "updatedAt",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "createdAt",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "createdAt",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "name",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "label",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "label",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "type",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "type",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "fieldType",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "fieldType",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "description",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "description",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "groupName",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "groupName",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "displayOrder",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "displayOrder",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "calculated",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "calculated",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "externalOptions",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "externalOptions",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "hasUniqueValue",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "hasUniqueValue",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "hidden",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "hidden",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "hubspotDefined",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "hubspotDefined",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "formField",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "formField",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "dataSensitivity",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "dataSensitivity",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "crm_type",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "crm_type",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "showCurrencySymbol",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "showCurrencySymbol",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "calculationFormula",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "calculationFormula",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "referencedObjectType",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "referencedObjectType",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "createdUserId",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "createdUserId",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "updatedUserId",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "updatedUserId",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "archived",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "archived",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "dateDisplayHint",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "dateDisplayHint",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "options",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "options",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "modificationMetadata",
+              "type": "string",
+              "display": true,
+              "removed": false,
+              "required": false,
+              "displayName": "modificationMetadata",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "autoMapInputData",
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "useAppend": false
+        },
+        "operation": "append",
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NdvtXADHaSBleSkvVxf6Y6yo3VmHmilLEBuWbrik32w/edit#gid=0",
+          "cachedResultName": "Sheet1"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1NdvtXADHaSBleSkvVxf6Y6yo3VmHmilLEBuWbrik32w",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NdvtXADHaSBleSkvVxf6Y6yo3VmHmilLEBuWbrik32w/edit?usp=drivesdk",
+          "cachedResultName": "Properties for Hubspot"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "gdLmm513ROUyH6oU",
+          "name": "Google Sheets account"
+        }
+      },
+      "typeVersion": 4.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Erase Google sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        -700,
+        540
+      ],
+      "parameters": {
+        "operation": "clear",
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NdvtXADHaSBleSkvVxf6Y6yo3VmHmilLEBuWbrik32w/edit#gid=0",
+          "cachedResultName": "Sheet1"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1NdvtXADHaSBleSkvVxf6Y6yo3VmHmilLEBuWbrik32w",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NdvtXADHaSBleSkvVxf6Y6yo3VmHmilLEBuWbrik32w/edit?usp=drivesdk",
+          "cachedResultName": "Properties for Hubspot"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "gdLmm513ROUyH6oU",
+          "name": "Google Sheets account"
+        }
+      },
+      "typeVersion": 4.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1000,
+        460
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 2280,
+        "height": 460,
+        "content": "## Update the properties by object Workflow\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1000,
+        -300
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 3200,
+        "height": 700,
+        "content": "## Import workflow\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Define array of objects",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -480,
+        540
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "object",
+              "type": "array",
+              "value": "[\"companies\",\"contacts\", \"deals\", \"leads\", \"tickets\"]"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Start here to update your field list",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        -920,
+        540
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "File upload form",
+      "type": "n8n-nodes-base.formTrigger",
+      "position": [
+        -920,
+        20
+      ],
+      "webhookId": "fc3523af-1d0f-4dfb-8869-b29cfdde1a06",
+      "parameters": {
+        "options": {},
+        "formTitle": "title",
+        "formFields": {
+          "values": [
+            {
+              "fieldType": "file",
+              "fieldLabel": "data",
+              "multipleFiles": false,
+              "requiredField": true,
+              "acceptFileTypes": ".csv"
+            },
+            {
+              "fieldType": "dropdown",
+              "fieldLabel": "Type of import",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Companies"
+                  },
+                  {
+                    "option": "Contacts"
+                  },
+                  {
+                    "option": "Leads"
+                  },
+                  {
+                    "option": "Deals"
+                  },
+                  {
+                    "option": "Tickets"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "formDescription": "provide me a file"
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "To get the first line of file",
+      "type": "n8n-nodes-base.extractFromFile",
+      "position": [
+        -700,
+        120
+      ],
+      "parameters": {
+        "options": {},
+        "operation": "text"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set the real fields",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -480,
+        120
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "real_fields",
+              "type": "array",
+              "value": "={{ $json.data.split(\"\\n\")[0].split(\";\") }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get the fields from the sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        -40,
+        20
+      ],
+      "parameters": {
+        "options": {},
+        "filtersUI": {
+          "values": [
+            {
+              "lookupValue": "={{ $('File upload form').first().json['Type of import'].toLowerCase() }}",
+              "lookupColumn": "crm_type"
+            }
+          ]
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gid=0",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NdvtXADHaSBleSkvVxf6Y6yo3VmHmilLEBuWbrik32w/edit#gid=0",
+          "cachedResultName": "Sheet1"
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "1NdvtXADHaSBleSkvVxf6Y6yo3VmHmilLEBuWbrik32w",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NdvtXADHaSBleSkvVxf6Y6yo3VmHmilLEBuWbrik32w/edit?usp=drivesdk",
+          "cachedResultName": "Properties for Hubspot"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "gdLmm513ROUyH6oU",
+          "name": "Google Sheets account"
+        }
+      },
+      "typeVersion": 4.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge fields and data",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        -260,
+        20
+      ],
+      "parameters": {},
+      "typeVersion": 3.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check if all fields from input are defined",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        180,
+        20
+      ],
+      "parameters": {
+        "jsCode": "// \nlet type = $('File upload form').first().json['Type of import']\n// Get first line of json\nlet first_line = $('Set the real fields').first().json.real_fields\nlet keys = Object.values(first_line)\nlet props = []\n\nfor (let realField of $input.all()) {\n  props.push(realField.json.name)\n}\nlet response = true\nfor (let key of keys) {\n if(!props.includes(key.trim())) {\n    console.log(props, key)\n    response = false\n }\n}\n\nreturn {response, keys, props}"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If all fields are defined",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        400,
+        20
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.response }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Creates the correspondance table",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        620,
+        120
+      ],
+      "parameters": {
+        "jsCode": "\nlet ret = []\nlet fields = {}\nfor (let key of $input.first().json.keys) {\n  if (!$input.first().json.props.includes(key)) {\n    let fieldName = `Set the correct field for '${key}'`\n    fields[fieldName] = key\n    // console.log(key)\n    ret.push(\n      {\n      \"fieldLabel\":key,\n     \"fieldType\": \"dropdown\",\n     \"fieldOptions\": {\n      \"values\": $input.first().json.props.map(x => {return {\"option\": x}})\n\t\t},\n      \"requiredField\":false\n   }\n    )\n  }\n}\n\nreturn {ret, fields}"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Form to set the correponding field for each input field",
+      "type": "n8n-nodes-base.form",
+      "position": [
+        840,
+        120
+      ],
+      "webhookId": "8bdb6e07-1112-4923-a1a3-a0fbb83c806e",
+      "parameters": {
+        "options": {
+          "formTitle": "=Correspondance for fields",
+          "formDescription": "=Set the correct equivalent for each field.\nYou don't have to do it for all fields."
+        },
+        "defineForm": "json",
+        "jsonOutput": "={{$json.ret}}"
+      },
+      "executeOnce": true,
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get the content of file",
+      "type": "n8n-nodes-base.extractFromFile",
+      "onError": "continueRegularOutput",
+      "position": [
+        -480,
+        -80
+      ],
+      "parameters": {
+        "options": {
+          "encoding": "utf-8",
+          "delimiter": ";",
+          "headerRow": true
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -960,
+        -220
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 840,
+        "height": 500,
+        "content": "## Form uploader\n- Choose  file to import. The CSV file has \",\" as delimiters, is encoded in UTF8 and has the name of the fields as header. You can change all that in \"Get content of the file\"\n- Set the type of object you want to import"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split all records to import",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        1280,
+        20
+      ],
+      "parameters": {
+        "include": "allOtherFields",
+        "options": {},
+        "fieldToSplitOut": "out"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Define properties",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1500,
+        20
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "def.properties",
+              "type": "object",
+              "value": "={{ $json.out }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Uploads to Hubspot",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1720,
+        20
+      ],
+      "parameters": {
+        "url": "https://api.hubapi.com/crm/v3/objects/companies",
+        "method": "POST",
+        "options": {},
+        "jsonBody": "={{ $json.def }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "hubspotOAuth2Api"
+      },
+      "credentials": {
+        "hubspotOAuth2Api": {
+          "id": "JxzF93M0SJ00jDD9",
+          "name": "HubSpot account"
+        },
+        "hubspotDeveloperApi": {
+          "id": "EN6KsMdrxSVNfhyz",
+          "name": "HubSpot Developer account"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Form response",
+      "type": "n8n-nodes-base.form",
+      "position": [
+        1940,
+        20
+      ],
+      "webhookId": "980c195f-9ea2-4f38-a869-6ac946b9552d",
+      "parameters": {
+        "options": {
+          "formTitle": ""
+        },
+        "operation": "completion",
+        "completionTitle": "Your Data has been imported successfully"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Remove hidden and starting with hs_ props fields",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        620,
+        540
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notStartsWith"
+              },
+              "leftValue": "={{ $json.results.name }}",
+              "rightValue": "hs_"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.results.hidden }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -100,
+        -220
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 660,
+        "height": 500,
+        "content": "## Properties procesor\n- Get the list of properties defined by \"Update the properties by object\" for the choosen object in \"Form uploader\"\n- Check if all fields fro the file have their name in this list\n- If not, go to the correspondance form\n- if yes goes on to processing"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        580,
+        -220
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 640,
+        "height": 500,
+        "content": "## Set the values for each property\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set the values for each field",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1060,
+        -80
+      ],
+      "parameters": {
+        "jsCode": "\nfunction findKeyByValue(obj, value) {\n  return Object.keys(obj).find(key => obj[key] === value);\n}\n\nlet out = []\nconst data = $('Get the content of file').all().map(x => x.json)\nconsole.log(data)\n\nfor (const item of data) {\n  console.log(item)\n  let elt = {}\n  \n  for (const prop of $('Check if all fields from input are defined').first().json.props) {\n      elt[prop] = item[prop]\n  }\n\n  out.push(elt)\n}\n\nreturn {out}"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set the values for each field1",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        1060,
+        120
+      ],
+      "parameters": {
+        "jsCode": "\nfunction findKeyByValue(obj, value) {\n  return Object.keys(obj).find(key => obj[key] === value);\n}\n\nlet out = []\nconst data = $('Get the content of file').all().map(x => x.json)\n// console.log(form_fields)\n\nfor (const item of data) {\n  let elt = {}\n  for (const prop of $('Check if all fields from input are defined').first().json.props) {\n    let equival = findKeyByValue($input.all()[0].json, prop)\n    if(equival) {\n      elt[prop] = item[equival]\n    } else {\n      elt[prop] = item[prop]\n    }\n  }\n  \n  out.push(elt)\n}\n\nreturn {out}"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1240,
+        -220
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 640,
+        "height": 500,
+        "content": "## Import the values in Hubspot\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note7",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1000,
+        -520
+      ],
+      "parameters": {
+        "width": 460,
+        "height": 200,
+        "content": "## Contact me\n- If you need any modification to this workflow\n- if you need some help with this workflow\n- Or if you need any workflow in n8n, Make, or Langchain / Langgraph\n\nWrite to me: [thomas@pollup.net](mailto:thomas@pollup.net)\nCheck out my other templates [here](https://n8n.io/creators/zeerobug/)"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -540,
+        520
+      ],
+      "parameters": {
+        "color": 4,
+        "height": 380,
+        "content": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n## List of objects\nDefine Here the list of the objects you would like to import in Hubspot"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note8",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        560,
+        520
+      ],
+      "parameters": {
+        "color": 4,
+        "height": 380,
+        "content": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n## Filter the list of properties here"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note9",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -760,
+        520
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 200,
+        "height": 380,
+        "content": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n## Create an empty Google Sheet\nIf you run this part, and set it here and in the last node"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "connections": {
+    "Split results": {
+      "main": [
+        [
+          {
+            "node": "Remove hidden and starting with hs_ props fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Define crm_type": {
+      "main": [
+        [
+          {
+            "node": "Split results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split by object": {
+      "main": [
+        [
+          {
+            "node": "Fetch properties from Hubspot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "File upload form": {
+      "main": [
+        [
+          {
+            "node": "To get the first line of file",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get the content of file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Define properties": {
+      "main": [
+        [
+          {
+            "node": "Uploads to Hubspot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Erase Google sheet": {
+      "main": [
+        [
+          {
+            "node": "Define array of objects",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Uploads to Hubspot": {
+      "main": [
+        [
+          {
+            "node": "Form response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set the real fields": {
+      "main": [
+        [
+          {
+            "node": "Merge fields and data",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge fields and data": {
+      "main": [
+        [
+          {
+            "node": "Get the fields from the sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append to Google sheet": {
+      "main": [
+        []
+      ]
+    },
+    "Transforms the results": {
+      "main": [
+        [
+          {
+            "node": "Append to Google sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Define array of objects": {
+      "main": [
+        [
+          {
+            "node": "Split by object",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get the content of file": {
+      "main": [
+        [
+          {
+            "node": "Merge fields and data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If all fields are defined": {
+      "main": [
+        [
+          {
+            "node": "Set the values for each field",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Creates the correspondance table",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split all records to import": {
+      "main": [
+        [
+          {
+            "node": "Define properties",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch properties from Hubspot": {
+      "main": [
+        [
+          {
+            "node": "Define crm_type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get the fields from the sheet": {
+      "main": [
+        [
+          {
+            "node": "Check if all fields from input are defined",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set the values for each field": {
+      "main": [
+        [
+          {
+            "node": "Split all records to import",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "To get the first line of file": {
+      "main": [
+        [
+          {
+            "node": "Set the real fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set the values for each field1": {
+      "main": [
+        [
+          {
+            "node": "Split all records to import",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Creates the correspondance table": {
+      "main": [
+        [
+          {
+            "node": "Form to set the correponding field for each input field",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start here to update your field list": {
+      "main": [
+        [
+          {
+            "node": "Erase Google sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if all fields from input are defined": {
+      "main": [
+        [
+          {
+            "node": "If all fields are defined",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove hidden and starting with hs_ props fields": {
+      "main": [
+        [
+          {
+            "node": "Transforms the results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Form to set the correponding field for each input field": {
+      "main": [
+        [
+          {
+            "node": "Set the values for each field1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

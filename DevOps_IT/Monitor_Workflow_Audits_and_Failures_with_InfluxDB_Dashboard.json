@@ -1,0 +1,979 @@
+{
+  "id": "XIPHhh3HU6jfTgyC",
+  "meta": {
+    "instanceId": "bdce9ec27bbe2b742054f01d034b8b468d2e7758edd716403ad5bd4583a8f649",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Send N8N Audits and Failed Workflows to InfluxDB",
+  "tags": [
+    {
+      "id": "vfJ7DxaB1BnsVQhe",
+      "name": "Public",
+      "createdAt": "2025-06-23T09:52:14.318Z",
+      "updatedAt": "2025-06-23T09:52:14.318Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When clicking ‘Execute workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        -780,
+        220
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        300,
+        -120
+      ],
+      "parameters": {
+        "width": 1100,
+        "height": 520,
+        "content": "## Parse for Influx-understandable data\nInflux sample data sent via CURL is following:\n\ncurl --request POST \\\n\"http://localhost:8086/api/v2/write?org=YOUR_ORG&bucket=YOUR_BUCKET&precision=ns\" \\\n  --header \"Authorization: Token YOUR_API_TOKEN\" \\\n  --header \"Content-Type: text/plain; charset=utf-8\" \\\n  --header \"Accept: application/json\" \\\n  --data-binary '\n    airSensors,sensor_id=TLM0201 temperature=73.97038159354763,humidity=35.23103248356096,co=0.48445310567793615 1630424257000000000\n    airSensors,sensor_id=TLM0202 temperature=75.30007505999716,humidity=35.651929918691714,co=0.5141876544505826 1630424257000000000\n    '\n\nWhat this part does, is it formats data into --data-binary that can be sent into influx"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Database Audit",
+      "type": "n8n-nodes-base.n8n",
+      "position": [
+        -180,
+        180
+      ],
+      "parameters": {
+        "resource": "audit",
+        "operation": "generate",
+        "requestOptions": {},
+        "additionalOptions": {
+          "categories": [
+            "database"
+          ]
+        }
+      },
+      "credentials": {
+        "n8nApi": {
+          "id": "jEwimv7sOrtA7wmd",
+          "name": "n8n account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filesystem Audit",
+      "type": "n8n-nodes-base.n8n",
+      "position": [
+        -180,
+        360
+      ],
+      "parameters": {
+        "resource": "audit",
+        "operation": "generate",
+        "requestOptions": {},
+        "additionalOptions": {
+          "categories": [
+            "filesystem"
+          ]
+        }
+      },
+      "credentials": {
+        "n8nApi": {
+          "id": "jEwimv7sOrtA7wmd",
+          "name": "n8n account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Instance Audit",
+      "type": "n8n-nodes-base.n8n",
+      "position": [
+        -180,
+        540
+      ],
+      "parameters": {
+        "resource": "audit",
+        "operation": "generate",
+        "requestOptions": {},
+        "additionalOptions": {
+          "categories": [
+            "instance"
+          ]
+        }
+      },
+      "credentials": {
+        "n8nApi": {
+          "id": "jEwimv7sOrtA7wmd",
+          "name": "n8n account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Nodes Audit",
+      "type": "n8n-nodes-base.n8n",
+      "position": [
+        -180,
+        720
+      ],
+      "parameters": {
+        "resource": "audit",
+        "operation": "generate",
+        "requestOptions": {},
+        "additionalOptions": {
+          "categories": [
+            "nodes"
+          ]
+        }
+      },
+      "credentials": {
+        "n8nApi": {
+          "id": "jEwimv7sOrtA7wmd",
+          "name": "n8n account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Credentials Audit",
+      "type": "n8n-nodes-base.n8n",
+      "position": [
+        -180,
+        0
+      ],
+      "parameters": {
+        "resource": "audit",
+        "operation": "generate",
+        "requestOptions": {},
+        "additionalOptions": {
+          "categories": [
+            "credentials"
+          ]
+        }
+      },
+      "credentials": {
+        "n8nApi": {
+          "id": "jEwimv7sOrtA7wmd",
+          "name": "n8n account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split Report Data",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        440,
+        200
+      ],
+      "parameters": {
+        "include": "selectedOtherFields",
+        "options": {},
+        "fieldToSplitOut": "report",
+        "fieldsToInclude": "risk, report[0].title"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Prepare Influx Input Strings",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        700,
+        200
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "title_key_count",
+              "type": "string",
+              "value": "={{ $json.report.title.toLowerCase().replaceAll(\" \",\"_\") }}={{ $json.report.location?.length ?? 0 }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Contactenate with Commas",
+      "type": "n8n-nodes-base.summarize",
+      "position": [
+        960,
+        200
+      ],
+      "parameters": {
+        "options": {},
+        "fieldsToSummarize": {
+          "values": [
+            {
+              "field": "title_key_count",
+              "aggregation": "concatenate"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Pull Report Data and Risk Credentials",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        60,
+        0
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "report",
+              "type": "array",
+              "value": "={{ $json['Credentials Risk Report'].sections }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "risk",
+              "type": "string",
+              "value": "={{ $json['Credentials Risk Report'].risk }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Pull Report Data and Risk Database",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        60,
+        180
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "report",
+              "type": "array",
+              "value": "={{ $json['Database Risk Report'].sections }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "risk",
+              "type": "string",
+              "value": "={{ $json['Database Risk Report'].risk }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Pull Report Data and Risk Filesystem",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        60,
+        360
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "report",
+              "type": "array",
+              "value": "={{ $json['Filesystem Risk Report'].sections }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "risk",
+              "type": "string",
+              "value": "={{ $json['Filesystem Risk Report'].risk }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Pull Report Data and Risk Instance",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        60,
+        540
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "report",
+              "type": "array",
+              "value": "={{ $json['Instance Risk Report'].sections }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "risk",
+              "type": "string",
+              "value": "={{ $json['Instance Risk Report'].risk }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Pull Report Data and Risk Nodes",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        60,
+        720
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "report",
+              "type": "array",
+              "value": "={{ $json['Nodes Risk Report'].sections }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "risk",
+              "type": "string",
+              "value": "={{ $json['Nodes Risk Report'].risk }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -280,
+        -120
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 560,
+        "height": 1020,
+        "content": "## Get N8N Audits\nGet different type of audits and parse them into format that will be understandable for further processing"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Influx Globals",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -520,
+        60
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "influx_url",
+              "type": "string",
+              "value": "https://example.com"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "influx_org",
+              "type": "string",
+              "value": "myorg"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "influx_bucket",
+              "type": "string",
+              "value": "n8n"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -560,
+        -120
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 260,
+        "height": 500,
+        "content": "## Influx Vars\nYou will need 3 variables:\n- InfluxDB URL\n- Organization\n- Bucket name\nPut it in here"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -920,
+        -120
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 340,
+        "height": 500,
+        "content": "## Schedule Audits\nAudits don't need to be run often, but I would recommend it to be run on regular basis. This way you can see real data series in InfluxDB. I think that once a day should be enough, but it depends on your N8N usage of course"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Once a Day",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        -780,
+        60
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 5
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Active Workflows",
+      "type": "n8n-nodes-base.n8n",
+      "position": [
+        -200,
+        -460
+      ],
+      "parameters": {
+        "filters": {
+          "activeWorkflows": true
+        },
+        "requestOptions": {}
+      },
+      "credentials": {
+        "n8nApi": {
+          "id": "jEwimv7sOrtA7wmd",
+          "name": "n8n account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Failed Executions",
+      "type": "n8n-nodes-base.n8n",
+      "position": [
+        -200,
+        -300
+      ],
+      "parameters": {
+        "filters": {
+          "status": "error"
+        },
+        "options": {},
+        "resource": "execution",
+        "returnAll": true,
+        "requestOptions": {}
+      },
+      "credentials": {
+        "n8nApi": {
+          "id": "jEwimv7sOrtA7wmd",
+          "name": "n8n account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Count Active",
+      "type": "n8n-nodes-base.summarize",
+      "position": [
+        40,
+        -460
+      ],
+      "parameters": {
+        "options": {},
+        "fieldsToSummarize": {
+          "values": [
+            {
+              "field": "active"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Count Failed",
+      "type": "n8n-nodes-base.summarize",
+      "position": [
+        40,
+        -300
+      ],
+      "parameters": {
+        "options": {},
+        "fieldsToSummarize": {
+          "values": [
+            {
+              "field": "id"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge Into One Reporting Line",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        300,
+        -440
+      ],
+      "parameters": {
+        "mode": "combine",
+        "options": {},
+        "combineBy": "combineByPosition"
+      },
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Adjust Field Name",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        540,
+        -440
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "title_key_count",
+              "type": "string",
+              "value": "=active_workflows={{ $json.count_active }},failed_executions={{ $json.count_id }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send Workflows and Fails to InfluxDB",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        800,
+        -440
+      ],
+      "parameters": {
+        "url": "={{ $('Influx Globals').item.json.influx_url }}/api/v2/write?org={{ $('Influx Globals').item.json.influx_org }}&bucket={{ $('Influx Globals').item.json.influx_bucket }}&precision=ms",
+        "body": "=audit,operational=workflows_and_failed {{ $json.title_key_count }} {{ $now.toMillis() }}",
+        "method": "POST",
+        "options": {},
+        "sendBody": true,
+        "contentType": "raw",
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "rawContentType": "text/plain; charset=utf-8",
+        "genericAuthType": "httpHeaderAuth",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YN5PulrHXt0CjPaK",
+          "name": "Influx Token"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send Audit to InfluxDB",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1200,
+        200
+      ],
+      "parameters": {
+        "url": "={{ $('Influx Globals').item.json.influx_url }}/api/v2/write?org={{ $('Influx Globals').item.json.influx_org }}&bucket={{ $('Influx Globals').item.json.influx_bucket }}&precision=ms",
+        "body": "=audit,risk={{ $('Split Report Data').first().json.risk }} {{ $json.concatenated_title_key_count }} {{ $now.toMillis() }}",
+        "method": "POST",
+        "options": {},
+        "sendBody": true,
+        "contentType": "raw",
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "rawContentType": "text/plain; charset=utf-8",
+        "genericAuthType": "httpHeaderAuth",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "YN5PulrHXt0CjPaK",
+          "name": "Influx Token"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -280,
+        -580
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 1280,
+        "height": 440,
+        "content": "## Active Worfklows and Failed Executions\nIf you are feeling advanterous, you can also send data about workflows and executions to Influx. Since there can be a lot of executions, keep in mind to rather count one group (\"failed\") in this example"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "ca8f70df-803e-4b9b-921d-2f2e65a961bb",
+  "connections": {
+    "Once a Day": {
+      "main": [
+        [
+          {
+            "node": "Influx Globals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Nodes Audit": {
+      "main": [
+        [
+          {
+            "node": "Pull Report Data and Risk Nodes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Count Active": {
+      "main": [
+        [
+          {
+            "node": "Merge Into One Reporting Line",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Count Failed": {
+      "main": [
+        [
+          {
+            "node": "Merge Into One Reporting Line",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Database Audit": {
+      "main": [
+        [
+          {
+            "node": "Pull Report Data and Risk Database",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Influx Globals": {
+      "main": [
+        [
+          {
+            "node": "Credentials Audit",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Nodes Audit",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Database Audit",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Filesystem Audit",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Instance Audit",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get Failed Executions",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get Active Workflows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Instance Audit": {
+      "main": [
+        [
+          {
+            "node": "Pull Report Data and Risk Instance",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filesystem Audit": {
+      "main": [
+        [
+          {
+            "node": "Pull Report Data and Risk Filesystem",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Adjust Field Name": {
+      "main": [
+        [
+          {
+            "node": "Send Workflows and Fails to InfluxDB",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Credentials Audit": {
+      "main": [
+        [
+          {
+            "node": "Pull Report Data and Risk Credentials",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Report Data": {
+      "main": [
+        [
+          {
+            "node": "Prepare Influx Input Strings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Active Workflows": {
+      "main": [
+        [
+          {
+            "node": "Count Active",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Failed Executions": {
+      "main": [
+        [
+          {
+            "node": "Count Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Audit to InfluxDB": {
+      "main": [
+        []
+      ]
+    },
+    "Contactenate with Commas": {
+      "main": [
+        [
+          {
+            "node": "Send Audit to InfluxDB",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Influx Input Strings": {
+      "main": [
+        [
+          {
+            "node": "Contactenate with Commas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Into One Reporting Line": {
+      "main": [
+        [
+          {
+            "node": "Adjust Field Name",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pull Report Data and Risk Nodes": {
+      "main": [
+        [
+          {
+            "node": "Split Report Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pull Report Data and Risk Database": {
+      "main": [
+        [
+          {
+            "node": "Split Report Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pull Report Data and Risk Instance": {
+      "main": [
+        [
+          {
+            "node": "Split Report Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pull Report Data and Risk Filesystem": {
+      "main": [
+        [
+          {
+            "node": "Split Report Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Influx Globals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pull Report Data and Risk Credentials": {
+      "main": [
+        [
+          {
+            "node": "Split Report Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

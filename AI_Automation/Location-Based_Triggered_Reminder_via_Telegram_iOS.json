@@ -1,0 +1,180 @@
+{
+  "id": "DXXqwJ0fr7xSvyfs",
+  "meta": {
+    "instanceId": "1e9c5d216f82eece259bdabdf191aced054cce6456f87af0ff7807ca2b37638a",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Location-Based Triggered Reminder via Telegram (iOS)",
+  "tags": [
+    {
+      "id": "hlEHEpOdSg5lhIqi",
+      "name": "Template",
+      "createdAt": "2025-06-05T15:35:52.689Z",
+      "updatedAt": "2025-06-05T15:35:52.689Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -40,
+        -140
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 180,
+        "height": 300,
+        "content": "### Wait for trigger when you arrive at a location\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        180,
+        -40
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 180,
+        "height": 280,
+        "content": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n### Add logic if there's any \n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        480,
+        -200
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 180,
+        "height": 280,
+        "content": "### Send Message to Telegram\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send a Reminder",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        520,
+        -100
+      ],
+      "webhookId": "d3c93b6b-8c04-4015-9a59-7c4baa2e4e0d",
+      "parameters": {
+        "text": "=*Don't forget to take the bins out.*\n\n_Automated Reminder_",
+        "chatId": "{{ $chat_id }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "ya9idB8joP5s1Xf4",
+          "name": "Your Telegram Access Token"
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Listen for Location Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "629cc959-9520-47b8-8e71-b8bca8b5cd87",
+      "parameters": {
+        "path": "629cc959-9520-47b8-8e71-Roninimous",
+        "options": {}
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If Today is Wednesday and After 4 PM",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "dateTime",
+                "operation": "after"
+              },
+              "leftValue": "={{ $now }}",
+              "rightValue": "={{ $now.format('yyyy-MM-dd')}} 16:00:00"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $now.weekday}}",
+              "rightValue": 3
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "timezone": "Australia/Sydney",
+    "callerPolicy": "workflowsFromSameOwner",
+    "executionOrder": "v1"
+  },
+  "versionId": "2834ee7e-cad3-4295-a08b-549f52df46d5",
+  "connections": {
+    "Listen for Location Trigger": {
+      "main": [
+        [
+          {
+            "node": "If Today is Wednesday and After 4 PM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Today is Wednesday and After 4 PM": {
+      "main": [
+        [
+          {
+            "node": "Send a Reminder",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    }
+  }
+}

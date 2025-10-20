@@ -1,0 +1,331 @@
+{
+  "meta": {
+    "instanceId": "3fb03f7852f4e2f7aeee7e1edbc7b11d424da3c67ffc7980f5d45ea0e00b1fa9",
+    "templateCredsSetupCompleted": true
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When clicking â€˜Test workflowâ€™",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        -1160,
+        2750
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Existing Posts1",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        -720,
+        2650
+      ],
+      "parameters": {},
+      "executeOnce": true,
+      "typeVersion": 4.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Log Irrelevant Post",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        756,
+        2500
+      ],
+      "parameters": {},
+      "typeVersion": 4.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Log Relevant Post",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        756,
+        2850
+      ],
+      "parameters": {},
+      "typeVersion": 4.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Post Reddit Comment",
+      "type": "n8n-nodes-base.reddit",
+      "position": [
+        976,
+        2950
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Is Post Relevant?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        536,
+        2500
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Parse AI Response",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        316,
+        2500
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Ollama Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "position": [
+        -40,
+        2740
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "AI Relevance Analysis",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "position": [
+        -60,
+        2400
+      ],
+      "parameters": {},
+      "typeVersion": 1.8
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Process One Post at a Time",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        -280,
+        2750
+      ],
+      "parameters": {},
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter New Posts",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -500,
+        2750
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Process Post Fields",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -720,
+        2850
+      ],
+      "parameters": {},
+      "executeOnce": false,
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Reddit Posts",
+      "type": "n8n-nodes-base.reddit",
+      "position": [
+        -940,
+        2750
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1260,
+        2140
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Filter New Posts": {
+      "main": [
+        [
+          {
+            "node": "Process One Post at a Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Reddit Posts": {
+      "main": [
+        [
+          {
+            "node": "Process Post Fields",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get Existing Posts1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Post Relevant?": {
+      "main": [
+        [
+          {
+            "node": "Log Relevant Post",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log Irrelevant Post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Relevant Post": {
+      "main": [
+        [
+          {
+            "node": "Post Reddit Comment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Relevance Analysis",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse AI Response": {
+      "main": [
+        [
+          {
+            "node": "Is Post Relevant?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Existing Posts1": {
+      "main": [
+        [
+          {
+            "node": "Filter New Posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Irrelevant Post": {
+      "main": [
+        [
+          {
+            "node": "Process One Post at a Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post Reddit Comment": {
+      "main": [
+        [
+          {
+            "node": "Process One Post at a Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process Post Fields": {
+      "main": [
+        [
+          {
+            "node": "Filter New Posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Relevance Analysis": {
+      "main": [
+        [
+          {
+            "node": "Parse AI Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process One Post at a Time": {
+      "main": [
+        [
+          {
+            "node": "Get Reddit Posts",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI Relevance Analysis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking â€˜Test workflowâ€™": {
+      "main": [
+        [
+          {
+            "node": "Get Reddit Posts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

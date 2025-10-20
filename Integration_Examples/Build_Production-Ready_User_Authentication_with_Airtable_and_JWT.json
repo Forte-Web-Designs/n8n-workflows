@@ -1,0 +1,472 @@
+{
+  "id": "ax4NqX8wle2tpyxC",
+  "meta": {
+    "instanceId": "13d96e1ebd7901d1ed300d36db3a4447107e9ad60df51fe711e45683875362aa",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "User Authentication Service Template",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1660,
+        420
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1640,
+        -880
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "hash password",
+      "type": "n8n-nodes-base.crypto",
+      "position": [
+        -480,
+        -640
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "add record to database",
+      "type": "n8n-nodes-base.airtable",
+      "position": [
+        -260,
+        -640
+      ],
+      "parameters": {},
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "respond with sign up successful",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "position": [
+        -40,
+        -640
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "request to sign up",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        -1100,
+        -840
+      ],
+      "webhookId": "30ad296d-9b18-49e1-a443-9f2f20d468f9",
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "request to sign in",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        -1120,
+        -180
+      ],
+      "webhookId": "190cad91-8dde-4baa-8c72-2d587b2f7f3f",
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check if email in database",
+      "type": "n8n-nodes-base.airtable",
+      "onError": "continueRegularOutput",
+      "position": [
+        -900,
+        -840
+      ],
+      "parameters": {},
+      "typeVersion": 2.1,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If email in database",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -680,
+        -840
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "respond with email already in use",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "position": [
+        -40,
+        -840
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "check if user exists",
+      "type": "n8n-nodes-base.airtable",
+      "onError": "continueRegularOutput",
+      "position": [
+        -920,
+        -180
+      ],
+      "parameters": {},
+      "typeVersion": 2.1,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If user exists",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -740,
+        -180
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "hash submitted password",
+      "type": "n8n-nodes-base.crypto",
+      "position": [
+        -500,
+        -180
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If passwords match",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -280,
+        -180
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "respond with wrong email submitted",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "position": [
+        -500,
+        20
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "respond with successful login",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "position": [
+        -60,
+        -180
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "respond with wrong password submitted",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "position": [
+        -60,
+        0
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Specify Current Details",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -720,
+        500
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Specify New Details",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -720,
+        720
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "request to get user details",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        -1120,
+        500
+      ],
+      "webhookId": "190cad91-8dde-4baa-8c72-2d587b2f7f3f",
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "request to update user details",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        -1120,
+        720
+      ],
+      "webhookId": "190cad91-8dde-4baa-8c72-2d587b2f7f3f",
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "get current details",
+      "type": "n8n-nodes-base.airtable",
+      "position": [
+        -920,
+        500
+      ],
+      "parameters": {},
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "update with new details",
+      "type": "n8n-nodes-base.airtable",
+      "position": [
+        -920,
+        720
+      ],
+      "parameters": {},
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1660,
+        -200
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "108c52fc-79eb-44f3-802a-a74cc63e2bb9",
+  "connections": {
+    "hash password": {
+      "main": [
+        [
+          {
+            "node": "add record to database",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If user exists": {
+      "main": [
+        [
+          {
+            "node": "hash submitted password",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "respond with wrong email submitted",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If passwords match": {
+      "main": [
+        [
+          {
+            "node": "respond with successful login",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "respond with wrong password submitted",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "request to sign in": {
+      "main": [
+        [
+          {
+            "node": "check if user exists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "request to sign up": {
+      "main": [
+        [
+          {
+            "node": "Check if email in database",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get current details": {
+      "main": [
+        [
+          {
+            "node": "Specify Current Details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If email in database": {
+      "main": [
+        [
+          {
+            "node": "respond with email already in use",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "hash password",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "check if user exists": {
+      "main": [
+        [
+          {
+            "node": "If user exists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "add record to database": {
+      "main": [
+        [
+          {
+            "node": "respond with sign up successful",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "hash submitted password": {
+      "main": [
+        [
+          {
+            "node": "If passwords match",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "update with new details": {
+      "main": [
+        [
+          {
+            "node": "Specify New Details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if email in database": {
+      "main": [
+        [
+          {
+            "node": "If email in database",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "request to get user details": {
+      "main": [
+        [
+          {
+            "node": "get current details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "request to update user details": {
+      "main": [
+        [
+          {
+            "node": "update with new details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

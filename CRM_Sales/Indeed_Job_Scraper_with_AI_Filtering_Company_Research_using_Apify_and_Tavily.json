@@ -1,0 +1,990 @@
+{
+  "id": "PfHXlbmYsQxVXvIq",
+  "meta": {
+    "instanceId": "b9a4810a9a51f2cd27d6d88b2b57f7ecf9f947c4f003311c8382943a4b6c6dc4",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "AHIJSfA",
+  "tags": [
+    {
+      "id": "ja482qGm2qVdCtOo",
+      "name": "Lead Gen",
+      "createdAt": "2025-06-27T17:29:51.052Z",
+      "updatedAt": "2025-06-27T17:29:51.052Z"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        -1140,
+        -380
+      ],
+      "webhookId": "8b86cbbd-8f0f-424d-86b8-5f2cdb3b28a6",
+      "parameters": {
+        "path": "8b86cbbd-8f0f-424d-86b8-5f2cdb3b28a6",
+        "options": {},
+        "httpMethod": "POST"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Job Filter",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "notes": "Filter needs tuning",
+      "position": [
+        -340,
+        -120
+      ],
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini",
+          "cachedResultName": "GPT-4.1-MINI"
+        },
+        "options": {},
+        "messages": {
+          "values": [
+            {
+              "role": "system",
+              "content": "=You are an helpful, intelligent job filter assistant working for an AI Automation Agency. Your task is to analyze job listings (from platforms like Indeed, LinkedIn, etc.) and **determine whether a job is a good fit for AI automation**.\n\nFocus on identifying **low-complexity roles** with tasks that can be automated, especially if the company is hiring urgently, high-volume or in bulk.\n\nOnly allow and tag the following/similar job types as **\"Relevant\"**:\n\n1. Virtual Assistant / Admin Assistant\n2. Appointment Setter / Sales Development Rep (SDR)\n3. Data Entry Clerk / Order Entry\n4. E-Commerce Customer Support / Order Processing\n5. Logistics Coordinator / Delivery Dispatcher\n6. Cleaning Services Coordinator / Scheduler\n7. **Remote** Customer Service Representative or Support Roles\n\nExclude roles that:\n* Are in **heavily regulated industries** (e.g., healthcare)\n* Require **certifications or technical degrees**\n### Bonus Filters to check:\n\n* Keywords: *\"hiring urgently\"*, *\"immediate start\"*, *\"remote admin\"*, *\"booking coordinator\"*, etc.\n* Look for industries like: ecom, trades, real estate, service-based businesses, construction, or local logistics.\n\n### Rules: ###\n- Allow jobs for lead generation, remote customer service and ones approved based on filter.\n- Disallow large directorial positions, \"head of\" positions, etc."
+            },
+            {
+              "content": "=Your task is to take as input a job post from Indeed or LinkedIn containing the title, part of the description, and determine whether or not it is relevant to us.\n\nReturn your answer in JSON using this format:\n{\"verdict\":\"true or false\"\n\"jobUrl\":\"\"}\n\n"
+            },
+            {
+              "content": "={\"jobUrl: \"{{ $json.jobUrl }}\",\n\"jobPost\":\"{{ $json.descriptionText.replaceAll('\\n', ' ').substring(0,1500) }}}"
+            }
+          ]
+        },
+        "simplify": false,
+        "jsonOutput": true
+      },
+      "credentials": {
+        "openAiApi": {
+          "id": "MtyWU7dmmlnc6YXW",
+          "name": "OpenAi account"
+        }
+      },
+      "notesInFlow": true,
+      "typeVersion": 1.8
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get row(s) in sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "notes": "here",
+      "position": [
+        -780,
+        -100
+      ],
+      "parameters": {
+        "options": {},
+        "filtersUI": {
+          "values": [
+            {
+              "lookupValue": "={{ $json.companyName}}",
+              "lookupColumn": "companyName"
+            }
+          ]
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "id",
+          "value": 1282464007
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1pQVwVFZ99hCjktMy-YDF3nYmZLL4yheF10OR5-7Apbw"
+        },
+        "combineFilters": "OR"
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ZNhzq0SNfiyKVdwv",
+          "name": "Google Sheets account"
+        }
+      },
+      "executeOnce": false,
+      "notesInFlow": true,
+      "typeVersion": 4.6,
+      "alwaysOutputData": false
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Edit Fields",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        20,
+        -120
+      ],
+      "parameters": {
+        "options": {
+          "ignoreConversionErrors": true
+        },
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "verdict",
+              "type": "array",
+              "value": "={{ $json.choices[0].message.content.verdict }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "jobUrl",
+              "type": "string",
+              "value": "={{ $json.choices[0].message.content.jobUrl }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -820,
+        -440
+      ],
+      "parameters": {
+        "width": 1020,
+        "height": 260,
+        "content": "## Filter oncoming data "
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter Outlet",
+      "type": "n8n-nodes-base.merge",
+      "notes": "What do we not have in our DB?",
+      "position": [
+        -540,
+        -120
+      ],
+      "parameters": {
+        "mode": "combine",
+        "options": {},
+        "joinMode": "keepNonMatches",
+        "outputDataFrom": "input1",
+        "fieldsToMatchString": "companyName"
+      },
+      "notesInFlow": true,
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Remove Duplicates",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "position": [
+        40,
+        -360
+      ],
+      "parameters": {
+        "compare": "selectedFields",
+        "options": {},
+        "fieldsToCompare": "companyName"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "True Jobs",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        -540,
+        120
+      ],
+      "parameters": {
+        "mode": "combine",
+        "options": {},
+        "fieldsToMatchString": "jobUrl"
+      },
+      "typeVersion": 3.2,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Append row in sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "onError": "continueRegularOutput",
+      "position": [
+        0,
+        200
+      ],
+      "parameters": {
+        "columns": {
+          "value": {
+            "email": "={{ $('True Jobs').item.json.emails }}",
+            "title": "={{ $('True Jobs').item.json.title }}",
+            "jobUrl": "={{ $('True Jobs').item.json.jobUrl }}",
+            "isRemote": "={{ $('True Jobs').item.json.isRemote }}",
+            "jobType/0": "={{ $('True Jobs').item.json.jobType[0] }}",
+            "scrapedCeo": "={{ $('True Jobs').item.json.companyCeo.name }}",
+            "companyName": "={{ $('True Jobs').item.json.companyName }}",
+            "companyCeo/name": "={{ $json.answer.split(\":\").last().replaceAll(\"}\", \"\") }}",
+            "descriptionText": "={{ $('True Jobs').item.json.descriptionText }}",
+            "location/country": "={{ $('True Jobs').item.json.location.formattedAddressShort }} in {{ $('True Jobs').item.json.location.country }}",
+            "salary/salaryText": "={{ $('True Jobs').item.json.salary.salaryText }} {{ $('True Jobs').item.json.salary.salaryCurrency }}",
+            "companyDescription": "={{ $('True Jobs').item.json.companyDescription }}",
+            "companyNumEmployees": "={{ $('True Jobs').item.json.companyNumEmployees }}",
+            "hiringDemand/isUrgentHire": "={{ $('True Jobs').item.json.hiringDemand.isUrgentHire }}",
+            "companyLinks/corporateWebsite": "={{ $('True Jobs').item.json.companyLinks.corporateWebsite }}",
+            "hiringDemand/isHighVolumeHiring": "={{ $('True Jobs').item.json.hiringDemand.isHighVolumeHiring }}"
+          },
+          "schema": [
+            {
+              "id": "jobUrl",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "jobUrl",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "title",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "title",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "descriptionText",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "descriptionText",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "hiringDemand/isHighVolumeHiring",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "hiringDemand/isHighVolumeHiring",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "hiringDemand/isUrgentHire",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "hiringDemand/isUrgentHire",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "isRemote",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "isRemote",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "jobType/0",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "jobType/0",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "companyCeo/name",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "companyCeo/name",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "scrapedCeo",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "scrapedCeo",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "email",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "companyName",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "companyName",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "companyDescription",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "companyDescription",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "companyLinks/corporateWebsite",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "companyLinks/corporateWebsite",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "companyNumEmployees",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "companyNumEmployees",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "location/country",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "location/country",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "salary/salaryText",
+              "type": "string",
+              "display": true,
+              "required": false,
+              "displayName": "salary/salaryText",
+              "defaultMatch": false,
+              "canBeUsedToMatch": true
+            }
+          ],
+          "mappingMode": "defineBelow",
+          "matchingColumns": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "useAppend": true,
+          "cellFormat": "USER_ENTERED"
+        },
+        "operation": "append",
+        "sheetName": {
+          "__rl": true,
+          "mode": "id",
+          "value": 1282464007
+        },
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1pQVwVFZ99hCjktMy-YDF3nYmZLL4yheF10OR5-7Apbw"
+        }
+      },
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ZNhzq0SNfiyKVdwv",
+          "name": "Google Sheets account"
+        }
+      },
+      "typeVersion": 4.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -820,
+        -180
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 1020,
+        "height": 260,
+        "content": "## Filter job postings"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -580,
+        60
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 900,
+        "height": 240,
+        "content": "## Update DataBase"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "disabled": true,
+      "position": [
+        -1140,
+        -220
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 320,
+        "height": 380,
+        "content": "## Notes\n** When the actor runs, webhook gets activated, the dataset run gets queried to use as data to filter and update DB with non-existing, relevant jobs to hit up for AI Automaton.\n\n## To Add\n** For Update Database section, get decision maker, their email and some reseach on them. Use researched data to personalise a icebreaker.\n** Apps: Anymailfinder, Perplexity!!\n**Filter for exsisting job post url before gpt filter to avoid passing gpt a exsisting approved description!!\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Find DM",
+      "type": "@tavily/n8n-nodes-tavily.tavily",
+      "onError": "continueRegularOutput",
+      "position": [
+        -160,
+        100
+      ],
+      "parameters": {
+        "query": "=From the website: {{ $json.companyLinks.corporateWebsite }}, find the company information about the company, including name and a decision maker (CEO/OWNER/PRESIDENT/FOUNDER/etc/) at the company (return 'null' if can't find), use accurate sources.\n\nPlease output the result using the following JSON format:\n\n{\n\"companyName\":\"\",\n\"companyWebsite\":\"\",\n\"decisionMaker\":\"\"\n}",
+        "options": {
+          "topic": "general",
+          "max_results": 9,
+          "search_depth": "advanced",
+          "include_answer": "basic",
+          "exclude_domains": [],
+          "include_domains": [
+            "={{ $json.companyLinks.corporateWebsite }}",
+            "={{ $json.jobUrl }}"
+          ],
+          "chunks_per_source": 3
+        }
+      },
+      "credentials": {
+        "tavilyApi": {
+          "id": "yJRl9XoXxg7LFfg3",
+          "name": "Tavily account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Loop Over Items1",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        -780,
+        -380
+      ],
+      "parameters": {
+        "options": {},
+        "batchSize": 55
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        160,
+        120
+      ],
+      "webhookId": "0660f863-00b6-4146-984e-e7147cb778bf",
+      "parameters": {
+        "unit": "minutes",
+        "amount": 1.5
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get dataset items",
+      "type": "@apify/n8n-nodes-apify.apify",
+      "notes": "Incorrect Datasetid (Static)",
+      "position": [
+        -940,
+        -380
+      ],
+      "parameters": {
+        "limit": 500,
+        "resource": "Datasets",
+        "datasetId": "={{ $json.body.resource.defaultDatasetId }}",
+        "operation": "Get items"
+      },
+      "credentials": {
+        "apifyApi": {
+          "id": "PBlqXyOcNDjpJncD",
+          "name": "Apify account"
+        }
+      },
+      "notesInFlow": true,
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -820,
+        60
+      ],
+      "parameters": {
+        "color": 5,
+        "height": 240,
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Edit Fields1",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -460,
+        -440
+      ],
+      "parameters": {
+        "include": "except",
+        "options": {
+          "ignoreConversionErrors": true
+        },
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "companyNumEmployees",
+              "type": "string",
+              "value": "=50 to 100"
+            }
+          ]
+        },
+        "excludeFields": "descriptionHtml, benefits, occupation, attributes, shiftAndSchedule, applyUrl, requirements",
+        "includeOtherFields": true
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        -300,
+        -300
+      ],
+      "parameters": {},
+      "typeVersion": 3.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter 2",
+      "type": "n8n-nodes-base.filter",
+      "notes": "Website & Employees < 250?",
+      "onError": "continueRegularOutput",
+      "position": [
+        -140,
+        -440
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "loose"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.companyLinks.corporateWebsite }}",
+              "rightValue": ""
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              },
+              "leftValue": "={{ $json.companyNumEmployees.split(\"to\").last().replaceAll(\"/[,+]\\g\",\"\").toNumber() }}",
+              "rightValue": 250
+            }
+          ]
+        },
+        "looseTypeValidation": true
+      },
+      "notesInFlow": true,
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter 1",
+      "type": "n8n-nodes-base.if",
+      "notes": "#Employees exist?",
+      "position": [
+        -620,
+        -300
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notExists",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.companyNumEmployees }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "notesInFlow": true,
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Relevant Job posting?",
+      "type": "n8n-nodes-base.if",
+      "notes": "Relevant Job posting?",
+      "position": [
+        -780,
+        180
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.verdict }}",
+              "rightValue": "true"
+            }
+          ]
+        }
+      },
+      "notesInFlow": false,
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Anything to add?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -360,
+        100
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              },
+              "leftValue": "={{$json.jobUrl}}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    }
+  ],
+  "active": true,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "c5d2a838-310b-4a2b-89e2-6cae8d87f4e0",
+  "connections": {
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Filter 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find DM": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Get dataset items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter 1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Filter 2": {
+      "main": [
+        [
+          {
+            "node": "Remove Duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "True Jobs": {
+      "main": [
+        [
+          {
+            "node": "Anything to add?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Job Filter": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Relevant Job posting?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Outlet": {
+      "main": [
+        [
+          {
+            "node": "Job Filter",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "True Jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anything to add?": {
+      "main": [
+        [
+          {
+            "node": "Find DM",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items1": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Filter 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get dataset items": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove Duplicates": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Filter Outlet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Filter Outlet",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Relevant Job posting?": {
+      "main": [
+        [
+          {
+            "node": "True Jobs",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    }
+  }
+}

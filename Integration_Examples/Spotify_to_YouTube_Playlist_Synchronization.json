@@ -1,0 +1,1775 @@
+{
+  "meta": {
+    "instanceId": "173bb893d2008dedab0ccfa3d7dba2c858a9076afa8f7dce6ebaa9c817262edf"
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get playlist snapshot",
+      "type": "n8n-nodes-base.spotify",
+      "position": [
+        380,
+        1580
+      ],
+      "parameters": {
+        "id": "={{ $json.spotify_playlist_id }}",
+        "resource": "playlist",
+        "operation": "get"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get playlist snapshot1",
+      "type": "n8n-nodes-base.spotify",
+      "position": [
+        720,
+        1580
+      ],
+      "parameters": {
+        "id": "={{ $('variables').item.json.spotify_playlist_id }}",
+        "resource": "playlist",
+        "operation": "get"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If different snapshot",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        900,
+        1580
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 1,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              },
+              "leftValue": "={{ $('Get playlist snapshot').item.json.snapshot_id }}",
+              "rightValue": "={{ $json.snapshot_id }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get all musics",
+      "type": "n8n-nodes-base.supabase",
+      "position": [
+        1220,
+        1600
+      ],
+      "parameters": {
+        "tableId": "={{ (() => { try { return $('variables').item.json.supabase_table_name } catch(e) {} try { return $('variables2').item.json.supabase_table_name } catch(e) {} return undefined; })() }}",
+        "operation": "getAll",
+        "returnAll": true
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Update to_delete to true",
+      "type": "n8n-nodes-base.supabase",
+      "position": [
+        1700,
+        1620
+      ],
+      "parameters": {
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "keyValue": "={{ $json.id }}",
+              "condition": "eq"
+            }
+          ]
+        },
+        "tableId": "={{ (() => { try { return $('variables').item.json.supabase_table_name } catch(e) {} try { return $('variables2').item.json.supabase_table_name } catch(e) {} return undefined; })() }}",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "to_delete",
+              "fieldValue": "TRUE"
+            }
+          ]
+        },
+        "operation": "update"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Add music",
+      "type": "n8n-nodes-base.supabase",
+      "position": [
+        1700,
+        1400
+      ],
+      "parameters": {
+        "tableId": "={{ (() => { try { return $('variables').item.json.supabase_table_name } catch(e) {} try { return $('variables2').item.json.supabase_table_name } catch(e) {} return undefined; })() }}\n",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "id",
+              "fieldValue": "={{ $json.track.id }}"
+            },
+            {
+              "fieldId": "title",
+              "fieldValue": "={{ $json.track.name }}"
+            },
+            {
+              "fieldId": "artist",
+              "fieldValue": "={{ $json.track.artists[0].name }}"
+            },
+            {
+              "fieldId": "duration",
+              "fieldValue": "={{ $json.track.duration_ms }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1,
+      "alwaysOutputData": false
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Compare Datasets",
+      "type": "n8n-nodes-base.compareDatasets",
+      "position": [
+        1460,
+        1540
+      ],
+      "parameters": {
+        "options": {
+          "skipFields": "title, artists, duration, youtube_video_id, added_at, added_by, is_local, primary_color, video_thumbnail,"
+        },
+        "mergeByFields": {
+          "values": [
+            {
+              "field1": "track.id",
+              "field2": "id"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Spotify",
+      "type": "n8n-nodes-base.spotify",
+      "position": [
+        1220,
+        1440
+      ],
+      "parameters": {
+        "id": "={{ (() => { try { return $('variables').item.json.spotify_playlist_id } catch(e) {} try { return $('variables2').item.json.spotify_playlist_id } catch(e) {} return undefined; })() }}",
+        "resource": "playlist",
+        "operation": "getTracks",
+        "returnAll": true
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "No Operation, do nothing",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        1220,
+        1800
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get all musics not in youtube playlist",
+      "type": "n8n-nodes-base.supabase",
+      "position": [
+        400,
+        960
+      ],
+      "parameters": {
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "youtube_video_id",
+              "keyValue": "null",
+              "condition": "is"
+            },
+            {
+              "keyName": "to_delete",
+              "keyValue": "FALSE",
+              "condition": "is"
+            }
+          ]
+        },
+        "tableId": "={{ $json.supabase_table_name }}",
+        "matchType": "allFilters",
+        "operation": "getAll",
+        "returnAll": true
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Every day at noon",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        20,
+        1220
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 12
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Every day at noon + 1mn",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        20,
+        960
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 12,
+              "triggerAtMinute": 1
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Every hour",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        20,
+        1580
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait 1 hour",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        560,
+        1580
+      ],
+      "webhookId": "7d71bd21-a70a-47d5-bde5-299299fdb84e",
+      "parameters": {
+        "unit": "hours",
+        "amount": 1
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "variables",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        200,
+        1580
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "spotify_playlist_id",
+              "type": "string",
+              "value": "4fjIxvQt8aQrQZs4XqvsmR"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "youtube_playlist_id",
+              "type": "string",
+              "value": "PLjmwnzu1gWRsnW6icKeUyvbaK9-Cs8oom"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "supabase_table_name",
+              "type": "string",
+              "value": "musics"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Search video",
+      "type": "n8n-nodes-base.youTube",
+      "position": [
+        2500,
+        1420
+      ],
+      "parameters": {
+        "limit": 5,
+        "filters": {
+          "q": "={{ $json.title }} {{ '-' }} {{ $json.artist }}"
+        },
+        "options": {},
+        "resource": "video"
+      },
+      "typeVersion": 1,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get video duration",
+      "type": "n8n-nodes-base.youTube",
+      "position": [
+        3020,
+        1420
+      ],
+      "parameters": {
+        "part": [
+          "contentDetails",
+          "snippet"
+        ],
+        "options": {},
+        "videoId": "={{ $json.id.videoId }}",
+        "resource": "video",
+        "operation": "get"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Loop Over Items",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        2840,
+        1420
+      ],
+      "parameters": {
+        "options": {}
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If video duration ~= music duration",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        3240,
+        1420
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 1,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              },
+              "leftValue": "={{ $json.contentDetails.duration.match(/(\\d+)(?=[MHS])/g).reduce((acc, time, i) => acc + time * [60000, 1000, 1][i], 0) }}",
+              "rightValue": "={{ $('data1').first().json.duration - 5000}}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              },
+              "leftValue": "={{ $json.contentDetails.duration.match(/(\\d+)(?=[MHS])/g).reduce((acc, time, i) => acc + time * [60000, 1000, 1][i], 0) }}",
+              "rightValue": "={{ $('data1').first().json.duration + 20000}}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Add music to playlist",
+      "type": "n8n-nodes-base.youTube",
+      "position": [
+        3460,
+        1400
+      ],
+      "parameters": {
+        "options": {},
+        "videoId": "={{ $('Get video duration').item.json.id }}",
+        "resource": "playlistItem",
+        "playlistId": "PLjmwnzu1gWRsnW6icKeUyvbaK9-Cs8oom"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Add youtube id to row",
+      "type": "n8n-nodes-base.supabase",
+      "position": [
+        3640,
+        1400
+      ],
+      "parameters": {
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "keyValue": "={{ $('data1').first().json.id }}",
+              "condition": "eq"
+            }
+          ]
+        },
+        "tableId": "={{ $('data1').first().json.supabase_table_name }}",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "youtube_video_id",
+              "fieldValue": "={{ $json.snippet.resourceId.videoId }}"
+            }
+          ]
+        },
+        "operation": "update"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Discord",
+      "type": "n8n-nodes-base.discord",
+      "position": [
+        4040,
+        1400
+      ],
+      "parameters": {
+        "content": "=Added : {{ $json.title }} (https://www.youtube.com/watch?v={{ $json.youtube_video_id }})",
+        "options": {},
+        "authentication": "webhook"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Discord1",
+      "type": "n8n-nodes-base.discord",
+      "position": [
+        4040,
+        1020
+      ],
+      "parameters": {
+        "content": "=No match for : {{ $('data1').first().json.title }}",
+        "options": {},
+        "authentication": "webhook"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set youtube id to NOTFOUND if no matching",
+      "type": "n8n-nodes-base.supabase",
+      "position": [
+        3320,
+        1020
+      ],
+      "parameters": {
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "keyValue": "={{ $('data1').first().json.id }}",
+              "condition": "eq"
+            }
+          ]
+        },
+        "tableId": "={{ $('data1').first().json.supabase_table_name }}",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "youtube_video_id",
+              "fieldValue": "NOTFOUND"
+            }
+          ]
+        },
+        "matchType": "allFilters",
+        "operation": "update"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Aggregate",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        3060,
+        1220
+      ],
+      "parameters": {
+        "options": {},
+        "aggregate": "aggregateAllItemData"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If no result",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        2660,
+        1420
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 1,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "object",
+                "operation": "empty",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "data",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1900,
+        1340
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "title",
+              "type": "string",
+              "value": "={{ $json.title }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "artist",
+              "type": "string",
+              "value": "={{ $json.artist }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "duration",
+              "type": "number",
+              "value": "={{ $json.duration }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "id",
+              "type": "string",
+              "value": "={{ $json.id }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "supabase_table_name",
+              "type": "string",
+              "value": "={{ (() => { try { return $('variables').item.json.supabase_table_name } catch(e) {} try { return $('variables1').item.json.supabase_table_name } catch(e) {} try { return $('variables2').item.json.supabase_table_name } catch(e) {} return undefined; })() }}\n"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "youtube_playlist_id",
+              "type": "string",
+              "value": "={{ (() => { try { return $('variables').item.json.youtube_playlist_id } catch(e) {} try { return $('variables1').item.json.youtube_playlist_id } catch(e) {} try { return $('variables2').item.json.youtube_playlist_id } catch(e) {} return undefined; })() }}\n"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "variables2",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        560,
+        1220
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "spotify_playlist_id",
+              "type": "string",
+              "value": "4fjIxvQt8aQrQZs4XqvsmR"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "youtube_playlist_id",
+              "type": "string",
+              "value": "PLjmwnzu1gWRsnW6icKeUyvbaK9-Cs8oom"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "supabase_table_name",
+              "type": "string",
+              "value": "musics"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "variables1",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        200,
+        960
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "spotify_playlist_id",
+              "type": "string",
+              "value": "4fjIxvQt8aQrQZs4XqvsmR"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "youtube_playlist_id",
+              "type": "string",
+              "value": "PLjmwnzu1gWRsnW6icKeUyvbaK9-Cs8oom"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "supabase_table_name",
+              "type": "string",
+              "value": "musics"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Loop Over Items1",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        2120,
+        1400
+      ],
+      "parameters": {
+        "options": {}
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "data1",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        2320,
+        1420
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "title",
+              "type": "string",
+              "value": "={{ $json.title }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "artist",
+              "type": "string",
+              "value": "={{ $json.artist }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "duration",
+              "type": "number",
+              "value": "={{ $json.duration }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "id",
+              "type": "string",
+              "value": "={{ $json.id }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "supabase_table_name",
+              "type": "string",
+              "value": "={{ $json.supabase_table_name }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "youtube_playlist_id",
+              "type": "string",
+              "value": "={{ $json.youtube_playlist_id }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get playlist items",
+      "type": "n8n-nodes-base.youTube",
+      "position": [
+        540,
+        2600
+      ],
+      "parameters": {
+        "options": {},
+        "resource": "playlistItem",
+        "operation": "getAll",
+        "returnAll": true,
+        "playlistId": "={{ $json.youtube_playlist_id }}"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Playlist items to be deleted",
+      "type": "n8n-nodes-base.compareDatasets",
+      "position": [
+        840,
+        2700
+      ],
+      "parameters": {
+        "options": {
+          "skipFields": "kind, etag, snippet, thumbnails, channelTitle, position, resourceId, contentDetails, status"
+        },
+        "mergeByFields": {
+          "values": [
+            {
+              "field1": "snippet.resourceId.videoId",
+              "field2": "youtube_video_id"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get all musics that should be in playlist",
+      "type": "n8n-nodes-base.supabase",
+      "position": [
+        540,
+        2400
+      ],
+      "parameters": {
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "youtube_video_id",
+              "keyValue": "={{ null }}",
+              "condition": "neq"
+            },
+            {
+              "keyName": "youtube_video_id",
+              "keyValue": "NOTFOUND",
+              "condition": "neq"
+            }
+          ]
+        },
+        "tableId": "={{ $json.supabase_table_name }}",
+        "matchType": "allFilters",
+        "operation": "getAll",
+        "returnAll": true
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Remove Duplicates",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "position": [
+        1080,
+        2700
+      ],
+      "parameters": {
+        "compare": "selectedFields",
+        "options": {},
+        "fieldsToCompare": "different.youtube_video_id.inputB"
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Remove video from playlist",
+      "type": "n8n-nodes-base.youTube",
+      "position": [
+        1240,
+        2700
+      ],
+      "parameters": {
+        "options": {},
+        "resource": "playlistItem",
+        "operation": "delete",
+        "playlistItemId": "={{ $json.different.id.inputA }}"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check for deleted videos",
+      "type": "n8n-nodes-base.compareDatasets",
+      "position": [
+        820,
+        2480
+      ],
+      "parameters": {
+        "options": {
+          "skipFields": "kind, etag, snippet, thumbnails, channelTitle, position, resourceId, contentDetails, status"
+        },
+        "mergeByFields": {
+          "values": [
+            {
+              "field1": "youtube_video_id",
+              "field2": "contentDetails.videoId"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set youtube_video_id to null",
+      "type": "n8n-nodes-base.supabase",
+      "onError": "continueRegularOutput",
+      "position": [
+        1080,
+        2440
+      ],
+      "parameters": {
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "keyValue": "={{ $json.id }}",
+              "condition": "eq"
+            },
+            {
+              "keyName": "youtube_video_id",
+              "keyValue": "NOTFOUND",
+              "condition": "neq"
+            }
+          ]
+        },
+        "tableId": "={{ $('variables3').item.json.supabase_table_name }}",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "youtube_video_id",
+              "fieldValue": "={{ null }}"
+            }
+          ]
+        },
+        "matchType": "allFilters",
+        "operation": "update"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get all musics to be deleted",
+      "type": "n8n-nodes-base.supabase",
+      "position": [
+        540,
+        2820
+      ],
+      "parameters": {
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "to_delete",
+              "keyValue": "TRUE",
+              "condition": "is"
+            },
+            {
+              "keyName": "youtube_video_id",
+              "keyValue": "NOTFOUND",
+              "condition": "neq"
+            }
+          ]
+        },
+        "tableId": "={{ $json.supabase_table_name }}",
+        "matchType": "allFilters",
+        "operation": "getAll",
+        "returnAll": true
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Delete music",
+      "type": "n8n-nodes-base.supabase",
+      "position": [
+        1400,
+        2700
+      ],
+      "parameters": {
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "youtube_video_id",
+              "keyValue": "={{ $('Get all musics to be deleted').item.json.youtube_video_id }}",
+              "condition": "eq"
+            },
+            {
+              "keyName": "to_delete",
+              "keyValue": "true",
+              "condition": "is"
+            }
+          ]
+        },
+        "tableId": "={{ $('variables3').item.json.supabase_table_name }}",
+        "matchType": "allFilters",
+        "operation": "delete"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Every day at midnight",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        40,
+        2620
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "variables3",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        240,
+        2620
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "spotify_playlist_id",
+              "type": "string",
+              "value": "4fjIxvQt8aQrQZs4XqvsmR"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "youtube_playlist_id",
+              "type": "string",
+              "value": "PLjmwnzu1gWRsnW6icKeUyvbaK9-Cs8oom"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "supabase_table_name",
+              "type": "string",
+              "value": "musics"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Reset NOTFOUND id to NULL",
+      "type": "n8n-nodes-base.supabase",
+      "position": [
+        420,
+        3280
+      ],
+      "parameters": {
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "youtube_video_id",
+              "keyValue": "NOTFOUND",
+              "condition": "eq"
+            }
+          ]
+        },
+        "tableId": "={{ $json.supabase_table_name }}",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "youtube_video_id",
+              "fieldValue": "={{ null }}"
+            }
+          ]
+        },
+        "operation": "update"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "variables4",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        220,
+        3280
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "spotify_playlist_id",
+              "type": "string",
+              "value": "4fjIxvQt8aQrQZs4XqvsmR"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "youtube_playlist_id",
+              "type": "string",
+              "value": "PLjmwnzu1gWRsnW6icKeUyvbaK9-Cs8oom"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "supabase_table_name",
+              "type": "string",
+              "value": "musics"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Every month",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        40,
+        3280
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "months"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        2040,
+        780
+      ],
+      "parameters": {
+        "color": 6,
+        "width": 1780,
+        "height": 980,
+        "content": "# Match Spotify Tracks to YouTube Videos  \n\n## This part finds the best YouTube video for a Spotify track using the YouTube Data API v3. It searches with the track title and artist, retrieves the top 5 videos, and selects the first one with a duration within ±10% of the Spotify track length. The matched video is added to a YouTube playlist, and its ID is saved in the database.  \n\n## Operation:\n- ## Uses Spotify data (title + artist) for search.\n- ## Ensures duration accuracy (±10% tolerance).  \n- ## Automates playlist updates and database storage."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -20,
+        1440
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 1100,
+        "height": 420,
+        "content": "## Check for any modification in the spotify playlist with snapshot_id\n### If you want to change the checking interval, make sure to change the trigger AND the wait node\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1360,
+        1120
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 960,
+        "height": 1340,
+        "content": "# Spotify to YouTube Playlist Synchronization\n## A workflow that maintains a YouTube playlist in sync with a Spotify playlist, featuring smart video matching and persistent synchronization.\n\n## Key Features\n- **One-way Sync**: Spotify playlist → YouTube playlist (additions and deletions\n- **Continuous Monitoring**: Automatic synchronization (every hour by default, but you can put any time you want)\n- **Smart Video Matching**: Considers video length and content relevance\n- **Auto-Recovery**: Automatically handles deleted YouTube videos\n- **Database Backup**: Persistent storage using Supabase\n\n## Prerequisites\n\n1. Supabase project with the following table structure:\n```sql\nCREATE TABLE IF NOT EXISTS musics (\n    id TEXT PRIMARY KEY,\n    title TEXT NOT NULL,\n    artist TEXT NOT NULL,\n    duration INT8 NOT NULL,\n    youtube_video_id TEXT,\n    to_delete BOOLEAN DEFAULT FALSE\n);\n```\n2. Empty YouTube playlist (recommended as duplicates are not handled)\n3. Configured credentials for YouTube, Spotify, and Supabase APIs\n4. Properly set variables in all \"variables\" nodes (variables, variables1, variables2, variables3, variables4 (all the same))\n5. Activate the workflow !\n\n## Workflow Components\n\n### Workflow 1: Main Sync Process\n1. **Change Detection**\n   - Monitors Spotify playlist for changes\n   - Compares database state with current playlist\n\n2. **Video Matching**\n   - Searches YouTube based on title, artist, and duration\n   - Evaluates top 5 results for best match\n   - Marks unmatched tracks with \"NOTFOUND\"\n   - Notifies user of successful matches and failures\n\n### Workflow 2: YouTube Maintenance\n- Monitors YouTube playlist for removed videos\n- Flags removed videos for re-search\n- Handles deletion of marked videos\n\n### Workflow 3: Recovery Process\n- Clears \"NOTFOUND\" flags periodically to re-search previously unmatched tracks\n\n## Implementation Notes\n- Workflows can be separated into different files for better monitoring\n- Recovery process ensures long-term playlist maintenance\n\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1100,
+        700
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 920,
+        "height": 1260,
+        "content": "# Spotify-Database Synchronization\n\n## Operation:\n- ## Compares Spotify playlist tracks against database entries\n- ## Adds missing tracks to database\n- ## Marks database entries for deletion when removed from Spotify playlist"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -20,
+        620
+      ],
+      "parameters": {
+        "width": 800,
+        "height": 800,
+        "content": "# Daily Force Check\n\n## Forces daily comparison between Spotify playlist and database state, bypassing playlist modification checks. Essential for:\n- ## Initial setup of large playlists (manages YouTube API limits)\n- ## Processing pending tracks when playlist hasn't changed\n- ## Continuing sync attempts for unmatched tracks"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3840,
+        780
+      ],
+      "parameters": {
+        "color": 2,
+        "width": 460,
+        "height": 980,
+        "content": "## Optional notifications (you can use the chat of your choice)\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note7",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -40,
+        120
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 4400,
+        "height": 1880,
+        "content": "# Workflow 1: Main Sync Process\n# 1. **Change Detection**\n   - ## Monitors Spotify playlist for changes\n   - ## Compares database state with current playlist\n\n# 2. **Video Matching**\n   - ## Searches YouTube based on title, artist, and duration\n   - ## Evaluates top 5 results for best match\n   - ## Marks unmatched tracks with \"NOTFOUND\"\n   - ## Notifies user of successful matches and failures"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note8",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -40,
+        2200
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 1740,
+        "height": 800,
+        "content": "# Workflow 2: YouTube Maintenance\n- ## Monitors YouTube playlist for removed videos\n- ## Flags removed videos for re-search\n- ## Handles deletion of marked videos\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -40,
+        3080
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 760,
+        "height": 360,
+        "content": "# Workflow 3: Recovery Process\n- ## Clears \"NOTFOUND\" flags periodically to re-search previously unmatched tracks"
+      },
+      "typeVersion": 1
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "data": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "data1": {
+      "main": [
+        [
+          {
+            "node": "Search video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Spotify": {
+      "main": [
+        [
+          {
+            "node": "Compare Datasets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add music": {
+      "main": [
+        [
+          {
+            "node": "data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Set youtube id to NOTFOUND if no matching",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "variables": {
+      "main": [
+        [
+          {
+            "node": "Get playlist snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every hour": {
+      "main": [
+        [
+          {
+            "node": "variables",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "variables1": {
+      "main": [
+        [
+          {
+            "node": "Get all musics not in youtube playlist",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "variables2": {
+      "main": [
+        [
+          {
+            "node": "Spotify",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get all musics",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "variables3": {
+      "main": [
+        [
+          {
+            "node": "Get all musics that should be in playlist",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get playlist items",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get all musics to be deleted",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "variables4": {
+      "main": [
+        [
+          {
+            "node": "Reset NOTFOUND id to NULL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every month": {
+      "main": [
+        [
+          {
+            "node": "variables4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 1 hour": {
+      "main": [
+        [
+          {
+            "node": "Get playlist snapshot1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If no result": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search video": {
+      "main": [
+        [
+          {
+            "node": "If no result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get all musics": {
+      "main": [
+        [
+          {
+            "node": "Compare Datasets",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get video duration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compare Datasets": {
+      "main": [
+        [
+          {
+            "node": "Add music",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [],
+        [],
+        [
+          {
+            "node": "Update to_delete to true",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items1": {
+      "main": [
+        [],
+        [
+          {
+            "node": "data1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every day at noon": {
+      "main": [
+        [
+          {
+            "node": "variables2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove Duplicates": {
+      "main": [
+        [
+          {
+            "node": "Remove video from playlist",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get playlist items": {
+      "main": [
+        [
+          {
+            "node": "Playlist items to be deleted",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Check for deleted videos",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Get video duration": {
+      "main": [
+        [
+          {
+            "node": "If video duration ~= music duration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add music to playlist": {
+      "main": [
+        [
+          {
+            "node": "Add youtube id to row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add youtube id to row": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Discord",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every day at midnight": {
+      "main": [
+        [
+          {
+            "node": "variables3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get playlist snapshot": {
+      "main": [
+        [
+          {
+            "node": "Wait 1 hour",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If different snapshot": {
+      "main": [
+        [
+          {
+            "node": "Spotify",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get all musics",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get playlist snapshot1": {
+      "main": [
+        [
+          {
+            "node": "If different snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every day at noon + 1mn": {
+      "main": [
+        [
+          {
+            "node": "variables1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check for deleted videos": {
+      "main": [
+        [
+          {
+            "node": "Set youtube_video_id to null",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove video from playlist": {
+      "main": [
+        [
+          {
+            "node": "Delete music",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get all musics to be deleted": {
+      "main": [
+        [
+          {
+            "node": "Playlist items to be deleted",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Playlist items to be deleted": {
+      "main": [
+        [],
+        [],
+        [
+          {
+            "node": "Remove Duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If video duration ~= music duration": {
+      "main": [
+        [
+          {
+            "node": "Add music to playlist",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get all musics not in youtube playlist": {
+      "main": [
+        [
+          {
+            "node": "data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get all musics that should be in playlist": {
+      "main": [
+        [
+          {
+            "node": "Check for deleted videos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set youtube id to NOTFOUND if no matching": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Discord1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

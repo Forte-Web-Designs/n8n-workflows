@@ -1,0 +1,272 @@
+{
+  "id": "okjjim5PVb2dZUgg",
+  "meta": {
+    "instanceId": "b229c9a129a49cc78e21e7f6e65be625850967828e8c77a8f82738e7c8461afc",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "FetchGithubIssues",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -540,
+        -560
+      ],
+      "parameters": {
+        "color": 5,
+        "content": "### Get Github Issues HTTP Request \n- Edit the OWNER and REPO NAME in the respective fields\n- The request is configured with query parameters of *state*, *since* and *labels*"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -260,
+        -560
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 180,
+        "content": "### Extract Fields\nExtract fields like title, comments, created_at, etc from the github api response"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -40,
+        -560
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 180,
+        "content": "### Filter on Fields\nFilter issues based on number of comments"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        220,
+        -680
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 200,
+        "height": 280,
+        "content": "### Send message to Telegram User\n- This node is configured to send *issue title* and *url* to your user id\n- Create a new telegram bot using the instructions [here](https://core.telegram.org/bots/tutorial#obtain-your-bot-token) and configure bot token in the telegram credential\n- Chat ID can be your username or your username ID"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send Message to @user",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        280,
+        -380
+      ],
+      "webhookId": "d0c6ee9e-ed0b-49fa-95cd-e483fc29ffbc",
+      "parameters": {
+        "text": "=New Issue:  {{ $json.title }} [Link]({{ $json.html_url }})",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "MEwozHKykMH3flb4",
+          "name": "Telegram account 2"
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check for comments",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        0,
+        -380
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              },
+              "leftValue": "={{ $json.comments }}",
+              "rightValue": 5
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Map title, url, created, comments",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -220,
+        -380
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "title",
+              "type": "string",
+              "value": "={{ $json.title }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "html_url",
+              "type": "string",
+              "value": "={{ $json.html_url }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "created_at",
+              "type": "string",
+              "value": "={{ $json.created_at }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "comments",
+              "type": "number",
+              "value": "={{ $json.comments }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Run every 10 minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        -780,
+        -380
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 10
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Github Issues",
+      "type": "n8n-nodes-base.github",
+      "position": [
+        -480,
+        -380
+      ],
+      "parameters": {
+        "owner": {
+          "__rl": true,
+          "mode": "name",
+          "value": ""
+        },
+        "resource": "repository",
+        "repository": {
+          "__rl": true,
+          "mode": "name",
+          "value": ""
+        },
+        "getRepositoryIssuesFilters": {
+          "since": "={{ new Date(Date.now() - 30 * 60 * 1000).toISOString() }}",
+          "state": "open",
+          "labels": "Bug"
+        }
+      },
+      "credentials": {
+        "githubApi": {
+          "id": "2yRBqav2uahP1pas",
+          "name": "GitHub account"
+        }
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "5bc6fb0e-face-48c3-aba4-0c53ad1e9b35",
+  "connections": {
+    "Get Github Issues": {
+      "main": [
+        [
+          {
+            "node": "Map title, url, created, comments",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check for comments": {
+      "main": [
+        [
+          {
+            "node": "Send Message to @user",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run every 10 minutes": {
+      "main": [
+        [
+          {
+            "node": "Get Github Issues",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Map title, url, created, comments": {
+      "main": [
+        [
+          {
+            "node": "Check for comments",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

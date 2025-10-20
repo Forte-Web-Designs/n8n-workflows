@@ -1,0 +1,504 @@
+{
+  "id": "IOWmWdoiFYtZFoQ7",
+  "meta": {
+    "instanceId": "dd69efaf8212c74ad206700d104739d3329588a6f3f8381a46a481f34c9cc281",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Auto Meeting Record, Transcribe & Email Summaries with Vexa & Llama AI",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Start Meeting Trigger\t",
+      "type": "n8n-nodes-base.googleCalendarTrigger",
+      "position": [
+        -80,
+        100
+      ],
+      "parameters": {
+        "options": {},
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "triggerOn": "eventStarted",
+        "calendarId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "abc@gmail.com"
+        }
+      },
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "6ldLmzzYtaqng4pw",
+          "name": "Google Calendar account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Launch Vexa Bot for Meeting\t",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        140,
+        100
+      ],
+      "parameters": {
+        "url": "https://gateway.dev.vexa.ai/bots",
+        "method": "POST",
+        "options": {},
+        "sendBody": true,
+        "sendHeaders": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "platform",
+              "value": "google_meet"
+            },
+            {
+              "name": "native_meeting_id",
+              "value": "={{ $json.conferenceData.conferenceId }}"
+            },
+            {
+              "name": "language",
+              "value": "en"
+            },
+            {
+              "name": "bot_name",
+              "value": "Oneclick Bot"
+            }
+          ]
+        },
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "your_api_key_here"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "End Meeting Trigger\t",
+      "type": "n8n-nodes-base.googleCalendarTrigger",
+      "position": [
+        -80,
+        460
+      ],
+      "parameters": {
+        "options": {},
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "triggerOn": "eventStarted",
+        "calendarId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "abc@gmail.com"
+        }
+      },
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "6ldLmzzYtaqng4pw",
+          "name": "Google Calendar account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Stop Vexa Bot\t",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        140,
+        460
+      ],
+      "parameters": {
+        "url": "=https://gateway.dev.vexa.ai/bots/google_meet/{{ $json.conferenceData.conferenceId }}",
+        "method": "DELETE",
+        "options": {},
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "your_api_key_here"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Fetch Meeting Audio File\t",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        360,
+        360
+      ],
+      "parameters": {
+        "url": "=https://gateway.dev.vexa.ai/meeting_audio/google_meet/{{ $('End Meeting Trigger\t').item.json.conferenceData }}",
+        "options": {},
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "your_api_key_here"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Transcribe Meeting Audio\t",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        380,
+        600
+      ],
+      "parameters": {
+        "url": "=https://gateway.dev.vexa.ai/transcripts/google_meet/{{ $('End Meeting Trigger\t').item.json.conferenceData.conferenceId }}",
+        "options": {},
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "your_api_key_here"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Prepare Transcript for AI\t",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        580,
+        560
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "text",
+              "type": "string",
+              "value": "={{ $json.segments }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Generate Meeting Summary\t",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "position": [
+        800,
+        560
+      ],
+      "parameters": {
+        "text": "=Provide a concise summary of following texts in nested bullets, using quotes only when absolutely essential for clarity. Start output directly with the response.\n\n\n{{ $json.text }}",
+        "promptType": "define"
+      },
+      "typeVersion": 1.6
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "AI Model",
+      "type": "@n8n/n8n-nodes-langchain.lmOllama",
+      "position": [
+        888,
+        780
+      ],
+      "parameters": {
+        "model": "llama3.2-16000:latest",
+        "options": {}
+      },
+      "credentials": {
+        "ollamaApi": {
+          "id": "h9CEBFmYALm3FvZf",
+          "name": "Ollama account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send email",
+      "type": "n8n-nodes-base.emailSend",
+      "position": [
+        1176,
+        560
+      ],
+      "webhookId": "38db2e20-637d-4740-af3b-f3c0f50d1e4d",
+      "parameters": {
+        "text": "={{ $json.output }}",
+        "options": {},
+        "subject": "Meeting Summary",
+        "toEmail": "abc@gamil.com",
+        "fromEmail": "xyz@gamil.com",
+        "emailFormat": "text"
+      },
+      "credentials": {
+        "smtp": {
+          "id": "G1kyF8cSWTZ4vouN",
+          "name": "SMTP -test"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1106,
+        460
+      ],
+      "parameters": {
+        "height": 260,
+        "content": "Sends the generated meeting summary to specified recipients via email, using configured SMTP settings"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -210,
+        0
+      ],
+      "parameters": {
+        "width": 300,
+        "height": 260,
+        "content": "Initiates workflow when meeting begins, triggered by eventStarted signal from the meeting platform. Configure with Google Meet webhook and API credentials"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        120,
+        0
+      ],
+      "parameters": {
+        "color": 3,
+        "height": 260,
+        "content": "Starts the Vexa Bot recording process using the configured API credentials or webhook"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -340,
+        360
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 400,
+        "height": 260,
+        "content": "Detects meeting end event and triggers next step to stop recording. Configure with Google Meet webhook for eventEnded and fix authentication (e.g., verify client credentials)"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        70,
+        360
+      ],
+      "parameters": {
+        "color": 4,
+        "height": 260,
+        "content": "Halts the Vexa Bot recording and prepares the audio file for further processing."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        270,
+        320
+      ],
+      "parameters": {
+        "width": 280,
+        "height": 200,
+        "content": "Retrieves the recorded audio file from Vexa Bot for transcription."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        320,
+        500
+      ],
+      "parameters": {
+        "color": 6,
+        "width": 180,
+        "height": 260,
+        "content": "Converts the fetched audio file into text using the connected AI model."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note7",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        560,
+        440
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 160,
+        "height": 340,
+        "content": "Formats the transcribed text for input into the AI model for summary generation."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note8",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        780,
+        420
+      ],
+      "parameters": {
+        "color": 3,
+        "height": 420,
+        "content": "Creates a concise summary from the transcribed text using the AI model."
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "f7d7eaa4-9e40-4d89-9095-6a881320a158",
+  "connections": {
+    "AI Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Generate Meeting Summary\t",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stop Vexa Bot\t": {
+      "main": [
+        [
+          {
+            "node": "Fetch Meeting Audio File\t",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Transcribe Meeting Audio\t",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "End Meeting Trigger\t": {
+      "main": [
+        [
+          {
+            "node": "Stop Vexa Bot\t",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start Meeting Trigger\t": {
+      "main": [
+        [
+          {
+            "node": "Launch Vexa Bot for Meeting\t",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Meeting Audio File\t": {
+      "main": [
+        []
+      ]
+    },
+    "Generate Meeting Summary\t": {
+      "main": [
+        [
+          {
+            "node": "Send email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcribe Meeting Audio\t": {
+      "main": [
+        [
+          {
+            "node": "Prepare Transcript for AI\t",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Transcript for AI\t": {
+      "main": [
+        [
+          {
+            "node": "Generate Meeting Summary\t",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

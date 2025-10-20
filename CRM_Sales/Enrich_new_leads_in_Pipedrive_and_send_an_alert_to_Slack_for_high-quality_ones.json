@@ -1,0 +1,654 @@
+{
+  "meta": {
+    "instanceId": "257476b1ef58bf3cb6a46e65fac7ee34a53a5e1a8492d5c6e4da5f87c9b82833",
+    "templateId": "2131"
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        680,
+        2.662790697674268
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 410.6749642132356,
+        "height": 428.2515771212859,
+        "content": "## Setup\n1. Go to Company Settings -> Data fields -> Organization and add `Domain` as a custom field\n2. Go to Company Settings -> Data fields -> Leads and add `Enriched at` as a custom date field\n2. Add your `Pipedrive`, `Clearbit` and `Slack` credentials.\n3. Fill the `setup` node below. To get the ID of your custom domain fields, simply run the `Show only custom organization fields` and `Show only custom lead fields` nodes below and copy the keys of your domain and enriched at field."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1800,
+        160
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 223.7628185364029,
+        "height": 276.3308728978709,
+        "content": "Adjust condition to filter leads by your desired condition. e.g, revenue, number of employees, etc."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Enrich company",
+      "type": "n8n-nodes-base.clearbit",
+      "position": [
+        1460,
+        140
+      ],
+      "parameters": {
+        "domain": "={{ $json[$('Setup').first().json.domainCustomFieldId2]}}",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "clearbitApi": {
+          "id": "cKDImrinp9tg0ZHW",
+          "name": "Clearbit account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get all leads",
+      "type": "n8n-nodes-base.pipedrive",
+      "position": [
+        1120,
+        280
+      ],
+      "parameters": {
+        "filters": {
+          "archived_status": "not_archived"
+        },
+        "resource": "lead",
+        "operation": "getAll"
+      },
+      "credentials": {
+        "pipedriveApi": {
+          "id": "M3l7gIG8DdOex6wX",
+          "name": "Pipedrive account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Add Organization ID to data",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        1640,
+        140
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "organization_id",
+              "type": "number",
+              "value": "={{ $('Get organization details').item.json.id }}"
+            }
+          ]
+        },
+        "includeOtherFields": true
+      },
+      "typeVersion": 3.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Keep leads that match the criteria",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        2320,
+        260
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.tags.includes(\"B2B\") }}",
+              "rightValue": 5000000
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              },
+              "leftValue": "={{ $json.metrics.employees }}",
+              "rightValue": 100
+            }
+          ]
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Trigger every 5 minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        540,
+        280
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Setup",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        820,
+        280
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "slackChannel",
+              "type": "string",
+              "value": "#yourChannel"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "domainCustomFieldId",
+              "type": "string",
+              "value": "<Run \"Show only custom organization fields\" and copy the key>"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "enrichedAtCustomFieldId",
+              "type": "string",
+              "value": "<Run \"Show only custom lead fields\" and copy the key>"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "enrichedAtCustomFieldId2",
+              "type": "string",
+              "value": "68a15ecb2e1255250617c1fd1c06385893334e3c"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "domainCustomFieldId2",
+              "type": "string",
+              "value": "ab26f671c92146268edacd244181e76579286e71"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Send alert to Slack",
+      "type": "n8n-nodes-base.slack",
+      "position": [
+        2520,
+        260
+      ],
+      "parameters": {
+        "text": "=New high-quality lead 🤑\n*Company Name*: {{ $json.name }} \n*Website*: {{ \"https://\" + $json.domain }}\n*Revenue*: {{ $json.metrics.estimatedAnnualRevenue}}\n*Number of employees*: {{ $json.metrics.employees }}",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Setup').item.json.slackChannel }}"
+        },
+        "otherOptions": {}
+      },
+      "credentials": {
+        "slackApi": {
+          "id": "6",
+          "name": "Idea Bot"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Merge data",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        1880,
+        260
+      ],
+      "parameters": {
+        "mode": "combine",
+        "options": {
+          "clashHandling": {
+            "values": {
+              "resolveClash": "preferInput2"
+            }
+          }
+        },
+        "joinMode": "enrichInput2",
+        "mergeByFields": {
+          "values": [
+            {
+              "field1": "organization_id",
+              "field2": "organization_id"
+            }
+          ]
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get organization details",
+      "type": "n8n-nodes-base.pipedrive",
+      "position": [
+        1280,
+        140
+      ],
+      "parameters": {
+        "resource": "organization",
+        "operation": "get",
+        "organizationId": "={{ $json.organization_id }}"
+      },
+      "credentials": {
+        "pipedriveApi": {
+          "id": "M3l7gIG8DdOex6wX",
+          "name": "Pipedrive account"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get all organization keys",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        680,
+        620
+      ],
+      "parameters": {
+        "url": "https://api.pipedrive.com/v1/organizationFields",
+        "options": {},
+        "sendQuery": true,
+        "authentication": "predefinedCredentialType",
+        "queryParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "nodeCredentialType": "pipedriveApi"
+      },
+      "credentials": {
+        "pipedriveApi": {
+          "id": "M3l7gIG8DdOex6wX",
+          "name": "Pipedrive account"
+        }
+      },
+      "typeVersion": 4.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        997,
+        520
+      ],
+      "parameters": {
+        "width": 187.68142318756514,
+        "height": 276.3308728978709,
+        "content": "Run me to find the Id of your custom domain field"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note7",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1597,
+        520
+      ],
+      "parameters": {
+        "width": 187.68142318756514,
+        "height": 276.3308728978709,
+        "content": "Run me to find the Id of your enriched at domain field"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get all lead keys",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        1260,
+        620
+      ],
+      "parameters": {
+        "url": "https://api.pipedrive.com/v1/leadFields",
+        "options": {},
+        "sendQuery": true,
+        "authentication": "predefinedCredentialType",
+        "queryParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "nodeCredentialType": "pipedriveApi"
+      },
+      "credentials": {
+        "pipedriveApi": {
+          "id": "M3l7gIG8DdOex6wX",
+          "name": "Pipedrive account"
+        }
+      },
+      "typeVersion": 4.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split out lead field data",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        1440,
+        620
+      ],
+      "parameters": {
+        "options": {},
+        "fieldToSplitOut": "data"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Split out organization field",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        860,
+        620
+      ],
+      "parameters": {
+        "options": {},
+        "fieldToSplitOut": "data"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Show only custom lead fields",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        1640,
+        620
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.edit_flag }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Show only custom organization fields",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        1040,
+        620
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.edit_flag }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Mark lead as enriched in Pipedrive",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        2100,
+        260
+      ],
+      "parameters": {
+        "url": "=https://api.pipedrive.com/v1/leads/{{ $json.id }}",
+        "method": "PATCH",
+        "options": {},
+        "sendBody": true,
+        "authentication": "predefinedCredentialType",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "={{ $('Setup').first().json.enrichedAtCustomFieldId2 }}",
+              "value": "={{ $now.format('yyyy-MM-dd') }}"
+            }
+          ]
+        },
+        "nodeCredentialType": "pipedriveApi"
+      },
+      "credentials": {
+        "pipedriveApi": {
+          "id": "M3l7gIG8DdOex6wX",
+          "name": "Pipedrive account"
+        }
+      },
+      "typeVersion": 4.1
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Setup": {
+      "main": [
+        [
+          {
+            "node": "Get all leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge data": {
+      "main": [
+        [
+          {
+            "node": "Mark lead as enriched in Pipedrive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get all leads": {
+      "main": [
+        [
+          {
+            "node": "Get organization details",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge data",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Enrich company": {
+      "main": [
+        [
+          {
+            "node": "Add Organization ID to data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get all lead keys": {
+      "main": [
+        [
+          {
+            "node": "Split out lead field data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Trigger every 5 minutes": {
+      "main": [
+        [
+          {
+            "node": "Setup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get organization details": {
+      "main": [
+        [
+          {
+            "node": "Enrich company",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get all organization keys": {
+      "main": [
+        [
+          {
+            "node": "Split out organization field",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split out lead field data": {
+      "main": [
+        [
+          {
+            "node": "Show only custom lead fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Organization ID to data": {
+      "main": [
+        [
+          {
+            "node": "Merge data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split out organization field": {
+      "main": [
+        [
+          {
+            "node": "Show only custom organization fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep leads that match the criteria": {
+      "main": [
+        [
+          {
+            "node": "Send alert to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark lead as enriched in Pipedrive": {
+      "main": [
+        [
+          {
+            "node": "Keep leads that match the criteria",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,258 @@
+{
+  "id": "VaL3XAWomsvW7ibb",
+  "meta": {
+    "instanceId": "2000c64071c20843606b95c63795bb0797c41036047055a6586498e855b96efc"
+  },
+  "name": "MULTI-PLATFORM REVIEW AGGREGATOR",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Daily Review Sync",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        -880,
+        340
+      ],
+      "parameters": {},
+      "typeVersion": 1.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Products",
+      "type": "n8n-nodes-base.shopify",
+      "position": [
+        -660,
+        340
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Fetch Trustpilot Reviews",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -440,
+        240
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Fetch Google Reviews",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -440,
+        340
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Fetch Facebook Reviews",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -440,
+        440
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Normalize Review Data",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -220,
+        340
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Check if Reviews Found",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        0,
+        340
+      ],
+      "parameters": {},
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Store Reviews Database",
+      "type": "n8n-nodes-base.googleSheets",
+      "position": [
+        220,
+        340
+      ],
+      "parameters": {},
+      "typeVersion": 4.5
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Workflow Info",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1220,
+        120
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Features & Config",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Business Value",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        80,
+        500
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Platforms & Flow",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -520,
+        60
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "API Requirements",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        220,
+        40
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "357f793e-603a-438f-892e-1ed52132c8a6",
+  "connections": {
+    "Get Products": {
+      "main": [
+        [
+          {
+            "node": "Fetch Trustpilot Reviews",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch Google Reviews",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Fetch Facebook Reviews",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Daily Review Sync": {
+      "main": [
+        [
+          {
+            "node": "Get Products",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Google Reviews": {
+      "main": [
+        [
+          {
+            "node": "Normalize Review Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Review Data": {
+      "main": [
+        [
+          {
+            "node": "Check if Reviews Found",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if Reviews Found": {
+      "main": [
+        [
+          {
+            "node": "Store Reviews Database",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Facebook Reviews": {
+      "main": [
+        [
+          {
+            "node": "Normalize Review Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Trustpilot Reviews": {
+      "main": [
+        [
+          {
+            "node": "Normalize Review Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

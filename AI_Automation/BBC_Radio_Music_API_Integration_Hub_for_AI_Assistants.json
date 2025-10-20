@@ -1,0 +1,4449 @@
+{
+  "id": "mcrrPHQ2vb1qNmFo",
+  "meta": null,
+  "name": "Radio & Music Services MCP Server",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Advanced Warning",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1380,
+        -900
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 1380,
+        "height": 620,
+        "content": "# ⚠️ ADVANCED USE ONLY\n\n### 🚨 This workflow is for advanced users only!\n\nThis MCP server contains **75 operations** which is significantly more than the recommended maximum of 40 tools for most AI clients.\n\n### 🔍 Recommended Alternative\n**Seek a simplified MCP server** that utilizes the official n8n tool implementation for Radio & Music Services if available, as it will be more efficient and easier to manage.\n\n### 🛠️ Advanced Usage Instructions\n\n**BEFORE adding this MCP server to your client:**\n### Disable or delete unused nodes - Review sections and disable/delete those you don't need\n\n**AFTER adding the MCP server to your client:**\n1.**Selective tool enabling** - Instead of enabling all tools (default), manually select only the specific tools you need for *that* Workflow's MCP client.\n2. **Monitor performance** - Too many tools can slow down AI responses\n\n### 💡 Pro Tips\n**Keep maximum 40 enabled tools** - Most AI clients perform better with fewer tools\n- Group related operations and only enable one group at a time\n- Use the overview note to understand what each operation group does\n- Consider creating multiple smaller MCP servers for different use cases\n- Ping me on [discord](https://discord.me/cfomodz) if your business needs this implemented professionally"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Setup Instructions",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1380,
+        -240
+      ],
+      "parameters": {
+        "color": 4,
+        "height": 1060,
+        "content": "### ⚙️ Setup Instructions\n\n1. **Import Workflow**: \nLoad this workflow into your n8n instance\n\n2. **Authentication**: \nNo authentication required\n\n3. **Activate Workflow**:\nEnable the workflow to start the MCP server\n\n4. **Get MCP URL**: \nCopy the webhook URL from the MCP trigger\n\n5. **Connect AI Agent**:\nUse the MCP URL in your AI agent configuration\n\n\n### 💡 Usage Notes\n• Parameters are auto-populated by AI using $fromAI() expressions\n• With 75 API endpoints available as tools\n• Responses maintain original API structure\n\n\n### 🛠️ Customization\n• Add data transformation nodes if needed\n• Implement custom error handling\n• Add logging or monitoring nodes\n\n• Modify parameter defaults in any HTTP request node as needed\n\n### 💬 Need Help?\nPing me on [discord](https://discord.me/cfomodz) for integration guidance and custom automations. Check the [n8n documentation](https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.toolmcp/) for more information."
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Workflow Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1120,
+        -240
+      ],
+      "parameters": {
+        "width": 420,
+        "height": 1480,
+        "content": "## 🛠️ Radio & Music Services MCP Server ✅ 75 operations\n\n### About\nWe encapsulate Radio & Music business logic for iPlayer Radio and BBC Music products on all platforms. We add value by reliably providing the right blend of metadata needed by clients.\n\n### 🔧 How it Works\n\nThis workflow converts the Radio & Music Services API into an MCP-compatible interface for AI agents.\n\n• **MCP Trigger**: Serves as your server endpoint for AI agent requests\n• **HTTP Request Nodes**: Handle API calls to https://rms.api.bbc.co.uk/\n• **AI Expressions**: Automatically populate parameters via `$fromAI()` placeholders\n• **Native Integration**: Returns responses directly to the AI agent\n\n\n### 📋 Available Operations (75 endpoints)\n\n**Broadcasts (3 operations)**\nbroadcasts, latest\n\n**Categories (2 operations)**\nlist, category\n\n**Collections (1 operations)**\ncollection\n\n**Experience (1 operations)**\nhomepage\n\n**Music (22 operations)**\npopular, single, favourite, followed\n\n**Personalised Categories (3 operations)**\nunfollow, list, follow\n\n**Music Export (11 operations)**\nmusic\n\n**Personalised Networks (3 operations)**\nunfollow, list, follow\n\n**Personalised Plays (1 operations)**\nwrite\n\n**Play Space (2 operations)**\nsuggested, playspace\n\n**Programmes (4 operations)**\nrecommended, popular, radio, available\n\n**Radio (17 operations)**\nfavourite, followed, played\n\n**Podcasts (4 operations)**\nall, featured, podcast\n\n**Networks (1 operations)**\nnetworks\n\n"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Radio & Music Services MCP Server",
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "position": [
+        -620,
+        -240
+      ],
+      "webhookId": "4e307964-ed8e-44fd-947c-56c97d969ee4",
+      "parameters": {
+        "path": "radio-&-music-services-mcp"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -660,
+        -100
+      ],
+      "parameters": {
+        "color": 2,
+        "width": 700,
+        "height": 200,
+        "content": "## Broadcasts"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Broadcasts",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -520,
+        -60
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//broadcasts",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "offset",
+              "value": "={{ $fromAI('offset', 'Paginated results offset', 'number') }}"
+            },
+            {
+              "name": "limit",
+              "value": "={{ $fromAI('limit', 'Paginated results limit', 'number') }}"
+            },
+            {
+              "name": "service_id",
+              "value": "={{ $fromAI('service_id', 'Filter by Service ID. E.g. bbc_radio_fourfm', 'string') }}"
+            },
+            {
+              "name": "date",
+              "value": "={{ $fromAI('date', 'Filter by date. E.g. 2016-06-17', 'string') }}"
+            },
+            {
+              "name": "sort",
+              "value": "={{ $fromAI('sort', 'Sort by provided query. E.g. 'start_at' sorts in ascending order, and '-start_at' sorts in descending order', 'string') }}"
+            }
+          ]
+        },
+        "toolDescription": "Broadcasts\n\nParameters:\n- Query parameters:\n  • offset (optional) - Paginated results offset\n  • limit (optional) - Paginated results limit\n  • service_id (optional) - Filter by Service ID. E.g. bbc_radio_fourfm\n  • date (optional) - Filter by date. E.g. 2016-06-17\n  • sort (optional) - Sort by provided query. E.g. 'start_at' sorts in ascending order, and '-start_at' sorts in descending order\n- Header parameters:\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Latest Broadcasts",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -320,
+        -60
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//broadcasts/latest",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "offset",
+              "value": "={{ $fromAI('offset', 'Paginated results offset', 'number') }}"
+            },
+            {
+              "name": "limit",
+              "value": "={{ $fromAI('limit', 'Paginated results limit', 'number') }}"
+            },
+            {
+              "name": "service_id",
+              "value": "={{ $fromAI('service_id', 'Filter by Service ID. E.g. bbc_radio_fourfm', 'string') }}"
+            },
+            {
+              "name": "on_air",
+              "value": "={{ $fromAI('on_air', 'Filter what is on air. E.g. 'now' returns current programme being broadcasted.', 'string') }}"
+            },
+            {
+              "name": "next",
+              "value": "={{ $fromAI('next', 'Filter what will be on air next in minutes. E.g. '240' returns programmes broadcasted in the next four hurs', 'string') }}"
+            },
+            {
+              "name": "previous",
+              "value": "={{ $fromAI('previous', 'Filter what was on air previously in minutes. E.g. '240' returns programmes broadcasted in the previous four hurs', 'string') }}"
+            },
+            {
+              "name": "sort",
+              "value": "={{ $fromAI('sort', 'Sort by provided query. E.g. 'start_at' sorts in ascending order, and '-start_at' sorts in descending order', 'string') }}"
+            }
+          ]
+        },
+        "toolDescription": "Latest Broadcasts\n\nParameters:\n- Query parameters:\n  • offset (optional) - Paginated results offset\n  • limit (optional) - Paginated results limit\n  • service_id (optional) - Filter by Service ID. E.g. bbc_radio_fourfm\n  • on_air (optional) - Filter what is on air. E.g. 'now' returns current programme being broadcasted.\n  • next (optional) - Filter what will be on air next in minutes. E.g. '240' returns programmes broadcasted in the next four hurs\n  • previous (optional) - Filter what was on air previously in minutes. E.g. '240' returns programmes broadcasted in the previous four hurs\n  • sort (optional) - Sort by provided query. E.g. 'start_at' sorts in ascending order, and '-start_at' sorts in descending order\n- Header parameters:\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Broadcasts by PID",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -120,
+        -60
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//broadcasts/{{ $fromAI('pid', 'pid', 'string') }}",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Broadcasts by PID\n\nParameters:\n- Path parameters:\n  • pid (required) - pid\n- Header parameters:\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -660,
+        140
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 500,
+        "height": 200,
+        "content": "## Categories"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "List of categories",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -520,
+        180
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//categories",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "kind",
+              "value": "={{ $fromAI('kind', 'Filter by provided query. E.g. 'promoted' returns promoted categories', 'string') }}"
+            }
+          ]
+        },
+        "toolDescription": "List of categories\n\nParameters:\n- Query parameters:\n  • kind (optional) - Filter by provided query. E.g. 'promoted' returns promoted categories\n- Header parameters:\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Category by ID",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -320,
+        180
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//categories/{{ $fromAI('id', 'Retrieve information about the category. E.g. 'sport-football-europeanchampionship'', 'string') }}",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Category by ID\n\nParameters:\n- Path parameters:\n  • id (required) - Retrieve information about the category. E.g. 'sport-football-europeanchampionship'\n- Header parameters:\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -660,
+        380
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 300,
+        "height": 200,
+        "content": "## Collections"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Collection Members",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -520,
+        420
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//collections/{{ $fromAI('pid', 'pid', 'string') }}/members",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "offset",
+              "value": "={{ $fromAI('offset', 'Paginated results offset', 'number') }}"
+            },
+            {
+              "name": "limit",
+              "value": "={{ $fromAI('limit', 'Paginated results limit', 'number') }}"
+            }
+          ]
+        },
+        "toolDescription": "Collection Members\n\nParameters:\n- Path parameters:\n  • pid (required) - pid\n- Query parameters:\n  • offset (optional) - Paginated results offset\n  • limit (optional) - Paginated results limit\n- Header parameters:\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -660,
+        620
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 300,
+        "height": 200,
+        "content": "## Experience"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Homepage Experience",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -520,
+        660
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//experience/homepage",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Homepage Experience\n\nParameters:\n- Header parameters:\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -660,
+        860
+      ],
+      "parameters": {
+        "color": 6,
+        "width": 4500,
+        "height": 200,
+        "content": "## Music"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Popular Artists",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -520,
+        900
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//music/popular/artists",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "since",
+              "value": "={{ $fromAI('since', 'ISO 8601 Date yyyy-mm-dd. Returns items between given time period and now', 'string') }}"
+            },
+            {
+              "name": "until",
+              "value": "={{ $fromAI('until', 'ISO 8601 Date yyyy-mm-dd. Returns items between given 'since' and 'until' date params', 'string') }}"
+            },
+            {
+              "name": "decomposed",
+              "value": "={{ $fromAI('decomposed', 'In addition to the overall score, return a list of scores broken down by day N.B Must be used in conjunction with since and/or until and since is >= 31 days', 'boolean') }}"
+            },
+            {
+              "name": "offset",
+              "value": "={{ $fromAI('offset', 'Paginated results offset', 'number') }}"
+            },
+            {
+              "name": "limit",
+              "value": "={{ $fromAI('limit', 'Paginated results limit', 'number') }}"
+            }
+          ]
+        },
+        "toolDescription": "Popular Artists\n\nParameters:\n- Query parameters:\n  • since (optional) - ISO 8601 Date yyyy-mm-dd. Returns items between given time period and now\n  • until (optional) - ISO 8601 Date yyyy-mm-dd. Returns items between given 'since' and 'until' date params\n  • decomposed (optional) - In addition to the overall score, return a list of scores broken down by day N.B Must be used in conjunction with since and/or until and since is >= 31 days\n  • offset (optional) - Paginated results offset\n  • limit (optional) - Paginated results limit\n- Header parameters:\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Single Artist Popularity",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -320,
+        900
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//music/popular/artists/{{ $fromAI('id', 'MusicBrainz Id - Used to get single resource score', 'string') }}",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "since",
+              "value": "={{ $fromAI('since', 'ISO 8601 Date yyyy-mm-dd. Returns items between given time period and now', 'string') }}"
+            },
+            {
+              "name": "until",
+              "value": "={{ $fromAI('until', 'ISO 8601 Date yyyy-mm-dd. Returns items between given 'since' and 'until' date params', 'string') }}"
+            },
+            {
+              "name": "decomposed",
+              "value": "={{ $fromAI('decomposed', 'In addition to the overall score, return a list of scores broken down by day N.B Must be used in conjunction with since and/or until and since is >= 31 days', 'boolean') }}"
+            }
+          ]
+        },
+        "toolDescription": "Single Artist Popularity\n\nParameters:\n- Path parameters:\n  • id (required) - MusicBrainz Id - Used to get single resource score\n- Query parameters:\n  • since (optional) - ISO 8601 Date yyyy-mm-dd. Returns items between given time period and now\n  • until (optional) - ISO 8601 Date yyyy-mm-dd. Returns items between given 'since' and 'until' date params\n  • decomposed (optional) - In addition to the overall score, return a list of scores broken down by day N.B Must be used in conjunction with since and/or until and since is >= 31 days\n- Header parameters:\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Popular Playlists",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -120,
+        900
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//music/popular/playlists",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "since",
+              "value": "={{ $fromAI('since', 'ISO 8601 Date yyyy-mm-dd. Returns items between given time period and now', 'string') }}"
+            },
+            {
+              "name": "until",
+              "value": "={{ $fromAI('until', 'ISO 8601 Date yyyy-mm-dd. Returns items between given 'since' and 'until' date params', 'string') }}"
+            },
+            {
+              "name": "decomposed",
+              "value": "={{ $fromAI('decomposed', 'In addition to the overall score, return a list of scores broken down by day N.B Must be used in conjunction with since and/or until and since is >= 31 days', 'boolean') }}"
+            },
+            {
+              "name": "offset",
+              "value": "={{ $fromAI('offset', 'Paginated results offset', 'number') }}"
+            },
+            {
+              "name": "limit",
+              "value": "={{ $fromAI('limit', 'Paginated results limit', 'number') }}"
+            }
+          ]
+        },
+        "toolDescription": "Popular Playlists\n\nParameters:\n- Query parameters:\n  • since (optional) - ISO 8601 Date yyyy-mm-dd. Returns items between given time period and now\n  • until (optional) - ISO 8601 Date yyyy-mm-dd. Returns items between given 'since' and 'until' date params\n  • decomposed (optional) - In addition to the overall score, return a list of scores broken down by day N.B Must be used in conjunction with since and/or until and since is >= 31 days\n  • offset (optional) - Paginated results offset\n  • limit (optional) - Paginated results limit\n- Header parameters:\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Single Playlist Popularity",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        80,
+        900
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//music/popular/playlists/{{ $fromAI('id', 'BBC Music Playlist Id - Used to get single resource score', 'string') }}",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "since",
+              "value": "={{ $fromAI('since', 'ISO 8601 Date yyyy-mm-dd. Returns items between given time period and now', 'string') }}"
+            },
+            {
+              "name": "until",
+              "value": "={{ $fromAI('until', 'ISO 8601 Date yyyy-mm-dd. Returns items between given 'since' and 'until' date params', 'string') }}"
+            },
+            {
+              "name": "decomposed",
+              "value": "={{ $fromAI('decomposed', 'In addition to the overall score, return a list of scores broken down by day N.B Must be used in conjunction with since and/or until and since is >= 31 days', 'boolean') }}"
+            }
+          ]
+        },
+        "toolDescription": "Single Playlist Popularity\n\nParameters:\n- Path parameters:\n  • id (required) - BBC Music Playlist Id - Used to get single resource score\n- Query parameters:\n  • since (optional) - ISO 8601 Date yyyy-mm-dd. Returns items between given time period and now\n  • until (optional) - ISO 8601 Date yyyy-mm-dd. Returns items between given 'since' and 'until' date params\n  • decomposed (optional) - In addition to the overall score, return a list of scores broken down by day N.B Must be used in conjunction with since and/or until and since is >= 31 days\n- Header parameters:\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Popular Tracks",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        280,
+        900
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//music/popular/tracks",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "since",
+              "value": "={{ $fromAI('since', 'ISO 8601 Date yyyy-mm-dd. Returns items between given time period and now', 'string') }}"
+            },
+            {
+              "name": "until",
+              "value": "={{ $fromAI('until', 'ISO 8601 Date yyyy-mm-dd. Returns items between given 'since' and 'until' date params', 'string') }}"
+            },
+            {
+              "name": "network",
+              "value": "={{ $fromAI('network', 'Return items with given Network ID', 'string') }}"
+            },
+            {
+              "name": "programme",
+              "value": "={{ $fromAI('programme', 'Items with given Programme Pid', 'string') }}"
+            },
+            {
+              "name": "artist",
+              "value": "={{ $fromAI('artist', 'MusicBrainz artist ID', 'string') }}"
+            },
+            {
+              "name": "decomposed",
+              "value": "={{ $fromAI('decomposed', 'In addition to the overall score, return a list of scores broken down by day N.B Must be used in conjunction with since and/or until and since is >= 31 days', 'boolean') }}"
+            },
+            {
+              "name": "offset",
+              "value": "={{ $fromAI('offset', 'Paginated results offset', 'number') }}"
+            },
+            {
+              "name": "limit",
+              "value": "={{ $fromAI('limit', 'Paginated results limit', 'number') }}"
+            }
+          ]
+        },
+        "toolDescription": "Popular Tracks\n\nParameters:\n- Query parameters:\n  • since (optional) - ISO 8601 Date yyyy-mm-dd. Returns items between given time period and now\n  • until (optional) - ISO 8601 Date yyyy-mm-dd. Returns items between given 'since' and 'until' date params\n  • network (optional) - Return items with given Network ID\n  • programme (optional) - Items with given Programme Pid\n  • artist (optional) - MusicBrainz artist ID\n  • decomposed (optional) - In addition to the overall score, return a list of scores broken down by day N.B Must be used in conjunction with since and/or until and since is >= 31 days\n  • offset (optional) - Paginated results offset\n  • limit (optional) - Paginated results limit\n- Header parameters:\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Single Track Popularity",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        480,
+        900
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//music/popular/tracks/{{ $fromAI('id', 'BBC Music Track Id - Used to get single resource score', 'string') }}",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "since",
+              "value": "={{ $fromAI('since', 'ISO 8601 Date yyyy-mm-dd. Returns items between given time period and now', 'string') }}"
+            },
+            {
+              "name": "until",
+              "value": "={{ $fromAI('until', 'ISO 8601 Date yyyy-mm-dd. Returns items between given 'since' and 'until' date params', 'string') }}"
+            },
+            {
+              "name": "network",
+              "value": "={{ $fromAI('network', 'Return items with given Network ID', 'string') }}"
+            },
+            {
+              "name": "programme",
+              "value": "={{ $fromAI('programme', 'Items with given Programme Pid', 'string') }}"
+            },
+            {
+              "name": "artist",
+              "value": "={{ $fromAI('artist', 'MusicBrainz artist ID', 'string') }}"
+            },
+            {
+              "name": "decomposed",
+              "value": "={{ $fromAI('decomposed', 'In addition to the overall score, return a list of scores broken down by day N.B Must be used in conjunction with since and/or until and since is >= 31 days', 'boolean') }}"
+            }
+          ]
+        },
+        "toolDescription": "Single Track Popularity\n\nParameters:\n- Path parameters:\n  • id (required) - BBC Music Track Id - Used to get single resource score\n- Query parameters:\n  • since (optional) - ISO 8601 Date yyyy-mm-dd. Returns items between given time period and now\n  • until (optional) - ISO 8601 Date yyyy-mm-dd. Returns items between given 'since' and 'until' date params\n  • network (optional) - Return items with given Network ID\n  • programme (optional) - Items with given Programme Pid\n  • artist (optional) - MusicBrainz artist ID\n  • decomposed (optional) - In addition to the overall score, return a list of scores broken down by day N.B Must be used in conjunction with since and/or until and since is >= 31 days\n- Header parameters:\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Favourite Tracks or Clips",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        680,
+        900
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/music/favourites",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "offset",
+              "value": "={{ $fromAI('offset', 'Paginated results offset', 'number') }}"
+            },
+            {
+              "name": "limit",
+              "value": "={{ $fromAI('limit', 'Paginated results limit', 'number') }}"
+            },
+            {
+              "name": "action",
+              "value": "={{ $fromAI('action', 'Filters activities based on the type of action', 'string') }}"
+            },
+            {
+              "name": "music-data",
+              "value": "={{ $fromAI('music-data', 'Omits music data from the response, defaults to true', 'boolean') }}"
+            }
+          ]
+        },
+        "toolDescription": "Favourite Tracks or Clips\n\nParameters:\n- Query parameters:\n  • offset (optional) - Paginated results offset\n  • limit (optional) - Paginated results limit\n  • action (optional) - Filters activities based on the type of action\n  • music-data (optional) - Omits music data from the response, defaults to true\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Favourite Tracks or Clips 1",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        880,
+        900
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/music/favourites",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Favourite Tracks or Clips\n\nParameters:\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Favourite Tracks or Clips 2",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        1080,
+        900
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/music/favourites",
+        "method": "PUT",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Favourite Tracks or Clips\n\nParameters:\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Favourite Tracks or Clips by Type",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        1280,
+        900
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/music/favourites/{{ $fromAI('type', 'Supported Music favourite types: Clips or Tracks', 'string') }}",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "action",
+              "value": "={{ $fromAI('action', 'Filters activities based on the type of action', 'string') }}"
+            },
+            {
+              "name": "offset",
+              "value": "={{ $fromAI('offset', 'Paginated results offset', 'number') }}"
+            },
+            {
+              "name": "limit",
+              "value": "={{ $fromAI('limit', 'Paginated results limit', 'number') }}"
+            }
+          ]
+        },
+        "toolDescription": "Favourite Tracks or Clips by Type\n\nParameters:\n- Path parameters:\n  • type (required) - Supported Music favourite types: Clips or Tracks\n- Query parameters:\n  • action (optional) - Filters activities based on the type of action\n  • offset (optional) - Paginated results offset\n  • limit (optional) - Paginated results limit\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Favourite Track or Clip",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        1480,
+        900
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/music/favourites/{{ $fromAI('type', 'Supported Music favourite types: Clips or Tracks', 'string') }}/{{ $fromAI('id', 'Clip PID or Track ID', 'string') }}",
+        "method": "DELETE",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Favourite Track or Clip\n\nParameters:\n- Path parameters:\n  • type (required) - Supported Music favourite types: Clips or Tracks\n  • id (required) - Clip PID or Track ID\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Favourite Track or Clip 1",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        1680,
+        900
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/music/favourites/{{ $fromAI('type', 'Supported Music favourite types: Clips or Tracks', 'string') }}/{{ $fromAI('id', 'Clip PID or Track ID', 'string') }}",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Favourite Track or Clip\n\nParameters:\n- Path parameters:\n  • type (required) - Supported Music favourite types: Clips or Tracks\n  • id (required) - Clip PID or Track ID\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Favourite Track or Clip 2",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        1880,
+        900
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/music/favourites/{{ $fromAI('type', 'Supported Music favourite types: Clips or Tracks', 'string') }}/{{ $fromAI('id', 'Clip PID or Track ID', 'string') }}",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Favourite Track or Clip\n\nParameters:\n- Path parameters:\n  • type (required) - Supported Music favourite types: Clips or Tracks\n  • id (required) - Clip PID or Track ID\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Favourite Track or Clip 3",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        2080,
+        900
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/music/favourites/{{ $fromAI('type', 'Supported Music favourite types: Clips or Tracks', 'string') }}/{{ $fromAI('id', 'Clip PID or Track ID', 'string') }}",
+        "method": "PUT",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Favourite Track or Clip\n\nParameters:\n- Path parameters:\n  • type (required) - Supported Music favourite types: Clips or Tracks\n  • id (required) - Clip PID or Track ID\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Followed Networks, Categories, Artists, Playlists and Genres",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        2280,
+        900
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/music/follows",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "action",
+              "value": "={{ $fromAI('action', 'Filters activities based on the type of action', 'string') }}"
+            },
+            {
+              "name": "music-data",
+              "value": "={{ $fromAI('music-data', 'Omits music data from the response, defaults to true', 'boolean') }}"
+            },
+            {
+              "name": "music_context",
+              "value": "={{ $fromAI('music_context', 'Specify context to be passed to Music API', 'string') }}"
+            },
+            {
+              "name": "music_within_uk",
+              "value": "={{ $fromAI('music_within_uk', 'Specify location to be passed to Music API', 'boolean') }}"
+            },
+            {
+              "name": "offset",
+              "value": "={{ $fromAI('offset', 'Paginated results offset', 'number') }}"
+            },
+            {
+              "name": "limit",
+              "value": "={{ $fromAI('limit', 'Paginated results limit', 'number') }}"
+            }
+          ]
+        },
+        "toolDescription": "Followed Networks, Categories, Artists, Playlists and Genres\n\nParameters:\n- Query parameters:\n  • action (optional) - Filters activities based on the type of action\n  • music-data (optional) - Omits music data from the response, defaults to true\n  • music_context (optional) - Specify context to be passed to Music API\n  • music_within_uk (optional) - Specify location to be passed to Music API\n  • offset (optional) - Paginated results offset\n  • limit (optional) - Paginated results limit\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Followed Networks, Categories, Artists, Playlists and Genres 1",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        2480,
+        900
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/music/follows",
+        "method": "POST",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "action",
+              "value": "={{ $fromAI('action', 'Filters activities based on the type of action', 'string') }}"
+            },
+            {
+              "name": "music-data",
+              "value": "={{ $fromAI('music-data', 'Omits music data from the response, defaults to true', 'boolean') }}"
+            },
+            {
+              "name": "music_context",
+              "value": "={{ $fromAI('music_context', 'Specify context to be passed to Music API', 'string') }}"
+            },
+            {
+              "name": "music_within_uk",
+              "value": "={{ $fromAI('music_within_uk', 'Specify location to be passed to Music API', 'boolean') }}"
+            }
+          ]
+        },
+        "toolDescription": "Followed Networks, Categories, Artists, Playlists and Genres\n\nParameters:\n- Query parameters:\n  • action (optional) - Filters activities based on the type of action\n  • music-data (optional) - Omits music data from the response, defaults to true\n  • music_context (optional) - Specify context to be passed to Music API\n  • music_within_uk (optional) - Specify location to be passed to Music API\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Followed Networks, Categories, Artists, Playlists and Genres 2",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        2680,
+        900
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/music/follows",
+        "method": "PUT",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "action",
+              "value": "={{ $fromAI('action', 'Filters activities based on the type of action', 'string') }}"
+            },
+            {
+              "name": "music-data",
+              "value": "={{ $fromAI('music-data', 'Omits music data from the response, defaults to true', 'boolean') }}"
+            },
+            {
+              "name": "music_context",
+              "value": "={{ $fromAI('music_context', 'Specify context to be passed to Music API', 'string') }}"
+            },
+            {
+              "name": "music_within_uk",
+              "value": "={{ $fromAI('music_within_uk', 'Specify location to be passed to Music API', 'boolean') }}"
+            }
+          ]
+        },
+        "toolDescription": "Followed Networks, Categories, Artists, Playlists and Genres\n\nParameters:\n- Query parameters:\n  • action (optional) - Filters activities based on the type of action\n  • music-data (optional) - Omits music data from the response, defaults to true\n  • music_context (optional) - Specify context to be passed to Music API\n  • music_within_uk (optional) - Specify location to be passed to Music API\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Followed Networks, Categories, Artists, Playlists and Genres 3",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        2880,
+        900
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/music/follows/{{ $fromAI('type', 'Supported Music follows types: Playlists, Services, Genres & Artists', 'string') }}",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "action",
+              "value": "={{ $fromAI('action', 'Filters activities based on the type of action', 'string') }}"
+            },
+            {
+              "name": "music-data",
+              "value": "={{ $fromAI('music-data', 'Omits music data from the response, defaults to true', 'boolean') }}"
+            },
+            {
+              "name": "music_context",
+              "value": "={{ $fromAI('music_context', 'Specify context to be passed to Music API', 'string') }}"
+            },
+            {
+              "name": "music_within_uk",
+              "value": "={{ $fromAI('music_within_uk', 'Specify location to be passed to Music API', 'boolean') }}"
+            },
+            {
+              "name": "offset",
+              "value": "={{ $fromAI('offset', 'Paginated results offset', 'number') }}"
+            },
+            {
+              "name": "limit",
+              "value": "={{ $fromAI('limit', 'Paginated results limit', 'number') }}"
+            }
+          ]
+        },
+        "toolDescription": "Followed Networks, Categories, Artists, Playlists and Genres by Type\n\nParameters:\n- Path parameters:\n  • type (required) - Supported Music follows types: Playlists, Services, Genres & Artists\n- Query parameters:\n  • action (optional) - Filters activities based on the type of action\n  • music-data (optional) - Omits music data from the response, defaults to true\n  • music_context (optional) - Specify context to be passed to Music API\n  • music_within_uk (optional) - Specify location to be passed to Music API\n  • offset (optional) - Paginated results offset\n  • limit (optional) - Paginated results limit\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Followed Network, Category, Artist, Playlist and Genre",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        3080,
+        900
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/music/follows/{{ $fromAI('type', 'Supported Music follows types: Playlists, Services, Genres & Artists', 'string') }}/{{ $fromAI('id', 'Playlists, Services, Networks, Genres, Categories or Artists ID', 'string') }}",
+        "method": "DELETE",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "music-data",
+              "value": "={{ $fromAI('music-data', 'Omits music data from the response, defaults to true', 'boolean') }}"
+            },
+            {
+              "name": "music_context",
+              "value": "={{ $fromAI('music_context', 'Specify context to be passed to Music API', 'string') }}"
+            },
+            {
+              "name": "music_within_uk",
+              "value": "={{ $fromAI('music_within_uk', 'Specify location to be passed to Music API', 'boolean') }}"
+            }
+          ]
+        },
+        "toolDescription": "Followed Network, Category, Artist, Playlist and Genre\n\nParameters:\n- Path parameters:\n  • type (required) - Supported Music follows types: Playlists, Services, Genres & Artists\n  • id (required) - Playlists, Services, Networks, Genres, Categories or Artists ID\n- Query parameters:\n  • music-data (optional) - Omits music data from the response, defaults to true\n  • music_context (optional) - Specify context to be passed to Music API\n  • music_within_uk (optional) - Specify location to be passed to Music API\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Followed Network, Category, Artist, Playlist and Genre 1",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        3280,
+        900
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/music/follows/{{ $fromAI('type', 'Supported Music follows types: Playlists, Services, Genres & Artists', 'string') }}/{{ $fromAI('id', 'Playlists, Services, Networks, Genres, Categories or Artists ID', 'string') }}",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "music-data",
+              "value": "={{ $fromAI('music-data', 'Omits music data from the response, defaults to true', 'boolean') }}"
+            },
+            {
+              "name": "music_context",
+              "value": "={{ $fromAI('music_context', 'Specify context to be passed to Music API', 'string') }}"
+            },
+            {
+              "name": "music_within_uk",
+              "value": "={{ $fromAI('music_within_uk', 'Specify location to be passed to Music API', 'boolean') }}"
+            }
+          ]
+        },
+        "toolDescription": "Followed Network, Category, Artist, Playlist and Genre\n\nParameters:\n- Path parameters:\n  • type (required) - Supported Music follows types: Playlists, Services, Genres & Artists\n  • id (required) - Playlists, Services, Networks, Genres, Categories or Artists ID\n- Query parameters:\n  • music-data (optional) - Omits music data from the response, defaults to true\n  • music_context (optional) - Specify context to be passed to Music API\n  • music_within_uk (optional) - Specify location to be passed to Music API\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Followed Network, Category, Artist, Playlist and Genre 2",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        3480,
+        900
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/music/follows/{{ $fromAI('type', 'Supported Music follows types: Playlists, Services, Genres & Artists', 'string') }}/{{ $fromAI('id', 'Playlists, Services, Networks, Genres, Categories or Artists ID', 'string') }}",
+        "method": "POST",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "music-data",
+              "value": "={{ $fromAI('music-data', 'Omits music data from the response, defaults to true', 'boolean') }}"
+            },
+            {
+              "name": "music_context",
+              "value": "={{ $fromAI('music_context', 'Specify context to be passed to Music API', 'string') }}"
+            },
+            {
+              "name": "music_within_uk",
+              "value": "={{ $fromAI('music_within_uk', 'Specify location to be passed to Music API', 'boolean') }}"
+            }
+          ]
+        },
+        "toolDescription": "Followed Network, Category, Artist, Playlist and Genre\n\nParameters:\n- Path parameters:\n  • type (required) - Supported Music follows types: Playlists, Services, Genres & Artists\n  • id (required) - Playlists, Services, Networks, Genres, Categories or Artists ID\n- Query parameters:\n  • music-data (optional) - Omits music data from the response, defaults to true\n  • music_context (optional) - Specify context to be passed to Music API\n  • music_within_uk (optional) - Specify location to be passed to Music API\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Followed Network, Category, Artist, Playlist and Genre 3",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        3680,
+        900
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/music/follows/{{ $fromAI('type', 'Supported Music follows types: Playlists, Services, Genres & Artists', 'string') }}/{{ $fromAI('id', 'Playlists, Services, Networks, Genres, Categories or Artists ID', 'string') }}",
+        "method": "PUT",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "music-data",
+              "value": "={{ $fromAI('music-data', 'Omits music data from the response, defaults to true', 'boolean') }}"
+            },
+            {
+              "name": "music_context",
+              "value": "={{ $fromAI('music_context', 'Specify context to be passed to Music API', 'string') }}"
+            },
+            {
+              "name": "music_within_uk",
+              "value": "={{ $fromAI('music_within_uk', 'Specify location to be passed to Music API', 'boolean') }}"
+            }
+          ]
+        },
+        "toolDescription": "Followed Network, Category, Artist, Playlist and Genre\n\nParameters:\n- Path parameters:\n  • type (required) - Supported Music follows types: Playlists, Services, Genres & Artists\n  • id (required) - Playlists, Services, Networks, Genres, Categories or Artists ID\n- Query parameters:\n  • music-data (optional) - Omits music data from the response, defaults to true\n  • music_context (optional) - Specify context to be passed to Music API\n  • music_within_uk (optional) - Specify location to be passed to Music API\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -660,
+        1100
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 700,
+        "height": 200,
+        "content": "## Personalised Categories"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Unfollow category",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -520,
+        1140
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/categories/follows",
+        "method": "DELETE",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Unfollow category\n\nParameters:\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "List of followed categories",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -320,
+        1140
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/categories/follows",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "offset",
+              "value": "={{ $fromAI('offset', 'Paginated results offset', 'number') }}"
+            },
+            {
+              "name": "limit",
+              "value": "={{ $fromAI('limit', 'Paginated results limit', 'number') }}"
+            }
+          ]
+        },
+        "toolDescription": "List of followed categories\n\nParameters:\n- Query parameters:\n  • offset (optional) - Paginated results offset\n  • limit (optional) - Paginated results limit\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Follow category",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -120,
+        1140
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/categories/follows",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Follow category\n\nParameters:\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note7",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -660,
+        1340
+      ],
+      "parameters": {
+        "color": 2,
+        "width": 2300,
+        "height": 200,
+        "content": "## Music Export"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Music Exports",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -520,
+        1380
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/music/export",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "offset",
+              "value": "={{ $fromAI('offset', 'Paginated results offset', 'number') }}"
+            },
+            {
+              "name": "limit",
+              "value": "={{ $fromAI('limit', 'Paginated results limit', 'number') }}"
+            }
+          ]
+        },
+        "toolDescription": "Music Exports\n\nParameters:\n- Query parameters:\n  • offset (optional) - Paginated results offset\n  • limit (optional) - Paginated results limit\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Music Export Jobs",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -320,
+        1380
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/music/exports/jobs",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "over16",
+              "value": "={{ $fromAI('over16', 'Boolean age check', 'boolean') }}"
+            },
+            {
+              "name": "vendor",
+              "value": "={{ $fromAI('vendor', 'Specify Vendor Jobs', 'string') }}"
+            }
+          ]
+        },
+        "toolDescription": "Music Export Jobs\n\nParameters:\n- Query parameters:\n  • over16 (required) - Boolean age check\n  • vendor (optional) - Specify Vendor Jobs\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Music Export Jobs 1",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -120,
+        1380
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/music/exports/jobs",
+        "method": "POST",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "over16",
+              "value": "={{ $fromAI('over16', 'Boolean age check', 'boolean') }}"
+            },
+            {
+              "name": "vendor",
+              "value": "={{ $fromAI('vendor', 'Specify Vendor Jobs', 'string') }}"
+            }
+          ]
+        },
+        "toolDescription": "Music Export Jobs\n\nParameters:\n- Query parameters:\n  • over16 (required) - Boolean age check\n  • vendor (optional) - Specify Vendor Jobs\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Music Export Tracks",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        80,
+        1380
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/music/exports/tracks",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "over16",
+              "value": "={{ $fromAI('over16', 'Boolean age check', 'boolean') }}"
+            },
+            {
+              "name": "offset",
+              "value": "={{ $fromAI('offset', 'Paginated results offset', 'number') }}"
+            },
+            {
+              "name": "limit",
+              "value": "={{ $fromAI('limit', 'Paginated results limit', 'number') }}"
+            },
+            {
+              "name": "vendor",
+              "value": "={{ $fromAI('vendor', 'Specify Vendor Tracks', 'string') }}"
+            },
+            {
+              "name": "status",
+              "value": "={{ $fromAI('status', 'Specify Track status', 'string') }}"
+            }
+          ]
+        },
+        "toolDescription": "Music Export Tracks\n\nParameters:\n- Query parameters:\n  • over16 (required) - Boolean age check\n  • offset (optional) - Paginated results offset\n  • limit (optional) - Paginated results limit\n  • vendor (optional) - Specify Vendor Tracks\n  • status (optional) - Specify Track status\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Music Export Preferences",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        280,
+        1380
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/music/preferences/export",
+        "method": "DELETE",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Music Export Preferences\n\nParameters:\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Music Export Preferences 1",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        480,
+        1380
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/music/preferences/export",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Music Export Preferences\n\nParameters:\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Music Export Preferences 2",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        680,
+        1380
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/music/preferences/export",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Music Export Preferences\n\nParameters:\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Music Export Vendor Preferences",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        880,
+        1380
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/music/preferences/export/{{ $fromAI('vendor', 'Supported 3rd Party Vendor', 'string') }}",
+        "method": "DELETE",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Music Export Vendor Preferences\n\nParameters:\n- Path parameters:\n  • vendor (required) - Supported 3rd Party Vendor\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Music Export Vendor Preferences 1",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        1080,
+        1380
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/music/preferences/export/{{ $fromAI('vendor', 'Supported 3rd Party Vendor', 'string') }}",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Music Export Vendor Preferences\n\nParameters:\n- Path parameters:\n  • vendor (required) - Supported 3rd Party Vendor\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Music Export Vendor Preferences 2",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        1280,
+        1380
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/music/preferences/export/{{ $fromAI('vendor', 'Supported 3rd Party Vendor', 'string') }}",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Music Export Vendor Preferences\n\nParameters:\n- Path parameters:\n  • vendor (required) - Supported 3rd Party Vendor\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Music Export Vendor Preferences 3",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        1480,
+        1380
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/music/preferences/export/{{ $fromAI('vendor', 'Supported 3rd Party Vendor', 'string') }}",
+        "method": "PUT",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Music Export Vendor Preferences\n\nParameters:\n- Path parameters:\n  • vendor (required) - Supported 3rd Party Vendor\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note8",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -660,
+        1580
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 700,
+        "height": 200,
+        "content": "## Personalised Networks"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Unfollow network",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -520,
+        1620
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/networks/follows",
+        "method": "DELETE",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "offset",
+              "value": "={{ $fromAI('offset', 'Paginated results offset', 'number') }}"
+            },
+            {
+              "name": "limit",
+              "value": "={{ $fromAI('limit', 'Paginated results limit', 'number') }}"
+            }
+          ]
+        },
+        "toolDescription": "Unfollow network\n\nParameters:\n- Query parameters:\n  • offset (optional) - Paginated results offset\n  • limit (optional) - Paginated results limit\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "List of followed networks",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -320,
+        1620
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/networks/follows",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "offset",
+              "value": "={{ $fromAI('offset', 'Paginated results offset', 'number') }}"
+            },
+            {
+              "name": "limit",
+              "value": "={{ $fromAI('limit', 'Paginated results limit', 'number') }}"
+            }
+          ]
+        },
+        "toolDescription": "List of followed networks\n\nParameters:\n- Query parameters:\n  • offset (optional) - Paginated results offset\n  • limit (optional) - Paginated results limit\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Follow network",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -120,
+        1620
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/networks/follows",
+        "method": "POST",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "offset",
+              "value": "={{ $fromAI('offset', 'Paginated results offset', 'number') }}"
+            },
+            {
+              "name": "limit",
+              "value": "={{ $fromAI('limit', 'Paginated results limit', 'number') }}"
+            }
+          ]
+        },
+        "toolDescription": "Follow network\n\nParameters:\n- Query parameters:\n  • offset (optional) - Paginated results offset\n  • limit (optional) - Paginated results limit\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note9",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -660,
+        1820
+      ],
+      "parameters": {
+        "color": 4,
+        "width": 300,
+        "height": 200,
+        "content": "## Personalised Plays"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Write Play Event",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -520,
+        1860
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/plays",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Write Play Event\n\nParameters:\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note10",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -660,
+        2060
+      ],
+      "parameters": {
+        "color": 5,
+        "width": 500,
+        "height": 200,
+        "content": "## Play Space"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Suggested Playspace Container",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -520,
+        2100
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/playspace/containers/suggested",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "previous_pid",
+              "value": "={{ $fromAI('previous_pid', 'Clip or Episode PID of the previous or first content item in the Playspace stream.', 'string') }}"
+            },
+            {
+              "name": "previous_container",
+              "value": "={{ $fromAI('previous_container', 'Container ID of the previous container in the Playspace stream.', 'string') }}"
+            }
+          ]
+        },
+        "toolDescription": "Suggested Playspace Container\n\nParameters:\n- Query parameters:\n  • previous_pid (required) - Clip or Episode PID of the previous or first content item in the Playspace stream.\n  • previous_container (optional) - Container ID of the previous container in the Playspace stream.\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Playspace Container by ID",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -320,
+        2100
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/playspace/containers/{{ $fromAI('id', 'Playspace Container ID', 'string') }}",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Playspace Container by ID\n\nParameters:\n- Path parameters:\n  • id (required) - Playspace Container ID\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Description - Playspace",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -120,
+        2100
+      ],
+      "parameters": {
+        "width": 500,
+        "height": 120,
+        "content": "## 📋 Playspace\n\nClient Documentation"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note11",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -660,
+        2300
+      ],
+      "parameters": {
+        "color": 6,
+        "width": 900,
+        "height": 200,
+        "content": "## Programmes"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Recommended Programmes",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -520,
+        2340
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/programmes/recommendations",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "offset",
+              "value": "={{ $fromAI('offset', 'Paginated results offset', 'number') }}"
+            },
+            {
+              "name": "limit",
+              "value": "={{ $fromAI('limit', 'Paginated results limit', 'number') }}"
+            },
+            {
+              "name": "rights",
+              "value": "={{ $fromAI('rights', 'Only return available results for the web/mobile.', 'string') }}"
+            }
+          ]
+        },
+        "toolDescription": "Recommended Programmes\n\nParameters:\n- Query parameters:\n  • offset (optional) - Paginated results offset\n  • limit (optional) - Paginated results limit\n  • rights (required) - Only return available results for the web/mobile.\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Popular Episodes & Clips",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -320,
+        2340
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//radio/popular",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "type",
+              "value": "={{ $fromAI('type', 'Programme type required. Accepts comma separated values', 'string') }}"
+            },
+            {
+              "name": "distinct",
+              "value": "={{ $fromAI('distinct', 'Filter by deduplication rule. E.g. 'tleo' returns programmes with distinct top level episode objects', 'string') }}"
+            },
+            {
+              "name": "network",
+              "value": "={{ $fromAI('network', 'Filter by network master brand ID (mid). Accepts comma separated values', 'string') }}"
+            },
+            {
+              "name": "network_url_key",
+              "value": "={{ $fromAI('network_url_key', 'Filter by network URL key. Accepts comma separated values', 'string') }}"
+            },
+            {
+              "name": "category",
+              "value": "={{ $fromAI('category', 'Filter by category. Accepts comma separated values', 'string') }}"
+            },
+            {
+              "name": "format",
+              "value": "={{ $fromAI('format', 'Filter by format. Accepts comma separated values', 'string') }}"
+            },
+            {
+              "name": "group",
+              "value": "={{ $fromAI('group', 'Filter by group. Accepts comma separated values', 'string') }}"
+            },
+            {
+              "name": "media_type",
+              "value": "={{ $fromAI('media_type', 'Filter by programme media type. Accepts comma separated values', 'string') }}"
+            },
+            {
+              "name": "container",
+              "value": "={{ $fromAI('container', 'Filter by container. Accepts any pid e.g. brand,series,episode', 'string') }}"
+            },
+            {
+              "name": "media_set",
+              "value": "={{ $fromAI('media_set', 'Filter by media set name. Accepts comma separated combinations of the following: pc,mobile-download,android-download-high,apple-ios-download-high,mobile-cellular-main,mobile-phone-main,iptv-all', 'json') }}"
+            },
+            {
+              "name": "q",
+              "value": "={{ $fromAI('q', 'Search query String', 'string') }}"
+            }
+          ]
+        },
+        "toolDescription": "Popular Episodes & Clips\n\nParameters:\n- Query parameters:\n  • type (optional) - Programme type required. Accepts comma separated values\n  • distinct (optional) - Filter by deduplication rule. E.g. 'tleo' returns programmes with distinct top level episode objects\n  • network (optional) - Filter by network master brand ID (mid). Accepts comma separated values\n  • network_url_key (optional) - Filter by network URL key. Accepts comma separated values\n  • category (optional) - Filter by category. Accepts comma separated values\n  • format (optional) - Filter by format. Accepts comma separated values\n  • group (optional) - Filter by group. Accepts comma separated values\n  • media_type (optional) - Filter by programme media type. Accepts comma separated values\n  • container (optional) - Filter by container. Accepts any pid e.g. brand,series,episode\n  • media_set (optional) - Filter by media set name. Accepts comma separated combinations of the following: pc,mobile-download,android-download-high,apple-ios-download-high,mobile-cellular-main,mobile-phone-main,iptv-all\n  • q (optional) - Search query String\n- Header parameters:\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Radio programmes",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -120,
+        2340
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//radio/programmes",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "kind",
+              "value": "={{ $fromAI('kind', 'Filter by provided query. E.g. 'tleo' returns top level objects, ie. brands, orphaned series, and orphaned episodes', 'string') }}"
+            },
+            {
+              "name": "network",
+              "value": "={{ $fromAI('network', 'Filter by network master brand ID (mid). Accepts comma separated values', 'string') }}"
+            },
+            {
+              "name": "network_url_key",
+              "value": "={{ $fromAI('network_url_key', 'Filter by network URL key. Accepts comma separated values', 'string') }}"
+            },
+            {
+              "name": "category",
+              "value": "={{ $fromAI('category', 'Filter by category id. Accepts comma separated values. See /category endpoint below for the type of response provided', 'string') }}"
+            },
+            {
+              "name": "sort",
+              "value": "={{ $fromAI('sort', 'Sort by provided query. E.g. 'title' sorts in ascending order, and -title sorts in descending order', 'string') }}"
+            },
+            {
+              "name": "container",
+              "value": "={{ $fromAI('container', 'Filter by container. Accepts any brand or series pid', 'string') }}"
+            },
+            {
+              "name": "type",
+              "value": "={{ $fromAI('type', 'Filter by programme type. Accepts comma separated values', 'string') }}"
+            }
+          ]
+        },
+        "toolDescription": "Radio programmes\n\nParameters:\n- Query parameters:\n  • kind (optional) - Filter by provided query. E.g. 'tleo' returns top level objects, ie. brands, orphaned series, and orphaned episodes\n  • network (optional) - Filter by network master brand ID (mid). Accepts comma separated values\n  • network_url_key (optional) - Filter by network URL key. Accepts comma separated values\n  • category (optional) - Filter by category id. Accepts comma separated values. See /category endpoint below for the type of response provided\n  • sort (optional) - Sort by provided query. E.g. 'title' sorts in ascending order, and -title sorts in descending order\n  • container (optional) - Filter by container. Accepts any brand or series pid\n  • type (optional) - Filter by programme type. Accepts comma separated values\n- Header parameters:\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Available radio programme by Pid",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        80,
+        2340
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//radio/programmes/{{ $fromAI('pid', 'pid', 'string') }}",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Available radio programme by Pid\n\nParameters:\n- Path parameters:\n  • pid (required) - pid\n- Header parameters:\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note12",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -660,
+        2540
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 3500,
+        "height": 200,
+        "content": "## Radio"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Favourite Episodes and Clips",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -520,
+        2580
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/radio/favourites",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "offset",
+              "value": "={{ $fromAI('offset', 'Paginated results offset', 'number') }}"
+            },
+            {
+              "name": "limit",
+              "value": "={{ $fromAI('limit', 'Paginated results limit', 'number') }}"
+            },
+            {
+              "name": "sort",
+              "value": "={{ $fromAI('sort', 'Sort order for Personalised Radio results', 'string') }}"
+            },
+            {
+              "name": "show_all_activity",
+              "value": "={{ $fromAI('show_all_activity', 'Include items which have been 'soft' unfavourited in response. I.e items with UAS type of 'unfavourited'', 'boolean') }}"
+            }
+          ]
+        },
+        "toolDescription": "Favourite Episodes and Clips\n\nParameters:\n- Query parameters:\n  • offset (optional) - Paginated results offset\n  • limit (optional) - Paginated results limit\n  • sort (optional) - Sort order for Personalised Radio results\n  • show_all_activity (optional) - Include items which have been 'soft' unfavourited in response. I.e items with UAS type of 'unfavourited'\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "Bq6FmBmPJOfTe6MM",
+          "name": "Test Header Auth Cred"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Favourite Episodes and Clips 1",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -320,
+        2580
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/radio/favourites",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Favourite Episodes and Clips\n\nParameters:\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "Bq6FmBmPJOfTe6MM",
+          "name": "Test Header Auth Cred"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Favourite Episodes and Clips 2",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -120,
+        2580
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/radio/favourites",
+        "method": "PUT",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Favourite Episodes and Clips\n\nParameters:\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "Bq6FmBmPJOfTe6MM",
+          "name": "Test Header Auth Cred"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Favourite Episodes and Clips by Type",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        80,
+        2580
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/radio/favourites/{{ $fromAI('type', 'Supported Radio favourite types: Clips or Episodes', 'string') }}",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "sort",
+              "value": "={{ $fromAI('sort', 'Sort order for Personalised Radio results', 'string') }}"
+            },
+            {
+              "name": "show_all_activity",
+              "value": "={{ $fromAI('show_all_activity', 'Include items which have been 'soft' unfavourited in response. I.e items with UAS type of 'unfavourited'', 'boolean') }}"
+            },
+            {
+              "name": "offset",
+              "value": "={{ $fromAI('offset', 'Paginated results offset', 'number') }}"
+            },
+            {
+              "name": "limit",
+              "value": "={{ $fromAI('limit', 'Paginated results limit', 'number') }}"
+            }
+          ]
+        },
+        "toolDescription": "Favourite Episodes and Clips by Type\n\nParameters:\n- Path parameters:\n  • type (required) - Supported Radio favourite types: Clips or Episodes\n- Query parameters:\n  • sort (optional) - Sort order for Personalised Radio results\n  • show_all_activity (optional) - Include items which have been 'soft' unfavourited in response. I.e items with UAS type of 'unfavourited'\n  • offset (optional) - Paginated results offset\n  • limit (optional) - Paginated results limit\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "Bq6FmBmPJOfTe6MM",
+          "name": "Test Header Auth Cred"
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Favourite Episode or Clip",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        280,
+        2580
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/radio/favourites/{{ $fromAI('type', 'Supported Radio favourite types: Clips or Episodes', 'string') }}/{{ $fromAI('pid', 'pid', 'string') }}",
+        "method": "DELETE",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Favourite Episode or Clip\n\nParameters:\n- Path parameters:\n  • type (required) - Supported Radio favourite types: Clips or Episodes\n  • pid (required) - pid\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Favourite Episode or Clip 1",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        480,
+        2580
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/radio/favourites/{{ $fromAI('type', 'Supported Radio favourite types: Clips or Episodes', 'string') }}/{{ $fromAI('pid', 'pid', 'string') }}",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "show_all_activity",
+              "value": "={{ $fromAI('show_all_activity', 'Include items which have been 'soft' unfavourited in response. I.e items with UAS type of 'unfavourited'', 'boolean') }}"
+            }
+          ]
+        },
+        "toolDescription": "Favourite Episode or Clip\n\nParameters:\n- Path parameters:\n  • type (required) - Supported Radio favourite types: Clips or Episodes\n  • pid (required) - pid\n- Query parameters:\n  • show_all_activity (optional) - Include items which have been 'soft' unfavourited in response. I.e items with UAS type of 'unfavourited'\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Favourite Episode or Clip 2",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        680,
+        2580
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/radio/favourites/{{ $fromAI('type', 'Supported Radio favourite types: Clips or Episodes', 'string') }}/{{ $fromAI('pid', 'pid', 'string') }}",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Favourite Episode or Clip\n\nParameters:\n- Path parameters:\n  • type (required) - Supported Radio favourite types: Clips or Episodes\n  • pid (required) - pid\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Favourite Episode or Clip 3",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        880,
+        2580
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/radio/favourites/{{ $fromAI('type', 'Supported Radio favourite types: Clips or Episodes', 'string') }}/{{ $fromAI('pid', 'pid', 'string') }}",
+        "method": "PUT",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Favourite Episode or Clip\n\nParameters:\n- Path parameters:\n  • type (required) - Supported Radio favourite types: Clips or Episodes\n  • pid (required) - pid\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Followed Brands and Series",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        1080,
+        2580
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/radio/follows",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "offset",
+              "value": "={{ $fromAI('offset', 'Paginated results offset', 'number') }}"
+            },
+            {
+              "name": "limit",
+              "value": "={{ $fromAI('limit', 'Paginated results limit', 'number') }}"
+            },
+            {
+              "name": "sort",
+              "value": "={{ $fromAI('sort', 'Sort order for Personalised Radio results', 'string') }}"
+            },
+            {
+              "name": "show_all_activity",
+              "value": "={{ $fromAI('show_all_activity', 'Include items which have been 'soft' unfollowed in response. I.e items with UAS type of 'unfollowed'', 'boolean') }}"
+            }
+          ]
+        },
+        "toolDescription": "Followed Brands and Series\n\nParameters:\n- Query parameters:\n  • offset (optional) - Paginated results offset\n  • limit (optional) - Paginated results limit\n  • sort (optional) - Sort order for Personalised Radio results\n  • show_all_activity (optional) - Include items which have been 'soft' unfollowed in response. I.e items with UAS type of 'unfollowed'\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Followed Brands and Series 1",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        1280,
+        2580
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/radio/follows",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Followed Brands and Series\n\nParameters:\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Followed Brands and Series 2",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        1480,
+        2580
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/radio/follows",
+        "method": "PUT",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Followed Brands and Series\n\nParameters:\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Followed Brands or Series by Type",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        1680,
+        2580
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/radio/follows/{{ $fromAI('type', 'Supported Radio follows types: Brands or Series', 'string') }}",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "sort",
+              "value": "={{ $fromAI('sort', 'Sort order for Personalised Radio results', 'string') }}"
+            },
+            {
+              "name": "offset",
+              "value": "={{ $fromAI('offset', 'Paginated results offset', 'number') }}"
+            },
+            {
+              "name": "limit",
+              "value": "={{ $fromAI('limit', 'Paginated results limit', 'number') }}"
+            },
+            {
+              "name": "show_all_activity",
+              "value": "={{ $fromAI('show_all_activity', 'Include items which have been 'soft' unfollowed in response. I.e items with UAS type of 'unfollowed'', 'boolean') }}"
+            }
+          ]
+        },
+        "toolDescription": "Followed Brands or Series by Type\n\nParameters:\n- Path parameters:\n  • type (required) - Supported Radio follows types: Brands or Series\n- Query parameters:\n  • sort (optional) - Sort order for Personalised Radio results\n  • offset (optional) - Paginated results offset\n  • limit (optional) - Paginated results limit\n  • show_all_activity (optional) - Include items which have been 'soft' unfollowed in response. I.e items with UAS type of 'unfollowed'\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Followed Brand or Series",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        1880,
+        2580
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/radio/follows/{{ $fromAI('type', 'Supported Radio follows types: Brands or Series', 'string') }}/{{ $fromAI('pid', 'pid', 'string') }}",
+        "method": "DELETE",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Followed Brand or Series\n\nParameters:\n- Path parameters:\n  • type (required) - Supported Radio follows types: Brands or Series\n  • pid (required) - pid\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Followed Brand or Series 1",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        2080,
+        2580
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/radio/follows/{{ $fromAI('type', 'Supported Radio follows types: Brands or Series', 'string') }}/{{ $fromAI('pid', 'pid', 'string') }}",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Followed Brand or Series\n\nParameters:\n- Path parameters:\n  • type (required) - Supported Radio follows types: Brands or Series\n  • pid (required) - pid\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Followed Brand or Series 2",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        2280,
+        2580
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/radio/follows/{{ $fromAI('type', 'Supported Radio follows types: Brands or Series', 'string') }}/{{ $fromAI('pid', 'pid', 'string') }}",
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Followed Brand or Series\n\nParameters:\n- Path parameters:\n  • type (required) - Supported Radio follows types: Brands or Series\n  • pid (required) - pid\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Followed Brand or Series 3",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        2480,
+        2580
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/radio/follows/{{ $fromAI('type', 'Supported Radio follows types: Brands or Series', 'string') }}/{{ $fromAI('pid', 'pid', 'string') }}",
+        "method": "PUT",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Followed Brand or Series\n\nParameters:\n- Path parameters:\n  • type (required) - Supported Radio follows types: Brands or Series\n  • pid (required) - pid\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Played Episode or Clip",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        2680,
+        2580
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//my/radio/plays",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "offset",
+              "value": "={{ $fromAI('offset', 'Paginated results offset', 'number') }}"
+            },
+            {
+              "name": "limit",
+              "value": "={{ $fromAI('limit', 'Paginated results limit', 'number') }}"
+            },
+            {
+              "name": "sort",
+              "value": "={{ $fromAI('sort', 'Sort order for Personalised Radio results', 'string') }}"
+            },
+            {
+              "name": "show_all_activity",
+              "value": "={{ $fromAI('show_all_activity', 'Include expired/unavailable items', 'boolean') }}"
+            }
+          ]
+        },
+        "toolDescription": "Played Episode or Clip\n\nParameters:\n- Query parameters:\n  • offset (optional) - Paginated results offset\n  • limit (optional) - Paginated results limit\n  • sort (optional) - Sort order for Personalised Radio results\n  • show_all_activity (optional) - Include expired/unavailable items\n- Header parameters:\n  • Authorization (required) - Bearer OAUTH_TOKEN\n  • X-Authentication-Provider (required) - Authentication type\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $fromAI('Authorization', 'Bearer OAUTH_TOKEN', 'string', 'Bearer OAUTH_TOKEN') }}"
+            },
+            {
+              "name": "X-Authentication-Provider",
+              "value": "={{ $fromAI('X-Authentication-Provider', 'Authentication type', 'string', 'idv5') }}"
+            },
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note13",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -660,
+        2780
+      ],
+      "parameters": {
+        "color": 2,
+        "width": 900,
+        "height": 200,
+        "content": "## Podcasts"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "All Podcasts",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -520,
+        2820
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//podcasts",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "offset",
+              "value": "={{ $fromAI('offset', 'Paginated results offset', 'number') }}"
+            },
+            {
+              "name": "limit",
+              "value": "={{ $fromAI('limit', 'Paginated results limit', 'number') }}"
+            },
+            {
+              "name": "sort",
+              "value": "={{ $fromAI('sort', 'Sort order for Podcasts results', 'string') }}"
+            },
+            {
+              "name": "network",
+              "value": "={{ $fromAI('network', 'Network Master Brand ID (mid)', 'string') }}"
+            },
+            {
+              "name": "network_url_key",
+              "value": "={{ $fromAI('network_url_key', 'Network URL key', 'string') }}"
+            },
+            {
+              "name": "category",
+              "value": "={{ $fromAI('category', 'Category ID', 'string') }}"
+            },
+            {
+              "name": "q",
+              "value": "={{ $fromAI('q', 'Search query String', 'string') }}"
+            },
+            {
+              "name": "coverage",
+              "value": "={{ $fromAI('coverage', 'Local, National or Regional Coverage', 'string') }}"
+            }
+          ]
+        },
+        "toolDescription": "All Podcasts\n\nParameters:\n- Query parameters:\n  • offset (optional) - Paginated results offset\n  • limit (optional) - Paginated results limit\n  • sort (optional) - Sort order for Podcasts results\n  • network (optional) - Network Master Brand ID (mid)\n  • network_url_key (optional) - Network URL key\n  • category (optional) - Category ID\n  • q (optional) - Search query String\n  • coverage (optional) - Local, National or Regional Coverage\n- Header parameters:\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Featured Podcasts",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -320,
+        2820
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//podcasts/featured",
+        "options": {},
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "toolDescription": "Featured Podcasts\n\nParameters:\n- Header parameters:\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Podcast",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -120,
+        2820
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//podcasts/{{ $fromAI('pid', 'pid', 'string') }}",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "offset",
+              "value": "={{ $fromAI('offset', 'Paginated results offset', 'number') }}"
+            },
+            {
+              "name": "limit",
+              "value": "={{ $fromAI('limit', 'Paginated results limit', 'number') }}"
+            }
+          ]
+        },
+        "toolDescription": "Podcast\n\nParameters:\n- Path parameters:\n  • pid (required) - pid\n- Query parameters:\n  • offset (optional) - Paginated results offset\n  • limit (optional) - Paginated results limit\n- Header parameters:\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Podcast Episodes",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        80,
+        2820
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//podcasts/{{ $fromAI('pid', 'pid', 'string') }}/episodes",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "offset",
+              "value": "={{ $fromAI('offset', 'Paginated results offset', 'number') }}"
+            },
+            {
+              "name": "limit",
+              "value": "={{ $fromAI('limit', 'Paginated results limit', 'number') }}"
+            }
+          ]
+        },
+        "toolDescription": "Podcast Episodes\n\nParameters:\n- Path parameters:\n  • pid (required) - pid\n- Query parameters:\n  • offset (optional) - Paginated results offset\n  • limit (optional) - Paginated results limit\n- Header parameters:\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note14",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -660,
+        3020
+      ],
+      "parameters": {
+        "color": 3,
+        "width": 300,
+        "height": 200,
+        "content": "## Networks"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Networks",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "position": [
+        -520,
+        3060
+      ],
+      "parameters": {
+        "url": "=https://rms.api.bbc.co.uk//radio/networks.json",
+        "options": {},
+        "sendQuery": true,
+        "sendHeaders": true,
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "preset",
+              "value": "={{ $fromAI('preset', 'Returns all networks needed for iPlayer Radio responsive web navigation', 'boolean') }}"
+            },
+            {
+              "name": "international",
+              "value": "={{ $fromAI('international', 'Returns all networks available internationally', 'boolean') }}"
+            }
+          ]
+        },
+        "toolDescription": "Networks\n\nParameters:\n- Query parameters:\n  • preset (optional) - Returns all networks needed for iPlayer Radio responsive web navigation\n  • international (optional) - Returns all networks available internationally\n- Header parameters:\n  • X-API-Key (required) - API_KEY",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-API-Key",
+              "value": "={{ $fromAI('X-API-Key', 'API_KEY', 'string') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 4.2
+    }
+  ],
+  "active": false,
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "project": {
+        "id": "G5fce9xGuBAsWBXe",
+        "icon": null,
+        "name": "David Ashby <david.ashby.lds@gmail.com>",
+        "type": "personal",
+        "createdAt": "2025-06-04T02:55:02.013Z",
+        "updatedAt": "2025-06-04T02:56:01.361Z",
+        "projectRelations": [
+          {
+            "role": "project:personalOwner",
+            "user": {
+              "id": "YOUR_CREDENTIAL_ID",
+              "role": "global:owner",
+              "email": "david.ashby.lds@gmail.com",
+              "disabled": false,
+              "lastName": "Ashby",
+              "settings": {
+                "npsSurvey": {
+                  "responded": true,
+                  "lastShownAt": 1749357655581
+                },
+                "userActivated": true,
+                "userActivatedAt": 1749075994495,
+                "easyAIWorkflowOnboarded": true,
+                "firstSuccessfulWorkflowId": "3N3vVikZb3MckFYm"
+              },
+              "createdAt": "2025-06-04T02:55:01.745Z",
+              "firstName": "David",
+              "isPending": false,
+              "updatedAt": "2025-06-08T04:40:58.399Z",
+              "mfaEnabled": false,
+              "personalizationAnswers": {
+                "version": "v4",
+                "personalization_survey_n8n_version": "1.95.3",
+                "personalization_survey_submitted_at": "2025-06-04T02:56:07.075Z"
+              }
+            },
+            "userId": "715c1c00-cb48-4712-9a32-f1f4b6db2b30",
+            "createdAt": "2025-06-04T02:55:02.013Z",
+            "projectId": "G5fce9xGuBAsWBXe",
+            "updatedAt": "2025-06-04T02:55:02.013Z"
+          }
+        ]
+      },
+      "createdAt": "2025-07-01T21:19:33.293Z",
+      "projectId": "G5fce9xGuBAsWBXe",
+      "updatedAt": "2025-07-01T21:19:33.293Z",
+      "workflowId": "mcrrPHQ2vb1qNmFo"
+    }
+  ],
+  "pinData": {},
+  "settings": {
+    "timezone": "America/New_York"
+  },
+  "createdAt": "2025-07-01T21:19:33.290Z",
+  "updatedAt": "2025-07-01T21:21:15.000Z",
+  "versionId": "f98bf93f-2d7a-4fe7-bedd-bc71f97e7459",
+  "isArchived": false,
+  "staticData": null,
+  "connections": {
+    "Podcast": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Networks": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Broadcasts": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "All Podcasts": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Music Exports": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Category by ID": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Follow network": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Popular Tracks": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Follow category": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Popular Artists": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Podcast Episodes": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Radio programmes": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Unfollow network": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write Play Event": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Broadcasts by PID": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Featured Podcasts": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Latest Broadcasts": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Music Export Jobs": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Popular Playlists": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Unfollow category": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collection Members": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List of categories": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Homepage Experience": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Music Export Jobs 1": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Music Export Tracks": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Played Episode or Clip": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recommended Programmes": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Favourite Track or Clip": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Single Track Popularity": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Followed Brand or Series": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Music Export Preferences": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Popular Episodes & Clips": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Single Artist Popularity": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Favourite Episode or Clip": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Favourite Track or Clip 1": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Favourite Track or Clip 2": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Favourite Track or Clip 3": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Favourite Tracks or Clips": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List of followed networks": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Playspace Container by ID": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Followed Brand or Series 1": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Followed Brand or Series 2": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Followed Brand or Series 3": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Followed Brands and Series": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Music Export Preferences 1": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Music Export Preferences 2": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Single Playlist Popularity": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Favourite Episode or Clip 1": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Favourite Episode or Clip 2": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Favourite Episode or Clip 3": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Favourite Tracks or Clips 1": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Favourite Tracks or Clips 2": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List of followed categories": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Favourite Episodes and Clips": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Followed Brands and Series 1": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Followed Brands and Series 2": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Suggested Playspace Container": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Favourite Episodes and Clips 1": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Favourite Episodes and Clips 2": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Music Export Vendor Preferences": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Available radio programme by Pid": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Favourite Tracks or Clips by Type": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Followed Brands or Series by Type": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Music Export Vendor Preferences 1": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Music Export Vendor Preferences 2": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Music Export Vendor Preferences 3": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Favourite Episodes and Clips by Type": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Followed Network, Category, Artist, Playlist and Genre": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Followed Network, Category, Artist, Playlist and Genre 1": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Followed Network, Category, Artist, Playlist and Genre 2": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Followed Network, Category, Artist, Playlist and Genre 3": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Followed Networks, Categories, Artists, Playlists and Genres": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Followed Networks, Categories, Artists, Playlists and Genres 1": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Followed Networks, Categories, Artists, Playlists and Genres 2": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Followed Networks, Categories, Artists, Playlists and Genres 3": {
+      "ai_tool": [
+        [
+          {
+            "node": "Radio & Music Services MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "triggerCount": 0
+}

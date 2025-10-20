@@ -1,0 +1,302 @@
+{
+  "meta": {
+    "instanceId": "6045c639951d83c8706b0dd8d6330164bda01fe58f103cedc2c276bf1f9c11f1"
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Triggers if new file in watched folder",
+      "type": "n8n-nodes-base.microsoftOneDriveTrigger",
+      "position": [
+        -400,
+        380
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Not CSV",
+      "type": "n8n-nodes-base.stopAndError",
+      "position": [
+        520,
+        500
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Extracts data from csv",
+      "type": "n8n-nodes-base.extractFromFile",
+      "position": [
+        520,
+        260
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Microsoft OneDrive2",
+      "type": "n8n-nodes-base.microsoftOneDrive",
+      "onError": "continueErrorOutput",
+      "position": [
+        1300,
+        260
+      ],
+      "parameters": {},
+      "typeVersion": 1,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -960,
+        200
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Cleans the output",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        740,
+        260
+      ],
+      "parameters": {},
+      "notesInFlow": false,
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        660,
+        5.929829979644694
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "No Operation, do nothing",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        1540,
+        280
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1500,
+        80
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Logs the update on sheet",
+      "type": "n8n-nodes-base.microsoftExcel",
+      "position": [
+        -220,
+        380
+      ],
+      "parameters": {},
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Gets the new file infos",
+      "type": "n8n-nodes-base.microsoftOneDrive",
+      "position": [
+        -40,
+        380
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Downloads the new file",
+      "type": "n8n-nodes-base.microsoftOneDrive",
+      "position": [
+        160,
+        380
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Checks if it's CSV format",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        340,
+        380
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Prepares the fields to put in the excel table",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        940,
+        260
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Updates the excel table",
+      "type": "n8n-nodes-base.microsoftExcel",
+      "position": [
+        1120,
+        260
+      ],
+      "parameters": {},
+      "typeVersion": 2.1
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Cleans the output": {
+      "main": [
+        [
+          {
+            "node": "Prepares the fields to put in the excel table",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Microsoft OneDrive2": {
+      "main": [
+        null,
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Downloads the new file": {
+      "main": [
+        [
+          {
+            "node": "Checks if it's CSV format",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extracts data from csv": {
+      "main": [
+        [
+          {
+            "node": "Cleans the output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gets the new file infos": {
+      "main": [
+        [
+          {
+            "node": "Downloads the new file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Updates the excel table": {
+      "main": [
+        [
+          {
+            "node": "Microsoft OneDrive2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Logs the update on sheet": {
+      "main": [
+        [
+          {
+            "node": "Gets the new file infos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Checks if it's CSV format": {
+      "main": [
+        [
+          {
+            "node": "Extracts data from csv",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Not CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Triggers if new file in watched folder": {
+      "main": [
+        [
+          {
+            "node": "Logs the update on sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepares the fields to put in the excel table": {
+      "main": [
+        [
+          {
+            "node": "Updates the excel table",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

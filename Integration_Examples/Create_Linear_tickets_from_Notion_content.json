@@ -1,0 +1,796 @@
+{
+  "meta": {
+    "instanceId": "cb484ba7b742928a2048bf8829668bed5b5ad9787579adea888f05980292a4a7"
+  },
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Loop Over Items",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        -1460,
+        2080
+      ],
+      "parameters": {
+        "options": {}
+      },
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Fetch Linear team details",
+      "type": "n8n-nodes-base.graphql",
+      "position": [
+        -1220,
+        1760
+      ],
+      "parameters": {
+        "query": "=query GetTeamsAndProjects {\n  teams(filter: {name: {contains: \"{{ $json['Linear team name'] }}\"}}) {\n    nodes {\n      id\n      name\n      members {\n        nodes {\n          id\n          name\n          email\n        }\n      }\n      projects {\n        nodes {\n          id\n          name\n          description\n        }\n      }\n    }\n  }\n}\n",
+        "endpoint": "https://api.linear.app/graphql",
+        "requestMethod": "GET",
+        "authentication": "headerAuth"
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "zYILrk4RKFqdP66s",
+          "name": "[Omar] Notion credentials for GraphQL API"
+        }
+      },
+      "executeOnce": true,
+      "typeVersion": 1,
+      "continueOnFail": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get issue contents",
+      "type": "n8n-nodes-base.notion",
+      "position": [
+        -1220,
+        2340
+      ],
+      "parameters": {
+        "blockId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Set assignee and title').item.json.id }}"
+        },
+        "resource": "block",
+        "operation": "getAll",
+        "returnAll": true,
+        "simplifyOutput": false,
+        "fetchNestedBlocks": true
+      },
+      "credentials": {
+        "notionApi": {
+          "id": "80",
+          "name": "Notion david-internal"
+        }
+      },
+      "typeVersion": 2.1,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Aggregate",
+      "type": "n8n-nodes-base.aggregate",
+      "position": [
+        -560,
+        2340
+      ],
+      "parameters": {
+        "options": {},
+        "fieldsToAggregate": {
+          "fieldToAggregate": [
+            {
+              "fieldToAggregate": "markdown"
+            }
+          ]
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Prepare issue data",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -1220,
+        2620
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "title",
+              "type": "string",
+              "value": "={{ $if($('Set assignee and title').item.json.title.length <= 70, $('Set assignee and title').item.json.title, $('Shorten title').item.json.message.content) }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "description",
+              "type": "string",
+              "value": "=_Issue created automatically from a [Notion block]({{ $('Set page URL').last().json.page_url + '?pvs=4#' + $('Loop Over Items').item.json.id.replaceAll('-', '') }})_ {{ $if($('Set assignee and title').item.json.assignee_fragment && !$('Set assignee and title').item.json.assignee, \"\\nAssignee '\" + $('Set assignee and title').item.json.assignee_fragment + \"' not found\", '') }}\n\n{{ $json.markdown?.join('\\n') }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create linear issue",
+      "type": "n8n-nodes-base.linear",
+      "position": [
+        -1000,
+        2620
+      ],
+      "parameters": {
+        "title": "={{ $json.title }}",
+        "teamId": "={{ $('Set team ID').item.json.team_id }}",
+        "additionalFields": {
+          "assigneeId": "={{ $('Set assignee and title').item.json.assignee.id }}",
+          "description": "={{ $json.description }}"
+        }
+      },
+      "credentials": {
+        "linearApi": {
+          "id": "218",
+          "name": "Linear account (David)"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set assignee and title",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -1220,
+        2080
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Set the title and the assignee based on the first line of the item\n\nlet firstLine = $json[$json.type].text.reduce((s, o) => {\n  return s + o.text.content\n}, \"\")\nconsole.log('firstLin', firstLine)\nconst regex = /^(\\[[^\\]]*\\]\\s)?(.+)$/;\nconst match = firstLine.match(regex);\nconsole.log('match', match)\n\nif (match) {\n  // If the first part is not present, match[1] will be undefined\n  item.json.assignee_fragment = match[1]?.slice(1, -2) || null;\n  item.json.title = match[2];\n} else {\n  item.json.title = firstLine;\n  item.json.assignee_fragment = null;\n}\n\n// Set the new title in Notion format\n// $url will be set later, once we have it\nconst prefix_link = [\n  {\"text\":{\"content\":\"[\"}},\n  {\"text\":{\"content\":\"In Linear\", \"link\":{\"url\": \"$url\"} }},\n  {\"text\":{\"content\":\"] \"}}\n]\nitem.json.new_content = {\n  \"rich_text\": [...prefix_link, ...item.json.to_do.text]\n}\n\n// Find a matching assignee\nconst members = $('Fetch Linear team details').item.json.data.teams.nodes[0].members.nodes\nconsole.log('people', members)\nconsole.log('fragment', item.json.assignee_fragment)\nconst matching_people = members.filter(p => \n  p.name.toLowerCase().startsWith(item.json.assignee_fragment?.toLowerCase())\n)\nconsole.log('mpeople', matching_people)\nif (matching_people.length > 0) {\n  item.json.assignee = matching_people[0]\n}\n\nitem.pairedItem = 0\n\nreturn item"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Team missing?",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        -1000,
+        1760
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.data.teams?.nodes?.length < 1 }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set page URL",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -1000,
+        2340
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "page_url",
+              "type": "string",
+              "value": "={{ $('n8n Form Trigger').item.json['Notion block URL'].substr(0, $('n8n Form Trigger').item.json['Notion block URL'].indexOf('?')) || $('n8n Form Trigger').item.json['Notion block URL'] }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "root_content",
+              "type": "object",
+              "value": "={{ $('Set assignee and title').item.json[$('Set assignee and title').item.json.type] }}"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "root_id",
+              "type": "string",
+              "value": "={{ $('Set assignee and title').item.json.id }}"
+            }
+          ]
+        },
+        "includeOtherFields": true
+      },
+      "typeVersion": 3.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set team ID",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -740,
+        1760
+      ],
+      "parameters": {
+        "options": {},
+        "assignments": {
+          "assignments": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "name": "team_id",
+              "type": "string",
+              "value": "={{ $json.data.teams.nodes[0].id }}"
+            }
+          ]
+        }
+      },
+      "typeVersion": 3.3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Add link to Notion block",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        -560,
+        2620
+      ],
+      "parameters": {
+        "url": "=https://api.notion.com/v1/blocks/{{ $('Loop Over Items').item.json.id }}",
+        "method": "PATCH",
+        "options": {},
+        "jsonBody": "={\n  \"to_do\":\n    {{ JSON.stringify($('Set assignee and title').item.json.new_content).replace('$url', $json.data.issue.url) }}\n}",
+        "sendBody": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "authentication": "predefinedCredentialType",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Notion-Version",
+              "value": "2022-06-28"
+            }
+          ]
+        },
+        "nodeCredentialType": "notionApi"
+      },
+      "credentials": {
+        "notionApi": {
+          "id": "80",
+          "name": "Notion david-internal"
+        }
+      },
+      "typeVersion": 4.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get issue URL",
+      "type": "n8n-nodes-base.graphql",
+      "position": [
+        -780,
+        2620
+      ],
+      "parameters": {
+        "query": "=query IssueDetails {\n  issue(id: \"{{ $json.id }}\") {\n    url\n  }\n}",
+        "endpoint": "https://api.linear.app/graphql",
+        "requestMethod": "GET",
+        "authentication": "headerAuth"
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "zYILrk4RKFqdP66s",
+          "name": "[Omar] Notion credentials for GraphQL API"
+        }
+      },
+      "executeOnce": true,
+      "typeVersion": 1,
+      "continueOnFail": true
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Shorten title",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "position": [
+        -1000,
+        2080
+      ],
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4",
+          "cachedResultName": "GPT-4"
+        },
+        "options": {},
+        "messages": {
+          "values": [
+            {
+              "content": "=Make the following text more concise, so that it's max 150 chars long. If it's already less than 70 chars long, just return the original text. Do not return anything else other than the text.\n\nTEXT:\n{{ $json.title }}"
+            }
+          ]
+        }
+      },
+      "credentials": {
+        "openAiApi": {
+          "id": "VQtv7frm7eLiEDnd",
+          "name": "OpenAi account 7"
+        }
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1260,
+        2020
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 877.8549621677266,
+        "height": 214.7985362687051,
+        "content": "### Figure out issue assignee and title (shortening if necessary)"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1260,
+        2280
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 877.8549621677266,
+        "height": 216.9904777194533,
+        "content": "### Compose issue description"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1260,
+        2560
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 877.8549621677266,
+        "height": 216.9904777194533,
+        "content": "### Create issue and add link to it in Notion"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1260,
+        1500
+      ],
+      "parameters": {
+        "color": 7,
+        "width": 1164.99929221574,
+        "height": 442.760447146518,
+        "content": "### Get the issues to create from Notion (and load Linear team details)"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1780,
+        1700
+      ],
+      "parameters": {
+        "height": 278.9250421966361,
+        "content": "# Try me out\n1. In the form trigger node, enter the names of your Linear team(s) to display on the form \n2. Make sure your Notion page is formatted according to the [spec](https://www.notion.so/n8n/Template-for-design-review-automatic-Linear-import-8848dd09892341969faedd1313eea586?pvs=4) and shared with your Notion integration\n2. Click the 'test workflow' button below"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Unimported, unchecked to_do blocks only",
+      "type": "n8n-nodes-base.filter",
+      "position": [
+        -220,
+        1760
+      ],
+      "parameters": {
+        "options": {},
+        "conditions": {
+          "options": {
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "name": "filter.operator.equals",
+                "type": "string",
+                "operation": "equals"
+              },
+              "leftValue": "={{ $json.type }}",
+              "rightValue": "to_do"
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              },
+              "leftValue": "={{ !$json.to_do.text.reduce((s, o) => s + o.plain_text, \"\").startsWith('[In Linear]') }}",
+              "rightValue": ""
+            },
+            {
+              "id": "YOUR_CREDENTIAL_ID",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              },
+              "leftValue": "={{ $json.to_do.checked }}",
+              "rightValue": ""
+            }
+          ]
+        }
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "n8n Form Trigger",
+      "type": "n8n-nodes-base.formTrigger",
+      "position": [
+        -1460,
+        1760
+      ],
+      "webhookId": "5a631d63-f899-4967-acad-69924674e96a",
+      "parameters": {
+        "path": "5a631d63-f899-4967-acad-69924674e96a",
+        "formTitle": "Import Linear issues from Notion",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Notion page URL",
+              "requiredField": true
+            },
+            {
+              "fieldType": "dropdown",
+              "fieldLabel": "Linear team name",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "AI"
+                  },
+                  {
+                    "option": "Adore"
+                  },
+                  {
+                    "option": "Payday"
+                  },
+                  {
+                    "option": "NODES"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "responseMode": "responseNode",
+        "formDescription": "More information on Notion formatting required here: https://www.notion.so/n8n/8848dd09892341969faedd1313eea586"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get issues",
+      "type": "n8n-nodes-base.notion",
+      "onError": "continueErrorOutput",
+      "position": [
+        -500,
+        1760
+      ],
+      "parameters": {
+        "blockId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "={{ $('n8n Form Trigger').item.json['Notion page URL'] }}"
+        },
+        "resource": "block",
+        "operation": "getAll",
+        "returnAll": true,
+        "simplifyOutput": false
+      },
+      "credentials": {
+        "notionApi": {
+          "id": "80",
+          "name": "Notion david-internal"
+        }
+      },
+      "typeVersion": 2.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Convert contents to Markdown",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -780,
+        2340
+      ],
+      "parameters": {
+        "jsCode": "function extractMarkdown(obj) {\n  console.log('obj', obj.text)\n  return obj.text.reduce((s, o) => {\n    if(o.text?.link) {\n      return s + '[' + o.text.content + '](' + o.text.link?.url + ')'\n    }\n    return s + o.text.content\n  }, \"\")\n}\n\n\nconst indent = \"    \"; // Four spaces\nlet parent_ids = [$input.all()[0].json.root_id]\n\nfor(item of $input.all()){\n\n  // Generate the markdown\n\n  if(item.json.type) {\n  \n    const type = item.json.type\n    \n    if(type == 'bulleted_list_item' || type == 'toggle') {\n      item.json.markdown = '* ' + extractMarkdown(item.json[type])\n    } else if(type == 'numbered_list_item') {\n      item.json.markdown = '1. ' + extractMarkdown(item.json[type])\n    } else if(type == 'to_do') {\n      item.json.markdown = '+ [ ] ' + extractMarkdown(item.json[type])\n    } else if(type == 'image') {\n      item.json.markdown = '![image]('+item.json.image[item.json.image.type].url+')'\n    } else if(type == 'video') {\n      item.json.markdown = '[🎬 Video]('+$input.all()[0].json.page_url + '?pvs=4#' + item.json.id.replaceAll('-', '') +')'\n    } else {\n      item.json.markdown = extractMarkdown(item.json[type])\n    }\n  \n    // Figure out how much to indent it\n    // If parent ID is in list, remove everything after that ID\n    // If parent ID is not in list, add it\n    // If parent is the same, do nothing\n    const parent_id_index = parent_ids.indexOf(item.json.parent_id);\n  \n    // Check if the value is found\n    if (parent_id_index !== -1) {\n      // Remove all elements after the first occurrence\n      parent_ids.splice(parent_id_index + 1);\n    } else {\n      parent_ids.push(item.json.parent_id)\n    }\n  \n    // Indent the markdown\n    //if (type != \"image\") {\n      item.json.markdown = indent.repeat(parent_ids.length - 1) + item.json.markdown\n    //}\n  }\n}\n\n// On returning, add in the root block content at the beginning\nreturn [\n  ...[\n    {\n      \"json\": {\n        \"markdown\":\nextractMarkdown($input.all()[0].json.root_content)\n      },\n      \"pairedItem\": 0\n    }\n  ],\n  ...$input.all()\n]"
+      },
+      "typeVersion": 2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Respond with error",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "position": [
+        -220,
+        1580
+      ],
+      "parameters": {
+        "options": {},
+        "respondWith": "json",
+        "responseBody": "{\n  \"formSubmittedText\": \"Couldn't fetch page content from Notion. Is it shared with your Notion integration?\"\n}"
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Respond with error1",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "position": [
+        -740,
+        1580
+      ],
+      "parameters": {
+        "options": {},
+        "respondWith": "json",
+        "responseBody": "={\n  \"formSubmittedText\": \"Couldn't find the team called '\" + {{ $('n8n Form Trigger').item.json['Linear team name'] }} + \"'\"\n} "
+      },
+      "typeVersion": 1
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Prepare issue data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get issues": {
+      "main": [
+        [
+          {
+            "node": "Unimported, unchecked to_do blocks only",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond with error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set team ID": {
+      "main": [
+        [
+          {
+            "node": "Get issues",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set page URL": {
+      "main": [
+        [
+          {
+            "node": "Convert contents to Markdown",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get issue URL": {
+      "main": [
+        [
+          {
+            "node": "Add link to Notion block",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Shorten title": {
+      "main": [
+        [
+          {
+            "node": "Get issue contents",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Team missing?": {
+      "main": [
+        [
+          {
+            "node": "Respond with error1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set team ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        null,
+        [
+          {
+            "node": "Set assignee and title",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "n8n Form Trigger": {
+      "main": [
+        [
+          {
+            "node": "Fetch Linear team details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get issue contents": {
+      "main": [
+        [
+          {
+            "node": "Set page URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare issue data": {
+      "main": [
+        [
+          {
+            "node": "Create linear issue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create linear issue": {
+      "main": [
+        [
+          {
+            "node": "Get issue URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set assignee and title": {
+      "main": [
+        [
+          {
+            "node": "Shorten title",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add link to Notion block": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Linear team details": {
+      "main": [
+        [
+          {
+            "node": "Team missing?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert contents to Markdown": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Unimported, unchecked to_do blocks only": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

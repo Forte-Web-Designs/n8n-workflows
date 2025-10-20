@@ -1,0 +1,1513 @@
+{
+  "id": "BVxFpIBewfg8Jwjx",
+  "meta": {
+    "instanceId": "6c0a09a47d94a1a73da5dfac616caeedf0377a325eabc675382bec3037bf1127",
+    "templateId": "3435",
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Lead Gen From Apollo To NocoDB",
+  "tags": [],
+  "nodes": [
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        -40,
+        -40
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Edit Fields",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        840,
+        -60
+      ],
+      "parameters": {},
+      "typeVersion": 3.4
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        240,
+        -320
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Filter leads without email",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        560,
+        -40
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "NocoDB",
+      "type": "n8n-nodes-base.nocoDb",
+      "position": [
+        1100,
+        -60
+      ],
+      "parameters": {},
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1340,
+        -540
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Fetch data to prepare for scoring",
+      "type": "n8n-nodes-base.nocoDb",
+      "position": [
+        3080,
+        680
+      ],
+      "parameters": {},
+      "executeOnce": true,
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3000,
+        340
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3000,
+        -240
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If not scored",
+      "type": "n8n-nodes-base.if",
+      "onError": "continueRegularOutput",
+      "position": [
+        3580,
+        440
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Add a score",
+      "type": "n8n-nodes-base.nocoDb",
+      "position": [
+        4220,
+        480
+      ],
+      "parameters": {},
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Crawl4AI",
+      "type": "n8n-nodes-base.httpRequest",
+      "onError": "continueRegularOutput",
+      "position": [
+        1800,
+        -500
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Crawl4AI resolve",
+      "type": "n8n-nodes-base.httpRequest",
+      "onError": "continueErrorOutput",
+      "position": [
+        2080,
+        -500
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Wait",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        1940,
+        -240
+      ],
+      "webhookId": "7b0d36c1-b26b-448b-a9a9-6bff0c03293c",
+      "parameters": {},
+      "typeVersion": 1.1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If mail not created",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        3520,
+        -80
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Add Personalized mail",
+      "type": "n8n-nodes-base.nocoDb",
+      "onError": "continueRegularOutput",
+      "position": [
+        4200,
+        20
+      ],
+      "parameters": {},
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Ai Scoring",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "onError": "continueRegularOutput",
+      "position": [
+        3840,
+        400
+      ],
+      "parameters": {},
+      "typeVersion": 1.8
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Email Personalization",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "onError": "continueErrorOutput",
+      "position": [
+        3800,
+        -40
+      ],
+      "parameters": {},
+      "typeVersion": 1.8
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Personalized Mail Loop",
+      "type": "n8n-nodes-base.splitInBatches",
+      "onError": "continueRegularOutput",
+      "position": [
+        4700,
+        -160
+      ],
+      "parameters": {},
+      "executeOnce": false,
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        4440,
+        -240
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Mark as contacted",
+      "type": "n8n-nodes-base.nocoDb",
+      "onError": "continueRegularOutput",
+      "position": [
+        5980,
+        60
+      ],
+      "parameters": {},
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Email Exists -> Mark as Contacted",
+      "type": "n8n-nodes-base.nocoDb",
+      "onError": "continueRegularOutput",
+      "position": [
+        5380,
+        -80
+      ],
+      "parameters": {},
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Email Send",
+      "type": "n8n-nodes-base.sendInBlue",
+      "onError": "continueErrorOutput",
+      "position": [
+        5700,
+        -220
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Create Contact",
+      "type": "n8n-nodes-base.sendInBlue",
+      "onError": "continueErrorOutput",
+      "position": [
+        5240,
+        -200
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If not contacted and email created",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        4960,
+        -140
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If pending",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        2220,
+        -240
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Mark as Trash",
+      "type": "n8n-nodes-base.nocoDb",
+      "position": [
+        5700,
+        0
+      ],
+      "parameters": {},
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If not success",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        2440,
+        -220
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Scrape Leads From Apollo",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        300,
+        -40
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1140,
+        -680
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get by email",
+      "type": "n8n-nodes-base.nocoDb",
+      "position": [
+        5160,
+        -560
+      ],
+      "parameters": {},
+      "typeVersion": 3,
+      "alwaysOutputData": false
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Lead Status -> Trash",
+      "type": "n8n-nodes-base.nocoDb",
+      "position": [
+        5600,
+        -560
+      ],
+      "parameters": {},
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Delete Contact In Brevo",
+      "type": "n8n-nodes-base.sendInBlue",
+      "onError": "continueRegularOutput",
+      "position": [
+        4940,
+        -560
+      ],
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Email Opened",
+      "type": "n8n-nodes-base.sendInBlueTrigger",
+      "disabled": true,
+      "position": [
+        4720,
+        -820
+      ],
+      "webhookId": "10d24686-a8b9-4a61-b8f7-88c7aebec134",
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Lead Status -> Email Opened",
+      "type": "n8n-nodes-base.nocoDb",
+      "position": [
+        5160,
+        -820
+      ],
+      "parameters": {},
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If Email Opened More Than Once",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        5380,
+        -820
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Lead Status -> Warm",
+      "type": "n8n-nodes-base.nocoDb",
+      "position": [
+        5600,
+        -820
+      ],
+      "parameters": {},
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        4620,
+        -600
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note7",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        4620,
+        -900
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note8",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        5320,
+        -900
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note9",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1340,
+        20
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Apify Crawl Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "onError": "continueErrorOutput",
+      "position": [
+        2240,
+        100
+      ],
+      "parameters": {},
+      "typeVersion": 4.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Process Apify Crawl",
+      "type": "n8n-nodes-base.nocoDb",
+      "onError": "continueRegularOutput",
+      "position": [
+        2700,
+        260
+      ],
+      "parameters": {},
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Mark as failed_to_process",
+      "type": "n8n-nodes-base.nocoDb",
+      "onError": "continueRegularOutput",
+      "position": [
+        2400,
+        220
+      ],
+      "parameters": {},
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note10",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        240,
+        -680
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note11",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        780,
+        -680
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note12",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        880,
+        220
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note13",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        240,
+        220
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note14",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1140,
+        840
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note15",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1140,
+        960
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note16",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -160,
+        -480
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get Entered Leads From Crawl4AI",
+      "type": "n8n-nodes-base.nocoDb",
+      "position": [
+        1400,
+        -480
+      ],
+      "parameters": {},
+      "executeOnce": true,
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get 'Entered' Leads From Apify",
+      "type": "n8n-nodes-base.nocoDb",
+      "position": [
+        1380,
+        80
+      ],
+      "parameters": {},
+      "executeOnce": true,
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Lead Status -> 'processed'",
+      "type": "n8n-nodes-base.nocoDb",
+      "onError": "continueRegularOutput",
+      "position": [
+        2680,
+        -220
+      ],
+      "parameters": {},
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Set Lead Status -> 'failed_to_process'",
+      "type": "n8n-nodes-base.nocoDb",
+      "onError": "continueRegularOutput",
+      "position": [
+        2680,
+        -500
+      ],
+      "parameters": {},
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Loop over entered leads",
+      "type": "n8n-nodes-base.splitInBatches",
+      "onError": "continueRegularOutput",
+      "position": [
+        1640,
+        80
+      ],
+      "parameters": {},
+      "executeOnce": false,
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Loop Over Entered Leads Crawl4AI",
+      "type": "n8n-nodes-base.splitInBatches",
+      "onError": "continueRegularOutput",
+      "position": [
+        1400,
+        -260
+      ],
+      "parameters": {},
+      "executeOnce": false,
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Fetch processed leads",
+      "type": "n8n-nodes-base.nocoDb",
+      "position": [
+        3060,
+        -60
+      ],
+      "parameters": {},
+      "executeOnce": true,
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Loop Over Processed Leads",
+      "type": "n8n-nodes-base.splitInBatches",
+      "onError": "continueRegularOutput",
+      "position": [
+        3340,
+        -200
+      ],
+      "parameters": {},
+      "executeOnce": false,
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Loop Over Leads For Scoring",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        3280,
+        400
+      ],
+      "parameters": {},
+      "retryOnFail": true,
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Fetch Leads With Created Emails",
+      "type": "n8n-nodes-base.nocoDb",
+      "position": [
+        4500,
+        -160
+      ],
+      "parameters": {},
+      "executeOnce": true,
+      "typeVersion": 3
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Get by user email",
+      "type": "n8n-nodes-base.nocoDb",
+      "position": [
+        4940,
+        -820
+      ],
+      "parameters": {},
+      "typeVersion": 3,
+      "alwaysOutputData": false
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note17",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1340,
+        -800
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note18",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1340,
+        580
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If organization website exists Crawl4AI",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1640,
+        -260
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "If organization website exists",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        1880,
+        140
+      ],
+      "parameters": {},
+      "typeVersion": 2.2
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note19",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3720,
+        660
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note20",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        3000,
+        -540
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note21",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        4420,
+        340
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note22",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        4620,
+        -1100
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Email Unwanted",
+      "type": "n8n-nodes-base.sendInBlueTrigger",
+      "disabled": true,
+      "position": [
+        4720,
+        -560
+      ],
+      "webhookId": "f71be43b-84bd-40cb-bfc0-49253bd58a5e",
+      "parameters": {},
+      "typeVersion": 1
+    },
+    {
+      "id": "YOUR_CREDENTIAL_ID",
+      "name": "Sticky Note23",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -160,
+        140
+      ],
+      "parameters": {
+        "content": ""
+      },
+      "typeVersion": 1
+    }
+  ],
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "c02ac938-5c46-4bc7-9ee9-d5d774ba8fa3",
+  "connections": {
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Crawl4AI resolve",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "NocoDB": {
+      "main": [
+        [
+          {
+            "node": "Get 'Entered' Leads From Apify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Crawl4AI": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ai Scoring": {
+      "main": [
+        [
+          {
+            "node": "Add a score",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Send": {
+      "main": [
+        [
+          {
+            "node": "Mark as contacted",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark as Trash",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If pending": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If not success",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add a score": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Leads For Scoring",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "NocoDB",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Opened": {
+      "main": [
+        [
+          {
+            "node": "Get by user email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get by email": {
+      "main": [
+        [
+          {
+            "node": "Lead Status -> Trash",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If not scored": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Leads For Scoring",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ai Scoring",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark as Trash": {
+      "main": [
+        [
+          {
+            "node": "Personalized Mail Loop",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Contact": {
+      "main": [
+        [
+          {
+            "node": "Email Send",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Email Exists -> Mark as Contacted",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Unwanted": {
+      "main": [
+        [
+          {
+            "node": "Delete Contact In Brevo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If not success": {
+      "main": [
+        [
+          {
+            "node": "Set Lead Status -> 'failed_to_process'",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set Lead Status -> 'processed'",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Crawl4AI resolve": {
+      "main": [
+        [
+          {
+            "node": "If pending",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set Lead Status -> 'failed_to_process'",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get by user email": {
+      "main": [
+        [
+          {
+            "node": "Lead Status -> Email Opened",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark as contacted": {
+      "main": [
+        [
+          {
+            "node": "Personalized Mail Loop",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apify Crawl Request": {
+      "main": [
+        [
+          {
+            "node": "Process Apify Crawl",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark as failed_to_process",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If mail not created": {
+      "main": [
+        [
+          {
+            "node": "Email Personalization",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Processed Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process Apify Crawl": {
+      "main": [
+        [
+          {
+            "node": "Loop over entered leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Personalized mail": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Processed Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Personalization": {
+      "main": [
+        [
+          {
+            "node": "Add Personalized mail",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Processed Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch processed leads": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Processed Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Personalized Mail Loop": {
+      "main": [
+        [],
+        [
+          {
+            "node": "If not contacted and email created",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete Contact In Brevo": {
+      "main": [
+        [
+          {
+            "node": "Get by email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop over entered leads": {
+      "main": [
+        [
+          {
+            "node": "Fetch data to prepare for scoring",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If organization website exists",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scrape Leads From Apollo": {
+      "main": [
+        [
+          {
+            "node": "Filter leads without email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Processed Leads": {
+      "main": [
+        [
+          {
+            "node": "Fetch Leads With Created Emails",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If mail not created",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark as failed_to_process": {
+      "main": [
+        [
+          {
+            "node": "Loop over entered leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter leads without email": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Lead Status -> Email Opened": {
+      "main": [
+        [
+          {
+            "node": "If Email Opened More Than Once",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Leads For Scoring": {
+      "main": [
+        [
+          {
+            "node": "Fetch processed leads",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If not scored",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get 'Entered' Leads From Apify": {
+      "main": [
+        [
+          {
+            "node": "Loop over entered leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Email Opened More Than Once": {
+      "main": [
+        [
+          {
+            "node": "Lead Status -> Warm",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If organization website exists": {
+      "main": [
+        [
+          {
+            "node": "Apify Crawl Request",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark as failed_to_process",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Lead Status -> 'processed'": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Entered Leads Crawl4AI",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Fetch Leads With Created Emails": {
+      "main": [
+        [
+          {
+            "node": "Personalized Mail Loop",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Entered Leads From Crawl4AI": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Entered Leads Crawl4AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Entered Leads Crawl4AI": {
+      "main": [
+        [],
+        [
+          {
+            "node": "If organization website exists Crawl4AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Exists -> Mark as Contacted": {
+      "main": [
+        [
+          {
+            "node": "Personalized Mail Loop",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch data to prepare for scoring": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Leads For Scoring",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Scrape Leads From Apollo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If not contacted and email created": {
+      "main": [
+        [
+          {
+            "node": "Create Contact",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Personalized Mail Loop",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Lead Status -> 'failed_to_process'": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Entered Leads Crawl4AI",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "If organization website exists Crawl4AI": {
+      "main": [
+        [
+          {
+            "node": "Crawl4AI",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Entered Leads Crawl4AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
